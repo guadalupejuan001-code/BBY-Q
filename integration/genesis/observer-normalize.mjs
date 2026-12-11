@@ -62,3 +62,38 @@ export function fromV1(messages, session) {
   }
   return result;
 }
+
+ // V2 Session.Message.Info; schema distinct from V1. Only completed assistant
+ // messages and final tools are admitted. Do not read native/provider payloads.
+ export function fromV2(messages, session) {
+   if (!Array.isArray(messages) || !ident(session)) return [];
+   // A moved session can contain history from another workspace. Fail closed.
+   if (messages.some(m=>m?.type==='location-switched')) return [];
+   const result=[];
+   for(const m of messages) {
+     if(!m || !ident(m.id)) continue;
+     if(m.type==='user') {
+       const e=normalize({v:1,source:'opencode',session,message:m.id,part:'v2-user',role:'user',kind:'dialogue',text:m.text});
+       if(e)result.push(e);
+     } else if(m.type==='assistant' && typeof m.finish==='string' && Array.isArray(m.content)) {
+       for(const [index,p] of m.content.entries()) {
+         if(!p)continue;
+         const base={v:1,source:'opencode',session,message:m.id,part:'v2-'+index,role:'assistant',
+           provider:m.model?.providerID,model:m.model?.id};
+         let e;
+         if(p.type==='text')e=normalize({...base,kind:'dialogue',text:p.text});
+         else if(p.type==='tool' && p.executed!==false && p.state) {
+           const s=p.state;
+           if(!['completed','error'].includes(s.status))continue;
+           const parts=s.content??[];
+           if(!Array.isArray(parts)||parts.some(c=>c?.type!=='text'||typeof c.text!=='string'))continue;
+           const output=s.status==='error'?[s.error?.message,...parts.map(c=>c.text)].filter(x=>typeof x==='string').join('\n'):parts.map(c=>c.text).join('\n');
+           e=normalize({...base,kind:'tool',tool:p.name,status:s.status,input:s.input,output,
+             exitCode:s.metadata?.exitCode??s.metadata?.exit});
+         }
+         if(e)result.push(e);
+       }
+     }
+   }
+   return result;
+ }
