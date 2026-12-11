@@ -8,8 +8,8 @@
 # +32 consistent candidate count, +40 first consistent ID, +48 next row
 # (-1 means no disagreement on remaining pool), +56 separation score,
 # +64 checked candidates, +72 prediction slot, +80 candidate ID.
-# Observed labels at +4000. Pool predictions of first consistent candidate
-# at +2000, disagreement counts at +3000. No pool labels enter this program.
+# Observed labels at +6000. Pool predictions of first consistent candidate
+# at +2000, disagreement counts at +4000. No pool labels enter this program.
 # Durable slot +50000 + 16*slot: nterm, candidate. nterm=0 for import.
 # Grammar: terminal or one binary operator applied to any two earlier terms.
 # Arbitrary nesting through already acquired nodes (bounded by bank capacity).
@@ -140,7 +140,7 @@ cmp r9 r0
 jge i3_scan_start
 mov r0 r9
 mul r0 8
-add r0 8960000000000003000
+add r0 8960000000000004000
 store64 $r0 0
 add r9 1
 jmp i3_zero
@@ -157,7 +157,7 @@ jge i3_consistent
 call i3_eval
 mov r0 r9
 mul r0 8
-add r0 8960000000000004000
+add r0 8960000000000006000
 load64 r1 $r0
 cmp r1 r3
 jne i3_next
@@ -177,7 +177,7 @@ mov r0 r9
 mul r0 8
 mov r1 r0
 add r0 8960000000000002000
-add r1 8960000000000003000
+add r1 8960000000000004000
 cmp r14 0
 jne i3_compare
 store64 $r0 r3
@@ -212,7 +212,7 @@ cmp r9 r0
 jge i3_report
 mov r0 r9
 mul r0 8
-add r0 8960000000000003000
+add r0 8960000000000004000
 load64 r1 $r0
 mov r2 r14
 sub r2 r1
@@ -337,8 +337,8 @@ mul r0 8
 mov r1 r0
 mov r2 r0
 add r0 8960000000000002000
-add r1 8960000000000003000
-add r2 8960000000000004000
+add r1 8960000000000004000
+add r2 8960000000000006000
 store64 $r0 0
 store64 $r1 0
 store64 $r2 0
