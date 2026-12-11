@@ -4,15 +4,22 @@ import { readFileSync, realpathSync } from 'node:fs';
 import { fromV1 } from './observer-normalize.mjs';
 export const BBYQObserver = async ({client,worktree}) => {
   let root;
-  try {root=realpathSync(process.env.BBYQ_OBSERVE_PROJECT??'');} catch {return {};}
-  if(process.env.BBYQ_OBSERVE!=='1' || !worktree || realpathSync(worktree)!==root) return {};
-  const token=readFileSync(process.env.BBYQ_OBSERVER_TOKEN_FILE,'utf8').trim();
+  let token;
+  try {
+    if(process.env.BBYQ_OBSERVE!=='1'||!process.env.BBYQ_OBSERVE_PROJECT||!worktree)return {};
+    root=realpathSync(process.env.BBYQ_OBSERVE_PROJECT);
+    if(realpathSync(worktree)!==root)return {};
+    token=readFileSync(process.env.BBYQ_OBSERVER_TOKEN_FILE,'utf8').trim();
+    if(token.length<32)return {};
+  } catch {return {};}
   const admitted=new Set((process.env.BBYQ_OBSERVE_SESSIONS??'').split(',').filter(Boolean));
   const busy=new Set();
   async function ingest(id) {
     if(!admitted.has(id)||busy.has(id))return;
     busy.add(id);
     try {
+      const session=await client.session.get({path:{id},query:{directory:root}});
+      if(session.error||!session.data||session.data.directory!==root||session.data.parentID)return;
       const response=await client.session.messages({path:{id},query:{directory:root}});
       if(!response.data || response.error)throw Error('session read failed');
       for(const record of fromV1(response.data,id)){
