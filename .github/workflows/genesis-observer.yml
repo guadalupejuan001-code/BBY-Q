@@ -17,4 +17,5 @@ jobs:
         with:
           node-version: '24'
       - run: node --check integration/genesis/opencode-v1.mjs
-      - run: node --test integration/genesis/observer.test.mjs
+      - run: node --check integration/genesis/opencode-v2.mjs
+      - run: node --test integration/genesis/*.test.mjs
