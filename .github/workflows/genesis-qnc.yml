@@ -1,0 +1,43 @@
+name: QNC Q0 native quantum oracle separation
+on:
+  push:
+    branches: ['codex/bbyq-quantum-seed-20261211']
+    paths: ['ai/xi/genesis_qnc/**', 'integration/genesis_qnc/**', '.github/workflows/genesis-qnc.yml']
+  pull_request:
+    paths: ['ai/xi/genesis_qnc/**', 'integration/genesis_qnc/**', '.github/workflows/genesis-qnc.yml']
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false, fetch-depth: 0}
+      - uses: actions/checkout@v4
+        with:
+          repository: guadalupejuan001-code/REVERSE-PC
+          ref: 08c363e6c6855c14026c86046af7183a45f45a98
+          path: deps/reverse-pc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: guadalupejuan001-code/mundo-X
+          ref: e2778d962af22f6f1a0794058dd4685fc2573966
+          path: deps/mundo-x
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Build original pinned XI runtime
+        run: bash deps/reverse-pc/scripts/build-xi-session.sh deps/mundo-x deps/reverse-pc/build
+      - name: Verify no historical changes
+        run: git diff --exit-code 42e62b3e7667291886dee628528dc3bc77b00faf HEAD -- ai/xi/quantum3 ai/xi/qchat100 ai/checkpoints integration/genesis integration/unified integration/sequence2 android-u03
+      - name: Native seed learning and matched classical oracle
+        run: python3 integration/genesis_qnc/verify_q0.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BBYQ-QNC-Q0-evidence
+          path: build/genesis-qnc/q0-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
