@@ -34,7 +34,7 @@ def positive(r):return [r.randrange(1,9) for _ in range(4)]
 def binary2(r):return [r.randrange(2),r.randrange(2),r.randrange(-16,17),r.randrange(-16,17)]
 def binary3(r):return [r.randrange(2),r.randrange(2),r.randrange(2),r.randrange(-32,33)]
 def intervention(r):return [r.randrange(-8,9),r.randrange(-8,9),r.randrange(2),r.randrange(-12,13)]
-def evidence_rows(name,teacher,sampler):
+def evidence_rows(name,teacher,sampler=uniform):
     r=rng(name);seen=set();rows=[]
     while len(rows)<112:
         x=sampler(r)
