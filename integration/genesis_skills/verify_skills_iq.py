@@ -76,7 +76,15 @@ def main():
                 results[mode]={'receipt':receipt,'transfer_correct':hit,'transfer_total':len(transfer),
                                'predictions':prediction['predictions'],'scores':prediction['scores']}
             q=results['quantum'];c=results['analytic']
-            assert max(abs(a-b) for a,b in zip(q['receipt']['weights'],c['receipt']['weights']))<1e-8
+            weight_delta=max(abs(a-b) for a,b in zip(q['receipt']['weights'],c['receipt']['weights']))
+            score_delta=max(abs(a-b) for a,b in zip(q['scores'],c['scores']))
+            if weight_delta>=1e-8 or score_delta>=1e-8:
+                print('IQ_DIAGNOSTIC '+json.dumps({'kind':kind,'weight_delta':weight_delta,'score_delta':score_delta,
+                  'quantum_weights':q['receipt']['weights'],'analytic_weights':c['receipt']['weights'],
+                  'quantum_history':q['receipt']['history'],'analytic_history':c['receipt']['history'],
+                  'quantum_holdout':q['receipt']['holdout'],'analytic_holdout':c['receipt']['holdout'],
+                  'quantum_transfer':q['transfer_correct'],'analytic_transfer':c['transfer_correct']}),flush=True)
+            assert weight_delta<1e-8
             assert max(abs(a-b) for a,b in zip(q['scores'],c['scores']))<1e-8
             assert q['predictions']==c['predictions']
             # Compose a genuinely acquired concept with native logic and planning.
