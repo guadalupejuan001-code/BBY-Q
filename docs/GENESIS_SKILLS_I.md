@@ -56,3 +56,44 @@ python3 integration/genesis_skills/verify_skills_iq.py
 ```
 
 La interfaz CLI de ambos módulos se documenta mediante --help. Utilizar una base de laboratorio independiente. Los datos de entrenamiento de esta entrega son sintéticos propios, sin salidas de proveedores externos. Todavía no está validada la integración en el Linux REVERSE de X, no hay aprendizaje automático de OpenCode, no hay integración del Laplace ni QRAM de Prime y no se demuestra ventaja cuántica. Los límites pequeños son del laboratorio; no deben convertirse en límites permanentes de la arquitectura.
+
+## I-Q: segunda calificación numérica (11 diciembre 2026)
+
+Ejecución 48807577987, commit e7e432474539e90ee0ca03fc02c135f0b22339cd: 59/192 antes de entrenar, 192/192 en la promoción, 288/288 en una transferencia adicional. Tres conceptos, 288 ejemplos únicos y 4.608 presentaciones por ruta. Dos conceptos necesitaron residuales. Seis composiciones con lógica y planificación; XOR no representable rechazado. Se recuperaron los bancos tras reinicio.
+
+La prueba estricta original de igualdad numérica con tolerancia 1e-8 **sigue sin superarse**: desviación máxima de pesos 5.504845216330878e-7; desviación de scores 3.8755137010682006e-7. Auditoría directa de 129 ángulos: error absoluto máximo 2.220446049250313e-16 en los observables auditados. La causa de la divergencia acumulada no se ha aislado. Se añadió un criterio distinto de equivalencia funcional (tolerancia absoluta 1e-5, trayectoria discreta y predicciones idénticas); está aprobado, no equivale a corregir el error ni a probar una ventaja cuántica. Los datos y la arquitectura de entrenamiento no se cambiaron para ocultar la discrepancia.
+
+## I.2: adquisición de modelos ejecutables por experiencia
+
+`induce_i2.xi` busca expresiones dentro de una gramática común de 42.056 candidatos (cuatro características, cuatro constantes, nueve operadores y hasta dos operaciones binarias asociadas a la izquierda). El aprendiz no recibe una fórmula específica para cada familia: recibe observaciones y consecuencias. XI busca la primera expresión consistente en orden de complejidad. Solo se publica si mejora frente al estado frío y supera un examen reservado. No se afirma unicidad de la hipótesis ni síntesis de programas arbitrarios.
+
+Se añade aprendizaje empírico de probabilidades condicionales (cuatro contextos y conteos Bernoulli, suavizado Beta(1,1)), sin suministrar al alumno una tabla de probabilidades objetivo. Se conserva un banco RVPC2 compartido con hasta 64 modelos, diccionario, procedencia, recibos idempotentes e identidad de fuentes/runtime. Los casos de transferencia se evalúan después de publicar y no actualizan el banco. Las observaciones incompletas o una regla fuera de la gramática deben rechazarse sin borrar modelos previos.
+
+`verify_skills_i2.py` incluye una microtarea aprendida diferente para cada familia:
+
+| Familia | Microtarea operativa de adquisición |
+|---|---|
+| I01 Lógica | Función de implicación aprendida; aplicación como premisa |
+| I02 Abstracción | Distancia invariante a traslación |
+| I03 Causalidad | Predicción de intervenciones en un entorno sintético controlado |
+| I04 Probabilidad | Probabilidades estimadas desde resultados observados |
+| I05 Espacio | Aprendizaje de dos coordenadas de una transformación |
+| I06 Tiempo | Duraciones inferidas y planificación temporal |
+| I07 Matemáticas | Expresión aritmética de dos operaciones |
+| I08 Pensamiento crítico | Detección aprendida de desacuerdos y manejo de contradicciones |
+| I09 Sistemas | Modelo de transición de dos variables y evolución conjunta |
+| I10 Estrategia | Costes aprendidos y planificación |
+| I11 Pensamiento lateral | Modelo alternativo de costes y replanteamiento ante obstáculo |
+| I12 Creatividad | Síntesis de una composición de operaciones no entregada como fórmula |
+| I13 Resolución | Composición de modelos de riesgo/coste y planificación |
+| I14 Patrones | Recurrencia aprendida y predicción |
+| I15 Decisiones | Utilidad aprendida y selección bajo restricción |
+| I16 Conceptos | Concepto lógico compuesto adquirido |
+| I17 Simulación | Aprendizaje de dinámica y predicción multietapa |
+| I18 Atención | Relevancia aprendida, asignación de presupuesto |
+| I19 Percepción | Clasificación aprendida sobre características de imágenes binarias |
+| I20 Memoria | Distancia de recuperación aprendida y conservación de modelos previos |
+
+Las tareas son sintéticas y supervisadas, con políticas de composición suministradas explícitamente. I.2 utiliza inducción simbólica clásica nativa en XI; I-Q es una ruta neuronal cuántica virtual complementaria, no una implementación neuronal cuántica de las 20 habilidades. No demuestra creatividad general, causalidad fuera del experimento, percepción multimodal, dominio general ni aprendizaje autónomo continuo. Una función aprendida que pasa su examen no equivale a dominar toda la familia.
+
+Reproducción: `python3 integration/genesis_skills/verify_skills_i2.py`, con el mismo runtime fijado. El workflow `genesis-skills-i2.yml` genera evidencia estructurada en `build/genesis/skills-i2-evidence.json`. La aceptación debe basarse en los resultados reales de CI, no en el número de filas de esta tabla.
