@@ -1,0 +1,48 @@
+name: Genesis C0 cognitive Linux laboratory
+on:
+  push:
+    branches: ['codex/bbyq-genesis-cognition-20261211']
+    paths: ['ai/xi/genesis_cognition/**','integration/genesis_cognition/**','.github/workflows/genesis-cognition.yml']
+  pull_request:
+    paths: ['ai/xi/genesis_cognition/**','integration/genesis_cognition/**','.github/workflows/genesis-cognition.yml']
+permissions:
+  contents: read
+jobs:
+  cognition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false, fetch-depth: 0}
+      - uses: actions/checkout@v4
+        with:
+          repository: guadalupejuan001-code/REVERSE-PC
+          ref: 08c363e6c6855c14026c86046af7183a45f45a98
+          path: deps/reverse-pc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: guadalupejuan001-code/mundo-X
+          ref: e2778d962af22f6f1a0794058dd4685fc2573966
+          path: deps/mundo-x
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Build original pinned native XI runtime
+        run: bash deps/reverse-pc/scripts/build-xi-session.sh deps/mundo-x deps/reverse-pc/build
+      - name: Prepare original C1 and dialogue seed
+        run: |
+          python3 integration/sequence2/build.py
+          mkdir -p build/dialogue
+          deps/reverse-pc/build/reverse_pc init build/dialogue/seed.rvp
+      - name: Preserve all previous learning sources and checkpoints
+        run: git diff --exit-code 17266cfd6b6302145f9fdec86db40dc1bdf76c5b HEAD -- ai/checkpoints ai/xi/genesis ai/xi/genesis_qnc ai/xi/qchat100 ai/xi/quantum3 ai/xi/w4u integration/genesis integration/genesis_qnc integration/unified integration/sequence2 android-u03
+      - name: Native cognition, real compiled code, metacognition and A1 API
+        run: python3 integration/genesis_cognition/verify_cognition.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BBYQ-Genesis-C0-evidence
+          path: build/genesis/cognition-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
