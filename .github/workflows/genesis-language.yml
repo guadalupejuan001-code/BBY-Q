@@ -1,0 +1,49 @@
+name: Genesis A1 native linguistic learning
+on:
+  push:
+    branches: ['codex/bbyq-genesis-agentic-20261211']
+    paths: ['integration/genesis/**', 'ai/xi/genesis/**', '.github/workflows/genesis-language.yml']
+  pull_request:
+    paths: ['integration/genesis/**', 'ai/xi/genesis/**', '.github/workflows/genesis-language.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false, fetch-depth: 0}
+      - uses: actions/checkout@v4
+        with:
+          repository: guadalupejuan001-code/REVERSE-PC
+          ref: 08c363e6c6855c14026c86046af7183a45f45a98
+          path: deps/reverse-pc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: guadalupejuan001-code/mundo-X
+          ref: e2778d962af22f6f1a0794058dd4685fc2573966
+          path: deps/mundo-x
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Build pinned XI runtime
+        run: bash deps/reverse-pc/scripts/build-xi-session.sh deps/mundo-x deps/reverse-pc/build
+      - name: Prepare original C1 source and dialogue seed
+        run: |
+          python3 integration/sequence2/build.py
+          mkdir -p build/dialogue
+          deps/reverse-pc/build/reverse_pc init build/dialogue/seed.rvp
+      - name: Verify original frozen sources untouched
+        run: |
+          git diff --exit-code 14f98e3a6c91a17ed993f5546fbe3befa80fc34e HEAD -- integration/unified integration/sequence2 ai/xi/unified ai/xi/sequence2 android-u03 ai/checkpoints
+      - name: Native A1 transfer, persistence and rollback
+        run: python3 integration/genesis/language_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Genesis-A1-evidence
+          path: build/genesis/a1-evidence.json
+          if-no-files-found: warn
+          retention-days: 30
