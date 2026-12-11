@@ -1,0 +1,21 @@
+name: Genesis Observer A0
+on:
+  push:
+    branches: ['codex/bbyq-genesis-agentic-20261211']
+    paths: ['integration/genesis/**', '.github/workflows/genesis-observer.yml']
+  pull_request:
+    paths: ['integration/genesis/**', '.github/workflows/genesis-observer.yml']
+permissions:
+  contents: read
+jobs:
+  receiver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check integration/genesis/opencode-v1.mjs
+      - run: node --check integration/genesis/opencode-v2.mjs
+      - run: node --test integration/genesis/*.test.mjs
