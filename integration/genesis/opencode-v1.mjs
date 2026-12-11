@@ -2,6 +2,7 @@
 // OpenCode V1 adapter: no mutation, no tool execution.
 import { readFileSync, realpathSync } from 'node:fs';
 import { fromV1 } from './observer-normalize.mjs';
+import {makeCollector,sender} from './collector.mjs';
 export const BBYQObserver = async ({client,worktree}) => {
   let root;
   let token;
@@ -13,34 +14,26 @@ export const BBYQObserver = async ({client,worktree}) => {
     if(token.length<32)return {};
   } catch {return {};}
   const admitted=new Set((process.env.BBYQ_OBSERVE_SESSIONS??'').split(',').filter(Boolean));
-  const busy=new Set();
-  async function ingest(id) {
-    if(!admitted.has(id)||busy.has(id))return;
-    busy.add(id);
-    try {
+  const collector=makeCollector({
+    normalize:fromV1,send:sender(token),
+    load:async id=>{
+      if(!admitted.has(id))return null;
       const session=await client.session.get({path:{id},query:{directory:root}});
-      if(session.error||!session.data||session.data.directory!==root||session.data.parentID)return;
+      if(session.error||session.data?.id!==id||session.data.directory!==root||session.data.parentID)return null;
       const response=await client.session.messages({path:{id},query:{directory:root}});
-      if(!response.data || response.error)throw Error('session read failed');
-      for(const record of fromV1(response.data,id)){
-        const r=await fetch('http://127.0.0.1:8765/v1/experience',{
-          method:'POST',redirect:'error',signal:AbortSignal.timeout(2500),
-          headers:{authorization:'Bearer '+token,'content-type':'application/json'},
-          body:JSON.stringify(record)
-        });
-        if(!r.ok)throw Error('ingest failed');
-      }
-    }catch{
-      // Do not block or log sensitive content; next idle can re-read durable history.
-      try {await client.app.log({body:{service:'bbyq-observer',level:'warn',message:'Observer import incomplete; retry on next idle'}});}catch{}
-    }finally{busy.delete(id);}
-  }
+      if(!Array.isArray(response.data)||response.error)throw Error('session read failed');
+      return response.data;
+    },
+    warn:async()=>{await client.app.log({body:{service:'bbyq-observer',level:'warn',message:'Observer import incomplete; retry on next completion'}});}
+  });
   return {event:async({event})=>{
     // Explicit project opt-in applies only to new top-level sessions in this worktree.
     if(event.type==='session.created'){
       const i=event.properties?.info;
       if(i?.id && !i.parentID && i.directory===root)admitted.add(i.id);
     }
-    if(event.type==='session.idle')void ingest(event.properties?.sessionID);
-  }};
+    if(event.type==='session.idle'||(event.type==='session.status'&&event.properties?.status?.type==='idle')){
+      const id=event.properties?.sessionID;if(admitted.has(id))void collector.collect(id);
+    }
+  },dispose:async()=>{collector.stop();await collector.drain();}};
 };
