@@ -130,7 +130,7 @@ def stage_matrix(s,rows,library_count,labels=None):
     labels=[] if labels is None else labels
     if not 1<=len(rows)<=128 or not 0<=len(labels)<=len(rows):raise ValueError('Invalid laboratory batch')
     invoke(s,sk.stage(A,[len(rows),len(labels),library_count])+
-        sk.stage(A+100000,sk.flatten(rows))+sk.stage(A+4000,labels)+'call i3_materialize')
+        sk.stage(A+100000,sk.flatten(rows))+sk.stage(A+6000,labels)+'call i3_materialize')
 
 def feature_row(r,domain):
     bound=(0,1) if domain=='binary' else (-32,32)
