@@ -16,7 +16,7 @@ La configuración habitual guarda la memoria en `$XDG_DATA_HOME/bbyq/genesis.sql
 
 ## Novedades de I.8
 
-Ejecuta `python3 BBYQ.pyz lotes` para ver los 29 lotes. Prueba `python3 BBYQ.pyz habilidad II-17 '[7,4,25]'`. Puedes enseñar otra tarea con `practicar`. Los 561 ejercicios nuevos incluyen tareas auxiliares y simuladas. El catálogo distingue sus objetivos del resultado de cada ejercicio.
+Ejecuta `python3 BBYQ.pyz lotes` para ver los 29 lotes. Prueba `python3 BBYQ.pyz habilidad II-17 '[7,4,25]'`. Usa `seleccionar` para buscar por ejemplos sin indicar el código. Puedes enseñar otra tarea con `practicar`. Los 561 ejercicios nuevos incluyen tareas auxiliares y simuladas. El catálogo distingue sus objetivos del resultado de cada ejercicio.
 
 - [Entrenamiento, uso y límites de I.8](docs/GENESIS_SKILLS_I8.md)
 

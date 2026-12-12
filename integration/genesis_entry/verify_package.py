@@ -41,6 +41,14 @@ def run(folder):
         assert query('habilidad','IV-17',json.dumps('Eva dibuja luna para Leo'))['value']=='Eva draws luna for Leo'
         assert query('habilidad','IV-17',json.dumps('Eva canta luna para Leo'))['status']=='abstain'
         assert query('habilidad','VI-02')['example']
+        observations='[[[3,0],3],[[5,0],5],[[1,0],1]]'
+        assert query('seleccionar',observations,'[4,2]')['status']=='abstain'
+        request=query('seleccionar',observations,'[4,2]','[[7,0],[4,5],[6,3]]')
+        assert request['status']=='ask' and request['query'] in [[4,5],[6,3]]
+        selected=query('seleccionar','[[[3,4],7],[[5,7],12],[[1,2],3],[[6,1],7]]','[8,9]')
+        assert selected['value']==17 and selected['confidence'] is None and selected['scanned']==561
+        assert query('seleccionar','[[[3,0],31000],[[5,0],5],[[1,0],1]]','[4,2]')['reason']=='no_match'
+
         assert query('predict','unit:II-17','[[7,4,25],[7,4,30]]')==[1,0]
         assert query('auditar')==s
         assert query('notas','X')=={'siguiente':'revisar el coste'}
@@ -94,7 +102,7 @@ def run(folder):
         assert query('lotes')==batches and query('auditar')['skill']==721
         assert query('notas','X')=={'siguiente':'revisar el coste'}
         assert check()==meta['seed_sha256']
-        return dict(new_practice=own,failed_practice_rollbacks=3,batches=batches,unknown_cue_rejected=True,source=meta['head'],seed=check(),qualified=s,revision=recovered,dialogue_reopened=True,
+        return dict(selection=selected,query_selected=request,new_practice=own,failed_practice_rollbacks=3,batches=batches,unknown_cue_rejected=True,source=meta['head'],seed=check(),qualified=s,revision=recovered,dialogue_reopened=True,
                     ambiguous=ambiguous,discriminator=probe,resolved=confirmed,
                     isolated_notes=True,package_relocated=True,disposable_demo=True,retained_models=s['skill'])
 

@@ -200,7 +200,7 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
     parser = argparse.ArgumentParser(prog='bbyq',description='BBY Q · Genesis · Linux',
         epilog='dialogo, sesiones, abrir, estado, preguntar, nota, notas, historial, auditar, respaldo, entrenar, actualizar. '
                'inferir o contrastar EJEMPLOS CONSULTA [OPCIONES], descubrir ARCHIVO, rectificar ARCHIVO, decir SESIÓN ESTILO. '
-               'lotes, habilidad CÓDIGO [ENTRADA_JSON], practicar ARCHIVO. '
+               'seleccionar EJEMPLOS CONSULTA [OPCIONES], lotes, habilidad CÓDIGO [ENTRADA_JSON], practicar ARCHIVO. '
                'Los comandos de habilidades como predict, learn, probe-file o index usan el mismo grafo.')
     parser.add_argument('--db',type=Path,default=state_path(),help='memoria local de trabajo')
     parser.add_argument('--seed',type=Path,default=None,help='instantánea de Genesis para el primer uso')
@@ -233,6 +233,10 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
             if list_sessions(source,verify=True) or not source.has('focus:episode') or not source.has('page:revision-12') or not source.event('batch:I8-29'):
                 raise ValueError('Se requiere una base de distribución I.8 sin sesiones')
         return reconcile(db,seed,expected or inventory(seed)['root'])
+    if op=='seleccionar':
+        import selection_i8
+        with Engine(db) as g:
+            return selection_i8.command(g,a.args)
     if op in ('lotes','habilidad','practicar') or (op=='predict' and a.args and a.args[0].startswith('unit:')):
         with Engine(db) as g:
             return practice_i8.command(g,op,a.args)

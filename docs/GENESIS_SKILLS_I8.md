@@ -44,3 +44,16 @@ python3 integration/genesis_skills/verify_challenges_i8.py nueva-i8.sqlite
 El primer lote contiene 11 tareas. Siguen 27 de 20 y uno de 10. Se promueve un lote en una única transacción con relectura y registro de los identificadores. Se permite detenerse con `--stop N` y continuar con el mismo origen, destino y carpeta mediante `--resume`. Se comprueban el operador, las particiones, el orden y el inventario guardado. Si una interrupción ocurre entre la confirmación del lote y la escritura del informe, repite en otro destino desde la base inmutable.
 
 Para cada tarea hay 96 ejemplos de aprendizaje, 32 de examen, 96 de transferencia y 32 para la reapertura. Las entradas se separan por huella. Se desplazan magnitudes numéricas o identificadores de texto. El examen usa los mismos generadores que el entrenamiento y las reglas se desarrollaron con conocimiento de estas familias. No es una prueba externa de competencia. El control por moda permite detectar respuestas constantes. No demuestra superioridad frente a algoritmos especializados. Se revisan los registros I.7 y sus predicciones. Las pruebas adicionales validan sintaxis con AST, señales sintéticas de dos bandas y rechazos. Los JSON de lotes, modelos, sesiones, migración y distribución quedan en las carpetas de resultados de la compilación.
+
+## Selección sin indicar una habilidad
+
+```bash
+./bbyq seleccionar '[[[3,4],7],[[5,7],12],[[1,2],3],[[6,1],7]]' '[8,9]'
+./bbyq seleccionar '[[[3,0],3],[[5,0],5],[[1,0],1]]' '[4,2]' '[[7,0],[4,5],[6,3]]'
+```
+
+El selector toma de 3 a 32 observaciones, una consulta distinta y, opcionalmente, hasta 64 entradas sin etiquetar. Busca en las unidades tipadas promovidas, incluidas las lecciones locales. Valida los dominios, agrupa cálculos idénticos y contrasta las predicciones con los ejemplos. El primer caso devuelve 17. El segundo no permite distinguir suma y resta. Puede pedir la observación que separa más pares de grupos de cálculo. Si todas las respuestas iniciales son iguales, incluye como control una función constante al elegir la pregunta. Añade la respuesta medida a los ejemplos y quita esa entrada del conjunto de opciones antes de repetir.
+
+Se exige coincidencia exacta, variación de las respuestas observadas y acuerdo sobre la consulta entre los programas compatibles que admiten esa entrada. Si faltan datos, se abstiene o solicita otro ejemplo. El resultado es una conjetura dentro del banco disponible. Un programa ausente puede producir los mismos ejemplos y otra respuesta. No se identifica el significado de un problema por tener salidas coincidentes. El selector no escribe datos ni ejecuta las operaciones que aparecen en texto.
+
+El ensayo `verify_selection_i8.py` oculta el identificador durante la selección. Usa seis ejemplos y hasta tres consultas de la partición de reapertura. Informa respuestas, peticiones pendientes, abstenciones e identificaciones únicas. Reutiliza datos de prueba del mismo docente, por lo que no suma un conjunto de transferencia independiente.
