@@ -1,4 +1,4 @@
-name: BBY Q trained 100-qubit conversation
+name: Archive · BBY Q trained 100-qubit conversation
 on:
   pull_request:
     paths: ['ai/xi/qchat100/**', 'integration/qchat100/**', 'integration/qml_qrl/cli.mjs', '.github/workflows/qchat100.yml']
@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - name: Stage the frozen pre-Genesis interfaces on this historical test runner only
+        run: bash integration/history_fixtures/workspace.sh
       - uses: actions/checkout@v4
         with:
           repository: guadalupejuan001-code/REVERSE-PC

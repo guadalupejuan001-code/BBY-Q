@@ -1,7 +1,7 @@
-name: Integrated trained quantum V3 agents
+name: Archive · Integrated trained quantum V3 agents
 on:
   pull_request:
-    paths: ['integration/quantum3/**', 'ai/xi/quantum3/**', 'ai/personal/x10/pages.mjs', 'ai/personal/x10/session.mjs', 'docs/evidence/quantum3-evaluation/**', 'integration/qml_qrl/cli.mjs', 'bbyq.mjs', '.github/workflows/quantum-v3-integration.yml']
+    paths: ['integration/quantum3/**', 'ai/xi/quantum3/**', 'ai/personal/x10/pages.mjs', 'ai/personal/x10/session.mjs', 'docs/evidence/quantum3-evaluation/**', 'integration/qml_qrl/cli.mjs', 'integration/history_fixtures/**', '.github/workflows/quantum-v3-integration.yml']
   push:
     branches: [main]
     paths: ['integration/quantum3/**', 'ai/xi/quantum3/**', 'ai/personal/x10/pages.mjs', 'ai/personal/x10/session.mjs', 'docs/evidence/quantum3-evaluation/**', 'integration/qml_qrl/cli.mjs']
@@ -15,6 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - name: Stage the frozen pre-Genesis interfaces on this historical test runner only
+        run: bash integration/history_fixtures/workspace.sh
       - uses: actions/checkout@v4
         with:
           repository: guadalupejuan001-code/REVERSE-PC

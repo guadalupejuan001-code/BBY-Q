@@ -1,4 +1,4 @@
-name: BBY Q C11 history audit + C12 XI cognitive shadow
+name: Archive · BBY Q C11 history audit + C12 XI cognitive shadow
 on:
   pull_request:
     paths:
@@ -7,7 +7,7 @@ on:
       - 'integration/c12/**'
       - 'ai/personal/x10/**'
       - 'integration/qml_qrl/tests/**'
-      - 'bbyq.mjs'
+      - 'integration/history_fixtures/**'
       - 'docs/BBYQ_C11_INTEGRITY.md'
       - 'docs/BBYQ_C12_COGNITIVE.md'
       - '.github/workflows/bbyq-c11-c12.yml'
@@ -19,7 +19,7 @@ on:
       - 'integration/c12/**'
       - 'ai/personal/x10/**'
       - 'integration/qml_qrl/tests/**'
-      - 'bbyq.mjs'
+      - 'integration/history_fixtures/**'
       - '.github/workflows/bbyq-c11-c12.yml'
   workflow_dispatch:
 permissions:
@@ -31,6 +31,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - name: Stage the frozen pre-Genesis interfaces on this historical test runner only
+        run: bash integration/history_fixtures/workspace.sh
       - uses: actions/setup-node@v4
         with: {node-version: '24.22.1'}
       - name: C11 verify historical checkpoints and source contracts

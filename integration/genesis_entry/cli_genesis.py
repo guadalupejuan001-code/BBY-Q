@@ -1,0 +1,203 @@
+"""Single public Linux entry. No legacy runtime discovery or fallbacks."""
+import argparse
+import json
+import os
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT/'integration/genesis_skills'))
+from bbyq_i5 import Engine, main as skills_main
+from continual_graph import checkpoint, inventory
+from memory import Session, list_sessions
+
+
+def state_path():
+    if os.environ.get('BBYQ_DB'):
+        return Path(os.environ['BBYQ_DB']).expanduser()
+    home = Path(os.environ.get('XDG_DATA_HOME') or Path.home()/'.local/share')
+    return home/'bbyq'/'genesis.sqlite'
+
+
+def ensure(path, seed, expected):
+    if path.is_symlink():
+        raise ValueError('Se requiere un archivo de trabajo propio')
+    if not path.exists():
+        if not seed.is_file():
+            raise ValueError('Falta el grafo inicial. Indica --seed o ejecuta ./bbyq entrenar')
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        try:
+            checkpoint(seed, path, expected=expected)
+        except FileExistsError:
+            if not path.is_file():
+                raise
+    if seed.exists() and path.samefile(seed):
+        raise ValueError('Usa una copia de trabajo distinta de la base inicial')
+    if not path.is_file():
+        raise ValueError('La memoria debe ser un archivo regular')
+    with Engine(path) as g:
+        g.node('language:cursor')
+        g.node('policy:cell')
+
+
+def status_line(st):
+    position = 'sin iniciar' if st['step'] is None else f"paso {st['step']+1}/{st['length']}"
+    return f"{st['name']}  ·  {st['episode']}  ·  {position}  ·  {st['turns']} respuestas"
+
+
+def history_line(row):
+    if row['op']=='note':
+        return f"Nota [{row['note_key']}] {row['value']}"
+    return f"X  {row['question']}\nBBY Q  {row['answer'] or 'Sin respuesta verificada.'}"
+
+
+def interactive(s, episode):
+    st = s.open(episode)
+    print('BBY Q · Genesis  / ', status_line(st))
+    if st['last_answer']:
+        print('Última respuesta ·', st['last_answer'])
+    notes = s.notes()
+    if notes:
+        print('Notas de esta sesión ·', ', '.join(notes))
+    print('Prueba «¿Qué pasó primero?», «¿Y después?» o «¿Y al final?».')
+    print('Guardo el diálogo y las notas en este equipo. /ayuda muestra los comandos.')
+    while True:
+        try:
+            text = input('X > ').strip()
+            if not text or text=='/salir':
+                break
+            if text=='/ayuda':
+                print('/estado · /nota clave texto · /ver clave · /notas · /historial [antes] · /salir')
+            elif text=='/estado':
+                print(status_line(s.status()))
+            elif text.startswith('/nota '):
+                _,key,value = text.split(maxsplit=2)
+                s.remember(key,value)
+                print('Nota guardada en',s.name)
+            elif text.startswith('/ver '):
+                print(s.notes().get(text.split(maxsplit=1)[1],'No hay una nota con esa clave en esta sesión.'))
+            elif text=='/notas':
+                for key,value in s.notes().items():
+                    print(key, '·', value)
+            elif text=='/historial' or text.startswith('/historial '):
+                parts = text.split()
+                page = s.history(before=int(parts[1]) if len(parts)>1 else None)
+                for row in page['rows']:
+                    print(history_line(row))
+                if page['before']:
+                    print('Ver anteriores con /historial',page['before'])
+            elif text.startswith('/'):
+                print('Comando desconocido. Usa /ayuda.')
+            else:
+                r = s.question(text)
+                if r['op']=='answer':
+                    f = r['facts']
+                    print(r['answer'])
+                    print('Paso',r['step']+1,' · estado',f['state'],' · predicción',f['prediction'],
+                          ' · resultado',f['observed'])
+                else:
+                    print('No identifiqué un paso verificable. Conservo tu posición.')
+        except (KeyboardInterrupt, EOFError):
+            print()
+            break
+        except (ValueError, IndexError) as exc:
+            print('No guardé el cambio.',str(exc))
+
+
+def execute(argv=None, *, packaged_seed=None, expected=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    parser = argparse.ArgumentParser(prog='bbyq',description='BBY Q · Genesis · Linux',
+        epilog='dialogo, sesiones, abrir, estado, preguntar, nota, notas, historial, auditar, respaldo, entrenar. '
+               'Los comandos de habilidades como predict, learn, probe-file o index usan el mismo grafo.')
+    parser.add_argument('--db',type=Path,default=state_path(),help='memoria local de trabajo')
+    parser.add_argument('--seed',type=Path,default=None,help='instantánea de Genesis para el primer uso')
+    parser.add_argument('command',nargs='?',default='dialogo')
+    parser.add_argument('args',nargs=argparse.REMAINDER)
+    a=parser.parse_args(argv)
+    db=a.db.expanduser().absolute()
+    op=a.command
+    seed=a.seed or packaged_seed or ROOT/'build/integrated-i5/BBYQ.sqlite'
+    if a.seed is not None:
+        expected=None
+    if op=='entrenar':
+        if packaged_seed is not None:
+            raise ValueError('El entrenamiento completo se ejecuta desde el repositorio. Usa learn para una lección.')
+        if len(a.args)>1:
+            parser.error('entrenar [directorio-nuevo]')
+        folder=Path(a.args[0]).absolute() if a.args else ROOT/'build/integrated-i5'
+        subprocess.run(['bash',ROOT/'integration/genesis_skills/train_i5.sh',folder],cwd=ROOT,check=True)
+        return dict(seed=str(folder/'BBYQ.sqlite'),working_graph_unchanged=True)
+    if op in ('quantum','language','turn','install-e034','prepare','migrate-state','migrate-session'):
+        raise ValueError('Esa entrada es histórica. Usa ./bbyq --help para ver los comandos de Genesis.')
+    if op=='audit' and seed.is_file() and db.exists() and db.samefile(seed):
+        return inventory(db)
+    if op not in ('init','restore'):
+        ensure(db,seed,expected)
+    if op in ('abrir','dialogo','estado','preguntar','notas','nota','historial','sesiones','auditar','respaldo'):
+        q=argparse.ArgumentParser(prog='bbyq '+op)
+        if op in ('abrir','dialogo','estado','preguntar','notas','nota','historial'):
+            q.add_argument('session',nargs='?' if op=='dialogo' else None,default='principal')
+        if op in ('abrir','dialogo'):
+            q.add_argument('--event')
+        if op in ('nota','preguntar'):
+            if op=='nota':
+                q.add_argument('key')
+            q.add_argument('text')
+            q.add_argument('--id')
+        if op=='historial':
+            q.add_argument('--limit',type=int,default=20)
+            q.add_argument('--before',type=int)
+        if op=='respaldo':
+            q.add_argument('destination',type=Path)
+        opts=q.parse_args(a.args)
+        with Engine(db) as g:
+            if op in ('auditar','respaldo'):
+                sessions=list_sessions(g,verify=True)
+                report=inventory(db) if op=='auditar' else checkpoint(db,opts.destination)
+                return dict(**report,session_count=len(sessions),engine='Genesis')
+            if op=='sesiones':
+                return list_sessions(g)
+            s=Session(g,opts.session)
+            if op=='abrir':
+                return s.open(opts.event)
+            if op=='dialogo':
+                return interactive(s,opts.event)
+            if op=='estado':
+                return s.status()
+            if op=='preguntar':
+                return s.question(opts.text,opts.id)
+            if op=='nota':
+                return s.remember(opts.key,opts.text,opts.id)
+            if op=='notas':
+                return s.notes()
+            return s.history(opts.limit,opts.before)
+    if op=='ask' and a.args and a.args[0].startswith('session_'):
+        raise ValueError('Los cursores de sesión se usan mediante preguntar')
+    if op=='merge' and a.args:
+        with Engine(Path(a.args[0])) as source:
+            if list_sessions(source,verify=True):
+                raise ValueError('No se incorporan sesiones privadas desde otro grafo. Usa restore en una copia nueva.')
+    saved=sys.argv
+    try:
+        sys.argv=['bbyq',str(db),op,*a.args]
+        return skills_main()
+    finally:
+        sys.argv=saved
+
+
+def main(argv=None, **kw):
+    os.umask(0o077)
+    try:
+        value=execute(argv,**kw)
+        if value is not None:
+            print(json.dumps(value,ensure_ascii=False,allow_nan=False))
+    except (OSError,ValueError,KeyError,sqlite3.Error,RuntimeError,subprocess.CalledProcessError) as exc:
+        print('BBY Q ·',str(exc),file=sys.stderr)
+        return 2
+    return 0
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

@@ -1,7 +1,7 @@
-name: BBY Q unified native entity
+name: Archive · BBY Q unified native entity
 on:
   pull_request:
-    paths: ['bbyq', 'integration/unified/**', 'ai/xi/unified/**', '.github/workflows/bbyq-unified.yml']
+    paths: ['integration/history_fixtures/**', 'integration/unified/**', 'ai/xi/unified/**', '.github/workflows/bbyq-unified.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false, fetch-depth: 0}
+      - name: Stage the frozen pre-Genesis interfaces on this historical test runner only
+        run: bash integration/history_fixtures/workspace.sh
       - uses: actions/checkout@v4
         with:
           repository: guadalupejuan001-code/REVERSE-PC

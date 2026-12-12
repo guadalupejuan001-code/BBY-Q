@@ -1,4 +1,4 @@
-name: BBY Q C14 XI supervised cognitive routing
+name: Archive · BBY Q C14 XI supervised cognitive routing
 on:
   pull_request:
     paths:
@@ -6,7 +6,7 @@ on:
       - 'integration/c14/**'
       - 'ai/personal/x10/**'
       - 'integration/qml_qrl/tests/native-chat.mjs'
-      - 'bbyq.mjs'
+      - 'integration/history_fixtures/**'
       - 'docs/BBYQ_C14_SUPERVISED.md'
       - '.github/workflows/bbyq-c14.yml'
   push:
@@ -26,6 +26,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - name: Stage the frozen pre-Genesis interfaces on this historical test runner only
+        run: bash integration/history_fixtures/workspace.sh
       - uses: actions/setup-node@v4
         with: {node-version: '24.22.1'}
       - name: Verify corpus, XI source contracts and no test leakage

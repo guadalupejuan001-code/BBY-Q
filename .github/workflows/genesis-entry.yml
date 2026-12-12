@@ -1,0 +1,66 @@
+name: Genesis Linux · sessions and isolated package
+on:
+  pull_request:
+    paths:
+      - 'bbyq'
+      - 'bbyq.mjs'
+      - 'integration/genesis*/**'
+      - 'ai/xi/genesis*/**'
+      - '.github/workflows/genesis-entry.yml'
+permissions:
+  contents: read
+jobs:
+  genesis-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: guadalupejuan001-code/REVERSE-PC
+          ref: 08c363e6c6855c14026c86046af7183a45f45a98
+          path: deps/reverse-pc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: guadalupejuan001-code/mundo-X
+          ref: e2778d962af22f6f1a0794058dd4685fc2573966
+          path: deps/mundo-x
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify the unchanged Genesis training sources and build the pinned runtime
+        run: |
+          git diff --exit-code --diff-filter=DMRT 251851db7d404c586a37a71eb7ad7495eb55adaa HEAD -- ai/xi/genesis* integration/genesis integration/genesis_skills integration/genesis_qnc integration/genesis_cognition ai/checkpoints models
+          bash deps/reverse-pc/scripts/build-xi-session.sh deps/mundo-x deps/reverse-pc/build
+          python3 integration/genesis_entry/stage.py build/active --training
+          ln -s "$PWD/deps" build/active/deps
+      - name: Train without the old code or checkpoints
+        working-directory: build/active
+        run: |
+          node --test integration/genesis/observer.test.mjs integration/genesis/adapters.test.mjs
+          ./bbyq entrenar
+      - name: Verify restart, crash recovery, retention and both public entry points
+        run: |
+          seed=build/active/build/integrated-i5/BBYQ.sqlite
+          python3 integration/genesis_entry/verify_entry.py "$seed"
+          python3 integration/genesis_entry/package.py "$seed" build/distribution
+          python3 integration/genesis_entry/verify_package.py build/distribution
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Genesis-linux-qualification
+          path: |
+            build/active/build/genesis/*evidence.json
+            build/active/genesis-files.json
+            build/genesis/*evidence.json
+            build/distribution/runtime.json
+          if-no-files-found: error
+          retention-days: 30

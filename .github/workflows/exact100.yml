@@ -1,4 +1,4 @@
-name: BBY Q exact 100 qubits
+name: Archive · BBY Q exact 100 qubits
 on:
   pull_request:
     paths: ['ai/xi/exact100/**', 'integration/exact100/**', 'integration/qml_qrl/cli.mjs', '.github/workflows/exact100.yml']
@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - name: Stage the frozen pre-Genesis interfaces on this historical test runner only
+        run: bash integration/history_fixtures/workspace.sh
       - uses: actions/checkout@v4
         with:
           repository: guadalupejuan001-code/REVERSE-PC
