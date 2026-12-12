@@ -1,0 +1,56 @@
+name: Genesis Skills I.4 verified experiences
+on:
+  push:
+    branches: ['codex/bbyq-skills-i4-experience-20261212']
+    paths: ['ai/xi/genesis_skills/**', 'integration/genesis_skills/**', '.github/workflows/genesis-skills-i4.yml']
+  pull_request:
+    paths: ['ai/xi/genesis_skills/**', 'integration/genesis_skills/**', '.github/workflows/genesis-skills-i4.yml']
+permissions:
+  contents: read
+jobs:
+  graph-policy-language:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: guadalupejuan001-code/REVERSE-PC
+          ref: 08c363e6c6855c14026c86046af7183a45f45a98
+          path: deps/reverse-pc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: guadalupejuan001-code/mundo-X
+          ref: e2778d962af22f6f1a0794058dd4685fc2573966
+          path: deps/mundo-x
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build original XI runtime and preserve every file tracked by PR 118
+        run: |
+          git diff --exit-code --diff-filter=DMRT 80b750e5128d0a6349a1823788ce2ad9b8d1a6f7 HEAD --
+          bash deps/reverse-pc/scripts/build-xi-session.sh deps/mundo-x deps/reverse-pc/build
+      - name: Native regression, original I-Q criteria and feedback audit
+        run: |
+          python3 integration/genesis_skills/verify_skills_i.py
+          python3 integration/genesis_skills/verify_skills_i2.py
+          python3 integration/genesis_skills/verify_skills_iq.py
+          python3 integration/genesis_skills/verify_skills_i3.py
+          python3 integration/genesis_skills/audit_iq.py
+          python3 integration/genesis_skills/compare_iq.py
+      - name: Import and retain RVPC2 knowledge across page pairs
+        run: python3 integration/genesis_skills/verify_graph.py
+      - name: Learn strategies and Spanish reports on isolated file effects
+        run: python3 integration/genesis_skills/verify_language_i4.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BBYQ-I4-evidence
+          path: build/genesis/*evidence.json
+          if-no-files-found: error
+          retention-days: 30
