@@ -89,10 +89,15 @@ def train(source,out):
 
 
 def check(source,out):
+    # The cursor probe records four turns. Exercise both sides on disposable
+    # snapshots so checking retention cannot add test history to either seed.
+    before=[file_digest(p) for p in (source,out)]
     with tempfile.TemporaryDirectory()as tmp:
+        prior_copy=Path(tmp)/'before'
         dst=Path(tmp)/'recovered'
+        checkpoint(source,prior_copy)
         checkpoint(out,dst,pages=1)
-        with Engine(source) as old, Engine(dst) as g:
+        with Engine(prior_copy) as old, Engine(dst) as g:
             prior={(t,k):h for t,k,_,h in walk(old)}
             after={(t,k):h for t,k,_,h in walk(g)}
             assert prior.items()<=after.items()
@@ -115,7 +120,9 @@ def check(source,out):
             sample=[[22,20,30,20,0,0,0,0]]
             assert g.predict('page:s12',sample)==[42] and g.predict('page:revision-01',sample)==[43]
             assert not any(m['general_mastery'] for m in reg['models'])
+            assert before==[file_digest(p) for p in (source,out)]
             return reg,dict(schema='BBYQ-Retention-I7',prior_records=len(prior),
+                source_and_destination_unchanged=True,
                 prior_models=len(archived),prior_predictions=sum(map(len,archived.values())),
                 restored_transfer=counts,original=42,revised=43,total=625,
                 linked_before=len(old_codes),linked_now=len(codes),new_links=sorted(codes-old_codes),mastery=0)
