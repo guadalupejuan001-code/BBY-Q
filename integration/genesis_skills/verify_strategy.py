@@ -215,7 +215,22 @@ def noisy_channel(g, effects, cell, src):
             failure = rng.random() < (.8 if j == 4-p[4] else .08)
             return cell.act(x,*p[2:5],j,int(failure))
         trials.append(dict(problem=p, result=calibrated.run(p,act)))
-    return dict(seed=57192, goal_seed=57193, training=len(samples), heldout=len(brier),
+    # Fresh paired trials. Match the random shock by case, step and action,
+    # even when the policies diverge or stop consuming observations.
+    paired = {1: [], 3: []}
+    shocks = random.Random(58932)
+    for problem in problems(TRANSFER,58933,32):
+        tape = [[shocks.random() for _ in effects] for _ in range(problem[-1])]
+        for limit in paired:
+            cell.reset(problem[0])
+            start = cell.calls
+            def paired_action(x, j):
+                fault = tape[cell.calls-start][j] < (.8 if j == 4-problem[4] else .08)
+                return cell.act(x,*problem[2:5],j,int(fault))
+            out = calibrated.run(problem, paired_action, max_replans=limit)
+            paired[limit].append(score_trial(dict(result=out)))
+    return dict(paired={str(k):score(v) for k,v in paired.items()}, pair_seeds=[58932,58933],
+                seed=57192, goal_seed=57193, training=len(samples), heldout=len(brier),
                 brier=error, prior_brier=.25, estimates=blocked,
                 totals=score([score_trial(t) for t in trials]), episodes=trials)
 
@@ -245,6 +260,8 @@ def run(root):
         with Graph(path) as g:
             policy = Strategy.restore(g,'cell')
             stamp = digest(g.node('policy:cell'))
+            surprise = policy.run(transfer[0], lambda x, j: ((x+3)%32,1,0))
+            assert surprise['status'] == 'unexpected_effect' and len(surprise['steps']) == 1
             cold = train(g, effects, [], 2, src)
             assert [trial(policy, cell, t['problem']) for t in exam] == exam
             totals, records, depth = evaluate(g, policy, cell, transfer, cold)

@@ -115,7 +115,7 @@ class Strategy:
             raise RuntimeError('Invalid action')
         return transitions, values[:n], confidence, decisions
 
-    def run(self, problem, act):
+    def run(self, problem, act, *, max_replans=3):
         """Feedback may trigger replanning. Holdout actions never update the bank."""
         x, goal, a, b, ctx, horizon = sk.row(
             problem, [(0,31), (0,31), (1,6), (1,6), (0,15), (1,32)])
@@ -125,7 +125,8 @@ class Strategy:
         if x == goal:
             return dict(status='reached', steps=[], cost=0)
         transitions, prices, conf, choices = self.table(a, b, ctx, goal, horizon)
-        denied = -1
+        sk.integer(max_replans, 0, horizon if horizon > 3 else 3)
+        replans = 0
         for remaining in range(horizon, 0, -1):
             j = choices[remaining*32+x]
             if j == -1:
@@ -140,11 +141,15 @@ class Strategy:
             x = y
             if x == goal and verified:
                 return dict(status='reached', steps=steps, cost=cost)
-            if not verified and remaining > 1:
-                if denied >= 0 or x == goal:
+            if not verified:
+                # Replan only an explicit rejection with verified absence of change.
+                # An unexpected mutation is not a retryable error.
+                if ok or x != steps[-1]['state']:
                     return dict(status='unexpected_effect', steps=steps, cost=cost)
-                denied = j
-                transitions, prices, conf, choices = self.table(a, b, ctx, goal, remaining-1, denied)
+                if replans >= max_replans or remaining == 1:
+                    return dict(status='exhausted', steps=steps, cost=cost)
+                replans += 1
+                transitions, prices, conf, choices = self.table(a, b, ctx, goal, remaining-1, j)
         return dict(status='exhausted', steps=steps, cost=cost)
 
 
