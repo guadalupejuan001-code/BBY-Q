@@ -7,6 +7,8 @@ import skills_i as sk
 import skills_i2 as i2
 import skills_i3 as i3
 from skill_graph import Graph,digest,rights
+from screen_i6 import screen
+from paged_i3 import acquire
 
 
 class Lesson(Graph):
@@ -59,17 +61,20 @@ def discover(path,request):
         if prior:
             if prior['data']['fingerprint']!=fingerprint or prior['data']['model']!=digest(g.inspect(key)):
                 raise ValueError('La lección cambió. Elige otro nombre.')
-            return dict(replay=True,key=key,model=g.inspect(key))
+            return dict(replay=True,key=key,model=g.inspect(key),
+                        screen=prior['data'].get('screen'))
         if g.has(key):
             raise ValueError('Ya existe una habilidad con ese nombre')
         # Only a selected response is disclosed to the native search.
-        rec=g.learn('page',task,src,observe=lookup.__getitem__,exam=data['holdout'])
+        i3.validate(task,data['holdout'])
+        view,stats=screen(g,task['initial'])
+        rec=acquire(view,task,src,observe=lookup.__getitem__,exam=data['holdout'])
         if not rec['committed']:
             raise ValueError('Lección sin aprobar. '+rec['status'])
         test=g.transfer(key,data['transfer'],src)
         if not test['passed']:
             raise ValueError('Falló la transferencia. Se revierte la lección completa.')
         model=g.inspect(key)
-        g.log(proof,'approved-examples',src,fingerprint=fingerprint,model=digest(model))
-        return dict(replay=False,key=key,model=model)
+        g.log(proof,'approved-examples',src,fingerprint=fingerprint,model=digest(model),screen=stats)
+        return dict(replay=False,key=key,model=model,screen=stats)
 
