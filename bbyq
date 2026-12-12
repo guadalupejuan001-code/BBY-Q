@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
-"""Canonical entry point for the single BBY Q entity."""
-from integration.unified.cli import main
-main()
+"""BBY Q on Linux. The sole active engine is Genesis."""
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent/'integration/genesis_entry'))
+from cli_genesis import main
+
+if __name__ == '__main__':
+    raise SystemExit(main())
