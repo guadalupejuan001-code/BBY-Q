@@ -15,6 +15,7 @@ from focus_i6 import restate
 from review_i6 import infer
 from lesson_i6 import discover
 from revision_i7 import revise,recall,revisions
+import practice_i8
 from memory import Session, list_sessions
 
 
@@ -199,6 +200,7 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
     parser = argparse.ArgumentParser(prog='bbyq',description='BBY Q · Genesis · Linux',
         epilog='dialogo, sesiones, abrir, estado, preguntar, nota, notas, historial, auditar, respaldo, entrenar, actualizar. '
                'inferir o contrastar EJEMPLOS CONSULTA [OPCIONES], descubrir ARCHIVO, rectificar ARCHIVO, decir SESIÓN ESTILO. '
+               'lotes, habilidad CÓDIGO [ENTRADA_JSON], practicar ARCHIVO. '
                'Los comandos de habilidades como predict, learn, probe-file o index usan el mismo grafo.')
     parser.add_argument('--db',type=Path,default=state_path(),help='memoria local de trabajo')
     parser.add_argument('--seed',type=Path,default=None,help='instantánea de Genesis para el primer uso')
@@ -207,7 +209,7 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
     a=parser.parse_args(argv)
     db=a.db.expanduser().absolute()
     op=a.command
-    seed=a.seed or packaged_seed or ROOT/'build/integrated-i7/BBYQ.sqlite'
+    seed=a.seed or packaged_seed or ROOT/'build/integrated-i8/BBYQ.sqlite'
     if a.seed is not None:
         expected=None
     if op=='entrenar':
@@ -215,8 +217,8 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
             raise ValueError('El entrenamiento completo se ejecuta desde el repositorio. Usa learn para una lección.')
         if len(a.args)>1:
             parser.error('entrenar [directorio-nuevo]')
-        folder=Path(a.args[0]).absolute() if a.args else ROOT/'build/integrated-i7'
-        subprocess.run(['bash',ROOT/'integration/genesis_skills/train_i7.sh',folder],cwd=ROOT,check=True)
+        folder=Path(a.args[0]).absolute() if a.args else ROOT/'build/integrated-i8'
+        subprocess.run(['bash',ROOT/'integration/genesis_skills/train_i8.sh',folder],cwd=ROOT,check=True)
         return dict(seed=str(folder/'BBYQ.sqlite'),working_graph_unchanged=True)
     if op in ('quantum','language','turn','install-e034','prepare','migrate-state','migrate-session'):
         raise ValueError('Esa entrada es histórica. Usa ./bbyq --help para ver los comandos de Genesis.')
@@ -228,9 +230,12 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
         if a.args:
             parser.error('actualizar')
         with Engine(seed) as source:
-            if list_sessions(source,verify=True) or not source.has('focus:episode') or not source.has('page:revision-12'):
-                raise ValueError('Se requiere una base de distribución I.7 sin sesiones')
+            if list_sessions(source,verify=True) or not source.has('focus:episode') or not source.has('page:revision-12') or not source.event('batch:I8-29'):
+                raise ValueError('Se requiere una base de distribución I.8 sin sesiones')
         return reconcile(db,seed,expected or inventory(seed)['root'])
+    if op in ('lotes','habilidad','practicar') or (op=='predict' and a.args and a.args[0].startswith('unit:')):
+        with Engine(db) as g:
+            return practice_i8.command(g,op,a.args)
     if op in ('inferir','contrastar'):
         if len(a.args) not in (2,3):
             parser.error(op+' EJEMPLOS CONSULTA [OPCIONES]')
