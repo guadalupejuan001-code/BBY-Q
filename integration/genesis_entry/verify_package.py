@@ -34,7 +34,7 @@ def run(folder):
         assert query('estado','X')['step']==1
         s=query('auditar')
         invoke('demo')
-        assert query('auditar')==s and s['skill']==125
+        assert query('auditar')==s and s['skill']==147
         assert query('notas','X')=={'siguiente':'revisar el coste'}
         assert check()==meta['seed_sha256']
         return dict(source=meta['head'],seed=check(),qualified=s,dialogue_reopened=True,

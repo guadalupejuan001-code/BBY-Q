@@ -31,9 +31,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build original XI runtime and preserve every file tracked by PR 118
+      - name: Build XI, verify the original stack and compare product sources
         run: |
-          git diff --exit-code --diff-filter=DMRT 80b750e5128d0a6349a1823788ce2ad9b8d1a6f7 HEAD --
+          # PR 121 deliberately replaced the old launchers and archived their
+          # workflows. Check that exact transition instead of treating it as
+          # a regression of the original training programs.
+          original=80b750e5128d0a6349a1823788ce2ad9b8d1a6f7
+          git diff --exit-code --diff-filter=DMRT "$original" 251851db7d404c586a37a71eb7ad7495eb55adaa --
+          changes() {
+            git diff --no-renames --diff-filter=DMRT --binary "$original" "$1" -- . ':!README.md' ':!.github/workflows/genesis-skills-i4.yml'
+          }
+          changes 980f04db469d53fa2a26e2a0ff80d386f09706b7 > "$RUNNER_TEMP/approved"
+          changes HEAD > "$RUNNER_TEMP/current"
+          cmp "$RUNNER_TEMP/approved" "$RUNNER_TEMP/current"
           bash deps/reverse-pc/scripts/build-xi-session.sh deps/mundo-x deps/reverse-pc/build
       - name: Native regression, original I-Q criteria and feedback audit
         run: |

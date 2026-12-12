@@ -10,7 +10,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'integration/genesis_skills'))
 from bbyq_i5 import Engine, main as skills_main
-from continual_graph import checkpoint, inventory
+from continual_graph import checkpoint, inventory, reconcile
+from focus_i6 import restate
+from review_i6 import infer
+from lesson_i6 import discover
 from memory import Session, list_sessions
 
 
@@ -62,6 +65,8 @@ def interactive(s, episode):
     if notes:
         print('Notas de esta sesión ·', ', '.join(notes))
     print('Prueba «¿Qué pasó primero?», «¿Y después?» o «¿Y al final?».')
+    if s.g.has('focus:episode'):
+        print('Prueba «¿Dónde fallaste?» o «¿Qué paso costó más?». /decir en repite el paso en inglés.')
     print('Guardo el diálogo y las notas en este equipo. /ayuda muestra los comandos.')
     while True:
         try:
@@ -69,7 +74,10 @@ def interactive(s, episode):
             if not text or text=='/salir':
                 break
             if text=='/ayuda':
-                print('/estado · /nota clave texto · /ver clave · /notas · /historial [antes] · /salir')
+                print('/estado · /nota clave texto · /ver clave · /notas · /historial [antes] · /decir normal|tecnico|en · /salir')
+            elif text.startswith('/decir '):
+                reply=restate(s,text.split(maxsplit=1)[1])
+                print(reply['text'] or 'Falta evidencia.')
             elif text=='/estado':
                 print(status_line(s.status()))
             elif text.startswith('/nota '):
@@ -96,7 +104,7 @@ def interactive(s, episode):
                     f = r['facts']
                     print(r['answer'])
                     print('Paso',r['step']+1,' · estado',f['state'],' · predicción',f['prediction'],
-                          ' · resultado',f['observed'])
+                          ' · resultado',f['observed'],' · coste',f['cost'])
                 else:
                     print('No identifiqué un paso verificable. Conservo tu posición.')
         except (KeyboardInterrupt, EOFError):
@@ -106,10 +114,60 @@ def interactive(s, episode):
             print('No guardé el cambio.',str(exc))
 
 
+def assess_range(result, examples, target, pool=None, *, strict):
+    """Check validated inputs only. This gate never sees a probe label or changes the graph."""
+    bounds = [(min(col), max(col)) for col in zip(*(row[:4] for row in examples))]
+    outside = [i for i, (lo, hi) in enumerate(bounds) if not lo <= target[i] <= hi]
+    result = dict(result, outside_columns=[i+1 for i in outside], strict_range=strict)
+    if outside:
+        result['warning'] = 'La consulta sale del rango observado. La confianza se estimó en otras tareas.'
+    if not strict:
+        return result
+
+    def defer(reason, query=None):
+        # A fitted probability for a hypothesis is not confidence in the veto.
+        result['base_confidence'] = result.pop('confidence')
+        result.update(status='ask' if query is not None else 'abstain', reason=reason,
+                      value=None, selected=None, confidence=None, query=query)
+        return result
+
+    if result['mismatches']:
+        return defer('conflicting_examples')
+    def distance(row):
+        return sum(abs(x-y) for x,y in zip(row[:4],target))
+
+    if not outside:
+        # One covering point can agree with the wrong rule by coincidence.
+        # Before release, prefer a closer unmeasured neighbour if one exists.
+        if result['status']=='answer' and pool:
+            nearest=min(pool,key=distance)
+            if distance(nearest)<min(map(distance,examples)):
+                if len(examples)>=64:
+                    return defer('example_budget')
+                return defer('confirm_neighbour',nearest)
+        return result
+    if len(examples) >= 64:
+        return defer('example_budget')
+    # Favour an unlabelled probe that encloses as many uncovered coordinates
+    # as possible. Resolve ties by distance to the request, then input order.
+    def coverage(row):
+        return sum(min(bounds[i][0],row[i]) <= target[i] <= max(bounds[i][1],row[i])
+                   for i in outside)
+
+    def priority(row):
+        return (coverage(row), -distance(row))
+
+    candidate = max(pool or (), key=priority, default=None)
+    if candidate is not None and coverage(candidate):
+        return defer('confirm_range',candidate)
+    return defer('unsupported_range')
+
+
 def execute(argv=None, *, packaged_seed=None, expected=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(prog='bbyq',description='BBY Q · Genesis · Linux',
-        epilog='dialogo, sesiones, abrir, estado, preguntar, nota, notas, historial, auditar, respaldo, entrenar. '
+        epilog='dialogo, sesiones, abrir, estado, preguntar, nota, notas, historial, auditar, respaldo, entrenar, actualizar. '
+               'inferir o contrastar EJEMPLOS CONSULTA [OPCIONES], descubrir ARCHIVO, decir SESIÓN ESTILO. '
                'Los comandos de habilidades como predict, learn, probe-file o index usan el mismo grafo.')
     parser.add_argument('--db',type=Path,default=state_path(),help='memoria local de trabajo')
     parser.add_argument('--seed',type=Path,default=None,help='instantánea de Genesis para el primer uso')
@@ -118,7 +176,7 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
     a=parser.parse_args(argv)
     db=a.db.expanduser().absolute()
     op=a.command
-    seed=a.seed or packaged_seed or ROOT/'build/integrated-i5/BBYQ.sqlite'
+    seed=a.seed or packaged_seed or ROOT/'build/integrated-i6/BBYQ.sqlite'
     if a.seed is not None:
         expected=None
     if op=='entrenar':
@@ -126,8 +184,8 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
             raise ValueError('El entrenamiento completo se ejecuta desde el repositorio. Usa learn para una lección.')
         if len(a.args)>1:
             parser.error('entrenar [directorio-nuevo]')
-        folder=Path(a.args[0]).absolute() if a.args else ROOT/'build/integrated-i5'
-        subprocess.run(['bash',ROOT/'integration/genesis_skills/train_i5.sh',folder],cwd=ROOT,check=True)
+        folder=Path(a.args[0]).absolute() if a.args else ROOT/'build/integrated-i6'
+        subprocess.run(['bash',ROOT/'integration/genesis_skills/train_i6.sh',folder],cwd=ROOT,check=True)
         return dict(seed=str(folder/'BBYQ.sqlite'),working_graph_unchanged=True)
     if op in ('quantum','language','turn','install-e034','prepare','migrate-state','migrate-session'):
         raise ValueError('Esa entrada es histórica. Usa ./bbyq --help para ver los comandos de Genesis.')
@@ -135,6 +193,28 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
         return inventory(db)
     if op not in ('init','restore'):
         ensure(db,seed,expected)
+    if op=='actualizar':
+        if a.args:
+            parser.error('actualizar')
+        with Engine(seed) as source:
+            if list_sessions(source,verify=True) or not source.has('focus:episode'):
+                raise ValueError('Se requiere una base de distribución I.6 sin sesiones')
+        return reconcile(db,seed,expected or inventory(seed)['root'])
+    if op in ('inferir','contrastar'):
+        if len(a.args) not in (2,3):
+            parser.error(op+' EJEMPLOS CONSULTA [OPCIONES]')
+        with Engine(db) as g:
+            inputs=[json.loads(v) for v in a.args]
+            return assess_range(infer(g,*inputs),*inputs,strict=op=='contrastar')
+    if op=='descubrir':
+        if len(a.args)!=1:
+            parser.error('descubrir ARCHIVO')
+        return discover(db,a.args[0])
+    if op=='decir':
+        if len(a.args)!=2:
+            parser.error('decir SESIÓN normal|tecnico|en')
+        with Engine(db) as g:
+            return restate(Session(g,a.args[0]),a.args[1])
     if op in ('abrir','dialogo','estado','preguntar','notas','nota','historial','sesiones','auditar','respaldo'):
         q=argparse.ArgumentParser(prog='bbyq '+op)
         if op in ('abrir','dialogo','estado','preguntar','notas','nota','historial'):

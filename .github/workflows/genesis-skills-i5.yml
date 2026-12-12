@@ -33,7 +33,17 @@ jobs:
           node-version: '24'
       - name: Build pinned runtime and check original stack
         run: |
-          git diff --exit-code --diff-filter=DMRT 67c5e81ebcdc31ceec0f33e5cc6cdeb0148ff004 HEAD --
+          # PR 121 deliberately replaced the old launchers and archived their
+          # workflows. Check that exact transition instead of treating it as
+          # a regression of the original training programs.
+          original=67c5e81ebcdc31ceec0f33e5cc6cdeb0148ff004
+          git diff --exit-code --diff-filter=DMRT "$original" 251851db7d404c586a37a71eb7ad7495eb55adaa --
+          changes() {
+            git diff --no-renames --diff-filter=DMRT --binary "$original" "$1" -- . ':!README.md' ':!.github/workflows/genesis-skills-i4.yml'
+          }
+          changes 980f04db469d53fa2a26e2a0ff80d386f09706b7 > "$RUNNER_TEMP/approved"
+          changes HEAD > "$RUNNER_TEMP/current"
+          cmp "$RUNNER_TEMP/approved" "$RUNNER_TEMP/current"
           bash deps/reverse-pc/scripts/build-xi-session.sh deps/mundo-x deps/reverse-pc/build
       - name: Independent precision and runtime controls
         run: |
