@@ -77,6 +77,7 @@ def main():
     command('merge','source','expected_root')
     command('run-cell','id','problem').add_argument('--fault',type=int,default=-1)
     command('preview','trial','problem')
+    command('probe-file','id','size','offset','count')
     command('ask','thread','text').add_argument('--event')
     command('report','event','step')
     command('review','manifest')
@@ -109,6 +110,9 @@ def main():
             return g.acquire(json.loads(Path(a.request).read_bytes()))
         if a.op=='run-cell':
             return run_cell(g,a.id,json.loads(a.problem),a.fault)
+        if a.op=='probe-file':
+            from lab_io import run
+            return run(g,a.id,int(a.size),int(a.offset),int(a.count))
         if a.op=='preview':
             return g.plan_trial(a.trial,json.loads(a.problem))
         if a.op=='ask':

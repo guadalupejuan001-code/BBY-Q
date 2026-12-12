@@ -62,7 +62,7 @@ def run(path,trial,target):
         assert len(reg['entries'])==625 and len({e['codigo'] for e in reg['entries']})==625
         assert all(not e['dominio_general_demostrado'] for e in reg['entries'])
         counts=Counter(n['representation'] for n in reg['models'])
-        assert sum(counts.values())==120
+        assert sum(counts.values())==125
         assert g.predict('page:joint-law',[[4,9,0,2,0,0,0,0]])==[-10]
         assert g.predict('q12:structured-quantum',[[0.]*64])==[0.]
         rejects(lambda:g.predict('q12:structured-quantum',[[0]*63]))
@@ -72,6 +72,9 @@ def run(path,trial,target):
                     Path(tmp)/'working.sqlite',*a]))
         assert cli('restore',target,snap['root'])['root']==snap['root']
         assert cli('audit')['root']==snap['root']
+        io = cli('probe-file','file-test','19','27','21')
+        assert io['verified'] and not io['replayed'] and io['observed']==dict(available=0,gap=8,final=48,read=0)
+        assert cli('probe-file','file-test','19','27','21')==dict(io,replayed=True)
         episode=cli('run-cell','first','[3,24,2,6,0,16]','--fault','0')
         assert episode['status']=='reached' and not episode['replay']
         assert cli('run-cell','first','[3,24,2,6,0,16]','--fault','0')==dict(episode,replay=True)
@@ -86,7 +89,7 @@ def run(path,trial,target):
     report=dict(schema='BBYQ-Release-I5-1',registry_digest=digest(reg),count_by_representation=dict(counts),
                 linked_catalog_entries=sum(bool(e['linked_models']) for e in reg['entries']),
                 catalog=625,verified_mastery=0,coverage='Linked records are evidence of limited tasks only.',
-                final=snap,failed_goals=diagnose(trial),grounded_conversation=history,closed_loop=episode)
+                final=snap,failed_goals=diagnose(trial),grounded_conversation=history,closed_loop=episode,typed_file=io)
     (evidence/'release-evidence.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print('INTEGRATED_PASS',snap['skill'],report['count_by_representation'],report['linked_catalog_entries'])
 

@@ -22,5 +22,6 @@ python3 "$p/verify_experience.py" "$run/turns.sqlite" "$run/visible.sqlite"
 python3 "$p/verify_cross_i5.py" "$run/visible.sqlite" "$run/joint.sqlite"
 python3 "$p/verify_qnc_i5.py" "$run/joint.sqlite" "$run/qnc.sqlite"
 python3 "$p/verify_curriculum_i5.py" "$run/qnc.sqlite" "$run/full.sqlite"
-python3 "$p/verify_release.py" "$run/full.sqlite" "$run/recovery.sqlite" "$run/BBYQ.sqlite"
+python3 "$p/verify_file_i5.py" "$run/full.sqlite" "$run/linux.sqlite"
+python3 "$p/verify_release.py" "$run/linux.sqlite" "$run/recovery.sqlite" "$run/BBYQ.sqlite"
 python3 "$p/bbyq_i5.py" "$run/BBYQ.sqlite" audit
