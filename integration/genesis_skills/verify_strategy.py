@@ -169,6 +169,57 @@ def evaluate(g, agent, cell, transfer, cold):
                                   multistep=sum(len(x)>1 for x in choices), max_steps=max(map(len,choices)))
 
 
+def counterfactual(g, agent, observations, cell, src, records):
+    # Permute only observed prices, leaving effects, context labels and the
+    # Bellman operator unchanged. No transfer feedback during either fit.
+    tariff = {(r[3],r[4]):r[6] for r in observations}
+    swapped = [[*r[:6],tariff[1-r[3],r[4]],r[7]] for r in observations]
+    other = train(g, agent.effects, swapped, 2, src)
+    altered = [trial(other, cell, t['problem']) for t in records]
+    def choices(t):
+        return [s['action'] for s in t['result']['steps']]
+    changed = sum(choices(t) != choices(w) for t, w in zip(records, altered))
+    assert changed and all(choices(t) == choices(records[i ^ 1]) for i,t in enumerate(altered))
+    total = score([score_trial(t) for t in altered])
+    assert total['cost'] > sum(t['result']['cost'] for t in records)
+    return dict(changed_sequences=changed, swapped=total, changed_only='training costs')
+
+
+def noisy_channel(g, effects, cell, src):
+    rng = random.Random(57192)
+    # Random failures of a typed action, not labels for which action to take.
+    def sample(x, pair, c, k):
+        failure = rng.random() < (.8 if k == 4-c else .08)
+        a,b = pair
+        return [x,a,b,c,k,*observe(cell,k,(x,a,b),c,int(failure))]
+    samples = [sample(x, TRAIN[x%len(TRAIN)], c, k)
+               for x in range(24) for c in (0,1) for k in range(5)]
+    calibrated = train(g,effects,samples,2,src)
+    blocked, brier = [], []
+    for c in (0,1):
+        _, prices, conf, _ = calibrated.table(2,5,c,22,16)
+        assert prices[4-c] == -1
+        blocked.append(dict(context=c, excluded=[k for k,v in enumerate(prices) if v < 0],
+                            probability=conf))
+        for x in range(32):
+            for k in range(5):
+                row = sample(x,TRANSFER[x%len(TRANSFER)],c,k)
+                brier.append((conf[k]-row[-1])**2)
+    error = sum(brier)/len(brier)
+    assert error < .25
+    # Each episode gets independent faults. Report failures as well as successes.
+    trials = []
+    for p in problems(TRANSFER, 57193, 16):
+        cell.reset(p[0])
+        def act(x, j):
+            failure = rng.random() < (.8 if j == 4-p[4] else .08)
+            return cell.act(x,*p[2:5],j,int(failure))
+        trials.append(dict(problem=p, result=calibrated.run(p,act)))
+    return dict(seed=57192, goal_seed=57193, training=len(samples), heldout=len(brier),
+                brier=error, prior_brier=.25, estimates=blocked,
+                totals=score([score_trial(t) for t in trials]), episodes=trials)
+
+
 def run(root):
     path = root/'policy.sqlite'
     create(path)
@@ -197,6 +248,8 @@ def run(root):
             cold = train(g, effects, [], 2, src)
             assert [trial(policy, cell, t['problem']) for t in exam] == exam
             totals, records, depth = evaluate(g, policy, cell, transfer, cold)
+            ablation = counterfactual(g, policy, observations, cell, src, records)
+            noisy = noisy_channel(g, effects, cell, src)
             faults = [trial(policy, cell, p, 0) for p in problems(TRANSFER,4804,12)]
             assert all(not r['result']['steps'][0]['verified'] for r in faults)
             recovered = [r for r in faults if r['result']['status']=='reached']
@@ -213,7 +266,7 @@ def run(root):
                     g.log(f'cell:{i}', 'visible_outcome', src, **event)
             return dict(schema='BBYQ-Strategy-I4', native_XI=True, fixture=cell.identity,
                         train_ms=train_ms, policy_bytes=model_bytes, graph_bytes=path.stat().st_size,
-                        policy_receipt=receipt, effects=learned, calibration_examples=len(observations),
+                        price_control=ablation, noisy=noisy, policy_receipt=receipt, effects=learned, calibration_examples=len(observations),
                         promotion=exam, transfer=records, comparisons=totals, depth=depth,
                         fault_trials=faults, recovered=len(recovered), ood_abstained=len(refused),
                         verified_reopen=True, seed_by_split=[7721,4802,4803,4804,8807],
