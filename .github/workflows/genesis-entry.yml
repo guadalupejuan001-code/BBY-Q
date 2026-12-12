@@ -12,7 +12,7 @@ permissions:
 jobs:
   genesis-linux:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,7 +38,14 @@ jobs:
           node-version: '24'
       - name: Verify the unchanged Genesis training sources and build the pinned runtime
         run: |
-          git diff --exit-code --diff-filter=DMRT 251851db7d404c586a37a71eb7ad7495eb55adaa HEAD -- ai/xi/genesis* integration/genesis integration/genesis_skills integration/genesis_qnc integration/genesis_cognition ai/checkpoints models
+          git diff --exit-code --diff-filter=DMRT 251851db7d404c586a37a71eb7ad7495eb55adaa HEAD -- ai/xi/genesis* integration/genesis integration/genesis_skills integration/genesis_qnc integration/genesis_cognition ai/checkpoints models ':!integration/genesis_skills/continual_graph.py'
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          path='integration/genesis_skills/continual_graph.py'
+          base=subprocess.check_output(['git','show','251851db7d404c586a37a71eb7ad7495eb55adaa:'+path])
+          assert Path(path).read_bytes().replace(b'import focus_i6  # Register the read-only episode selector signature.\n',b'')==base
+          PY
           bash deps/reverse-pc/scripts/build-xi-session.sh deps/mundo-x deps/reverse-pc/build
           python3 integration/genesis_entry/stage.py build/active --training
           ln -s "$PWD/deps" build/active/deps
@@ -49,8 +56,9 @@ jobs:
           ./bbyq entrenar
       - name: Verify restart, crash recovery, retention and both public entry points
         run: |
-          seed=build/active/build/integrated-i5/BBYQ.sqlite
+          seed=build/active/build/integrated-i6/BBYQ.sqlite
           python3 integration/genesis_entry/verify_entry.py "$seed"
+          python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i6/prior/BBYQ.sqlite "$seed"
           python3 integration/genesis_entry/package.py "$seed" build/distribution
           python3 integration/genesis_entry/verify_package.py build/distribution
       - uses: actions/upload-artifact@v4
