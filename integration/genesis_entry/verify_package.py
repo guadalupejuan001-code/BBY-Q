@@ -34,10 +34,36 @@ def run(folder):
         assert query('estado','X')['step']==1
         s=query('auditar')
         invoke('demo')
-        assert query('auditar')==s and s['skill']==147
+        assert query('auditar')==s and s['skill']==159
         assert query('notas','X')=={'siguiente':'revisar el coste'}
+        sample='[[22,20,30,20,0,0,0,0]]'
+        assert query('predict','page:s12',sample)==[42]
+        assert query('predict','page:revision-01',sample)==[43]
+        observations='[[11,7,9,28,18],[2,3,19,9,5],[28,13,31,9,41],[20,24,30,22,45],[24,18,28,24,43],[8,27,32,25,35]]'
+        recovered=query('contrastar',observations,'[22,20,30,20]')
+        assert recovered['value']==43 and recovered['selected']=='page:revision-01'
+        assert recovered['confidence'] is None and query('auditar')==s
+        # Both models agree outside the changed interval. A single observed
+        # difference can rule out the parent but cannot certify a revision.
+        hidden=[[-18,15,-14,-24,-216],[10,21,17,-30,-920],[-3,-20,-8,-26,1088],[6,-3,-17,27,-366]]
+        target='[-18,3,-1,5]'
+        assert query('inferir',json.dumps(hidden),target)['value']==66
+        ambiguous=query('contrastar',json.dumps(hidden),target)
+        assert ambiguous['status']=='abstain' and ambiguous['confidence'] is None
+        assert ambiguous['reason']=='indistinguishable_revisions' and ambiguous['value'] is None
+        assert 'page:revision-04' in ambiguous['compatible_models']
+        assert query('contrastar',json.dumps(hidden),target,'[[1,0,1,22]]')['status']=='abstain'
+        probe=query('contrastar',json.dumps(hidden),target,'[[1,0,1,22],[1,0,1,4]]')
+        assert probe['status']=='ask' and probe['query']==[1,0,1,4] and probe['value'] is None
+        hidden.append([1,0,1,4,-1])
+        assert query('contrastar',json.dumps(hidden),target)['value'] is None
+        hidden.append([1,2,3,4,19])
+        confirmed=query('contrastar',json.dumps(hidden),target)
+        assert confirmed['value']==63 and confirmed['selected']=='page:revision-04'
+        assert query('auditar')==s
         assert check()==meta['seed_sha256']
-        return dict(source=meta['head'],seed=check(),qualified=s,dialogue_reopened=True,
+        return dict(source=meta['head'],seed=check(),qualified=s,revision=recovered,dialogue_reopened=True,
+                    ambiguous=ambiguous,discriminator=probe,resolved=confirmed,
                     isolated_notes=True,package_relocated=True,disposable_demo=True,retained_models=s['skill'])
 
 

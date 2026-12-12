@@ -14,6 +14,7 @@ from continual_graph import checkpoint, inventory, reconcile
 from focus_i6 import restate
 from review_i6 import infer
 from lesson_i6 import discover
+from revision_i7 import revise,recall,revisions
 from memory import Session, list_sessions
 
 
@@ -163,11 +164,41 @@ def assess_range(result, examples, target, pool=None, *, strict):
     return defer('unsupported_range')
 
 
+def check_revisions(g,result,examples,target,pool=None):
+    """A verified revision can veto an answer even with no examples inside its interval."""
+    chosen=result['selected']
+    keys=[k for k in revisions(g) if k!=chosen]
+    if not keys:
+        return result
+    # infer already checked the 64 observations, target and 63 unlabelled options.
+    n=len(examples)
+    rows=[r[:4] for r in examples]+[target]+(pool or [])
+    values=g.columns([chosen,*keys],[r+[0]*4 for r in rows])
+    baseline=values[chosen]
+    labels=[r[-1] for r in examples]
+    if baseline[:n]!=labels or baseline[n]!=result['value']:
+        raise RuntimeError('Inconsistent graph prediction')
+    rivals=[k for k in keys if values[k][:n]==labels and values[k][n]!=baseline[n]]
+    if not rivals:
+        return result
+    # Only ask for a measurement that separates the proposed answer from at
+    # least one exact fit that predicts a different target. No hidden labels.
+    probe=None
+    if n<64:
+        separation=[sum(values[k][i]!=baseline[i] for k in rivals) for i in range(n+1,len(rows))]
+        if any(separation):
+            probe=pool[separation.index(max(separation))]
+    return dict(result,status='ask' if probe is not None else 'abstain',
+                reason='indistinguishable_revisions',value=None,selected=None,
+                base_confidence=result['confidence'],confidence=None,query=probe,
+                compatible_models=[chosen,*rivals])
+
+
 def execute(argv=None, *, packaged_seed=None, expected=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(prog='bbyq',description='BBY Q · Genesis · Linux',
         epilog='dialogo, sesiones, abrir, estado, preguntar, nota, notas, historial, auditar, respaldo, entrenar, actualizar. '
-               'inferir o contrastar EJEMPLOS CONSULTA [OPCIONES], descubrir ARCHIVO, decir SESIÓN ESTILO. '
+               'inferir o contrastar EJEMPLOS CONSULTA [OPCIONES], descubrir ARCHIVO, rectificar ARCHIVO, decir SESIÓN ESTILO. '
                'Los comandos de habilidades como predict, learn, probe-file o index usan el mismo grafo.')
     parser.add_argument('--db',type=Path,default=state_path(),help='memoria local de trabajo')
     parser.add_argument('--seed',type=Path,default=None,help='instantánea de Genesis para el primer uso')
@@ -176,7 +207,7 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
     a=parser.parse_args(argv)
     db=a.db.expanduser().absolute()
     op=a.command
-    seed=a.seed or packaged_seed or ROOT/'build/integrated-i6/BBYQ.sqlite'
+    seed=a.seed or packaged_seed or ROOT/'build/integrated-i7/BBYQ.sqlite'
     if a.seed is not None:
         expected=None
     if op=='entrenar':
@@ -184,8 +215,8 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
             raise ValueError('El entrenamiento completo se ejecuta desde el repositorio. Usa learn para una lección.')
         if len(a.args)>1:
             parser.error('entrenar [directorio-nuevo]')
-        folder=Path(a.args[0]).absolute() if a.args else ROOT/'build/integrated-i6'
-        subprocess.run(['bash',ROOT/'integration/genesis_skills/train_i6.sh',folder],cwd=ROOT,check=True)
+        folder=Path(a.args[0]).absolute() if a.args else ROOT/'build/integrated-i7'
+        subprocess.run(['bash',ROOT/'integration/genesis_skills/train_i7.sh',folder],cwd=ROOT,check=True)
         return dict(seed=str(folder/'BBYQ.sqlite'),working_graph_unchanged=True)
     if op in ('quantum','language','turn','install-e034','prepare','migrate-state','migrate-session'):
         raise ValueError('Esa entrada es histórica. Usa ./bbyq --help para ver los comandos de Genesis.')
@@ -197,19 +228,31 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
         if a.args:
             parser.error('actualizar')
         with Engine(seed) as source:
-            if list_sessions(source,verify=True) or not source.has('focus:episode'):
-                raise ValueError('Se requiere una base de distribución I.6 sin sesiones')
+            if list_sessions(source,verify=True) or not source.has('focus:episode') or not source.has('page:revision-12'):
+                raise ValueError('Se requiere una base de distribución I.7 sin sesiones')
         return reconcile(db,seed,expected or inventory(seed)['root'])
     if op in ('inferir','contrastar'):
         if len(a.args) not in (2,3):
             parser.error(op+' EJEMPLOS CONSULTA [OPCIONES]')
         with Engine(db) as g:
             inputs=[json.loads(v) for v in a.args]
-            return assess_range(infer(g,*inputs),*inputs,strict=op=='contrastar')
-    if op=='descubrir':
+            result=infer(g,*inputs)
+            # The confidence bank remains fixed. Use an uncalibrated correction
+            # only if no original rule explains all observed examples.
+            if op=='contrastar' and result['mismatches']:
+                recovered=recall(g,inputs[0],inputs[1])
+                if recovered is not None:
+                    result=recovered
+            # A discriminating measurement takes priority over proximity.
+            if op=='contrastar' and result['status']=='answer' and not result['mismatches']:
+                result=check_revisions(g,result,*inputs)
+                if result['status']!='answer':
+                    return result
+            return assess_range(result,*inputs,strict=op=='contrastar')
+    if op in ('descubrir','rectificar'):
         if len(a.args)!=1:
-            parser.error('descubrir ARCHIVO')
-        return discover(db,a.args[0])
+            parser.error(op+' ARCHIVO')
+        return (revise if op=='rectificar' else discover)(db,a.args[0])
     if op=='decir':
         if len(a.args)!=2:
             parser.error('decir SESIÓN normal|tecnico|en')
