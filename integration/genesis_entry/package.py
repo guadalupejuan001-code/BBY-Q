@@ -15,6 +15,7 @@ from stage import stage, ROOT
 
 def build(path, output, revision):
     sys.path.insert(0,str(ROOT/'integration/genesis_skills'))
+    import flow_i10
     import induction_i9
     import curriculum_i8  # Register the typed representation.
     from continual_graph import inventory
@@ -28,8 +29,8 @@ def build(path, output, revision):
         if list_sessions(graph,verify=True):
             raise ValueError('Never distribute a private working graph')
     info=inventory(seed)
-    if info['skill']!=725 or info['event']!=1892:
-        raise ValueError('Expected the independently qualified I.9 seed')
+    if info['skill']!=745 or info['event']!=1932:
+        raise ValueError('Expected the independently qualified I.10 seed')
     info['head']=revision
     info['seed_sha256']=hashlib.sha256(seed.read_bytes()).hexdigest()
     with tempfile.TemporaryDirectory() as tmp:

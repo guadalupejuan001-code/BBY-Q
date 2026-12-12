@@ -17,6 +17,7 @@ from lesson_i6 import discover
 from revision_i7 import revise,recall,revisions
 import practice_i8
 import induction_i9
+import flow_i10
 from memory import Session, list_sessions
 
 
@@ -72,6 +73,8 @@ def interactive(s, episode):
         print('Prueba «¿Dónde fallaste?» o «¿Qué paso costó más?». /decir en repite el paso en inglés.')
     if s.g.has(induction_i9.POLICY):
         print('Para enseñar una transformación escribe /aprender nombre. Para probarla, /usar nombre texto.')
+    if s.g.has('stream:patrones'):
+        print('Escribe /progreso para consultar el catálogo o /flujos para ver los procedimientos.')
     print('Guardo el diálogo y las notas en este equipo. /ayuda muestra los comandos.')
     while True:
         try:
@@ -81,6 +84,18 @@ def interactive(s, episode):
             if text=='/ayuda':
                 print('/estado · /nota clave texto · /ver clave · /notas · /historial [antes] · /decir normal|tecnico|en · /salir')
                 print('/aprender nombre · /usar nombre texto · /habilidades')
+                print('/progreso · /flujos · /flujo nombre símbolo símbolo ...')
+            elif text=='/progreso':
+                data=flow_i10.progress(s.g)
+                print('Catálogo',data['total'],'· completas',data['complete'],'· evidencia acotada',data['partial'],
+                      '· solo ejercicios',data['exercise_only'],'· sin prueba',data['without_test'])
+            elif text=='/flujos':
+                for name,description in flow_i10.command(s.g,'flujos',[]).items():
+                    print(name,'·',description)
+            elif text.startswith('/flujo '):
+                _,name,*tokens=text.split()
+                values=flow_i10.use(s.g,name,[tokens])[0]
+                print(' '.join(values)if values is not None else 'Hay símbolos desconocidos para este procedimiento.')
             elif text=='/habilidades':
                 print(', '.join(k[6:] for k in s.g.keys() if k.startswith('texto:')) or 'Sin relaciones aprendidas')
             elif text.startswith('/aprender '):
@@ -215,6 +230,7 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
         epilog='dialogo, sesiones, abrir, estado, preguntar, nota, notas, historial, auditar, respaldo, entrenar, actualizar. '
                'inferir o contrastar EJEMPLOS CONSULTA [OPCIONES], descubrir ARCHIVO, rectificar ARCHIVO, decir SESIÓN ESTILO. '
                'aprender ARCHIVO, usar NOMBRE ENTRADAS_JSON, relacionar EJEMPLOS CONSULTA [OPCIONES], diagnosticar NOMBRE ARCHIVO, metodo. '
+               'progreso [detalle], flujos, flujo NOMBRE LISTA_JSON, aprender-flujo ARCHIVO. '
                'seleccionar EJEMPLOS CONSULTA [OPCIONES], lotes, habilidad CÓDIGO [ENTRADA_JSON], practicar ARCHIVO. '
                'Los comandos de habilidades como predict, learn, probe-file o index usan el mismo grafo.')
     parser.add_argument('--db',type=Path,default=state_path(),help='memoria local de trabajo')
@@ -224,7 +240,7 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
     a=parser.parse_args(argv)
     db=a.db.expanduser().absolute()
     op=a.command
-    seed=a.seed or packaged_seed or ROOT/'build/integrated-i9/BBYQ.sqlite'
+    seed=a.seed or packaged_seed or ROOT/'build/integrated-i10/BBYQ.sqlite'
     if a.seed is not None:
         expected=None
     if op=='entrenar':
@@ -232,8 +248,8 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
             raise ValueError('El entrenamiento completo se ejecuta desde el repositorio. Usa learn para una lección.')
         if len(a.args)>1:
             parser.error('entrenar [directorio-nuevo]')
-        folder=Path(a.args[0]).absolute() if a.args else ROOT/'build/integrated-i9'
-        subprocess.run(['bash',ROOT/'integration/genesis_skills/train_i9.sh',folder],cwd=ROOT,check=True)
+        folder=Path(a.args[0]).absolute() if a.args else ROOT/'build/integrated-i10'
+        subprocess.run(['bash',ROOT/'integration/genesis_skills/train_i10.sh',folder],cwd=ROOT,check=True)
         return dict(seed=str(folder/'BBYQ.sqlite'),working_graph_unchanged=True)
     if op in ('quantum','language','turn','install-e034','prepare','migrate-state','migrate-session'):
         raise ValueError('Esa entrada es histórica. Usa ./bbyq --help para ver los comandos de Genesis.')
@@ -245,9 +261,13 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
         if a.args:
             parser.error('actualizar')
         with Engine(seed) as source:
-            if list_sessions(source,verify=True) or not source.has('focus:episode') or not source.has('page:revision-12') or not source.event('batch:I8-29') or not source.has(induction_i9.POLICY):
-                raise ValueError('Se requiere una base de distribución I.9 sin sesiones')
+            if list_sessions(source,verify=True) or not source.has('focus:episode') or not source.has('page:revision-12') or not source.event('batch:I8-29') or not source.has(induction_i9.POLICY) or not source.has('stream:patrones'):
+                raise ValueError('Se requiere una base de distribución I.10 sin sesiones')
         return reconcile(db,seed,expected or inventory(seed)['root'])
+    if op in ('progreso','flujos','flujo','aprender-flujo'):
+        with Engine(db) as g:
+            if op!='progreso' and not g.has('stream:patrones'):raise ValueError('Actualiza primero a I.10')
+            return flow_i10.command(g,op,a.args)
     if op in ('aprender','usar','relacionar','diagnosticar','metodo'):
         with Engine(db) as g:
             if not g.has(induction_i9.POLICY):raise ValueError('Se requiere actualizar a I.9')
