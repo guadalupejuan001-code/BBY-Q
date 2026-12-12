@@ -47,7 +47,7 @@ def run(prior,seed):
         before=cli('auditar',src=prior)
         assert before['skill'] in (125,147,159,720)
         fixed=cli('actualizar')
-        assert fixed['before']['root']==before['root'] and fixed['after']['skill']==724
+        assert fixed['before']['root']==before['root'] and fixed['after']['skill']==725
         again=cli('actualizar')
         assert again['after']==again['before']==fixed['after']
         assert cli('notas','X')=={'objetivo':'conservar esto'}
@@ -101,7 +101,7 @@ def run(prior,seed):
         assert table(example())==dict(added,replay=True)
         assert cli('predict','page:practica','[[3,4,5,0,0,0,0,0]]')==[37]
         assert cli('notas','X')=={'objetivo':'conservar esto'}
-        assert cli('auditar')['skill']==725
+        assert cli('auditar')['skill']==726
         assert [file_digest(i) for i in (prior,seed)]==checksums
         return dict(schema='BBYQ-upgrade-1',base=before,upgraded=fixed,repeat_unchanged=True,
                     note_preserved=True,continued_step=2,verified_max_cost_step=5,

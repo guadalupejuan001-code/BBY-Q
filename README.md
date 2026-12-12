@@ -62,7 +62,7 @@ Usa rutas nuevas para cada construcción. El primer uso de `--seed` inicializa u
 
 ## Alcance
 
-La base de laboratorio reúne 724 registros de modelo y 1890 eventos. Las 625 entradas originales tienen al menos una prueba acotada o auxiliar. Ninguna representa dominio general acreditado. El diálogo permite preguntar por hechos de un episodio y guardar notas explícitas. Quedan pendientes la conversación abierta, la calificación con el SDK real de OpenCode y una prueba en REVERSE Linux. No se distribuye una APK.
+La base de laboratorio reúne 725 registros de modelo y 1892 eventos. Las 625 entradas originales tienen al menos una prueba acotada o auxiliar. Ninguna representa dominio general acreditado. El diálogo permite preguntar por hechos de un episodio y guardar notas explícitas. Quedan pendientes la conversación abierta, la calificación con el SDK real de OpenCode y una prueba en REVERSE Linux. No se distribuye una APK.
 
 - [Sesiones, rutas activas y migración](docs/GENESIS_SESIONES.md)
 - [Entrenamiento, condiciones de transferencia y límites de I.5](docs/GENESIS_SKILLS_I5.md)

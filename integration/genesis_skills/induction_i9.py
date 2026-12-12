@@ -44,15 +44,17 @@ def view(text):
     # offset baked into a task. Repeated field names have no unique value.
     links=defaultdict(list)
     following={}
+    positions={}
     last=None
     for j,c in enumerate(classes):
         if c in ('word','digit','mixed'):
             if last is not None and last+1<j:
                 marker=(ts[last],''.join(ts[last+1:j]))
                 links[marker].append(ts[j])
+                positions[marker]=j
                 following[marker]=ts[j+1]if j+1<len(ts) and classes[j+1]=='punct' else None
             last=j if c in ('word','mixed') else None
-    return ts,classes,shapes,dict(by),dict(links),following
+    return ts,classes,shapes,dict(by),dict(links),following,positions
 
 def register(ts):
     for i,(t,c) in enumerate(zip(ts[0],ts[1])):
@@ -67,10 +69,41 @@ def register(ts):
             k=kind(items[0])
             yield (3,'identifier' if k in ('word','mixed') else k,tag,sep)
 
+def compound(row,marker,separators):
+    # The marker, separators and whole-field projection are fitted from feedback.
+    # Require a unique marker and consume the entire non-space field or abstain.
+    if len(row[4].get(marker,()))!=1:return None
+    start=row[6][marker]
+    j=start
+    while j<len(row[0]) and row[1][j]!='space':
+        if (j-start)%2:
+            if row[0][j]not in separators:return None
+        elif row[1][j]not in ('word','mixed'):return None
+        j+=1
+    return ''.join(row[0][start:j])if (j-start)%2 else None
+
+def sequence_plans(src,dst):
+    # Fixed-length token copies cannot explain the observed change of length.
+    # Induce a repeated separator + identifier, with no literal field values.
+    if any(len(t)%2==0 or any(kind(v)not in ('word','mixed')for v in t[::2])for t in dst):
+        return []
+    separators=sorted({v for t in dst for v in t[1::2]})
+    if not separators or any(kind(v)!='punct' for v in separators):return []
+    result=[]
+    for tag,sep in src[0][4]:
+        rule=(3,'sequence',tag,sep,*separators)
+        if all(atom(row,rule)==''.join(out)for row,out in zip(src,dst,strict=True)):
+            result.append(rule)
+    return result
+
+def outputs(plans,text):
+    return [text]if plans[0][0][1]=='sequence' else tokens(text)
+
 def atom(row,rule):
     f,c,a,*tail=rule
     if f==4:return a
     if f==3:
+        if c=='sequence':return compound(row,(a,tail[0]),tail[1:])
         values=row[4].get((a,tail[0]),[])
         if len(values)!=1:return None
         value=values[0]
@@ -80,13 +113,20 @@ def atom(row,rule):
         vals=row[0]if f<2 else row[3].get(c,[])
         if not -len(vals)<=a<len(vals):return None
         value=vals[a]
+        if tail:
+            i=a%len(vals)
+            for shift,delimiter in tail:
+                if not 0<=i+shift<len(vals) or vals[i+shift]!=delimiter:return None
     return value if kind(value)==c else None
 
 def prepare(observations):
     src=[view(t) for t,_ in observations]
     dst=[tokens(y) for _,y in observations]
-    if len({len(r) for r in dst})!=1 or len(dst[0])>40:
-        raise ValueError('La estructura de salida varía o excede 40 elementos')
+    if len({len(r) for r in dst})!=1:
+        spans=sequence_plans(src,dst)
+        if not spans:raise ValueError('No hay un campo de longitud variable que explique las muestras')
+        return [spans],{r[2]for r in src}
+    if len(dst[0])>40:raise ValueError('La salida excede 40 elementos')
     candidates=list(register(src[0]))
     cache=defaultdict(list)
     for rule in candidates:
@@ -133,7 +173,7 @@ def reliability(traces):
 def outcomes(plans,shapes,x,y):
     row=view(x)
     ctx=context(row,shapes)
-    expected=tokens(y)
+    expected=outputs(plans,y)
     if len(expected)!=len(plans):raise ValueError('Salida fuera de formato')
     return [(rule[0],ctx,int(atom(row,rule)==v))for col,v in zip(plans,expected)
             for rule in col if rule[0]!=4]
@@ -204,12 +244,19 @@ def compile_relation(plans,shapes,seen,bank):
     # Copy a value selected by the persistent XI program. The candidate matrix
     # depends on input spans only. No target words are supplied during execution.
     rows=[view(x)for x,_ in seen]
-    targets=[tokens(y)for _,y in seen]
+    targets=[outputs(plans,y)for _,y in seen]
     # A stable closing delimiter is evidence from the examples.
     def constrained(rule):
-        if rule[0]==3:
+        if rule[0]==3 and rule[1]!='sequence':
             nxt={row[5].get(tuple(rule[2:4]))for row in rows}
             if len(nxt)==1 and None not in nxt:return (*rule,nxt.pop())
+        if rule[0]<2 and rule[1]in ('word','mixed','digit'):
+            for d in (-1,1):
+                neighbors=set()
+                for row in rows:
+                    i=rule[2]%len(row[0])+d
+                    neighbors.add(row[0][i]if 0<=i<len(row[0])and row[1][i]=='punct' else None)
+                if len(neighbors)==1 and None not in neighbors:rule=(*rule,(d,neighbors.pop()))
         return rule
     plans=[[constrained(r)for r in col]for col in plans]
     columns=[];heads=[];rules=[]

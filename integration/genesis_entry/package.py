@@ -28,7 +28,7 @@ def build(path, output, revision):
         if list_sessions(graph,verify=True):
             raise ValueError('Never distribute a private working graph')
     info=inventory(seed)
-    if info['skill']!=724 or info['event']!=1890:
+    if info['skill']!=725 or info['event']!=1892:
         raise ValueError('Expected the independently qualified I.9 seed')
     info['head']=revision
     info['seed_sha256']=hashlib.sha256(seed.read_bytes()).hexdigest()

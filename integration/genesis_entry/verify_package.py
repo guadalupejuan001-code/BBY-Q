@@ -34,7 +34,7 @@ def run(folder):
         assert query('estado','X')['step']==1
         s=query('auditar')
         invoke('demo')
-        assert query('auditar')==s and s['skill']==724
+        assert query('auditar')==s and s['skill']==725
         batches=query('lotes')
         assert batches['sizes']==[11]+[20]*27+[10] and batches['total']==625
         assert query('habilidad','II-17','[7,4,25]')['value']==1
@@ -53,6 +53,8 @@ def run(folder):
         assert query('auditar')==s
         assert query('habilidad','II-09')['exercise_only']
         assert query('usar','equipo','["equipo=Bruma zona rural","ausente","equipo=A equipo=B"]')==['Bruma',None,None]
+        assert query('usar','equipo','["equipo=Ala-Verde","zona equipo=Sol-De-Mar","equipo=Nube.X","equipo=Luz-"]')==['Ala-Verde','Sol-De-Mar',None,None]
+        assert query('usar','cambios','["81 14 nueva/ruta.rs","6 2 ejemplo"]')==['rs +81 -14',None]
         assert query('usar','funcion','["    def _variable7(foo):","def sin_cierre"]')==['_variable7',None]
         assert query('usar','fecha','["09/04/2041"]')==['2041-04-09']
         support=[['zona sur turno=4 equipo=Mar','Mar'],['zona este turno=5 equipo=Sol','Sol'],
@@ -118,7 +120,7 @@ def run(folder):
         own=query('practicar',path)
         assert own['restart_correct']==16 and own['transfer_correct']==32
         assert query('habilidad','local-nueva','[25,4]')['value']==104
-        assert query('lotes')==batches and query('auditar')['skill']==725
+        assert query('lotes')==batches and query('auditar')['skill']==s['skill']+1
         assert query('notas','X')=={'siguiente':'revisar el coste'}
         before_new=query('auditar')
         invoke('dialogo','X',stdin='/aprender duda\npropios\n/cancelar\n/salir\n')
@@ -127,7 +129,7 @@ def run(folder):
         text=invoke('dialogo','X',stdin=guide)
         assert 'Aprendizaje guardado en texto:destino' in text and 'Prueba propuesta' in text,text
         assert query('usar','destino',json.dumps(['envio nuevo destino=Granada id=89','sin destino']))==['Granada',None]
-        assert query('auditar')['skill']==726
+        assert query('auditar')['skill']==before_new['skill']+1
         assert query('notas','X')=={'siguiente':'revisar el coste'}
         assert check()==meta['seed_sha256']
         return dict(assisted_reopened=True,diagnosis=bias,request_example=query_result,selection=selected,query_selected=request,new_practice=own,failed_practice_rollbacks=3,batches=batches,unknown_cue_rejected=True,source=meta['head'],seed=check(),qualified=s,revision=recovered,dialogue_reopened=True,

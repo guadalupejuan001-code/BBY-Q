@@ -153,6 +153,31 @@ def team():
     return dict(name='equipo',rights=SRC,initial=rows[:3],pool=rows[3:5],exam=rows[5:12],
                 transfer=rows[12:],budget=1)
 
+def corrected_team(bank):
+    # A real, reproducible failure prompts one new labelled observation.
+    lesson=team()
+    prior,errors=dry(lesson,bank)
+    assert not errors
+    feedback=['equipo=Rio-Mar','Rio-Mar']
+    extra=['Arco-Sur','Río-Azul','Sol-Del-Este','Alto-Mar','Oro-Rojo','Pez-Vela',
+           'Faro-De-Luz','Ave-Libre','Roca-Firme','Ruta-Nueva','Mapa-Del-Sur',
+           'Viento-Del-Norte','Luz-De-Luna','Ola-Gris','Tren-Aire','Costa-Verde']
+    blind=[[f'id={80+j} equipo={v} en sala grande' if j%2 else f'zona lejana equipo={v}',v]
+           for j,v in enumerate(extra)]
+    probes=[feedback]+blind
+    def predict(r):
+        return learn.predict(r['approved'],r['program'],[x for x,_ in probes])
+    before=predict(prior)
+    assert before[0]=='Rio' and not any(a==b for a,(_,b)in zip(before,probes,strict=True))
+    # No exam or transfer answers are added to the training material.
+    lesson['initial']+=[[x,dict(lesson['pool'])[x]]for x in prior['steps_inputs']]+[feedback]
+    lesson['pool']=[r for r in lesson['pool']if r[0]not in prior['steps_inputs']]
+    revised,errors=dry(lesson,bank)
+    assert not errors and predict(revised)==[y for x,y in probes]
+    lesson['transfer']+=blind
+    return lesson,dict(feedback=feedback,prior_queries=prior['steps_inputs'],before=before,
+                       after=predict(revised),held_out=len(blind),existing_preserved=23)
+
 def reformat():
     from datetime import date,timedelta
     rows=[]
@@ -166,7 +191,7 @@ def dry(lesson,bank):
     answers=dict(lesson['pool'])
     plans,shapes,trace,cost,seen=learn.fits(lesson['initial'],list(answers),lesson['budget'],bank,answers.__getitem__)
     blob,cfg=learn.compile_relation(plans,shapes,seen,bank)
-    return dict(steps=trace,initial=lesson['initial'],cost=cost,program=cfg,approved=blob),[(x,y,z) for part in ('exam','transfer')
+    return dict(steps=trace,steps_inputs=[x for x,_ in seen[len(lesson["initial"]):]],initial=lesson['initial'],cost=cost,program=cfg,approved=blob),[(x,y,z) for part in ('exam','transfer')
            for (x,y),z in zip(lesson[part],learn.predict(blob,cfg,[x for x,y in lesson[part]]),strict=True)if z!=y]
 
 def policy_record(g,blob,report):
@@ -204,7 +229,11 @@ def run(base,out,folder):
         source,with_digits,origin=sources()
         assigned=dict()
         samples={}
-        for task in (team(),source,reformat()):
+        teams,report['feedback']=corrected_team(bank)
+        git_data=json.loads(Path(__file__).with_name('data').joinpath('changes_i9.json').read_text())
+        paths=[x.split(' ',2)[2]for part in ('initial','pool','exam','transfer') for x,_ in git_data[part]]
+        assert len(paths)==len(set(paths))
+        for task in (teams,source,reformat(),git_data):
             q=learn.learn(g,task)
             assigned[task['name']]=q
             samples[task['name']]=task
@@ -220,7 +249,7 @@ def run(base,out,folder):
         fs=report['code_files']
         assert not (set(fs['initial']+fs['pool'])&set(fs['exam']+fs['transfer']) or set(fs['exam'])&set(fs['transfer']))
     after=inventory(out)
-    assert after['skill']==724 and after['event']==1890
+    assert after['skill']==725 and after['event']==1892
     with Engine(base)as old,Engine(out)as g:
         first={(t,k):h for t,k,_,h in walk(old)}
         current={(t,k):h for t,k,_,h in walk(g)}
