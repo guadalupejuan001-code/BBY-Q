@@ -14,6 +14,12 @@ Escribe «¿Qué pasó primero?», guarda una nota con `/nota objetivo revisar e
 
 La configuración habitual guarda la memoria en `$XDG_DATA_HOME/bbyq/genesis.sqlite` o en `~/.local/share/bbyq/genesis.sqlite`. Puedes cambiar el archivo completo con `BBYQ_DB` o `--db RUTA`. Las sesiones comparten los modelos de ese grafo y mantienen por separado el episodio, los turnos, la posición y las notas. Una sesión es una separación lógica dentro de la misma cuenta local. El archivo contiene texto legible y no está cifrado. El contenido privado no se usa automáticamente como entrenamiento.
 
+## Procedimientos de I.10
+
+Escribe `/progreso` en el diálogo para consultar las 625 entradas sin duplicar objetivos. Con `/flujos` puedes revisar los procedimientos que trabajan con secuencias y con `/flujo sentido parque el banco . dinero el banco` probar qué hace el modelo con la misma palabra en dos contextos.
+
+- [Procedimientos, aprendizaje y alcance de las pruebas](docs/GENESIS_SKILLS_I10.md)
+
 ## Aprender una habilidad en I.9
 
 Usa `/aprender nombre` en el diálogo para enseñar una transformación con tus propios ejemplos. BBY Q puede proponer una pregunta que permite distinguir dos relaciones. Después del examen y de la prueba con otro formato, prueba `/usar nombre texto` en una sesión nueva. Con `/habilidades` puedes ver las relaciones de texto disponibles. El recuento de ejercicios del catálogo no equivale a habilidades adquiridas.
@@ -48,10 +54,10 @@ bash deps/reverse-pc/scripts/build-xi-session.sh deps/mundo-x deps/reverse-pc/bu
 python3 integration/genesis_entry/stage.py build/active --training
 ln -s "$PWD/deps" build/active/deps
 (cd build/active && ./bbyq entrenar)
-seed=build/active/build/integrated-i9/BBYQ.sqlite
+seed=build/active/build/integrated-i10/BBYQ.sqlite
 python3 integration/genesis_entry/verify_entry.py "$seed"
-python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i9/prior/BBYQ.sqlite "$seed"
-python3 integration/genesis_skills/verify_limits_i7.py build/active/build/integrated-i9/prior/prior/BBYQ.sqlite
+python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i10/prior/BBYQ.sqlite "$seed"
+python3 integration/genesis_skills/verify_limits_i7.py build/active/build/integrated-i10/prior/prior/prior/BBYQ.sqlite
 python3 integration/genesis_entry/package.py "$seed" build/distribution
 python3 integration/genesis_entry/verify_package.py build/distribution
 ./bbyq --seed "$seed" dialogo X
@@ -62,7 +68,7 @@ Usa rutas nuevas para cada construcción. El primer uso de `--seed` inicializa u
 
 ## Alcance
 
-La base de laboratorio reúne 725 registros de modelo y 1892 eventos. Las 625 entradas originales tienen al menos una prueba acotada o auxiliar. Ninguna representa dominio general acreditado. El diálogo permite preguntar por hechos de un episodio y guardar notas explícitas. Quedan pendientes la conversación abierta, la calificación con el SDK real de OpenCode y una prueba en REVERSE Linux. No se distribuye una APK.
+La base de laboratorio reúne 745 registros de modelo y 1932 eventos. Las 625 entradas originales tienen al menos una prueba acotada o auxiliar. Ninguna representa dominio general acreditado. El diálogo permite preguntar por hechos de un episodio y guardar notas explícitas. Quedan pendientes la conversación abierta, la calificación con el SDK real de OpenCode y una prueba en REVERSE Linux. No se distribuye una APK.
 
 - [Sesiones, rutas activas y migración](docs/GENESIS_SESIONES.md)
 - [Entrenamiento, condiciones de transferencia y límites de I.5](docs/GENESIS_SKILLS_I5.md)

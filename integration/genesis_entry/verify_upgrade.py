@@ -45,11 +45,12 @@ def run(prior,seed):
         cli('nota','X','objetivo','conservar esto',src=prior)
         assert cli('preguntar','X','¿Qué pasó primero?',src=prior)['step']==0
         before=cli('auditar',src=prior)
-        assert before['skill'] in (125,147,159,720)
+        assert before['skill'] in (125,147,159,720,725)
         fixed=cli('actualizar')
-        assert fixed['before']['root']==before['root'] and fixed['after']['skill']==725
+        assert fixed['before']['root']==before['root'] and fixed['after']['skill']==745
         again=cli('actualizar')
         assert again['after']==again['before']==fixed['after']
+        assert cli('flujo','inventario','["entra","entra","sale","consulta"]')['outputs']==['1','2','1','1']
         assert cli('notas','X')=={'objetivo':'conservar esto'}
         assert cli('preguntar','X','¿Y después?')['step']==1
         assert cli('preguntar','X','¿Dónde fallaste?')['step']==0
@@ -100,8 +101,9 @@ def run(prior,seed):
         assert added['model']['transfer']['passed'] and not added['replay']
         assert table(example())==dict(added,replay=True)
         assert cli('predict','page:practica','[[3,4,5,0,0,0,0,0]]')==[37]
+        assert cli('flujo','inventario','["entra","entra","sale","consulta"]')['outputs']==['1','2','1','1']
         assert cli('notas','X')=={'objetivo':'conservar esto'}
-        assert cli('auditar')['skill']==726
+        assert cli('auditar')['skill']==fixed['after']['skill']+1
         assert [file_digest(i) for i in (prior,seed)]==checksums
         return dict(schema='BBYQ-upgrade-1',base=before,upgraded=fixed,repeat_unchanged=True,
                     note_preserved=True,continued_step=2,verified_max_cost_step=5,

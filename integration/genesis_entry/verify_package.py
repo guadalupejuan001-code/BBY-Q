@@ -34,7 +34,15 @@ def run(folder):
         assert query('estado','X')['step']==1
         s=query('auditar')
         invoke('demo')
-        assert query('auditar')==s and s['skill']==725
+        assert query('auditar')==s and s['skill']==745
+        stats=query('progreso')
+        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,87,538,0)
+        assert len(query('progreso','detalle')['items'])==625 and len(query('flujos'))==20
+        assert query('flujo','sentido','["dinero","el","banco","parque","banco"]')['outputs']==['_','_','entidad','_','asiento']
+        assert query('flujo','suma','["11","00"]')['outputs']==['0','1']
+        assert query('flujo','puertas','["H","Z","H","P0"]')['outputs']==['_','_','_','0.0']
+        assert query('flujo','patrones','["a","z"]')==dict(status='abstain',outputs=None)
+        assert query('auditar')==s
         batches=query('lotes')
         assert batches['sizes']==[11]+[20]*27+[10] and batches['total']==625
         assert query('habilidad','II-17','[7,4,25]')['value']==1
