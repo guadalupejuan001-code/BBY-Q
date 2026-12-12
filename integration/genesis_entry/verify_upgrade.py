@@ -45,12 +45,13 @@ def run(prior,seed):
         cli('nota','X','objetivo','conservar esto',src=prior)
         assert cli('preguntar','X','¿Qué pasó primero?',src=prior)['step']==0
         before=cli('auditar',src=prior)
-        assert before['skill'] in (125,147,159,720,725)
+        assert before['skill'] in (125,147,159,720,725,745)
         fixed=cli('actualizar')
-        assert fixed['before']['root']==before['root'] and fixed['after']['skill']==745
+        assert fixed['before']['root']==before['root'] and fixed['after']['skill']==765
         again=cli('actualizar')
         assert again['after']==again['before']==fixed['after']
         assert cli('flujo','inventario','["entra","entra","sale","consulta"]')['outputs']==['1','2','1','1']
+        assert cli('serie','git','[{"archivo":"f","altas":4,"bajas":1},{"archivo":"f","altas":1,"bajas":6}]')['outputs']==[3,-2]
         assert cli('notas','X')=={'objetivo':'conservar esto'}
         assert cli('preguntar','X','¿Y después?')['step']==1
         assert cli('preguntar','X','¿Dónde fallaste?')['step']==0

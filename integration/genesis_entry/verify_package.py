@@ -34,10 +34,19 @@ def run(folder):
         assert query('estado','X')['step']==1
         s=query('auditar')
         invoke('demo')
-        assert query('auditar')==s and s['skill']==745
+        assert query('auditar')==s and s['skill']==765
         stats=query('progreso')
-        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,87,538,0)
+        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,107,518,0)
         assert len(query('progreso','detalle')['items'])==625 and len(query('flujos'))==20
+        assert len(query('series'))==20
+        rows=[dict(prueba=key,pasa=v)for key,v in zip('ABAAB',[1,1,0,0,1])]
+        answer=query('serie','regresion',json.dumps(rows))
+        assert answer==dict(status='answer',outputs=[0,0,1,0,0],topic=['VI-41'])
+        assert query('serie','regresion','[{"prueba":"X","pasa":2}]')['status']=='abstain'
+        example=root/'ejemplo.csv'
+        example.write_text('pasa,prueba\n1,A\n1,B\n0,A\n0,A\n1,B\n')
+        assert query('serie-csv','regresion',example)==answer
+        assert '[0, 0, 1, 0, 0]'in invoke('dialogo','X',stdin='/serie regresion '+json.dumps(rows)+'\n/salir\n')
         assert query('flujo','sentido','["dinero","el","banco","parque","banco"]')['outputs']==['_','_','entidad','_','asiento']
         assert query('flujo','suma','["11","00"]')['outputs']==['0','1']
         assert query('flujo','puertas','["H","Z","H","P0"]')['outputs']==['_','_','_','0.0']
