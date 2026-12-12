@@ -56,20 +56,17 @@ jobs:
           ./bbyq entrenar
       - name: Verify restart, crash recovery, retention and both public entry points
         run: |
-          seed=build/active/build/integrated-i11/BBYQ.sqlite
+          run=build/active/build/integrated-i12
+          seed="$run/BBYQ.sqlite"
           python3 integration/genesis_entry/verify_entry.py "$seed"
-          python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i11/prior/prior/prior/prior/prior/prior/BBYQ.sqlite "$seed"
-          cp build/genesis/upgrade-evidence.json build/genesis/upgrade-from-i5-evidence.json
-          python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i11/prior/prior/prior/prior/prior/BBYQ.sqlite "$seed"
-          cp build/genesis/upgrade-evidence.json build/genesis/upgrade-from-i6-evidence.json
-          python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i11/prior/prior/prior/prior/BBYQ.sqlite "$seed"
-          cp build/genesis/upgrade-evidence.json build/genesis/upgrade-from-i7-evidence.json
-          python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i11/prior/prior/prior/BBYQ.sqlite "$seed"
-          cp build/genesis/upgrade-evidence.json build/genesis/upgrade-from-i8-evidence.json
-          python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i11/prior/prior/BBYQ.sqlite "$seed"
-          cp build/genesis/upgrade-evidence.json build/genesis/upgrade-from-i9-evidence.json
-          python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i11/prior/BBYQ.sqlite "$seed"
-          python3 integration/genesis_skills/verify_limits_i7.py build/active/build/integrated-i11/prior/prior/prior/prior/BBYQ.sqlite
+          before="$run/prior/prior/prior/prior/prior/prior/prior"
+          for version in 5 6 7 8 9 10 11
+          do
+            python3 integration/genesis_entry/verify_upgrade.py "$before/BBYQ.sqlite" "$seed"
+            cp build/genesis/upgrade-evidence.json "build/genesis/upgrade-from-i${version}-evidence.json"
+            before="$(dirname "$before")"
+          done
+          python3 integration/genesis_skills/verify_limits_i7.py "$run/prior/prior/prior/prior/prior/BBYQ.sqlite"
           python3 integration/genesis_entry/package.py "$seed" build/distribution
           python3 integration/genesis_entry/verify_package.py build/distribution
       - uses: actions/upload-artifact@v4
