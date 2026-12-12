@@ -34,7 +34,23 @@ def run(folder):
         assert query('estado','X')['step']==1
         s=query('auditar')
         invoke('demo')
-        assert query('auditar')==s and s['skill']==159
+        assert query('auditar')==s and s['skill']==720
+        batches=query('lotes')
+        assert batches['sizes']==[11]+[20]*27+[10] and batches['total']==625
+        assert query('habilidad','II-17','[7,4,25]')['value']==1
+        assert query('habilidad','IV-17',json.dumps('Eva dibuja luna para Leo'))['value']=='Eva draws luna for Leo'
+        assert query('habilidad','IV-17',json.dumps('Eva canta luna para Leo'))['status']=='abstain'
+        assert query('habilidad','VI-02')['example']
+        observations='[[[3,0],3],[[5,0],5],[[1,0],1]]'
+        assert query('seleccionar',observations,'[4,2]')['status']=='abstain'
+        request=query('seleccionar',observations,'[4,2]','[[7,0],[4,5],[6,3]]')
+        assert request['status']=='ask' and request['query'] in [[4,5],[6,3]]
+        selected=query('seleccionar','[[[3,4],7],[[5,7],12],[[1,2],3],[[6,1],7]]','[8,9]')
+        assert selected['value']==17 and selected['confidence'] is None and selected['scanned']==561
+        assert query('seleccionar','[[[3,0],31000],[[5,0],5],[[1,0],1]]','[4,2]')['reason']=='no_match'
+
+        assert query('predict','unit:II-17','[[7,4,25],[7,4,30]]')==[1,0]
+        assert query('auditar')==s
         assert query('notas','X')=={'siguiente':'revisar el coste'}
         sample='[[22,20,30,20,0,0,0,0]]'
         assert query('predict','page:s12',sample)==[42]
@@ -61,8 +77,32 @@ def run(folder):
         confirmed=query('contrastar',json.dumps(hidden),target)
         assert confirmed['value']==63 and confirmed['selected']=='page:revision-04'
         assert query('auditar')==s
+        import random
+        rng=random.Random(495281)
+        pairs=rng.sample([[x,y]for x in range(24)for y in range(24)],128)
+        rows=[[v,v[0]*v[1]+v[1]] for v in pairs]
+        exercise=dict(name='nueva',prompt='Prueba privada de dos factores',kind='integer',
+                fields=['veces','cantidad'],signed=False,train=rows[:64],exam=rows[64:80],
+                transfer=rows[80:112],restart=rows[112:],
+                rights=dict(origin='prueba',license='own-synthetic',approved=True))
+        path=root/'nueva.json'
+        def reject(lesson):
+            path.write_text(json.dumps(lesson))
+            bad=subprocess.run([sys.executable,folder/'BBYQ.pyz','practicar',path],
+                               cwd=root,capture_output=True,env=env,timeout=60,text=True)
+            assert bad.returncode==2 and 'Traceback' not in bad.stderr,bad
+            assert query('auditar')==s
+        reject(dict(exercise,rights=dict(exercise['rights'],approved=False)))
+        reject(dict(exercise,exam=rows[:16]))
+        reject(dict(exercise,restart=rows[112:127]+[[rows[-1][0],-8001]]))
+        path.write_text(json.dumps(exercise))
+        own=query('practicar',path)
+        assert own['restart_correct']==16 and own['transfer_correct']==32
+        assert query('habilidad','local-nueva','[25,4]')['value']==104
+        assert query('lotes')==batches and query('auditar')['skill']==721
+        assert query('notas','X')=={'siguiente':'revisar el coste'}
         assert check()==meta['seed_sha256']
-        return dict(source=meta['head'],seed=check(),qualified=s,revision=recovered,dialogue_reopened=True,
+        return dict(selection=selected,query_selected=request,new_practice=own,failed_practice_rollbacks=3,batches=batches,unknown_cue_rejected=True,source=meta['head'],seed=check(),qualified=s,revision=recovered,dialogue_reopened=True,
                     ambiguous=ambiguous,discriminator=probe,resolved=confirmed,
                     isolated_notes=True,package_relocated=True,disposable_demo=True,retained_models=s['skill'])
 

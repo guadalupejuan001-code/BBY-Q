@@ -56,12 +56,14 @@ jobs:
           ./bbyq entrenar
       - name: Verify restart, crash recovery, retention and both public entry points
         run: |
-          seed=build/active/build/integrated-i7/BBYQ.sqlite
+          seed=build/active/build/integrated-i8/BBYQ.sqlite
           python3 integration/genesis_entry/verify_entry.py "$seed"
-          python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i7/prior/prior/BBYQ.sqlite "$seed"
+          python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i8/prior/prior/prior/BBYQ.sqlite "$seed"
           cp build/genesis/upgrade-evidence.json build/genesis/upgrade-from-i5-evidence.json
-          python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i7/prior/BBYQ.sqlite "$seed"
-          python3 integration/genesis_skills/verify_limits_i7.py "$seed"
+          python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i8/prior/prior/BBYQ.sqlite "$seed"
+          cp build/genesis/upgrade-evidence.json build/genesis/upgrade-from-i6-evidence.json
+          python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i8/prior/BBYQ.sqlite "$seed"
+          python3 integration/genesis_skills/verify_limits_i7.py build/active/build/integrated-i8/prior/BBYQ.sqlite
           python3 integration/genesis_entry/package.py "$seed" build/distribution
           python3 integration/genesis_entry/verify_package.py build/distribution
       - uses: actions/upload-artifact@v4
