@@ -1,8 +1,11 @@
 """Own annotations for actual, verified, file-backed episodes. No remote teacher."""
+import argparse
 from collections import Counter
 import json
 from pathlib import Path
 import tempfile
+import subprocess
+import sys
 
 import language_i4 as language
 import skills_i as sk
@@ -121,13 +124,38 @@ def qualify(root, strategy):
                     scope='closed Spanish register, 20 contexts', general_conversation=False)
 
 
+def verify(root):
+    strategy = run(root)
+    result = qualify(root, strategy)
+    out = sk.ROOT/'build/genesis'
+    out.mkdir(parents=True, exist_ok=True)
+    def cli(*args):
+        return json.loads(subprocess.check_output([sys.executable, Path(__file__).with_name('engine.py'),
+                                                   root/'policy.sqlite', *args]))
+    registry = cli('index')
+    assert len(registry['entries']) == 625 and len(registry['models']) == 11
+    assert not any(r['dominio_general_demostrado'] for r in registry['entries'])
+    assert cli('predict','page:effect-0','[[4,2,5,0,0,0,0,0]]') == [11]
+    args = ['run-cell','demo','[3,24,2,6,0,16]','--fault','0']
+    sample = cli(*args)
+    assert sample['status']=='reached' and not sample['replay'] and len(sample['steps'])>=2
+    assert all(r['status']=='ok' for r in sample['reports'])
+    assert cli(*args) == dict(sample,replay=True)
+    assert cli('report','run:demo','0') == sample['reports'][0]
+    unknown = cli('run-cell','unseen','[3,24,2,6,5,16]')
+    assert unknown['status']=='unknown_context' and unknown['steps']==[]
+    for name, data in [('strategy',strategy), ('language-i4',result), ('registry',registry), ('demo',sample)]:
+        (out/(name+'-evidence.json')).write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+    print('GROUNDED_LANGUAGE_PASS',result['novel_exact'], 'DEMO',sample['status'])
+
+
 if __name__ == '__main__':
-    with tempfile.TemporaryDirectory() as tmp:
-        root = Path(tmp)
-        strategy = run(root)
-        result = qualify(root, strategy)
-        out = sk.ROOT/'build/genesis'
-        out.mkdir(parents=True, exist_ok=True)
-        (out/'strategy-evidence.json').write_text(json.dumps(strategy, indent=2)+'\n')
-        (out/'language-i4-evidence.json').write_text(json.dumps(result, indent=2, ensure_ascii=False)+'\n')
-        print('GROUNDED_LANGUAGE_PASS', result)
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--lab',type=Path,help='keep the synthetic lab in a NEW directory')
+    args = parser.parse_args()
+    if args.lab:
+        args.lab.mkdir(mode=0o700,parents=True,exist_ok=False)
+        verify(args.lab)
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            verify(Path(tmp))
