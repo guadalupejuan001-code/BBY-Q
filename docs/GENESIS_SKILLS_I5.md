@@ -67,3 +67,27 @@ El grafo reúne representaciones distintas con procedencia y dependencias. Los o
 ## Referencias de método
 
 [Houlsby y colaboradores](https://arxiv.org/abs/1112.5745) estudian la selección informativa de observaciones. Aquí se usa la reducción esperada de varianza de una distribución Beta. [Rolnick y colaboradores](https://proceedings.neurips.cc/paper_files/paper/2019/hash/fa7cdfad1a5aaf8370ebeda47a1ff1c3-Abstract.html) investigan la repetición de experiencias en aprendizaje continuo. Aquí se repiten predicciones anteriores para detectar pérdida. [Guo y colaboradores](https://proceedings.mlr.press/v70/guo17a.html) estudian calibración de confianza. Aquí se mide la calidad de las probabilidades con Brier. Estas técnicas sirven como referencia metodológica y los resultados de BBY Q proceden de las pruebas del repositorio.
+
+## Cambio de entorno entre lotes
+
+Se añadió una prueba para determinar si el grafo permite elegir entre experiencias previas cuando el entorno cambia. El selector compara las probabilidades que XI aprendió en tres perfiles con ocho mediciones por acción y canal en un archivo temporal. Recibe esas 80 observaciones antes de ver las metas. Suma la pérdida logarítmica de cada perfil. Se abstiene si falta cobertura, si la mejor razón de verosimilitudes frente a la segunda es inferior a 20 o si alguna frecuencia observada difiere en más de 0.5 de su estimación. Estos dos umbrales son decisiones de laboratorio. El selector es un operador diseñado y las probabilidades proceden del entrenamiento. El concepto se relaciona con la [reutilización de políticas estudiada por Rosman, Hawasly y Ramamoorthy](https://doi.org/10.1007/s10994-016-5547-y).
+
+La primera tanda de cada condición se eligió de antemano. Se usaron las mismas 48 metas y perturbaciones emparejadas para todos los comparadores de esa condición. Los parámetros de las metas difieren de los de calibración. Las otras 15 tandas por condición miden la estabilidad de la identificación. No cuentan como más metas. En 48 de 48 tandas reconoció el perfil conocido y en otras 16 de 16 rechazó el bloqueo total. Solo se ensayaron estos cuatro entornos.
+
+| Condición | Siempre I.4 | Siempre perfil con fallos | Siempre perfil invertido | Con selección |
+|---|---:|---:|---:|---:|
+| Estable | 48/48 | 42/48 | 48/48 | 48/48 |
+| Con fallos | 39/48 | 42/48 | 21/48 | 42/48 |
+| Fallos invertidos | 44/48 | 18/48 | 48/48 | 48/48 |
+| Total | 131/144 | 102/144 | 117/144 | 138/144 |
+
+El selector suma 662 llamadas de ejecución y 240 de calibración frente a las 751 de ejecución de I.4 fija. El coste asciende de 1,311 a 1,739 unidades. Con 100 por éxito menos el coste total, la recompensa sube de 11,789 a 12,061. En un lote estable la medición cuesta 192 unidades sin beneficio. En los seis casos restantes, el agente se abstuvo antes de actuar. Una búsqueda independiente requiere 18, 24, 21, 18, 28 y 18 pasos con las acciones admitidas. Se conservan 16 pasos por meta y el límite de tres recuperaciones.
+
+Al repetir el examen estable conocido, la selección reutilizó I.4 y resolvió 24/24. El candidato individual conserva el resultado 19/24. Esta prueba separada no lo promueve. No se han habilitado acciones automáticas con perfiles experimentales. El subcomando `profile` solo compara observaciones. El siguiente ejemplo recrea la selección a partir de los datos de la prueba, sin ejecutar acciones.
+
+```bash
+rows=$(python3 -c 'import json; print(json.dumps(json.load(open("build/genesis/context-i5-evidence.json"))["probe_example"]))')
+python3 integration/genesis_skills/bbyq_i5.py build/prueba-i5/BBYQ.sqlite profile "$rows" extended perturbed
+```
+
+Cada fila contiene estado, parámetros a y b, canal, acción, resultado, precio e indicador de éxito. La procedencia de las observaciones externas al laboratorio requiere revisión propia. El comando no las incorpora al entrenamiento. El archivo `context-i5-evidence.json` conserva los costes, controles, huellas, resultados individuales de identificación, rechazos y mínimos por meta.

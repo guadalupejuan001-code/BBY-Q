@@ -9,6 +9,7 @@ import qnc_i5
 import experience_i5
 import turns_i5
 from continual_graph import inventory, checkpoint, reconcile
+from context_i5 import Profiles
 from engine import index, run_cell
 from language_i4 import generate
 from skill_graph import Graph, create, digest, rights
@@ -77,6 +78,7 @@ def main():
     command('merge','source','expected_root')
     command('run-cell','id','problem').add_argument('--fault',type=int,default=-1)
     command('preview','trial','problem')
+    command('profile','observations').add_argument('candidates',nargs='+')
     command('probe-file','id','size','offset','count')
     command('ask','thread','text').add_argument('--event')
     command('report','event','step')
@@ -113,6 +115,9 @@ def main():
         if a.op=='probe-file':
             from lab_io import run
             return run(g,a.id,int(a.size),int(a.offset),int(a.count))
+        if a.op=='profile':
+            rows=json.loads(a.observations)
+            return Profiles(g,'cell',a.candidates).select(rows)
         if a.op=='preview':
             return g.plan_trial(a.trial,json.loads(a.problem))
         if a.op=='ask':
