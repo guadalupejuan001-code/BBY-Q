@@ -1,0 +1,52 @@
+name: Genesis I.5 integrated learning
+on:
+  pull_request:
+    paths: ['ai/xi/genesis_skills/**', 'integration/genesis_skills/**', '.github/workflows/genesis-skills-i5.yml']
+permissions:
+  contents: read
+jobs:
+  integrated-graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: guadalupejuan001-code/REVERSE-PC
+          ref: 08c363e6c6855c14026c86046af7183a45f45a98
+          path: deps/reverse-pc
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: guadalupejuan001-code/mundo-X
+          ref: e2778d962af22f6f1a0794058dd4685fc2573966
+          path: deps/mundo-x
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build pinned runtime and check original stack
+        run: |
+          git diff --exit-code --diff-filter=DMRT 67c5e81ebcdc31ceec0f33e5cc6cdeb0148ff004 HEAD --
+          bash deps/reverse-pc/scripts/build-xi-session.sh deps/mundo-x deps/reverse-pc/build
+      - name: Independent precision and runtime controls
+        run: |
+          python3 integration/genesis_skills/verify_skills_iq.py
+          python3 integration/genesis_skills/compare_iq.py
+          python3 integration/genesis_skills/verify_observable.py
+          node --test integration/genesis/observer.test.mjs integration/genesis/adapters.test.mjs
+      - name: Train and restore one graph without network access by the action workers
+        run: bash integration/genesis_skills/train_i5.sh build/integrated-i5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BBYQ-I5-evidence
+          path: build/genesis/*evidence.json
+          if-no-files-found: error
+          retention-days: 30
