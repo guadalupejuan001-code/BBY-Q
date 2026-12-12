@@ -14,7 +14,7 @@ from continual_graph import checkpoint, inventory, reconcile
 from focus_i6 import restate
 from review_i6 import infer
 from lesson_i6 import discover
-from revision_i7 import revise,recall
+from revision_i7 import revise,recall,revisions
 from memory import Session, list_sessions
 
 
@@ -164,6 +164,36 @@ def assess_range(result, examples, target, pool=None, *, strict):
     return defer('unsupported_range')
 
 
+def check_revisions(g,result,examples,target,pool=None):
+    """A verified revision can veto an answer even with no examples inside its interval."""
+    chosen=result['selected']
+    keys=[k for k in revisions(g) if k!=chosen]
+    if not keys:
+        return result
+    # infer already checked the 64 observations, target and 63 unlabelled options.
+    n=len(examples)
+    rows=[r[:4] for r in examples]+[target]+(pool or [])
+    values=g.columns([chosen,*keys],[r+[0]*4 for r in rows])
+    baseline=values[chosen]
+    labels=[r[-1] for r in examples]
+    if baseline[:n]!=labels or baseline[n]!=result['value']:
+        raise RuntimeError('Inconsistent graph prediction')
+    rivals=[k for k in keys if values[k][:n]==labels and values[k][n]!=baseline[n]]
+    if not rivals:
+        return result
+    # Only ask for a measurement that separates the proposed answer from at
+    # least one exact fit that predicts a different target. No hidden labels.
+    probe=None
+    if n<64:
+        separation=[sum(values[k][i]!=baseline[i] for k in rivals) for i in range(n+1,len(rows))]
+        if any(separation):
+            probe=pool[separation.index(max(separation))]
+    return dict(result,status='ask' if probe is not None else 'abstain',
+                reason='indistinguishable_revisions',value=None,selected=None,
+                base_confidence=result['confidence'],confidence=None,query=probe,
+                compatible_models=[chosen,*rivals])
+
+
 def execute(argv=None, *, packaged_seed=None, expected=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(prog='bbyq',description='BBY Q · Genesis · Linux',
@@ -213,6 +243,11 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
                 recovered=recall(g,inputs[0],inputs[1])
                 if recovered is not None:
                     result=recovered
+            # A discriminating measurement takes priority over proximity.
+            if op=='contrastar' and result['status']=='answer' and not result['mismatches']:
+                result=check_revisions(g,result,*inputs)
+                if result['status']!='answer':
+                    return result
             return assess_range(result,*inputs,strict=op=='contrastar')
     if op in ('descubrir','rectificar'):
         if len(a.args)!=1:
