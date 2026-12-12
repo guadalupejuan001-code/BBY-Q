@@ -1,10 +1,10 @@
-name: BBY Q XI VQC2 and sequential QRL2 (C05-C07)
+name: Archive · BBY Q XI VQC2 and sequential QRL2 (C05-C07)
 on:
   pull_request:
     paths:
       - 'ai/xi/qml_qrl/**'
       - 'integration/qml_qrl/**'
-      - 'bbyq.mjs'
+      - 'integration/history_fixtures/**'
       - 'docs/BBYQ_XI_QML_QRL.md'
       - '.github/workflows/bbyq-qml-qrl-next.yml'
   push:
@@ -12,7 +12,7 @@ on:
     paths:
       - 'ai/xi/qml_qrl/**'
       - 'integration/qml_qrl/**'
-      - 'bbyq.mjs'
+      - 'integration/history_fixtures/**'
       - 'docs/BBYQ_XI_QML_QRL.md'
       - '.github/workflows/bbyq-qml-qrl-next.yml'
   workflow_dispatch:
@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Stage the frozen pre-Genesis interfaces on this historical test runner only
+        run: bash integration/history_fixtures/workspace.sh
       - uses: actions/setup-node@v4
         with:
           node-version: '24.22.1'

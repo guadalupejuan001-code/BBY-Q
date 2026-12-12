@@ -1,10 +1,10 @@
-name: BBY Q X10 source and preserved training
+name: Archive · BBY Q X10 source and preserved training
 on:
   pull_request:
-    paths: ['ai/personal/x10/**', 'integration/x10/**', 'bbyq.mjs', '.github/workflows/bbyq-x10.yml']
+    paths: ['ai/personal/x10/**', 'integration/x10/**', 'integration/history_fixtures/**', '.github/workflows/bbyq-x10.yml']
   push:
     branches: [main]
-    paths: ['ai/personal/x10/**', 'integration/x10/**', 'bbyq.mjs', '.github/workflows/bbyq-x10.yml']
+    paths: ['ai/personal/x10/**', 'integration/x10/**', 'integration/history_fixtures/**', '.github/workflows/bbyq-x10.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,6 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - name: Stage the frozen pre-Genesis interfaces on this historical test runner only
+        run: bash integration/history_fixtures/workspace.sh
       - uses: actions/setup-node@v4
         with: {node-version: '24.22.1'}
       - name: Check extension source and SQLite availability

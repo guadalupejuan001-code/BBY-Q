@@ -1,4 +1,4 @@
-name: Autonomous native XI quantum memory
+name: Archive · Autonomous native XI quantum memory
 on:
   pull_request:
     paths: ['ai/xi/qmemory/**', 'integration/qmemory/**', 'integration/qml_qrl/cli.mjs', '.github/workflows/qmemory.yml']
@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - name: Stage the frozen pre-Genesis interfaces on this historical test runner only
+        run: bash integration/history_fixtures/workspace.sh
       - uses: actions/checkout@v4
         with:
           repository: guadalupejuan001-code/REVERSE-PC

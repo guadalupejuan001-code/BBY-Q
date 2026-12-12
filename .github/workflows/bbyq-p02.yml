@@ -1,4 +1,4 @@
-name: BBY Q P02 preserved E034-X10 skill bridge
+name: Archive · BBY Q P02 preserved E034-X10 skill bridge
 on:
   push:
     branches: [feature/bbyq-p02-e034-bridge-20261031, main]
@@ -6,14 +6,14 @@ on:
       - 'ai/personal/p02/**'
       - 'ai/personal/x10/session.mjs'
       - 'integration/p02/**'
-      - 'bbyq.mjs'
+      - 'integration/history_fixtures/**'
       - '.github/workflows/bbyq-p02.yml'
   pull_request:
     paths:
       - 'ai/personal/p02/**'
       - 'ai/personal/x10/session.mjs'
       - 'integration/p02/**'
-      - 'bbyq.mjs'
+      - 'integration/history_fixtures/**'
       - '.github/workflows/bbyq-p02.yml'
   workflow_dispatch:
 permissions:
@@ -26,6 +26,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - name: Stage the frozen pre-Genesis interfaces on this historical test runner only
+        run: bash integration/history_fixtures/workspace.sh
       - uses: actions/setup-node@v4
         with: {node-version: '24.22.1'}
       - name: Check source, checkpoint and X10 integration

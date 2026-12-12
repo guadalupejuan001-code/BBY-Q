@@ -1,7 +1,7 @@
-name: BBY Q C1 native correction campaign
+name: Archive · BBY Q C1 native correction campaign
 on:
   pull_request:
-    paths: ['integration/sequence2/**', 'ai/xi/sequence2/**', 'bbyq.mjs', '.github/workflows/bbyq-c1-native.yml']
+    paths: ['integration/sequence2/**', 'ai/xi/sequence2/**', 'integration/history_fixtures/**', '.github/workflows/bbyq-c1-native.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
+      - name: Stage the frozen pre-Genesis interfaces on this historical test runner only
+        run: bash integration/history_fixtures/workspace.sh
       - uses: actions/checkout@v4
         with:
           repository: guadalupejuan001-code/REVERSE-PC
