@@ -59,6 +59,19 @@ def run(prior,seed):
         assert cli('estado','X')['step']==4
         pred=cli('inferir','[[1,2,3,4,11],[4,2,7,3,34],[2,5,9,7,53]]','[7,2,4,5]')
         assert pred['value']==38
+        examples='[[1,2,3,4,11],[4,2,7,3,34],[2,5,9,7,53]]'
+        target='[7,2,4,5]'
+        assert pred['outside_columns']==[1] and not pred['strict_range'] and pred['warning']
+        no_range=cli('contrastar',examples,target)
+        assert no_range['status']=='abstain' and no_range['value'] is None
+        assert no_range['reason']=='unsupported_range' and no_range['confidence'] is None
+        probe=cli('contrastar',examples,target,'[[5,2,4,6],[9,1,5,7]]')
+        assert probe['status']=='ask' and probe['query']==[9,1,5,7] and probe['value'] is None
+        checked=cli('contrastar',examples[:-1]+',[9,1,5,7,52]]',target)
+        assert checked['status']=='answer' and checked['value']==38 and not checked['outside_columns']
+        conflict=cli('contrastar',examples[:-1]+',[9,1,5,7,53]]',target)
+        assert conflict['status']=='abstain' and conflict['reason']=='conflicting_examples'
+        cli('contrastar',examples,target,'[[7,2,4,5]]',fail=True)
         asked=cli('inferir','[[1,1,1,1,2]]','[2,3,4,5]','[[7,8,9,2],[6,3,8,7]]')
         assert asked['status']=='ask' and asked['value'] is None
         avoided=cli('inferir','[[1,1,1,1,2]]','[2,3,4,5]')
@@ -88,6 +101,7 @@ def run(prior,seed):
         assert [file_digest(i) for i in (prior,seed)]==checksums
         return dict(schema='BBYQ-upgrade-1',base=before,upgraded=fixed,repeat_unchanged=True,
                     note_preserved=True,continued_step=2,verified_max_cost_step=5,
+                    range_test=dict(missing=no_range,probe=probe,checked=checked,conflict=conflict),
                     estimated=pred,asks=asked,rejected=avoided,private_lesson=added['model']['exam'],
                     transfer_checks=added['model']['transfer'],failed_rollbacks=3,
                     lesson_replayed=True,seed_unchanged=True)

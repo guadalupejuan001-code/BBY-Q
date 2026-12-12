@@ -57,3 +57,18 @@ Con las dependencias fijadas en [I.4](GENESIS_SKILLS_I4.md), ejecuta la secuenci
 En `descubrir`, si las combinaciones de páginas superan 64, el transporte calcula una condición necesaria para cada par usando solo los ejemplos iniciales aprobados. Evalúa antes las dependencias completas. Para una salida distinta de 0 y 1 que tampoco está entre los valores disponibles se pueden descartar las comparaciones, terminales y extremos. Una suma, resta, diferencia absoluta o multiplicación necesita que exista el operando complementario en el par. Basta una fila imposible para descartar ese par. El transporte retiene páginas enteras, en su orden, si existe algún par todavía viable. Esto puede dejar trabajo redundante.
 
 El filtro no decide el programa. XI conserva la gramática y la elección de consultas. Si quedan demasiados pares o hay más de 65 536 pares para indexar, la operación avisa antes de pedir datos. Aportar ejemplos más informativos puede resolver el primer caso. El segundo exige ampliar la capacidad del índice. La prueba independiente comprueba 29 733 conjuntos y salidas frente a enumeración directa, dos rechazos por presupuesto y 128 predicciones después de restaurar, contrastadas con la búsqueda sin filtro. Una regla fuera de la gramática sigue pudiendo rechazarse.
+
+## Consultas fuera de los intervalos observados
+
+Cuando todos los ejemplos tienen la primera coordenada por debajo de 16, una regla y esa misma regla más uno a partir de 16 dan las mismas observaciones. Sin una medición fuera de ese rango el programa carece de datos que permitan distinguirlas. Una confianza alta en la hipótesis favorita puede acompañar una respuesta equivocada.
+
+La salida de `inferir` ahora incluye `outside_columns` con los números de las entradas que salen de sus intervalos observados, contando desde uno. Si la lista contiene elementos, aparece una advertencia. Su decisión original se conserva para poder comparar.
+
+`contrastar` usa el mismo motor y exige además que cada coordenada esté entre valores ya vistos y que una hipótesis concuerde con todos los resultados observados. Es una comprobación programada. Si están disponibles, pide ejemplos sin etiqueta que amplíen la cobertura, favorece la mayor cantidad de coordenadas cubiertas y resuelve empates por distancia y orden de entrada. Devuelve `value` nulo si falta respaldo. Cuando la comprobación veta la hipótesis, la estimación original queda en `base_confidence`. Si hay contradicción pide revisar los datos mediante el motivo `conflicting_examples`. Hasta una sola medición con ruido puede causar una abstención.
+
+```bash
+python3 BBYQ.pyz contrastar '[[1,2,3,4,11],[4,2,7,3,34],[2,5,9,7,53]]' '[7,2,4,5]' '[[5,2,4,6],[9,1,5,7]]'
+python3 BBYQ.pyz contrastar '[[1,2,3,4,11],[4,2,7,3,34],[2,5,9,7,53],[9,1,5,7,52]]' '[7,2,4,5]'
+```
+
+La primera consulta pide observar el segundo ejemplo propuesto. En esta lección el resultado observado es 52. Con él la siguiente consulta responde 38. Si se observa 53 en su lugar, se abstiene. El rango se comprueba por coordenadas individuales. No detecta todos los huecos ni las interacciones entre varias coordenadas. Las dos órdenes conservan el grafo intacto.

@@ -114,11 +114,49 @@ def interactive(s, episode):
             print('No guardé el cambio.',str(exc))
 
 
+def assess_range(result, examples, target, pool=None, *, strict):
+    """Check validated inputs only. This gate never sees a probe label or changes the graph."""
+    bounds = [(min(col), max(col)) for col in zip(*(row[:4] for row in examples))]
+    outside = [i for i, (lo, hi) in enumerate(bounds) if not lo <= target[i] <= hi]
+    result = dict(result, outside_columns=[i+1 for i in outside], strict_range=strict)
+    if outside:
+        result['warning'] = 'La consulta sale del rango observado. La confianza se estimó en otras tareas.'
+    if not strict:
+        return result
+
+    def defer(reason, query=None):
+        # A fitted probability for a hypothesis is not confidence in the veto.
+        result['base_confidence'] = result.pop('confidence')
+        result.update(status='ask' if query is not None else 'abstain', reason=reason,
+                      value=None, selected=None, confidence=None, query=query)
+        return result
+
+    if result['mismatches']:
+        return defer('conflicting_examples')
+    if not outside:
+        return result
+    if len(examples) >= 64:
+        return defer('example_budget')
+    # Favour an unlabelled probe that encloses as many uncovered coordinates
+    # as possible. Resolve ties by distance to the request, then input order.
+    def coverage(row):
+        return sum(min(bounds[i][0],row[i]) <= target[i] <= max(bounds[i][1],row[i])
+                   for i in outside)
+
+    def priority(row):
+        return (coverage(row), -sum(abs(x-y) for x,y in zip(row,target)))
+
+    candidate = max(pool or (), key=priority, default=None)
+    if candidate is not None and coverage(candidate):
+        return defer('confirm_range',candidate)
+    return defer('unsupported_range')
+
+
 def execute(argv=None, *, packaged_seed=None, expected=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = argparse.ArgumentParser(prog='bbyq',description='BBY Q · Genesis · Linux',
         epilog='dialogo, sesiones, abrir, estado, preguntar, nota, notas, historial, auditar, respaldo, entrenar, actualizar. '
-               'inferir EJEMPLOS CONSULTA [OPCIONES], descubrir ARCHIVO, decir SESIÓN ESTILO. '
+               'inferir o contrastar EJEMPLOS CONSULTA [OPCIONES], descubrir ARCHIVO, decir SESIÓN ESTILO. '
                'Los comandos de habilidades como predict, learn, probe-file o index usan el mismo grafo.')
     parser.add_argument('--db',type=Path,default=state_path(),help='memoria local de trabajo')
     parser.add_argument('--seed',type=Path,default=None,help='instantánea de Genesis para el primer uso')
@@ -151,11 +189,12 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
             if list_sessions(source,verify=True) or not source.has('focus:episode'):
                 raise ValueError('Se requiere una base de distribución I.6 sin sesiones')
         return reconcile(db,seed,expected or inventory(seed)['root'])
-    if op=='inferir':
+    if op in ('inferir','contrastar'):
         if len(a.args) not in (2,3):
-            parser.error('inferir EJEMPLOS CONSULTA [OPCIONES]')
+            parser.error(op+' EJEMPLOS CONSULTA [OPCIONES]')
         with Engine(db) as g:
-            return infer(g,*[json.loads(v) for v in a.args])
+            inputs=[json.loads(v) for v in a.args]
+            return assess_range(infer(g,*inputs),*inputs,strict=op=='contrastar')
     if op=='descubrir':
         if len(a.args)!=1:
             parser.error('descubrir ARCHIVO')
