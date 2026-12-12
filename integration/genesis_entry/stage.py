@@ -27,6 +27,7 @@ def stage(target, *, training):
                  if training or not p.name.endswith('.test.mjs'))
     if training:
         paths.append('integration/genesis_entry/stage.py')
+        paths.append('integration/genesis_skills/data/changes_i9.json')
         for sub in ['ai/xi/genesis_qnc','integration/genesis_qnc']:
             paths.extend(str(p.relative_to(ROOT)) for p in (ROOT/sub).iterdir()
                          if p.is_file() and p.suffix in {'.py','.xi','.cpp','.c'})

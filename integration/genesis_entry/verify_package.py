@@ -34,7 +34,7 @@ def run(folder):
         assert query('estado','X')['step']==1
         s=query('auditar')
         invoke('demo')
-        assert query('auditar')==s and s['skill']==720
+        assert query('auditar')==s and s['skill']==725
         batches=query('lotes')
         assert batches['sizes']==[11]+[20]*27+[10] and batches['total']==625
         assert query('habilidad','II-17','[7,4,25]')['value']==1
@@ -50,6 +50,27 @@ def run(folder):
         assert query('seleccionar','[[[3,0],31000],[[5,0],5],[[1,0],1]]','[4,2]')['reason']=='no_match'
 
         assert query('predict','unit:II-17','[[7,4,25],[7,4,30]]')==[1,0]
+        assert query('auditar')==s
+        assert query('habilidad','II-09')['exercise_only']
+        assert query('usar','equipo','["equipo=Bruma zona rural","ausente","equipo=A equipo=B"]')==['Bruma',None,None]
+        assert query('usar','equipo','["equipo=Ala-Verde","zona equipo=Sol-De-Mar","equipo=Nube.X","equipo=Luz-"]')==['Ala-Verde','Sol-De-Mar',None,None]
+        assert query('usar','cambios','["81 14 nueva/ruta.rs","6 2 ejemplo"]')==['rs +81 -14',None]
+        assert query('usar','funcion','["    def _variable7(foo):","def sin_cierre"]')==['_variable7',None]
+        assert query('usar','fecha','["09/04/2041"]')==['2041-04-09']
+        support=[['zona sur turno=4 equipo=Mar','Mar'],['zona este turno=5 equipo=Sol','Sol'],
+                 ['zona norte turno=8 equipo=Nube','Nube']]
+        goal='equipo=Rojo turno=8'
+        q='turno=12 equipo=Luz zona norte'
+        assert query('relacionar',json.dumps(support),json.dumps(goal))['status']=='abstain'
+        query_result=query('relacionar',json.dumps(support),json.dumps(goal),json.dumps(['zona oeste turno=10 equipo=Agua',q]))
+        assert query_result['query']==q
+        assert query('relacionar',json.dumps(support+[[q,'Luz']]),json.dumps(goal))['value']=='Rojo'
+        audit_file=root/'diagnosis.json'
+        a=[[f'zona norte turno={j} equipo=Sol','Sol'] for j in range(10,18)]
+        b=[[f'grupo=Sol zona libre turno={j}','Sol'] for j in range(21,29)]
+        audit_file.write_text(json.dumps(a+b))
+        bias=query('diagnosticar','equipo',audit_file)
+        assert bias['familiar_minus_changed']==1 and bias['lower_performance']=='changed'
         assert query('auditar')==s
         assert query('notas','X')=={'siguiente':'revisar el coste'}
         sample='[[22,20,30,20,0,0,0,0]]'
@@ -99,10 +120,19 @@ def run(folder):
         own=query('practicar',path)
         assert own['restart_correct']==16 and own['transfer_correct']==32
         assert query('habilidad','local-nueva','[25,4]')['value']==104
-        assert query('lotes')==batches and query('auditar')['skill']==721
+        assert query('lotes')==batches and query('auditar')['skill']==s['skill']+1
+        assert query('notas','X')=={'siguiente':'revisar el coste'}
+        before_new=query('auditar')
+        invoke('dialogo','X',stdin='/aprender duda\npropios\n/cancelar\n/salir\n')
+        assert query('auditar')==before_new
+        guide='/aprender destino\npropios\nenvio=7 destino=Quito canal=eco\nQuito\nenvio=8 destino=Lima canal=sol\nLima\nenvio=9 destino=Roma canal=mar\nRoma\nenvio=10 destino=Oslo canal=alto\norden corta canal=luz destino=Tokio envio=11\n\nTokio\nTokio\ndestino=Paris envio=12\nParis\ndestino=Lyon envio=13\nLyon\ndestino=Guayaquil envio=14\nGuayaquil\ndestino=Madrid envio=15\nMadrid\nfecha alta destino=Sevilla envio=16 zona A\nSevilla\ncanal azul envio=18 destino=Huelva\nHuelva\nruta=17 destino=Quito pais=Ecuador\nQuito\nid=88 entrega destino=Managua zona=Oeste\nManagua\n/salir\n'
+        text=invoke('dialogo','X',stdin=guide)
+        assert 'Aprendizaje guardado en texto:destino' in text and 'Prueba propuesta' in text,text
+        assert query('usar','destino',json.dumps(['envio nuevo destino=Granada id=89','sin destino']))==['Granada',None]
+        assert query('auditar')['skill']==before_new['skill']+1
         assert query('notas','X')=={'siguiente':'revisar el coste'}
         assert check()==meta['seed_sha256']
-        return dict(selection=selected,query_selected=request,new_practice=own,failed_practice_rollbacks=3,batches=batches,unknown_cue_rejected=True,source=meta['head'],seed=check(),qualified=s,revision=recovered,dialogue_reopened=True,
+        return dict(assisted_reopened=True,diagnosis=bias,request_example=query_result,selection=selected,query_selected=request,new_practice=own,failed_practice_rollbacks=3,batches=batches,unknown_cue_rejected=True,source=meta['head'],seed=check(),qualified=s,revision=recovered,dialogue_reopened=True,
                     ambiguous=ambiguous,discriminator=probe,resolved=confirmed,
                     isolated_notes=True,package_relocated=True,disposable_demo=True,retained_models=s['skill'])
 
