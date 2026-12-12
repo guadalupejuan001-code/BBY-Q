@@ -1,6 +1,6 @@
 # BBY Q · Genesis
 
-BBY Q usa un solo grafo de habilidades en Linux. Tanto `./bbyq` como `node bbyq.mjs` entran en Genesis. Las implementaciones del 11 y el 12 de diciembre de 2026 conservan sus fuentes, pruebas y checkpoints. Las versiones anteriores se mantienen como material histórico. El programa actual no las busca al arrancar ni las usa como alternativa ante un fallo.
+BBY Q usa un solo grafo de habilidades en Linux. Tanto `./bbyq` como `node bbyq.mjs` entran en Genesis. La ampliación conserva los modelos de Genesis del 11 y el 12 de diciembre de 2026 y comprueba su comportamiento después de la actualización. Las versiones anteriores se mantienen como material histórico. El programa actual no las busca al arrancar ni las usa como alternativa ante un fallo.
 
 ## Hablar y recordar
 
@@ -14,6 +14,12 @@ Escribe «¿Qué pasó primero?», guarda una nota con `/nota objetivo revisar e
 
 La configuración habitual guarda la memoria en `$XDG_DATA_HOME/bbyq/genesis.sqlite` o en `~/.local/share/bbyq/genesis.sqlite`. Puedes cambiar el archivo completo con `BBYQ_DB` o `--db RUTA`. Las sesiones comparten los modelos de ese grafo y mantienen por separado el episodio, los turnos, la posición y las notas. Una sesión es una separación lógica dentro de la misma cuenta local. El archivo contiene texto legible y no está cifrado. El contenido privado no se usa automáticamente como entrenamiento.
 
+## Novedades de I.6
+
+Pregunta «¿Dónde fallaste?» o «¿Qué paso costó más?». Para expresar ese mismo paso en otro registro escribe `/decir tecnico` o `/decir en`. Para agregar los modelos a una copia de trabajo de la distribución de la PR 121, usa `python3 BBYQ.pyz actualizar`. La actualización conserva las sesiones y se revierte ante conflictos.
+
+- [Aprendizaje con ejemplos, calibración y referencia a episodios](docs/GENESIS_SKILLS_I6.md)
+
 ## Compilar y probar desde el repositorio
 
 Sigue la [preparación de dependencias de I.4](docs/GENESIS_SKILLS_I4.md). Con REVERSE-PC y mundo-X en las revisiones fijadas, desde una cuenta Linux sin privilegios, ejecuta los siguientes comandos en la raíz del repositorio.
@@ -24,8 +30,9 @@ bash deps/reverse-pc/scripts/build-xi-session.sh deps/mundo-x deps/reverse-pc/bu
 python3 integration/genesis_entry/stage.py build/active --training
 ln -s "$PWD/deps" build/active/deps
 (cd build/active && ./bbyq entrenar)
-seed=build/active/build/integrated-i5/BBYQ.sqlite
+seed=build/active/build/integrated-i6/BBYQ.sqlite
 python3 integration/genesis_entry/verify_entry.py "$seed"
+python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i6/prior/BBYQ.sqlite "$seed"
 python3 integration/genesis_entry/package.py "$seed" build/distribution
 python3 integration/genesis_entry/verify_package.py build/distribution
 ./bbyq --seed "$seed" dialogo X
@@ -36,7 +43,7 @@ Usa rutas nuevas para cada construcción. El primer uso de `--seed` inicializa u
 
 ## Alcance
 
-La base de laboratorio reúne 125 modelos y 650 eventos. De 625 entradas originales, 39 están vinculadas a tareas con transferencia acotada. Ninguna representa dominio general acreditado. El diálogo permite preguntar por hechos de un episodio y guardar notas explícitas. Quedan pendientes la conversación abierta, la calificación con el SDK real de OpenCode y una prueba en REVERSE Linux. No se distribuye una APK.
+La base de laboratorio reúne 147 modelos y 695 eventos. De 625 entradas originales, 58 están vinculadas a tareas con transferencia acotada. Ninguna representa dominio general acreditado. El diálogo permite preguntar por hechos de un episodio y guardar notas explícitas. Quedan pendientes la conversación abierta, la calificación con el SDK real de OpenCode y una prueba en REVERSE Linux. No se distribuye una APK.
 
 - [Sesiones, rutas activas y migración](docs/GENESIS_SESIONES.md)
 - [Entrenamiento, condiciones de transferencia y límites de I.5](docs/GENESIS_SKILLS_I5.md)
