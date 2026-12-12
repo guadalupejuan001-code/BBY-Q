@@ -9,6 +9,7 @@ import unicodedata
 
 from skill_graph import digest, rights
 from turns_i5 import ask
+import focus_i6
 
 LOCAL = rights('local-session-storage', 'owned', True)
 KIND = 'local_session_v1'
@@ -94,6 +95,8 @@ class Session:
             if not turn or turn['kind'] != 'grounded_turn' or digest(turn) != data['turn_sha']:
                 raise ValueError('Turno sin referencia verificable')
             answer = turn['data']
+            if 'focus' in answer and answer['focus'] != digest(self.g.node(focus_i6.KEY)):
+                raise ValueError('Cambió el modelo que seleccionó el paso')
             if (data['turns'] != old['turns']+1 or data['step'] != answer['step'] or
                     data['answer'] != answer['text'] or answer['event'] != data['episode'] or
                     answer['episode_hash'] != header['data']['episode_sha'] or
@@ -184,6 +187,8 @@ class Session:
                     result = dict(status='abstained')
                 else:
                     result = ask(_InTurn(self.g), 'cursor', self.thread, text, event=old['episode'])
+                    if result['status']=='abstained':
+                        result = focus_i6.respond(self.g,self.thread,text,old)
                 data.update(op='abstain', question=text, answer=None)
                 if result['status'] == 'ok':
                     if result['number'] != old['turns']:

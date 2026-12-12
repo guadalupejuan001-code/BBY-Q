@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 
 import skills_i as sk
+import focus_i6  # Register the read-only episode selector signature.
 import qnc_i5  # Register the float-vector signature before inspecting newer graphs.
 from skill_graph import Graph, SCHEMA, SIGNATURE, curriculum, digest, rights
 
