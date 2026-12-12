@@ -52,6 +52,11 @@ def walk(g, page_size=32):
             raise ValueError('Unknown experience schema')
         if key.startswith('transfer:'):
             g.inspect(key.removeprefix('transfer:'))
+        if ev['kind'] == 'verified_program':
+            g.payload(ev['data'])
+            if (not key.startswith('c0:') or
+                    digest(g.node('i2:'+key[3:])) != ev['data']['node']):
+                raise ValueError('Mismatched C0 graph record')
         if ev['kind'] == 'frozen_trial':
             trial = ev['data']
             g.payload(trial)
@@ -76,7 +81,7 @@ def inventory(path, page_size=32):
         return _root(g,page_size)
 
 
-def reconcile(target, source, expected, page_size=32):
+def reconcile(target, source, expected, page_size=32, *, require_active=()):
     """One transaction. No renaming conflicting IDs or accepting partial graphs."""
     if Path(source).samefile(target):
         raise ValueError('Reconciliation requires different files')
@@ -84,6 +89,9 @@ def reconcile(target, source, expected, page_size=32):
         src.db.execute('PRAGMA query_only=ON')
         src.db.execute('BEGIN')
         before = _root(dst,page_size)
+        for review in require_active:
+            if not dst.event(review) or dst.event('revoked:'+review):
+                raise ValueError('Source review unavailable')
         if _root(src,page_size)['root'] != expected:
             raise ValueError('Source changed')
         for table,key,body,sha in walk(src,page_size):
