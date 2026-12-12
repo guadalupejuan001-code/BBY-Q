@@ -26,8 +26,8 @@ def build(path, output, revision):
         if list_sessions(graph,verify=True):
             raise ValueError('Never distribute a private working graph')
     info=inventory(seed)
-    if info['skill']!=125 or info['event']!=650:
-        raise ValueError('Expected the independently qualified I.5 seed')
+    if info['skill']!=147 or info['event']!=695:
+        raise ValueError('Expected the independently qualified I.6 seed')
     info['head']=revision
     info['seed_sha256']=hashlib.sha256(seed.read_bytes()).hexdigest()
     with tempfile.TemporaryDirectory() as tmp:
