@@ -53,6 +53,21 @@ def walk(g, page_size=32):
             raise ValueError('Unknown experience schema')
         if key.startswith('transfer:'):
             g.inspect(key.removeprefix('transfer:'))
+        if ev['kind'] == 'reviewed_integers':
+            rows = []
+            for i,expected in enumerate(ev['data']['parts']):
+                part = g.event(key+':'+str(i))
+                if (not part or part['kind']!='integer_fragment' or part['rights']!=ev['rights']
+                        or part['data']['offset']!=len(rows) or part['data']['parent']!=key
+                        or digest(part)!=expected):
+                    raise ValueError('Missing or altered fragment')
+                rows.extend(part['data']['rows'])
+            if len(rows)!=ev['data']['count'] or digest(rows)!=ev['data']['data_hash']:
+                raise ValueError('Truncated A0 evidence')
+        if ev['kind'] == 'grounded_turn':
+            episode = g.event(ev['data']['event'])
+            if not episode or digest(episode)!=ev['data']['episode_hash']:
+                raise ValueError('Missing or changed episode')
         if ev['kind'] == 'verified_program':
             g.payload(ev['data'])
             if (not key.startswith('c0:') or
