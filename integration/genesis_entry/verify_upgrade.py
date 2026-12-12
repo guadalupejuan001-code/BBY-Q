@@ -69,6 +69,10 @@ def run(prior,seed):
         assert probe['status']=='ask' and probe['query']==[9,1,5,7] and probe['value'] is None
         checked=cli('contrastar',examples[:-1]+',[9,1,5,7,52]]',target)
         assert checked['status']=='answer' and checked['value']==38 and not checked['outside_columns']
+        near=cli('contrastar',examples[:-1]+',[9,1,5,7,52]]',target,'[[8,2,4,5],[9,2,4,5]]')
+        assert near['status']=='ask' and near['reason']=='confirm_neighbour' and near['query']==[8,2,4,5]
+        confirmed=cli('contrastar',examples[:-1]+',[9,1,5,7,52],[8,2,4,5,42]]',target,'[[9,2,4,5]]')
+        assert confirmed['value']==38
         conflict=cli('contrastar',examples[:-1]+',[9,1,5,7,53]]',target)
         assert conflict['status']=='abstain' and conflict['reason']=='conflicting_examples'
         cli('contrastar',examples,target,'[[7,2,4,5]]',fail=True)
@@ -101,7 +105,7 @@ def run(prior,seed):
         assert [file_digest(i) for i in (prior,seed)]==checksums
         return dict(schema='BBYQ-upgrade-1',base=before,upgraded=fixed,repeat_unchanged=True,
                     note_preserved=True,continued_step=2,verified_max_cost_step=5,
-                    range_test=dict(missing=no_range,probe=probe,checked=checked,conflict=conflict),
+                    range_test=dict(missing=no_range,probe=probe,checked=checked,near=near,confirmed=confirmed,conflict=conflict),
                     estimated=pred,asks=asked,rejected=avoided,private_lesson=added['model']['exam'],
                     transfer_checks=added['model']['transfer'],failed_rollbacks=3,
                     lesson_replayed=True,seed_unchanged=True)

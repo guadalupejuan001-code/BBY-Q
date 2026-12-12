@@ -133,7 +133,18 @@ def assess_range(result, examples, target, pool=None, *, strict):
 
     if result['mismatches']:
         return defer('conflicting_examples')
+    def distance(row):
+        return sum(abs(x-y) for x,y in zip(row[:4],target))
+
     if not outside:
+        # One covering point can agree with the wrong rule by coincidence.
+        # Before release, prefer a closer unmeasured neighbour if one exists.
+        if result['status']=='answer' and pool:
+            nearest=min(pool,key=distance)
+            if distance(nearest)<min(map(distance,examples)):
+                if len(examples)>=64:
+                    return defer('example_budget')
+                return defer('confirm_neighbour',nearest)
         return result
     if len(examples) >= 64:
         return defer('example_budget')
@@ -144,7 +155,7 @@ def assess_range(result, examples, target, pool=None, *, strict):
                    for i in outside)
 
     def priority(row):
-        return (coverage(row), -sum(abs(x-y) for x,y in zip(row,target)))
+        return (coverage(row), -distance(row))
 
     candidate = max(pool or (), key=priority, default=None)
     if candidate is not None and coverage(candidate):
