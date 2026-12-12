@@ -1,5 +1,6 @@
 """Make a reproducible Genesis-only tree for training or the Linux distribution."""
 import argparse
+import ast
 import hashlib
 import json
 from pathlib import Path
@@ -39,7 +40,20 @@ def stage(target, *, training):
             raise ValueError('Invalid runtime source '+rel)
         dest=target/rel
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source,dest)
+        if rel=='integration/genesis_cognition/cognition.py':
+            # Preserve the XI operators. Exclude the standalone C0 chat bridge
+            # and its old entry point from both training and distribution.
+            body=source.read_text()
+            bridge=[n for n in ast.parse(body).body if isinstance(n,ast.FunctionDef)
+                    and n.name=='chat']
+            if bridge:
+                body=''.join(body.splitlines(keepends=True)[:bridge[0].lineno-1])
+            names={n.name for n in ast.parse(body).body if isinstance(n,ast.FunctionDef)}
+            if not {'fit','execute','lower','stage','identity','counters'} <= names or 'import language' in body:
+                raise ValueError('Unexpected C0 boundary')
+            dest.write_text(body)
+        else:
+            shutil.copyfile(source,dest)
         dest.chmod(0o700 if rel=='bbyq' or rel.startswith('deps/reverse-pc/build/') else 0o600)
         hashes[rel]=hashlib.sha256(dest.read_bytes()).hexdigest()
     (target/'genesis-files.json').write_text(json.dumps(hashes,indent=2)+'\n')

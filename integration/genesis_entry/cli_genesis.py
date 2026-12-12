@@ -131,6 +131,8 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
         return dict(seed=str(folder/'BBYQ.sqlite'),working_graph_unchanged=True)
     if op in ('quantum','language','turn','install-e034','prepare','migrate-state','migrate-session'):
         raise ValueError('Esa entrada es histórica. Usa ./bbyq --help para ver los comandos de Genesis.')
+    if op=='audit' and seed.is_file() and db.exists() and db.samefile(seed):
+        return inventory(db)
     if op not in ('init','restore'):
         ensure(db,seed,expected)
     if op in ('abrir','dialogo','estado','preguntar','notas','nota','historial','sesiones','auditar','respaldo'):
