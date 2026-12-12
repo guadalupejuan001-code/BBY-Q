@@ -34,10 +34,20 @@ def run(folder):
         assert query('estado','X')['step']==1
         s=query('auditar')
         invoke('demo')
-        assert query('auditar')==s and s['skill']==765
+        assert query('auditar')==s and s['skill']==785
         stats=query('progreso')
-        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,107,518,0)
+        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,127,498,0)
         assert len(query('progreso','detalle')['items'])==625 and len(query('flujos'))==20
+        assert len(query('mapas'))==20
+        links=dict(inicio='A',requiere=[['B','C'],['A','B'],['B','A'],['A','B'],['N','Z']])
+        decision=query('mapa','dependencias',json.dumps(links))
+        assert decision['nodos']==['B','C'] and decision['pasos']==[['A','B','C']]
+        assert decision['regla']['izquierda'][0]['pasos']=='uno_o_mas'
+        graph=root/'mapa.json'
+        graph.write_text(json.dumps(links))
+        assert query('mapa-archivo','dependencias',graph)==decision
+        assert query('mapa','dependencias','{"inicio":"A","requiere":[["A"]]}')['status']=='abstain'
+        assert "Resultado ['B', 'C']" in invoke('dialogo','X',stdin='/mapa dependencias '+json.dumps(links)+'\n/salir\n')
         assert len(query('series'))==20
         rows=[dict(prueba=key,pasa=v)for key,v in zip('ABAAB',[1,1,0,0,1])]
         answer=query('serie','regresion',json.dumps(rows))
