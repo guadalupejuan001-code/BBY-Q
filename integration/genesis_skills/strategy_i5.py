@@ -80,7 +80,7 @@ class Recovery(Strategy):
         return finish('exhausted')
 
 
-def stage_candidate(graph, name, policy, samples, source):
+def stage_candidate(graph, name, policy, samples, source, *, query_log=None):
     """Persist a frozen trial without inserting it into the promoted skill set."""
     key = 'candidate:'+i2.check_name(name)
     if digest(samples) != policy.model['evidence'] or policy.graph is not graph:
@@ -92,6 +92,8 @@ def stage_candidate(graph, name, policy, samples, source):
         graph.payload({'snapshot': sha})
         graph.log(key, 'frozen_trial', source, model=policy.model, snapshot=sha,
                   observations=samples, dependencies=pins, operator=OPERATOR, promoted=False)
+        if query_log is not None:
+            graph.log('explore:'+name, 'active_trial', source, **query_log)
     return key
 
 
