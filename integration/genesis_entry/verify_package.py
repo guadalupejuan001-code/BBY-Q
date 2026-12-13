@@ -48,6 +48,10 @@ def run(folder):
         assert query('entender','Primero hablamos de la escuela y después de la plaza. Volvamos al segundo tema.')['text'].startswith('Retomemos la plaza.')
         assert query('entender','Isa propone empezar a las 26. Pablo prefiere empezar a las 12.')['status']=='abstain'
         assert 'Te escucho.' in invoke('dialogo','X',stdin='/nuevo\nEstoy alegre\nSolo quiero que me escuches\n/salir\n')
+        assert query('conversar','Otra','Ando inquieta por un cambio')['status']=='ask'
+        assert 'Te escucho.'in query('conversar','Otra','que me oigas')['text']
+        assert 'coinciden'in query('entender','Nora cree que la reunión es en el teatro. La nota de la reunión dice el mismo teatro.')['text']
+        assert '10 min.'in query('entender','Para practicar tengo veinte minutos. Me piden al menos treinta minutos.')['text']
         s=query('auditar')
         invoke('demo')
         assert query('auditar')==s and s['skill']==915

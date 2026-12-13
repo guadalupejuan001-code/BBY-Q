@@ -19,6 +19,8 @@ Corrijo, volvamos al primer tema.
 
 Al leer la primera intervención, BBY Q pide que se concrete el apoyo. La segunda completa la idea y la tercera reemplaza la petición conservando la vivencia. Las preguntas de aclaración se redactaron para las formas del curso. Las respuestas completas se producen ejecutando el programa que se indujo de los ejemplos.
 
+Cuando la pregunta abierta solo admite un campo de vocabulario conocido se permite una respuesta breve como «un consejo». Este atajo se limita a una pregunta activa y a una sola interpretación posible. Se admiten dos mensajes con «y» o «pero» cuando tienen una separación inequívoca. En campos numéricos se reconocen también los números escritos en español del cero al noventa y nueve. La comparación literal trata expresiones como «el mismo cine» y «el cine» como equivalentes. Estas normalizaciones son auxiliares programados.
+
 ### Comandos
 
 ```sh
@@ -42,7 +44,7 @@ Cada caso de entrenamiento presenta varios turnos, con fragmentos anotados, y un
 
 Cada instantánea limpia guarda instrucciones y tablas de símbolos. El registro contiene la gramática, los literales de salida y la descripción. El instructor se excluye de BBYQ.pyz. La selección del tema se basa en las reglas aprendidas. El tratamiento de separadores, el control de campos obligatorios, la política para corregir o pedir aclaraciones, la validación horaria y la conservación de sesiones están programados.
 
-Cada uno de los 30 modelos se ajusta con 36 diálogos sintéticos y seis construcciones. En el examen se combinan de otra forma y se cambian los datos. En transferencia se invierte el orden de los turnos y la mitad de los casos incluye un dato provisional y una corrección explícita. Son 24 y 48 casos distintos por modelo. Después de guardar se abre de nuevo el grafo y se exigen las mismas 2.160 respuestas. El verificador también exige resolución automática de los 3.240 diálogos sin indicar la habilidad, ausencia de entradas repetidas y preservación exacta de los 3.561 registros anteriores.
+Cada uno de los 30 modelos se ajusta con 36 diálogos sintéticos y diez construcciones. En el examen se combinan de otra forma y se cambian los datos. En transferencia se invierte el orden de los turnos y la mitad de los casos incluye un dato provisional y una corrección explícita. Son 24 y 48 casos distintos por modelo. Después de guardar se abre de nuevo el grafo y se exigen las mismas 2.160 respuestas. El verificador también exige resolución automática de los 3.240 diálogos sin indicar la habilidad, ausencia de entradas repetidas y preservación exacta de los 3.561 registros anteriores.
 
 ## Enseñanza privada
 

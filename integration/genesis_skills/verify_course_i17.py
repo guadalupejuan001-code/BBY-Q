@@ -19,8 +19,8 @@ def pool(s):return s.split('|')
 def course():
     tasks=[]
     def add(code,name,domain,a,b,reply,data,demo,derive=None):
-        items=[pool(z)for z in (a,b)]
-        assert all(len(c)==3 for c in items)
+        items=[pool(z)+pool(extra)for z,extra in zip((a,b),MORE[name],strict=True)]
+        assert all(len(c)==5 for c in items)
         fields={k:pool(v)if isinstance(v,str) and '|'in v else v for k,v in data.items()}
         tasks.append(Task(code,name,domain,items,reply,fields,derive or (lambda d:{}),dict(zip(fields,demo,strict=True))))
 
@@ -196,7 +196,7 @@ def course():
         'Me siento {vivencia}|Estoy {vivencia}|Hoy me siento {vivencia}',
         'Solo quiero {apoyo}|Quiero {apoyo}|Ahora necesito {apoyo}',
         'Gracias por contármelo. Dijiste «{vivencia}». {respuesta}',
-        dict(vivencia='feeling',apoyo={'que me escuches':'Te escucho. ¿Qué quieres contarme?','un consejo':'Podrías empezar por separar lo que puedes cambiar de lo que está fuera de tu alcance. ¿Te serviría hacerlo juntos?','un poco de espacio':'Te doy espacio. Podemos seguir cuando tú quieras.','que me ayudes a decidir':'¿Qué opciones tienes y qué te importa más al elegir?','desahogarme':'Puedes desahogarte. Te leo sin interrumpirte.'}),
+        dict(vivencia='feeling',apoyo={'que me escuches':'Te escucho. ¿Qué quieres contarme?','un consejo':'Podrías empezar por separar lo que puedes cambiar de lo que está fuera de tu alcance. ¿Te serviría hacerlo juntos?','un poco de espacio':'Te doy espacio. Podemos seguir cuando tú quieras.','que me ayudes a decidir':'¿Qué opciones tienes y qué te importa más al elegir?','desahogarme':'Puedes desahogarte. Te leo sin interrumpirte.','que me oigas':'Te escucho. ¿Qué quieres contarme?','un rato a solas':'Te doy espacio. Podemos seguir cuando tú quieras.','que me des un consejo':'Podrías empezar por separar lo que puedes cambiar de lo que está fuera de tu alcance. ¿Te serviría hacerlo juntos?'}),
         ['frustrado por el proyecto','que me escuches'])
     return tasks
 
@@ -260,7 +260,7 @@ def draw(task,rng,part,j):
     numbers=[]
     for key,p in task.fields.items():
         if isinstance(p,dict)or isinstance(p,list):
-            d[key]=rng.choice(list(p))
+            d[key]=list(p)[j%len(p)]if part==0 and key=='apoyo' else rng.choice(list(p))
         elif p in ('#','hour'):
             a,b=[(1,29),(30,59),(60,400),(401,9999)][part]if p=='#'else (0,23)
             i=rng.randint(a,b)
@@ -294,8 +294,8 @@ def samples(task,part,seed):
         if attempts>5000:raise RuntimeError(task.name)
         j=len(result)
         d=draw(task,rng,part,j)
-        i=j%3
-        idx=[i,(i+part)%3]
+        i=j%5
+        idx=[i,(i+part)%5]
         turns,chunks=render(task,d,idx)
         reply=''.join(chunks)
         if reply in seen:continue
@@ -311,9 +311,11 @@ def samples(task,part,seed):
                     pos=(j//2)%2
                     fresh=questions[pos]
                     stale=fresh
-                    while stale==fresh:
-                        old=draw(task,rng,0,j+1)
+                    for retry in range(100):
+                        if stale!=fresh:break
+                        old=draw(task,rng,0,j+1+retry)
                         stale=render(task,old,idx)[0][1-pos][0]
+                    if stale==fresh:raise ValueError('Se requiere un dato anterior diferente')
                     questions[pos]=stale
                     questions.append('Corrijo, '+fresh)
             if part==3:
@@ -354,3 +356,67 @@ PROMPTS={
 'diplomacia':('¿Con qué estás en desacuerdo?','¿Qué te preocupa de esa propuesta?'),
 'miradas':('¿Quién interpreta el cambio y qué significa para esa persona?','¿Quién más opina y cómo lo interpreta?'),
 'empatia':('¿Cómo te sientes?','¿Qué necesitas ahora? Puedo escucharte, darte un consejo o dejarte espacio.')}
+
+# Two additional ways to phrase each role. Like the initial forms, these are
+# used to make annotated dialogues, never looked up by the installed runtime.
+MORE={
+'metafora':('Estaba hablando de {tema}|Mi metáfora va sobre {tema}',
+            'Lo comparé con {imagen}|Usé la imagen de {imagen}'),
+'analogia':('Veo un parecido entre {origen} y {destino}|Encuentro una semejanza entre {origen} y {destino}',
+            'Los dos ayudan a {funcion}|En ambos casos puedo {funcion}'),
+'explicar':('Uso la palabra {termino} para algo que sirve para {funcion}|Cuando digo {termino} hablo de algo que sirve para {funcion}',
+            'Por ejemplo pienso en {ejemplo}|Se me ocurre el ejemplo de {ejemplo}'),
+'contexto':('Hablamos primero de {asunto} y luego de {otro}|Salieron dos temas en este orden {asunto} y {otro}',
+            'Me interesa el {orden} tema|Volvamos al {orden} asunto'),
+'fuente':('Me dicen que {hecho}|Tengo entendido que {hecho}',
+          'Me baso en {fuente}|Mi referencia es {fuente}'),
+'intencion':('Yo dije {mensaje}|Estas fueron mis palabras {mensaje}',
+             'Lo que buscaba era {intencion}|Lo que quería era {intencion}'),
+'dialectica':('La propuesta que defiendo es {propuesta}|Mi propuesta es {propuesta}',
+             'El problema que plantean es que {objecion}|Me responden que {objecion}'),
+'argumento':('Así que pienso que {conclusion}|He llegado a la conclusión de que {conclusion}',
+             'Lo pienso porque {premisa}|La razón es que {premisa}'),
+'valores':('Le doy {puntos} puntos a {valor}|En mi escala {valor} tiene {puntos} puntos',
+           'Por otro lado le doy {peso} puntos a {alternativa}|En segundo lugar valoro {alternativa} con {peso} puntos'),
+'dilema':('No sé si debería {accion}|Estoy dudando si debo {accion}',
+          'Ayudaría a cuidar {beneficio} pero afectaría {coste}|La ventaja sería {beneficio} y el riesgo sería perder {coste}'),
+'creencia':('{persona} piensa que la cita es en {sitio}|A {persona} le dijeron que era en {sitio}',
+            'El mensaje confirma {sede}|El lugar que aparece en el aviso es {sede}'),
+'peticion':('Se lo quiero pedir a {persona}|Necesito un favor de {persona}',
+            'Quiero ayuda para {tarea}|Necesito una mano para {tarea}'),
+'cooperar':('{persona} se ocupará de {tarea}|De {tarea} se encargará {persona}',
+            '{colega} puede ayudar a {aporte}|Para {aporte} contamos con {colega}'),
+'liderazgo':('El equipo busca {meta}|La meta del grupo es {meta}',
+             'Lo que nos detiene es {obstaculo}|Lo que nos complica es {obstaculo}'),
+'mediar':('A {persona} le importa {interes}|Lo que quiere cuidar {persona} es {interes}',
+          'La otra persona se llama {colega} y le importa {necesidad}|Mientras tanto {colega} quiere proteger {necesidad}'),
+'conflicto':('{persona} quiere empezar a las {hora}|El plan de {persona} es empezar a las {hora}',
+             '{colega} solo puede a las {otra_hora}|A {colega} le conviene empezar a las {otra_hora}'),
+'negociar':('Para {actividad} tengo {maximo} minutos|Solo tengo {maximo} minutos para {actividad}',
+            'Me piden al menos {minimo} minutos|Piden como mínimo {minimo} minutos'),
+'emocion':('Resulta que {situacion}|Me pasó que {situacion}',
+           'Eso me dio {emocion}|Eso me produjo {emocion}'),
+'necesidad':('En el fondo necesito {necesidad}|Lo que me hace falta es {necesidad}',
+             'Estoy pensando en {solucion}|Mi idea para lograrlo es {solucion}'),
+'trato':('Me gustaría invitar a {persona} a {actividad}|Estoy pensando en invitar a {persona} a {actividad}',
+         'Dale un tono {trato}|Que suene {trato}'),
+'costumbre':('Voy a ver al grupo {grupo}|El grupo al que voy se llama {grupo}',
+             'Me pidieron {saludo}|Al saludar prefieren {saludo}'),
+'ensenar':('Quisiera aprender a {tarea}|Me interesa aprender a {tarea}',
+           'Estoy en nivel {nivel}|Tengo un nivel {nivel}'),
+'mentoria':('Mi objetivo personal es {meta}|Me he propuesto {meta}',
+            'Lo que más me cuesta es {bloqueo}|Se me hace difícil {bloqueo}'),
+'oratoria':('Voy a hablar ante {publico} acerca de {tema}|Quiero hablar a {publico} sobre {tema}',
+            'Me gustaría arrancar con {recurso}|Quiero comenzar con {recurso}'),
+'aviso':('Anunciamos {actividad} con sede en {anterior}|La sede prevista para {actividad} era {anterior}',
+         'Lo pasaron a {actual}|Ahora será en {actual}'),
+'presentar':('Al principio en {tema} había {inicio}|Antes en {tema} contamos {inicio}',
+             'Ahora contamos {final}|Al final fueron {final}'),
+'norma':('En {grupo} hay que {regla}|En {grupo} nos piden {regla}',
+         'Tengo pensado {conducta}|Pienso {conducta}'),
+'diplomacia':('No me convence {tema}|Tengo dudas sobre {tema}',
+              'Me preocupa {riesgo}|Mi duda tiene que ver con {riesgo}'),
+'miradas':('{persona} ve el cambio como {idea}|En opinión de {persona} el cambio es {idea}',
+           '{colega} piensa que es {lectura}|Para la otra persona llamada {colega} es {lectura}'),
+'empatia':('Ando {vivencia}|Últimamente me siento {vivencia}',
+           'Nomás quiero {apoyo}|Solo necesito {apoyo}')}

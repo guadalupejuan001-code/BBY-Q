@@ -36,13 +36,36 @@ def fold(s):
     return s.lower().translate(str.maketrans('áéíóú','aeiou'))
 
 
+SMALL=('cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince '
+       'dieciseis diecisiete dieciocho diecinueve veinte veintiuno veintidos veintitres veinticuatro '
+       'veinticinco veintiseis veintisiete veintiocho veintinueve').split()
+TENS='treinta cuarenta cincuenta sesenta setenta ochenta noventa'.split()
+SPOKEN={v:str(i)for i,v in enumerate(SMALL)}
+SPOKEN.update(una='1',un='1',veintiuna='21',veintiun='21')
+for _i,_v in enumerate(TENS,3):
+    SPOKEN[_v]=str(10*_i)
+    for _j in [*SMALL[1:10],'una','un']:
+        SPOKEN[_v+' y '+_j]=str(10*_i+int(SPOKEN[_j]))
+
+
+def referent(text):
+    # Interpret "el mismo cine" and "el cine" as equivalent in a literal
+    # comparison. Keep the original span for output and preserve other words.
+    words=fold(text).split()
+    same={'el':'mismo','la':'misma','los':'mismos','las':'mismas'}
+    if len(words)>=3 and same.get(words[0])==words[1]:
+        words.pop(1)
+    return ' '.join(words)
+
+
 def parts(raw):
     messages=[raw]if isinstance(raw,str)else sk.array(raw,1,8)
     turns=[]
     for msg in messages:
-        for sentence in re.split(r'[.?!;|]+',string(msg)):
+        for sentence in re.split(r'[.?!¿¡;|]+',string(msg)):
             sentence=sentence.strip(' ¿¡')
             if not sentence:continue
+            sentence=re.sub(r'^(?:oye|hola|por favor), +','',sentence,flags=re.I)
             plain=CORRECTION.sub('',sentence)
             words=plain.replace(',',' ').split()
             if not 1<=len(words)<=48 or any(len(w)>60 or not (WORD.fullmatch(w)or NUM.fullmatch(w))for w in words):
@@ -98,11 +121,13 @@ def matches(pattern,words,numbers):
             if item==norm[j]:visit(i+1,j+1,data)
             return
         key=item[0]
-        end=min(j+(1 if key in numbers else 12),len(words)-len(pattern)+i+1)
+        end=min(j+(3 if key in numbers else 12),len(words)-len(pattern)+i+1)
         for stop in range(j+1,end+1):
             value=' '.join(words[j:stop])
             if key in numbers:
-                if not NUM.fullmatch(value):continue
+                if not NUM.fullmatch(value):
+                    value=SPOKEN.get(fold(value))
+                    if value is None:continue
             elif not all(WORD.fullmatch(v)for v in words[j:stop]):continue
             visit(i+1,stop,dict(data,**{key:value}))
     visit(0,0,{})
@@ -171,7 +196,7 @@ def hypotheses(columns,numeric,ys):
             if table and len(table)==3:
                 yield [8,i,j,*[table[k]for k in range(3)]],[table[k]for k in signs]
         else:
-            signs=[int(fold(x)==fold(y))for x,y in zip(columns[i],columns[j],strict=True)]
+            signs=[int(referent(x)==referent(y))for x,y in zip(columns[i],columns[j],strict=True)]
             table=dictionary(signs,ys,2)
             if table:yield [9,i,j,table[0],table[1]],[table[k]for k in signs]
     for i,col in enumerate(columns):
@@ -295,9 +320,11 @@ def fit(train,questions=None):
 def execute(blob,cfg,frames):
     if cfg['operator']!=OP:raise ValueError('Modelo incompatible')
     keys=cfg['fields']
+    compared={keys[i]for op in cfg['program']if op[0]==9 for i in op[1:3]}
     inputs=[]
     for f in sk.array(frames,1,256):
-        inputs.append([int(f[k])if k in cfg['numbers']else identifier(fold(f[k]))for k in keys]+[0]*(8-len(keys)))
+        inputs.append([int(f[k]) if k in cfg['numbers'] else
+                       identifier(referent(f[k]) if k in compared else fold(f[k])) for k in keys]+[0]*(8-len(keys)))
     out=[]
     with TemporaryDirectory()as d:
         p=Path(d)/'bank'
@@ -438,6 +465,23 @@ def interpret(g,records,turns):
     return dict(r,status='answer',text=answer,topics=rec['families'])
 
 
+def short_reply(records,previous,incoming):
+    # A direct answer such as "un consejo" can fill one known categorical
+    # field only if the active question identifies exactly one model.
+    if (not previous or previous['status']!='ask' or len(previous['candidates'])!=1
+            or len(previous['missing'])!=1 or len(incoming)!=1 or incoming[0][1]):
+        return incoming
+    model=records[previous['candidates'][0]]['model']
+    key=previous['missing'][0]
+    words=incoming[0][0]
+    allowed=model['closed'].get(key,[])
+    if fold(' '.join(words))not in allowed:return incoming
+    for pattern in model['patterns']:
+        if [t for t in pattern if isinstance(t,list)]==[[key]]:
+            return [[[w for t in pattern for w in (words if isinstance(t,list)else [t])],False]]
+    return incoming
+
+
 def respond(session,text,*,automatic=False,reset=False):
     """One atomic conversation event. Leave the earlier episode cursor untouched."""
     g=session.g
@@ -462,6 +506,7 @@ def respond(session,text,*,automatic=False,reset=False):
             records=bank(g)
             incoming=split_joint(records,incoming)
             previous=route(records,context)if context else None
+            incoming=short_reply(records,previous,incoming)
             use_previous=bool(previous and (previous['status']=='ask'or incoming[0][1]))
             turns=(context if use_previous else [])+incoming
             if len(turns)>8:raise ValueError('Usa /nuevo para iniciar otro tema')
