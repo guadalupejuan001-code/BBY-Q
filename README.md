@@ -14,9 +14,17 @@ Escribe «¿Qué pasó primero?», guarda una nota con `/nota objetivo revisar e
 
 La configuración habitual guarda la memoria en `$XDG_DATA_HOME/bbyq/genesis.sqlite` o en `~/.local/share/bbyq/genesis.sqlite`. Puedes cambiar el archivo completo con `BBYQ_DB` o `--db RUTA`. Las sesiones comparten los modelos de ese grafo y mantienen por separado el episodio, los turnos, la posición y las notas. Una sesión es una separación lógica dentro de la misma cuenta local. El archivo contiene texto legible y no está cifrado. El contenido privado no se usa automáticamente como entrenamiento.
 
+## Planificación aprendida en I.14
+
+En el diálogo escribe `/planes` y prueba `/plan mover {"inicio":["inicio"],"meta":["depositada"]}`. Con `/efectos mover` puedes inspeccionar qué aprendió BBY Q sobre sus acciones. Los 30 entornos se usan para proponer planes y simular cambios. Cada consulta deja intactos los sistemas externos.
+
+El catálogo conserva las 625 entradas, con 177 objetivos que tienen evidencia parcial y 448 con solo ejercicios.
+
+- [Aprendizaje por intervenciones, cambios durante una tarea y límites](docs/GENESIS_SKILLS_I14.md)
+
 ## Decisiones con restricciones en I.13
 
-Escribe `/decisiones` o prueba `/elegir repaso [{"id":"A","dias":4,"intervalo":3,"fallos":2,"importancia":5,"duracion":10}]`. Las 20 reglas nuevas comparan opciones, explican qué condición aplican y conservan los empates. El catálogo mantiene 625 objetivos, con 147 que tienen evidencia parcial y 478 que aún cuentan solo con ejercicios.
+Escribe `/decisiones` o prueba `/elegir repaso [{"id":"A","dias":4,"intervalo":3,"fallos":2,"importancia":5,"duracion":10}]`. Las 20 reglas nuevas comparan opciones, explican qué condición aplican y conservan los empates. En I.13 el catálogo mantenía 625 objetivos, con 147 que tienen evidencia parcial y 478 que aún cuentan solo con ejercicios.
 
 - [Consultar decisiones, combinar pruebas y enseñar reglas propias](docs/GENESIS_SKILLS_I13.md)
 
@@ -72,10 +80,10 @@ bash deps/reverse-pc/scripts/build-xi-session.sh deps/mundo-x deps/reverse-pc/bu
 python3 integration/genesis_entry/stage.py build/active --training
 ln -s "$PWD/deps" build/active/deps
 (cd build/active && ./bbyq entrenar)
-seed=build/active/build/integrated-i13/BBYQ.sqlite
+seed=build/active/build/integrated-i14/BBYQ.sqlite
 python3 integration/genesis_entry/verify_entry.py "$seed"
-python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i13/prior/BBYQ.sqlite "$seed"
-python3 integration/genesis_skills/verify_limits_i7.py build/active/build/integrated-i13/prior/prior/prior/prior/prior/prior/BBYQ.sqlite
+python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i14/prior/BBYQ.sqlite "$seed"
+python3 integration/genesis_skills/verify_limits_i7.py build/active/build/integrated-i14/prior/prior/prior/prior/prior/prior/prior/BBYQ.sqlite
 python3 integration/genesis_entry/package.py "$seed" build/distribution
 python3 integration/genesis_entry/verify_package.py build/distribution
 ./bbyq --seed "$seed" dialogo X
@@ -86,7 +94,7 @@ Usa rutas nuevas para cada construcción. El primer uso de `--seed` inicializa u
 
 ## Alcance
 
-La base de laboratorio reúne 805 registros de modelo y 2052 eventos. Las 625 entradas originales tienen al menos una prueba acotada o auxiliar. Ninguna representa dominio general acreditado. El diálogo permite preguntar por hechos de un episodio y guardar notas explícitas. Quedan pendientes la conversación abierta, la calificación con el SDK real de OpenCode y una prueba en REVERSE Linux. No se distribuye una APK.
+La base de laboratorio reúne 835 registros de modelo y 2112 eventos. Las 625 entradas originales tienen al menos una prueba acotada o auxiliar. Ninguna representa dominio general acreditado. El diálogo permite preguntar por hechos de un episodio y guardar notas explícitas. Quedan pendientes la conversación abierta, la calificación con el SDK real de OpenCode y una prueba en REVERSE Linux. No se distribuye una APK.
 
 - [Sesiones, rutas activas y migración](docs/GENESIS_SESIONES.md)
 - [Entrenamiento, condiciones de transferencia y límites de I.5](docs/GENESIS_SKILLS_I5.md)

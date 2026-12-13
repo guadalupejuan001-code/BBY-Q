@@ -45,14 +45,15 @@ def run(prior,seed):
         cli('nota','X','objetivo','conservar esto',src=prior)
         assert cli('preguntar','X','¿Qué pasó primero?',src=prior)['step']==0
         before=cli('auditar',src=prior)
-        assert before['skill'] in (125,147,159,720,725,745,765,785)
+        assert before['skill'] in (125,147,159,720,725,745,765,785,805)
         fixed=cli('actualizar')
-        assert fixed['before']['root']==before['root'] and fixed['after']['skill']==805
+        assert fixed['before']['root']==before['root'] and fixed['after']['skill']==835
         again=cli('actualizar')
         assert again['after']==again['before']==fixed['after']
         assert cli('flujo','inventario','["entra","entra","sale","consulta"]')['outputs']==['1','2','1','1']
         assert cli('serie','git','[{"archivo":"f","altas":4,"bajas":1},{"archivo":"f","altas":1,"bajas":6}]')['outputs']==[3,-2]
         assert cli('notas','X')=={'objetivo':'conservar esto'}
+        assert cli('plan','mover','{"inicio":["inicio"],"meta":["depositada"]}')['coste']==7
         assert cli('elegir','ajuste','[{"id":"a","ram":5,"maximo":3,"perdida":2,"pasos":9}]')['elegidas']==[]
         assert cli('mapa','dependencias','{"inicio":"A","requiere":[["A","B"],["B","C"]]}')['nodos']==['B','C']
         assert cli('preguntar','X','¿Y después?')['step']==1

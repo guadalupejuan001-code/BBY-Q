@@ -34,10 +34,35 @@ def run(folder):
         assert query('estado','X')['step']==1
         s=query('auditar')
         invoke('demo')
-        assert query('auditar')==s and s['skill']==805
+        assert query('auditar')==s and s['skill']==835
         stats=query('progreso')
-        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,147,478,0)
+        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,177,448,0)
         assert len(query('progreso','detalle')['items'])==625 and len(query('flujos'))==20
+        assert len(query('planes'))==30
+        trip=dict(inicio=['inicio'],meta=['depositada'])
+        def route(**change):return query('plan','mover',json.dumps(dict(trip,**change)))
+        initial=route()
+        assert initial['coste']==7 and initial['acciones']==['avanzar','subir','tomar','volver','abrir','pasar','dejar']
+        assert route(bloqueadas=['abrir'])['coste']==10
+        assert route(costes={'rodear':1})['coste']==5
+        assert route(bloqueadas=['abrir','rodear'])['situacion']=='sin_ruta'
+        assert route(inicio=['depositada'])['situacion']=='logrado'
+        assert route(meta=['desconocida'])['status']=='abstain'
+        assert route(sin=['depositada'])['status']=='abstain'
+        assert route(costes={'rodear':0})['status']=='abstain'
+        assert query('efectos','mover')['tomar']['agrega']==['llave']
+        example_plan=root/'route.json'
+        example_plan.write_text(json.dumps(trip))
+        assert query('plan-archivo','mover',example_plan)==initial
+        assert 'coste 7' in invoke('dialogo','X',stdin='/plan mover '+json.dumps(trip)+'\n/salir\n')
+        request=dict(consulta=trip,pasos=1,observado=['centro','llave'])
+        example_plan.write_text(json.dumps(request))
+        change=query('continuar-plan','mover',example_plan)
+        assert change['discrepancia'] and change['restante']['acciones']==['abrir','pasar','dejar']
+        task=dict(plan='mover',consulta=trip,id='a',urgencia=5,impacto=5,plazo=1)
+        example_plan.write_text(json.dumps(dict(tope=7,tareas=[task,dict(task,id='b',urgencia=9,
+                consulta=dict(trip,bloqueadas=['abrir']))])))
+        assert query('priorizar-planes',example_plan)['elegidas']==['a']
         assert len(query('decisiones'))==20
         options=[dict(id='A',minutos=5,tope=5,urgencia=2,impacto=3,plazo=5),
                  dict(id='B',minutos=5,tope=6,urgencia=3,impacto=4,plazo=1),
