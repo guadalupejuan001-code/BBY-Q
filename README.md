@@ -14,11 +14,19 @@ Escribe «¿Qué pasó primero?», guarda una nota con `/nota objetivo revisar e
 
 La configuración habitual guarda la memoria en `$XDG_DATA_HOME/bbyq/genesis.sqlite` o en `~/.local/share/bbyq/genesis.sqlite`. Puedes cambiar el archivo completo con `BBYQ_DB` o `--db RUTA`. Las sesiones comparten los modelos de ese grafo y mantienen por separado el episodio, los turnos, la posición y las notas. Una sesión es una separación lógica dentro de la misma cuenta local. El archivo contiene texto legible y no está cifrado. El contenido privado no se usa automáticamente como entrenamiento.
 
+## Aprender a interpretar frases en I.15
+
+En el diálogo escribe `/frases` para consultar las 30 prácticas. Prueba `/interpretar Emma bought 13 boxes of pencils in New York.` o `/trazar En mover quiero pasar de inicio a depositada sin usar abrir.`. El segundo ejemplo combina la lectura del pedido con el modelo de acciones aprendido en I.14. El plan se calcula sin ejecutar acciones externas.
+
+El catálogo tiene 207 objetivos con evidencia parcial y 418 con ejercicios aislados. Los 625 siguen pendientes de acreditar dominio integral.
+
+- [Aprender de pares de frases, verificar respuestas y combinar habilidades](docs/GENESIS_SKILLS_I15.md)
+
 ## Planificación aprendida en I.14
 
 En el diálogo escribe `/planes` y prueba `/plan mover {"inicio":["inicio"],"meta":["depositada"]}`. Con `/efectos mover` puedes inspeccionar qué aprendió BBY Q sobre sus acciones. Los 30 entornos se usan para proponer planes y simular cambios. Cada consulta deja intactos los sistemas externos.
 
-El catálogo conserva las 625 entradas, con 177 objetivos que tienen evidencia parcial y 448 con solo ejercicios.
+En I.14 el catálogo conservaba 625 entradas, con 177 objetivos con evidencia parcial y 448 con solo ejercicios.
 
 - [Aprendizaje por intervenciones, cambios durante una tarea y límites](docs/GENESIS_SKILLS_I14.md)
 
