@@ -15,6 +15,7 @@ from stage import stage, ROOT
 
 def build(path, output, revision):
     sys.path.insert(0,str(ROOT/'integration/genesis_skills'))
+    import dialogues_i17
     import amplitudes_i16
     import phrases_i15
     import plans_i14
@@ -35,8 +36,8 @@ def build(path, output, revision):
         if list_sessions(graph,verify=True):
             raise ValueError('Never distribute a private working graph')
     info=inventory(seed)
-    if info['skill']!=885 or info['event']!=2212 or info['payload']!=464:
-        raise ValueError('Expected the independently qualified I.16 seed')
+    if info['skill']!=915 or info['event']!=2272 or info['payload']!=494:
+        raise ValueError('Expected the independently qualified I.17 seed')
     info['head']=revision
     info['seed_sha256']=hashlib.sha256(seed.read_bytes()).hexdigest()
     with tempfile.TemporaryDirectory() as tmp:

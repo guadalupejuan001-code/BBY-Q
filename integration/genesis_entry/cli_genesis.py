@@ -24,6 +24,7 @@ import decision_i13
 import plans_i14
 import phrases_i15
 import amplitudes_i16
+import dialogues_i17
 from memory import Session, list_sessions
 
 
@@ -81,6 +82,9 @@ def interactive(s, episode):
         print('Para enseñar una transformación escribe /aprender nombre. Para probarla, /usar nombre texto.')
     if s.g.has('stream:patrones'):
         print('Escribe /progreso para consultar el catálogo o /flujos para ver los procedimientos.')
+    if s.g.has('talk:empatia'):
+        print('Prueba «Me siento frustrado por el proyecto» y luego «Solo quiero que me escuches».')
+        print('Usa «Corrijo, quiero un consejo» para cambiar la petición o /nuevo para cambiar de tema.')
     if s.g.has('amp:bloch'):
         print('Prueba /cuanticas o /circuito {"n":2,"puertas":[["H",0],["CX",0,1]]}.')
     if s.g.has('phrase:objetivo'):
@@ -109,6 +113,16 @@ def interactive(s, episode):
                 print('/planes · /plan nombre consulta_JSON · /efectos nombre')
                 print('/frases · /interpretar TEXTO · /frase NOMBRE TEXTO · /trazar TEXTO')
                 print('/cuanticas · /cuantica NOMBRE VECTOR · /circuito JSON · /recuperar-cubit VECTOR')
+                print('/dialogos · /entender TEXTO · /escuchar NOMBRE TEXTO · /nuevo')
+            elif text=='/dialogos':
+                for name,row in dialogues_i17.command(s.g,'dialogos',[]).items():
+                    print(name,'·',row['domain'])
+            elif text=='/nuevo':
+                print(dialogues_i17.respond(s,text,reset=True)['text'])
+            elif text.startswith('/entender '):
+                print(dialogues_i17.respond(s,text.split(maxsplit=1)[1])['text'])
+            elif text.startswith('/escuchar '):
+                print(dialogues_i17.command(s.g,'escuchar',text.split(maxsplit=2)[1:])['text'])
             elif text=='/cuanticas':
                 for name,row in amplitudes_i16.command(s.g,'cuanticas',[]).items():
                     print(name,'·',', '.join(row['inputs']),'·',row['domain'])
@@ -218,6 +232,11 @@ def interactive(s, episode):
             elif text.startswith('/'):
                 print('Comando desconocido. Usa /ayuda.')
             else:
+                if s.g.has('talk:empatia'):
+                    response=dialogues_i17.respond(s,text,automatic=True)
+                    if response is not None:
+                        print(response['text'])
+                        continue
                 r = s.question(text)
                 if r['op']=='answer':
                     f = r['facts']
@@ -318,6 +337,7 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
         epilog='dialogo, sesiones, abrir, estado, preguntar, nota, notas, historial, auditar, respaldo, entrenar, actualizar. '
                'inferir o contrastar EJEMPLOS CONSULTA [OPCIONES], descubrir ARCHIVO, rectificar ARCHIVO, decir SESIÓN ESTILO. '
                'aprender ARCHIVO, usar NOMBRE ENTRADAS_JSON, relacionar EJEMPLOS CONSULTA [OPCIONES], diagnosticar NOMBRE ARCHIVO, metodo. '
+               'dialogos, entender TEXTO, escuchar NOMBRE TEXTO, escuchar-archivo NOMBRE ARCHIVO, conversar SESION TEXTO, nuevo-tema SESION, aprender-dialogo ARCHIVO. '
                'cuanticas, cuantica NOMBRE VECTOR, cuantica-archivo NOMBRE ARCHIVO, circuito JSON, recuperar-cubit VECTOR, aprender-cuantica ARCHIVO. '
                'frases, interpretar TEXTO, frase NOMBRE TEXTO, trazar TEXTO, aprender-frases ARCHIVO, frases-archivo NOMBRE ARCHIVO. '
                'planes, plan NOMBRE CONSULTA_JSON, plan-archivo NOMBRE ARCHIVO, efectos NOMBRE, aprender-plan ARCHIVO, '
@@ -335,7 +355,7 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
     a=parser.parse_args(argv)
     db=a.db.expanduser().absolute()
     op=a.command
-    seed=a.seed or packaged_seed or ROOT/'build/integrated-i16/BBYQ.sqlite'
+    seed=a.seed or packaged_seed or ROOT/'build/integrated-i17/BBYQ.sqlite'
     if a.seed is not None:
         expected=None
     if op=='entrenar':
@@ -343,8 +363,8 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
             raise ValueError('El entrenamiento completo se ejecuta desde el repositorio. Usa learn para una lección.')
         if len(a.args)>1:
             parser.error('entrenar [directorio-nuevo]')
-        folder=Path(a.args[0]).absolute() if a.args else ROOT/'build/integrated-i16'
-        subprocess.run(['bash',ROOT/'integration/genesis_skills/train_i16.sh',folder],cwd=ROOT,check=True)
+        folder=Path(a.args[0]).absolute() if a.args else ROOT/'build/integrated-i17'
+        subprocess.run(['bash',ROOT/'integration/genesis_skills/train_i17.sh',folder],cwd=ROOT,check=True)
         return dict(seed=str(folder/'BBYQ.sqlite'),working_graph_unchanged=True)
     if op in ('quantum','language','turn','install-e034','prepare','migrate-state','migrate-session'):
         raise ValueError('Esa entrada es histórica. Usa ./bbyq --help para ver los comandos de Genesis.')
@@ -356,9 +376,19 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
         if a.args:
             parser.error('actualizar')
         with Engine(seed) as source:
-            if list_sessions(source,verify=True) or not source.has('focus:episode') or not source.has('page:revision-12') or not source.event('batch:I8-29') or not source.has(induction_i9.POLICY) or not source.has('stream:patrones') or not source.has('series:regresion') or not source.has('paths:dependencias') or not source.has('choice:prioridad') or not source.has('plan:mover') or not source.has('phrase:objetivo') or not source.has('amp:bloch') or not source.has('amp:ruido'):
-                raise ValueError('Se requiere una base de distribución I.16 sin sesiones')
+            if list_sessions(source,verify=True) or not source.has('focus:episode') or not source.has('page:revision-12') or not source.event('batch:I8-29') or not source.has(induction_i9.POLICY) or not source.has('stream:patrones') or not source.has('series:regresion') or not source.has('paths:dependencias') or not source.has('choice:prioridad') or not source.has('plan:mover') or not source.has('phrase:objetivo') or not source.has('amp:bloch') or not source.has('amp:ruido') or not source.has('talk:empatia') or not source.has('talk:contexto'):
+                raise ValueError('Se requiere una base de distribución I.17 sin sesiones')
         return reconcile(db,seed,expected or inventory(seed)['root'])
+    if op in ('dialogos','entender','escuchar','escuchar-archivo','aprender-dialogo','conversar','nuevo-tema'):
+        with Engine(db)as g:
+            if not g.has('talk:empatia'):raise ValueError('Actualiza primero a I.17')
+            if op in ('conversar','nuevo-tema'):
+                reset=op=='nuevo-tema'
+                if len(a.args)!=(1 if reset else 2):raise ValueError('Indica la sesión y el texto si corresponde')
+                s=Session(g,a.args[0])
+                s.open()
+                return dialogues_i17.respond(s,'/nuevo'if reset else a.args[1],reset=reset)
+            return dialogues_i17.command(g,op,a.args)
     if op in ('cuanticas','cuantica','cuantica-archivo','circuito','recuperar-cubit','aprender-cuantica'):
         with Engine(db)as g:
             if not g.has('amp:bloch'):raise ValueError('Actualiza primero a I.16')

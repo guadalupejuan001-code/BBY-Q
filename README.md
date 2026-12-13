@@ -14,9 +14,17 @@ Escribe «¿Qué pasó primero?», guarda una nota con `/nota objetivo revisar e
 
 La configuración habitual guarda la memoria en `$XDG_DATA_HOME/bbyq/genesis.sqlite` o en `~/.local/share/bbyq/genesis.sqlite`. Puedes cambiar el archivo completo con `BBYQ_DB` o `--db RUTA`. Las sesiones comparten los modelos de ese grafo y mantienen por separado el episodio, los turnos, la posición y las notas. Una sesión es una separación lógica dentro de la misma cuenta local. El archivo contiene texto legible y no está cifrado. El contenido privado no se usa automáticamente como entrenamiento.
 
+## Diálogos en español con Genesis I.17
+
+BBY Q aprende a combinar dos mensajes, a pedir datos que faltan y a incorporar una corrección explícita. En el diálogo, escribe «Me siento frustrado por el proyecto» y después «Solo quiero que me escuches». Prueba «Corrijo, quiero un consejo» o usa `/nuevo` para empezar otro tema.
+
+Se añadieron 30 objetivos con transferencia acotada. Quedan 257 con evidencia parcial, 368 con ejercicios y cero con dominio integral acreditado. Los ejemplos son sintéticos y cubren construcciones específicas.
+
+- [Diálogo, enseñanza privada, evaluación y límites](docs/GENESIS_SKILLS_I17.md)
+
 ## Simulación cuántica en Genesis I.16
 
-BBY Q aprende 20 transformaciones numéricas a partir de 729 sondeos. XI calcula los coeficientes de las reglas y ejecuta las transformaciones que recupera de la memoria. El catálogo pasa a 227 objetivos con evidencia parcial y 398 con ejercicios aislados. El dominio integral continúa en cero.
+BBY Q aprende 20 transformaciones numéricas a partir de 729 sondeos. XI calcula los coeficientes de las reglas y ejecuta las transformaciones que recupera de la memoria. En I.16 el catálogo pasó a 227 objetivos con evidencia parcial y 398 con ejercicios aislados. El dominio integral continúa en cero.
 
 En el diálogo, usa `/cuanticas`, `/cuantica medir [3,0,0,4]` o `/circuito {"n":2,"puertas":[["H",0],["CX",0,1]]}`. El circuito simulado produce un par de Bell. Los pesos se normalizan dividiéndolos por la norma indicada.
 
@@ -96,10 +104,10 @@ bash deps/reverse-pc/scripts/build-xi-session.sh deps/mundo-x deps/reverse-pc/bu
 python3 integration/genesis_entry/stage.py build/active --training
 ln -s "$PWD/deps" build/active/deps
 (cd build/active && ./bbyq entrenar)
-seed=build/active/build/integrated-i16/BBYQ.sqlite
+seed=build/active/build/integrated-i17/BBYQ.sqlite
 python3 integration/genesis_entry/verify_entry.py "$seed"
-python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i16/prior/BBYQ.sqlite "$seed"
-python3 integration/genesis_skills/verify_limits_i7.py build/active/build/integrated-i16/prior/prior/prior/prior/prior/prior/prior/prior/prior/BBYQ.sqlite
+python3 integration/genesis_entry/verify_upgrade.py build/active/build/integrated-i17/prior/BBYQ.sqlite "$seed"
+python3 integration/genesis_skills/verify_limits_i7.py build/active/build/integrated-i17/prior/prior/prior/prior/prior/prior/prior/prior/prior/prior/BBYQ.sqlite
 python3 integration/genesis_entry/package.py "$seed" build/distribution
 python3 integration/genesis_entry/verify_package.py build/distribution
 ./bbyq --seed "$seed" dialogo X
@@ -110,7 +118,7 @@ Usa rutas nuevas para cada construcción. El primer uso de `--seed` inicializa u
 
 ## Alcance
 
-La base de laboratorio reúne 885 registros de modelo y 2212 eventos. Las 625 entradas originales tienen al menos una prueba acotada o auxiliar. Ninguna representa dominio general acreditado. El diálogo permite preguntar por hechos de un episodio y guardar notas explícitas. Quedan pendientes la conversación abierta, la calificación con el SDK real de OpenCode y una prueba en REVERSE Linux. No se distribuye una APK.
+La base de laboratorio reúne 915 registros de modelo y 2272 eventos. Las 625 entradas originales tienen al menos una prueba acotada o auxiliar. Ninguna representa dominio general acreditado. El diálogo permite preguntar por hechos de un episodio y guardar notas explícitas. Quedan pendientes la conversación abierta, la calificación con el SDK real de OpenCode y una prueba en REVERSE Linux. No se distribuye una APK.
 
 - [Sesiones, rutas activas y migración](docs/GENESIS_SESIONES.md)
 - [Entrenamiento, condiciones de transferencia y límites de I.5](docs/GENESIS_SKILLS_I5.md)
