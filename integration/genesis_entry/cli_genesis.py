@@ -21,6 +21,7 @@ import flow_i10
 import series_i11
 import links_i12
 import decision_i13
+import plans_i14
 from memory import Session, list_sessions
 
 
@@ -78,6 +79,8 @@ def interactive(s, episode):
         print('Para enseñar una transformación escribe /aprender nombre. Para probarla, /usar nombre texto.')
     if s.g.has('stream:patrones'):
         print('Escribe /progreso para consultar el catálogo o /flujos para ver los procedimientos.')
+    if s.g.has('plan:mover'):
+        print('Escribe /planes para ver los entornos que aprendí a planificar.')
     if s.g.has('choice:prioridad'):
         print('Escribe /decisiones para comparar opciones con restricciones.')
     if s.g.has('paths:dependencias'):
@@ -97,6 +100,19 @@ def interactive(s, episode):
                 print('/series · /serie nombre tabla_JSON')
                 print('/mapas · /mapa nombre mapa_JSON')
                 print('/decisiones · /elegir nombre tabla_JSON')
+                print('/planes · /plan nombre consulta_JSON · /efectos nombre')
+            elif text=='/planes':
+                for name,r in plans_i14.command(s.g,'planes',[]).items():
+                    print(name,'·',r['domain'])
+            elif text.startswith('/efectos '):
+                print(plans_i14.command(s.g,'efectos',[text.split(maxsplit=1)[1]]))
+            elif text.startswith('/plan '):
+                _,name,raw=text.split(maxsplit=2)
+                answer=plans_i14.command(s.g,'plan',[name,raw])
+                if answer['status']=='answer':
+                    print('Resultado',answer['situacion'],'· coste',answer['coste'],'·',answer['acciones'])
+                else:
+                    print(answer['reason'])
             elif text=='/decisiones':
                 for name,r in decision_i13.command(s.g,'decisiones',[]).items():
                     print(name,'· id, '+', '.join(r['fields']),'·',r['domain'])
@@ -270,6 +286,8 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
         epilog='dialogo, sesiones, abrir, estado, preguntar, nota, notas, historial, auditar, respaldo, entrenar, actualizar. '
                'inferir o contrastar EJEMPLOS CONSULTA [OPCIONES], descubrir ARCHIVO, rectificar ARCHIVO, decir SESIÓN ESTILO. '
                'aprender ARCHIVO, usar NOMBRE ENTRADAS_JSON, relacionar EJEMPLOS CONSULTA [OPCIONES], diagnosticar NOMBRE ARCHIVO, metodo. '
+               'planes, plan NOMBRE CONSULTA_JSON, plan-archivo NOMBRE ARCHIVO, efectos NOMBRE, aprender-plan ARCHIVO, '
+               'continuar-plan NOMBRE ARCHIVO, priorizar-planes ARCHIVO. '
                'decisiones, elegir NOMBRE TABLA_JSON, elegir-archivo NOMBRE ARCHIVO, aprender-decision ARCHIVO, priorizar-pruebas ARCHIVO. '
                'mapas, mapa NOMBRE MAPA_JSON, mapa-archivo NOMBRE ARCHIVO, aprender-mapa ARCHIVO. '
                'series, serie NOMBRE TABLA_JSON, serie-csv NOMBRE ARCHIVO, aprender-serie ARCHIVO. '
@@ -283,7 +301,7 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
     a=parser.parse_args(argv)
     db=a.db.expanduser().absolute()
     op=a.command
-    seed=a.seed or packaged_seed or ROOT/'build/integrated-i13/BBYQ.sqlite'
+    seed=a.seed or packaged_seed or ROOT/'build/integrated-i14/BBYQ.sqlite'
     if a.seed is not None:
         expected=None
     if op=='entrenar':
@@ -291,8 +309,8 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
             raise ValueError('El entrenamiento completo se ejecuta desde el repositorio. Usa learn para una lección.')
         if len(a.args)>1:
             parser.error('entrenar [directorio-nuevo]')
-        folder=Path(a.args[0]).absolute() if a.args else ROOT/'build/integrated-i13'
-        subprocess.run(['bash',ROOT/'integration/genesis_skills/train_i13.sh',folder],cwd=ROOT,check=True)
+        folder=Path(a.args[0]).absolute() if a.args else ROOT/'build/integrated-i14'
+        subprocess.run(['bash',ROOT/'integration/genesis_skills/train_i14.sh',folder],cwd=ROOT,check=True)
         return dict(seed=str(folder/'BBYQ.sqlite'),working_graph_unchanged=True)
     if op in ('quantum','language','turn','install-e034','prepare','migrate-state','migrate-session'):
         raise ValueError('Esa entrada es histórica. Usa ./bbyq --help para ver los comandos de Genesis.')
@@ -304,9 +322,13 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
         if a.args:
             parser.error('actualizar')
         with Engine(seed) as source:
-            if list_sessions(source,verify=True) or not source.has('focus:episode') or not source.has('page:revision-12') or not source.event('batch:I8-29') or not source.has(induction_i9.POLICY) or not source.has('stream:patrones') or not source.has('series:regresion') or not source.has('paths:dependencias') or not source.has('choice:prioridad'):
-                raise ValueError('Se requiere una base de distribución I.13 sin sesiones')
+            if list_sessions(source,verify=True) or not source.has('focus:episode') or not source.has('page:revision-12') or not source.event('batch:I8-29') or not source.has(induction_i9.POLICY) or not source.has('stream:patrones') or not source.has('series:regresion') or not source.has('paths:dependencias') or not source.has('choice:prioridad') or not source.has('plan:mover'):
+                raise ValueError('Se requiere una base de distribución I.14 sin sesiones')
         return reconcile(db,seed,expected or inventory(seed)['root'])
+    if op in ('planes','plan','plan-archivo','efectos','aprender-plan','continuar-plan','priorizar-planes'):
+        with Engine(db) as g:
+            if not g.has('plan:mover'):raise ValueError('Actualiza primero a I.14')
+            return plans_i14.command(g,op,a.args)
     if op in ('decisiones','elegir','elegir-archivo','aprender-decision','priorizar-pruebas'):
         with Engine(db) as g:
             if not g.has('choice:prioridad'):raise ValueError('Actualiza primero a I.13')
