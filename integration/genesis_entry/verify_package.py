@@ -34,10 +34,35 @@ def run(folder):
         assert query('estado','X')['step']==1
         s=query('auditar')
         invoke('demo')
-        assert query('auditar')==s and s['skill']==785
+        assert query('auditar')==s and s['skill']==805
         stats=query('progreso')
-        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,127,498,0)
+        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,147,478,0)
         assert len(query('progreso','detalle')['items'])==625 and len(query('flujos'))==20
+        assert len(query('decisiones'))==20
+        options=[dict(id='A',minutos=5,tope=5,urgencia=2,impacto=3,plazo=5),
+                 dict(id='B',minutos=5,tope=6,urgencia=3,impacto=4,plazo=1),
+                 dict(id='C',minutos=9,tope=5,urgencia=9,impacto=9,plazo=0)]
+        choice=query('elegir','prioridad',json.dumps(options))
+        assert choice['elegidas']==['B'] and choice['detalle'][2]['admisible'] is False
+        assert query('elegir','prioridad',json.dumps(options[2:]))['elegidas']==[]
+        assert query('elegir','prioridad',json.dumps([options[0]]*2))['status']=='abstain'
+        tied=options+[dict(options[1],id='D')]
+        assert query('elegir','prioridad',json.dumps(tied))['elegidas']==['B','D']
+        assert "Elegidas ['B']" in invoke('dialogo','X',stdin='/elegir prioridad '+json.dumps(options)+'\n/salir\n')
+        case=root/'prueba.json'
+        case.write_text(json.dumps(options))
+        assert query('elegir-archivo','prioridad',case)==choice
+        request=dict(mapa=dict(inicio='base',usa=[['app','base']],cubre=[['A','app'],['B','base']]),
+                     historial=[dict(prueba='A',pasa=k) for k in [1,0]],opciones=options)
+        case.write_text(json.dumps(request))
+        combined=query('priorizar-pruebas',case)
+        assert combined['regresiones']==['A'] and combined['elegidas']==['A'] and combined['preferencia']
+        options[0]['minutos']=10
+        case.write_text(json.dumps(request))
+        assert query('priorizar-pruebas',case)['elegidas']==['B']
+        options.pop(0)
+        case.write_text(json.dumps(request))
+        assert query('priorizar-pruebas',case)['status']=='abstain'
         assert len(query('mapas'))==20
         links=dict(inicio='A',requiere=[['B','C'],['A','B'],['B','A'],['A','B'],['N','Z']])
         decision=query('mapa','dependencias',json.dumps(links))

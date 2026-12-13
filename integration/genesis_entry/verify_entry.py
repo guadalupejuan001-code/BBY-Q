@@ -113,7 +113,9 @@ def run(seed):
         assert len(history)==7 and sum(r['op']=='note' for r in history)==2
         assert all(r['training'] is False and r['name']=='X' for r in history)
         assert {x['name'] for x in cli('sesiones')}=={'X','X2'}
-        assert cli('auditar')['skill']==785
+        assert cli('auditar')['skill']==805
+        assert len(cli('decisiones',node=True))==20
+        assert cli('elegir','ajuste','[{"id":"a","ram":3,"maximo":3,"perdida":2,"pasos":9}]',node=True)['elegidas']==['a']
         assert cli('mapa','impacto','{"inicio":"A","importa":[["B","A"],["C","B"]]}',node=True)['nodos']==['B','C']
         restore=work/'guardado.sqlite'
         saved=cli('respaldo',restore)
@@ -133,7 +135,7 @@ def run(seed):
         assert cli('probe-file','clean','19','27','21')['verified']
         assert cli('run-cell','clean','[3,24,2,6,0,16]','--fault','0')['status']=='reached'
         final=cli('auditar')
-        assert final['session_count']==2 and final['skill']==785
+        assert final['session_count']==2 and final['skill']==805
         return dict(schema='BBYQ-Genesis-Sessions-1',source_sha256=before,source_unchanged=True,
                     session_count=2,session_x_step=4,session_x2_step=3,restored_copy_step=5,
                     killed_process_survived=True,notes_revised_without_deletion=True,atomic_abort=True,
