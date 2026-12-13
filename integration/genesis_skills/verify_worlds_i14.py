@@ -60,7 +60,7 @@ def lessons():
     make('IV-10','discurso','Organizar la preparación de un discurso que incluya un argumento, un ejemplo y un cierre ensayado.',
          'audiencia tesis ejemplo orden apertura cierre borrador ensayo','-','h',
          'definir_publico:-:a:1 idear:a:b:2 ilustrar:b:c:2 ordenar:bc:d:1 abrir:ad:e:1 '
-         'cerrar:bd:f:1 integrar:ef:g:2 practicar:g:h:2 bosquejar:ab:def:9 cambiar_ejemplo:b:cDGH:1'),
+         'cerrar:bd:f:1 integrar:ef:g:2 practicar:g:h:2 bosquejar:abc:def:9 cambiar_ejemplo:bc:DEFGH:1'),
     make('IV-23','manual','Preparar una guía técnica y comprobar su ejemplo después de la última edición.',
          'alcance requisitos pasos ejemplo comprobado revision cambio listo','-','hG',
          'delimitar:-:a:1 enumerar:a:b:1 redactar:b:c:3 incluir:c:d:1 probar:d:eG:2 '
@@ -80,7 +80,7 @@ def lessons():
     make('VI-06','depurar','Elegir pasos de depuración para reproducir un fallo, aislar la causa y contrastar la corrección.',
          'fallo registro caso_minimo causa parche compilado verificado cerrado','a','hA',
          'observar:a:b:1 reducir:ab:c:2 localizar:bc:d:1 corregir:d:eFG:2 reconstruir:e:f:1 '
-         'reprobar:cf:gA:2 cerrar:gA:h:1 rastreo:a:bcd:7 repetir_completo:bf:gA:5 deshacer:e:aEFGH:2'),
+         'verificar_caso:cf:gA:2 cerrar:gA:h:1 rastreo:a:bcd:7 repetir_completo:bf:gA:5 deshacer:e:aEFGH:2'),
     make('VI-07','compilar','Planificar una compilación incremental con dos unidades y una dependencia compartida.',
          'fuentes cabecera objeto_a objeto_b biblioteca enlace prueba binario','a','h',
          'generar:a:b:1 compilar_a:ab:c:3 compilar_b:ab:d:2 recuperar_cache:ab:cd:4 biblioteca:a:e:2 '
@@ -95,8 +95,8 @@ def lessons():
          'conjunto:ade:fgDE:4 reunir:afg:h:1 secuencial:abc:fg:9 recuperar:a:f:6'),
     make('VI-38','cobertura','Formar una batería de pruebas que cubra valores límite, entradas vacías y casos ordinarios con el menor coste.',
          'contrato normal vacio limite oraculo ejecutado completo informe','a','h',
-         'ejemplo:a:bF:1 borde:a:dF:3 sin_datos:a:cF:2 parametrizar:a:bcdF:5 '
-         'esperado:a:e:2 ejecutar:e:f:1 comprobar:bcd:g:1 informar:efg:h:1 combinar:ac:bdF:2'),
+         'ejemplo:a:bFH:1 borde:a:dFH:3 sin_datos:a:cFH:2 parametrizar:a:bcdFH:5 '
+         'esperado:a:e:2 ejecutar:e:f:1 comprobar:bcd:g:1 informar:efg:h:1 combinar:ac:bdFH:2'),
     make('VI-50','migracion','Ordenar el traslado simulado de una función entre lenguajes con comparación de salidas y reversión.',
          'contrato referencia convertido adaptador compilado equivalente conmutado respaldo','-','gh',
          'contrato:-:a:1 capturar:a:b:2 respaldar:b:h:1 portar:ab:cEFG:3 interfaz:c:d:1 '
@@ -120,7 +120,7 @@ def lessons():
     make('VII-31','entorno','Resolver los requisitos de un entorno de desarrollo simulado y verificar el aislamiento antes de su uso.',
          'proyecto interprete aislado dependencias ajustes prueba conflicto preparado','ag','hG',
          'elegir:a:b:1 aislar:b:cG:2 resolver:acG:d:3 configurar:c:e:1 probar:deG:f:1 '
-         'aceptar:cf:h:1 plantilla:a:bcdeG:8 reparar:g:GcD:4 reinstalar:b:cGDEF:2'),
+         'aceptar:cf:h:1 plantilla:a:bcdeG:8 reparar:bg:GcDFH:4 reinstalar:b:cGDEFH:2'),
     make('VII-32','cruzada','Planear una compilación cruzada abstracta comprobando el destino, las bibliotecas y la prueba del artefacto.',
          'destino compilador entorno fuentes objetos enlace validado entrega','d','h',
          'destino:-:a:1 cadena:a:b:3 bibliotecas:a:c:2 traducir:abd:e:2 enlazar:ce:f:3 '
@@ -151,7 +151,7 @@ def lessons():
          'comparar:be:f:1 dictaminar:fg:h:1 repetir_fuera:acg:e:6 limpiar:e:EFH:1 preparar:a:cdg:6'),
     make('X-30','validar','Construir un plan de validación independiente separando los datos usados para ajustar de la muestra reservada.',
          'muestra reserva ajuste congelado solapamiento prueba comprobacion dictamen','ae','hE',
-         'reservar:a:b:1 separar:ab:E:2 entrenar:aB:c:2 ajustar:bE:c:3 congelar:c:d:1 '
+         'reservar:a:b:1 separar:ab:E:2 entrenar:abE:cDFGH:2 ajustar:bcE:DFGH:3 congelar:c:d:1 '
          'probar:bdE:f:2 verificar:df:g:2 emitir:gE:h:1 reevaluar:f:DFGH:1 auditoria:bdE:fg:5'),
     make('XIV-18','pedidos','Ordenar operaciones de preparación de un pedido con reserva, comprobación y lotes alternativos.',
          'pedido reserva lote_a lote_b completo etiqueta control listo','a','h',

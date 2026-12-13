@@ -189,6 +189,24 @@ def evaluate(world,samples,answers):
                 greedy_found=greedy_reachable,greedy_optimal=greedy_hits)
 
 
+def feasible_states(world):
+    # The second evaluation starts only at states actually reachable from
+    # the scenario's entry point. Check teaching invariants independently.
+    order=sorted(distances(world,world.demo),key=lambda z:number(world,z))
+    for current in order:
+        if world.name=='validar' and 'ajuste'in current:
+            assert 'reserva'in current and 'solapamiento'not in current
+        if world.name=='entorno' and 'aislado'in current:
+            assert 'interprete'in current
+        if world.name=='concurrencia':
+            assert not {'turno_a','turno_b'}<=current
+        if world.name=='mover':
+            assert len(current.intersection({'inicio','centro','norte','sur','meta'}))==1
+        if world.name=='discurso' and 'ensayo'in current:
+            assert {'ejemplo','borrador'}<=current
+    return [dict(world.demo,inicio=sorted(z))for z in order]
+
+
 def run(base,destination,folder):
     original=file_digest(base)
     start=time.monotonic()
@@ -230,6 +248,20 @@ def run(base,destination,folder):
             assert replay(world,world.demo,demo)==optimum(world,world.demo) and demo['situacion']=='plan'
             rec['demo']=dict(case=world.demo,answer=demo)
             rec['replay']=evaluate(world,samples,answers)
+            starts=feasible_states(world)
+            total=0
+            for j in range(0,len(starts),64):
+                group=starts[j:j+64]
+                paths=model.use(g,world.name,group)
+                for case,path in zip(group,paths,strict=True):
+                    assert replay(world,case,path)==optimum(world,case)
+                    total+=len(path['acciones'])
+            rec['reachable_states']=dict(count=len(starts),steps=total)
+            altered=[(x,y)for x,y in samples if 'bloqueadas'in x or 'costes'in x]
+            unmodified=[{k:v for k,v in x.items()if k not in ('bloqueadas','costes')}for x,y in altered]
+            plain=model.use(g,world.name,unmodified)
+            rec['changed_sequence']=sum(a['acciones']!=b['acciones'] for a,b in
+                                         zip(plain,answers[-len(plain):],strict=True))
             assert rec['replay']['changed_optimum']>0
             assert model.command(g,'plan',[world.name,'{}'])['status']=='abstain'
         report['reopened']=sum(map(len,checks))
