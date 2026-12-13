@@ -125,7 +125,20 @@ def structure(pairs):
     program=[infer(columns,types,list(y))for y in zip(*target,strict=True)]
     if not any(row[0] for row in program):raise ValueError('Respuesta constante')
     fixed={str(op[1]):sorted(op[2])for op in program if op[0]==2}
-    return dict(pattern=pattern,types=types,program=program,vocabulary=fixed)
+    # A two-way lexical choice can mark a special numeric value. Require
+    # repeated contrasts and many different alternatives in the examples.
+    agreements=[]
+    for j,kind in enumerate(types):
+        if kind!='n' or len(set(columns[j]))<7:continue
+        special=[(n,hits)for n,hits in Counter(columns[j]).items()if hits>=4]
+        for index,words in fixed.items():
+            if len(words)!=2:continue
+            i=int(index)
+            for n,hits in special:
+                for word in words:
+                    if all((v==n)==(w==word)for v,w in zip(columns[j],columns[i],strict=True)):
+                        agreements.append([j,n,i,word])
+    return dict(pattern=pattern,types=types,program=program,vocabulary=fixed,agreements=agreements)
 
 
 def separate(rows):
@@ -175,6 +188,8 @@ def match(cfg,text):
     matches=[(r,fields)for r in cfg['rules']for fields in parse(r,words)]
     if len(matches)!=1:return None
     rule,fields=matches[0]
+    for j,n,i,word in rule['agreements']:
+        if (fields[j]==n)!=(fields[i]==word):return None
     for row in rule['program']:
         if row[0]==3:
             x=fields[row[1]]

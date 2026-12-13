@@ -78,6 +78,19 @@ def run(base,destination,folder):
             result=m.plan_from_text(g,prompt)
             assert result['route']['coste']==cost
             report['bridge'].append(dict(question=prompt,result=result))
+        report['agreement_checks']=[]
+        for text,expected in [
+            ('Jo Lee sold 1 box of books in Denver.','Jo Lee vendió 1 caja de libros en Denver.'),
+            ('Jo Lee sold 2 boxes of books in Denver.','Jo Lee vendió 2 cajas de libros en Denver.'),
+            ('Jo Lee sold 1 boxes of books in Denver.',None),
+            ('Jo Lee sold 2 box of books in Denver.',None),
+            ('Isa pide reunirse el sábado a las 8 y puedo a las 8.',
+             'Isa, el sábado a las 8 sí puedo. ¿Lo confirmamos a las 8?'),
+            ('Isa pide reunirse el sábado a las 8 y puedo a las 7.',
+             'Isa, el sábado a las 8 no puedo. ¿Te sirve a las 7?')]:
+            reply=m.interpret(g,text)
+            assert reply.get('text')==expected and (reply['status']=='abstain')==(expected is None)
+            report['agreement_checks'].append(dict(question=text,result=reply))
         transcript=m.interpret(g,'un texto sin correspondencia')
         assert transcript['status']=='abstain'
         registry=index(g)

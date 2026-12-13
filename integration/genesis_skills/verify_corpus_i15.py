@@ -84,9 +84,9 @@ def lessons():
            '{p}, {check} {your} informe de {c}.',
            'Trato de usted para Natalia sobre el informe de Rosario.'),
     Lesson('IV-34','traducir','Traducir acciones y objetos de frases breves en inglés conservando cantidades, nombres y lugares.',
-           '{p} {en} {n} boxes of {eng} in {c}.',
-           'In {c}, yesterday at noon, {p} {en} {n} boxes of {eng}.',
-           '{p} {es} {n} cajas de {esp} en {c}.',
+           '{p} {en} {n} {box} of {eng} in {c}.',
+           'In {c}, yesterday at noon, {p} {en} {n} {box} of {eng}.',
+           '{p} {es} {n} {caja} de {esp} en {c}.',
            'Emma bought 13 boxes of pencils in New York.'),
     Lesson('IV-38','preguntar','Preguntar por el medio, la fecha o el lugar que falta en una entrega.',
            'Entrega de {o} para {p}. Falta {missing}.',
@@ -106,12 +106,12 @@ def lessons():
     Lesson('X-02','investigar','Formular una pregunta empírica que relacione dos medidas y la intervención declarada.',
            'Estudia la {var} al {alter} la {cause} en {c}.',
            'En {c} interesa cómo cambia la {var} cuando se decide {alter} la {cause}.',
-           '¿Cómo cambia la {var} en {c} si la {cause} {change}?',
+           '¿Cómo cambia la {var} en {c} si la {cause} se {change}?',
            'Estudia la humedad al aumentar la temperatura en Bogotá.'),
     Lesson('X-04','hipotesis','Expresar una predicción contrastable y un criterio numérico a partir de un cambio propuesto.',
            'La {var} de {c} parte de {n} y se espera una subida de {m} al {alter} la {cause}.',
            'Al {alter} la {cause} en {c}, se predice que la {var} subirá {m} desde {n}.',
-           'Si la {cause} {change} en {c}, la {var} debería llegar a {sum}.',
+           'Si la {cause} se {change} en {c}, la {var} debería llegar a {sum}.',
            'La velocidad de Quito parte de 21 y se espera una subida de 8 al aumentar la potencia.'),
     Lesson('X-07','registrar','Pasar una lectura narrativa a un registro ordenado con instrumento, muestra y valor.',
            'El equipo {p} midió {n} unidades en la muestra de {c} con el instrumento {b}.',
@@ -146,7 +146,7 @@ def lessons():
     Lesson('XVI-03','limite','Comunicar una limitación de horario y proponer un horario alternativo explícito.',
            '{p} pide reunirse el {day} a las {hour} y puedo a las {later}.',
            'El {day} tengo libre el horario de las {later} pero {p} propuso las {hour}.',
-           '{p}, el {day} a las {hour} no puedo. ¿Te sirve a las {later}?',
+           '{p}, el {day} a las {hour} {available} puedo. ¿{pronoun} {proposal} a las {later}?',
            'Aina pide reunirse el martes a las 10 y puedo a las 15.'),
     Lesson('XVI-21','sugerir','Transformar un defecto concreto en una petición de revisión indicando la sección correspondiente.',
            'En el texto de {p} falta {lack} en la sección de {o}.',
@@ -198,7 +198,7 @@ LEX=[
     ('eng esp','pencils lápices|books libros|apples manzanas|oranges naranjas'),
     ('missing ask action','fecha Cuándo realizará|lugar Dónde hará|medio Cómo organizará'),
     ('grade degree caveat','débil provisional requiere|parcial tentativo necesita|sólido fiable admite'),
-    ('alter change','aumentar aumenta|reducir disminuye|duplicar duplica|triplicar triplica'),
+    ('alter change','aumentar incrementa|reducir reduce|duplicar duplica|triplicar triplica'),
     ('lack fix benefit','contexto contextualizar facilitar|claridad simplificar agilizar|evidencia fundamentar respaldar|estructura reorganizar orientar'),
     ('gap field resolve','plazo fecha fijar|responsable persona asignar|presupuesto importe reservar|destino lugar elegir')]
 VARIABLES=('humedad velocidad densidad masa altura longitud intensidad distancia presión energía frecuencia potencia temperatura anchura conductividad amplitud',
@@ -240,6 +240,9 @@ def samples(lesson,part,variant,seed=50315):
         m=n+(1,0,-1)[i%3]*rng.randint(1,low//2+2)
         if lesson.name in ('metodo','escala','hipotesis'):
             m=1+rng.randrange(8,100)
+        if lesson.name=='traducir':
+            if (i+variant+part)%4==0:n=1
+            values.update(box='box'if n==1 else 'boxes',caja='caja'if n==1 else 'cajas')
         a=values['verb']
         old=values['proper']
         values.update(n=n,m=m,hour=8+i%6,later=14+rng.randrange(7),gerund=a[:-2]+'ando',
@@ -249,6 +252,14 @@ def samples(lesson,part,variant,seed=50315):
                       direction='aumentó'if m>n else 'disminuyó'if m<n else 'persistió',
                       trend='aumento'if m>n else 'descenso'if m<n else 'estabilidad',
                       distance=abs(n-m),sum=n+m,product=n*m,difference=n-m)
+        if lesson.name=='limite':
+            requested=values['hour']
+            offered=values['later']
+            case=(i+part+variant)%3
+            if case==0:offered=requested
+            elif case==1:requested,offered=offered,requested
+            values.update(hour=requested,later=offered,available='sí'if case==0 else 'no',
+                          pronoun='Lo'if case==0 else 'Te',proposal='confirmamos'if case==0 else 'sirve')
         prompt=lesson.b if variant else lesson.a
         rows.append([prompt.format_map(values),lesson.target.format_map(values)])
     return rows
