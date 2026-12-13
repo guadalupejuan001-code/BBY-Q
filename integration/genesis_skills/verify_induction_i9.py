@@ -109,7 +109,7 @@ def source_examples():
     rows={}
     root=Path(__file__).parent
     for p in sorted(root.glob('*.py')):
-        if any(tag in p.name for tag in ('i9','i10','i11','i12','i13')):continue  # Keep the original I.9 exam fixed.
+        if any(tag in p.name for tag in ('i9','i10','i11','i12','i13','i14')):continue  # Keep the original I.9 exam fixed.
         text=p.read_text()
         lines=text.splitlines()
         for obj in ast.walk(ast.parse(text)):
