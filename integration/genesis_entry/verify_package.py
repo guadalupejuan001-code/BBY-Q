@@ -34,12 +34,34 @@ def run(folder):
         assert query('estado','X')['step']==1
         s=query('auditar')
         invoke('demo')
-        assert query('auditar')==s and s['skill']==865
+        assert query('auditar')==s and s['skill']==885
         stats=query('progreso')
-        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,207,418,0)
+        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,227,398,0)
         assert len(query('progreso','detalle')['items'])==625 and len(query('flujos'))==20
         assert len(query('planes'))==30
         assert len(query('frases'))==30
+        assert len(query('cuanticas'))==20
+        assert query('cuantica','bloch','[1,0,0,1]')['values']==[0,2,0,2]
+        assert query('cuantica','medir','[0,0,0,0]')['status']=='abstain'
+        assert query('cuantica','medir','[1,2,false,1]')['status']=='abstain'
+        assert query('cuantica','ruido','[1,2,0,1,1,2]')['status']=='abstain'
+        assert query('circuito','{"n":2,"puertas":[["CX",0,0]]}')['status']=='abstain'
+        gates='{"n":2,"puertas":[["H",0],["CX",0,1]]}'
+        assert query('circuito',gates)['pesos']==[1,0,0,1]
+        assert 'Entrelazado' in invoke('dialogo','X',stdin='/circuito '+gates+'\n/salir\n')
+        code=query('cuantica','codificar','[1,0,0,1]')['values']
+        assert query('recuperar-cubit',json.dumps(code))['logico']==[1,0,0,1]
+        for wire in range(3):
+            damaged=[0]*16
+            bit=1<<(2-wire)
+            damaged[2*bit]=damaged[2*(7^bit)+1]=1
+            fixed=query('recuperar-cubit',json.dumps(damaged))
+            assert fixed['cable']==wire and fixed['logico']==[0,1,-1,0]
+        assert query('recuperar-cubit',json.dumps([1,0,1,0]+[0]*12))['status']=='abstain'
+        phase=query('circuito','{"n":2,"puertas":[["H",0],["CX",0,1],["H",1]]}')
+        product=query('circuito','{"n":2,"puertas":[["H",0],["H",1]]}')
+        assert phase['pesos']==product['pesos']==[1]*4
+        assert phase['entrelazado'] and not product['entrelazado']
         sample='En mover quiero pasar de inicio a depositada sin usar abrir.'
         assert query('interpretar',sample)['text']=='mover | inicio | depositada | abrir'
         assert query('trazar',sample)['route']['coste']==10

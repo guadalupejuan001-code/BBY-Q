@@ -23,6 +23,7 @@ import links_i12
 import decision_i13
 import plans_i14
 import phrases_i15
+import amplitudes_i16
 from memory import Session, list_sessions
 
 
@@ -80,6 +81,8 @@ def interactive(s, episode):
         print('Para enseñar una transformación escribe /aprender nombre. Para probarla, /usar nombre texto.')
     if s.g.has('stream:patrones'):
         print('Escribe /progreso para consultar el catálogo o /flujos para ver los procedimientos.')
+    if s.g.has('amp:bloch'):
+        print('Prueba /cuanticas o /circuito {"n":2,"puertas":[["H",0],["CX",0,1]]}.')
     if s.g.has('phrase:objetivo'):
         print('Escribe /frases, /interpretar seguido de una frase o /trazar seguido de una meta.')
     if s.g.has('plan:mover'):
@@ -105,6 +108,20 @@ def interactive(s, episode):
                 print('/decisiones · /elegir nombre tabla_JSON')
                 print('/planes · /plan nombre consulta_JSON · /efectos nombre')
                 print('/frases · /interpretar TEXTO · /frase NOMBRE TEXTO · /trazar TEXTO')
+                print('/cuanticas · /cuantica NOMBRE VECTOR · /circuito JSON · /recuperar-cubit VECTOR')
+            elif text=='/cuanticas':
+                for name,row in amplitudes_i16.command(s.g,'cuanticas',[]).items():
+                    print(name,'·',', '.join(row['inputs']),'·',row['domain'])
+            elif text.startswith(('/cuantica ','/circuito ','/recuperar-cubit ')):
+                cmd,*parts=text[1:].split(maxsplit=2 if text.startswith('/cuantica ')else 1)
+                result=amplitudes_i16.command(s.g,cmd,parts)
+                if result['status']!='answer':print(result['reason'])
+                elif cmd=='circuito':
+                    print('Pesos',result['pesos'],'· norma',result['norma'],'· amplitudes',result['estado'])
+                    if 'entrelazado'in result:print('Entrelazado' if result['entrelazado'] else 'Separable')
+                elif cmd=='recuperar-cubit':
+                    print('Cable',result['cable'],'· cúbit lógico',result['logico'],'·',result['condicion'])
+                else:print(result['outputs'],'·',result['domain'])
             elif text=='/frases':
                 for name,domain in phrases_i15.command(s.g,'frases',[]).items():
                     print(name,'·',domain)
@@ -301,6 +318,7 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
         epilog='dialogo, sesiones, abrir, estado, preguntar, nota, notas, historial, auditar, respaldo, entrenar, actualizar. '
                'inferir o contrastar EJEMPLOS CONSULTA [OPCIONES], descubrir ARCHIVO, rectificar ARCHIVO, decir SESIÓN ESTILO. '
                'aprender ARCHIVO, usar NOMBRE ENTRADAS_JSON, relacionar EJEMPLOS CONSULTA [OPCIONES], diagnosticar NOMBRE ARCHIVO, metodo. '
+               'cuanticas, cuantica NOMBRE VECTOR, cuantica-archivo NOMBRE ARCHIVO, circuito JSON, recuperar-cubit VECTOR, aprender-cuantica ARCHIVO. '
                'frases, interpretar TEXTO, frase NOMBRE TEXTO, trazar TEXTO, aprender-frases ARCHIVO, frases-archivo NOMBRE ARCHIVO. '
                'planes, plan NOMBRE CONSULTA_JSON, plan-archivo NOMBRE ARCHIVO, efectos NOMBRE, aprender-plan ARCHIVO, '
                'continuar-plan NOMBRE ARCHIVO, priorizar-planes ARCHIVO. '
@@ -317,7 +335,7 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
     a=parser.parse_args(argv)
     db=a.db.expanduser().absolute()
     op=a.command
-    seed=a.seed or packaged_seed or ROOT/'build/integrated-i15/BBYQ.sqlite'
+    seed=a.seed or packaged_seed or ROOT/'build/integrated-i16/BBYQ.sqlite'
     if a.seed is not None:
         expected=None
     if op=='entrenar':
@@ -325,8 +343,8 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
             raise ValueError('El entrenamiento completo se ejecuta desde el repositorio. Usa learn para una lección.')
         if len(a.args)>1:
             parser.error('entrenar [directorio-nuevo]')
-        folder=Path(a.args[0]).absolute() if a.args else ROOT/'build/integrated-i15'
-        subprocess.run(['bash',ROOT/'integration/genesis_skills/train_i15.sh',folder],cwd=ROOT,check=True)
+        folder=Path(a.args[0]).absolute() if a.args else ROOT/'build/integrated-i16'
+        subprocess.run(['bash',ROOT/'integration/genesis_skills/train_i16.sh',folder],cwd=ROOT,check=True)
         return dict(seed=str(folder/'BBYQ.sqlite'),working_graph_unchanged=True)
     if op in ('quantum','language','turn','install-e034','prepare','migrate-state','migrate-session'):
         raise ValueError('Esa entrada es histórica. Usa ./bbyq --help para ver los comandos de Genesis.')
@@ -338,9 +356,13 @@ def execute(argv=None, *, packaged_seed=None, expected=None):
         if a.args:
             parser.error('actualizar')
         with Engine(seed) as source:
-            if list_sessions(source,verify=True) or not source.has('focus:episode') or not source.has('page:revision-12') or not source.event('batch:I8-29') or not source.has(induction_i9.POLICY) or not source.has('stream:patrones') or not source.has('series:regresion') or not source.has('paths:dependencias') or not source.has('choice:prioridad') or not source.has('plan:mover') or not source.has('phrase:objetivo'):
-                raise ValueError('Se requiere una base de distribución I.15 sin sesiones')
+            if list_sessions(source,verify=True) or not source.has('focus:episode') or not source.has('page:revision-12') or not source.event('batch:I8-29') or not source.has(induction_i9.POLICY) or not source.has('stream:patrones') or not source.has('series:regresion') or not source.has('paths:dependencias') or not source.has('choice:prioridad') or not source.has('plan:mover') or not source.has('phrase:objetivo') or not source.has('amp:bloch') or not source.has('amp:ruido'):
+                raise ValueError('Se requiere una base de distribución I.16 sin sesiones')
         return reconcile(db,seed,expected or inventory(seed)['root'])
+    if op in ('cuanticas','cuantica','cuantica-archivo','circuito','recuperar-cubit','aprender-cuantica'):
+        with Engine(db)as g:
+            if not g.has('amp:bloch'):raise ValueError('Actualiza primero a I.16')
+            return amplitudes_i16.command(g,op,a.args)
     if op in ('frases','frase','frases-archivo','interpretar','trazar','aprender-frases'):
         with Engine(db)as g:
             if not g.has('phrase:objetivo'):raise ValueError('Actualiza primero a I.15')

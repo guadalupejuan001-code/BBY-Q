@@ -45,14 +45,16 @@ def run(prior,seed):
         cli('nota','X','objetivo','conservar esto',src=prior)
         assert cli('preguntar','X','¿Qué pasó primero?',src=prior)['step']==0
         before=cli('auditar',src=prior)
-        assert before['skill'] in (125,147,159,720,725,745,765,785,805,835)
+        assert before['skill'] in (125,147,159,720,725,745,765,785,805,835,865)
         fixed=cli('actualizar')
-        assert fixed['before']['root']==before['root'] and fixed['after']['skill']==865
+        assert fixed['before']['root']==before['root'] and fixed['after']['skill']==885
         again=cli('actualizar')
         assert again['after']==again['before']==fixed['after']
         assert cli('flujo','inventario','["entra","entra","sale","consulta"]')['outputs']==['1','2','1','1']
         assert cli('serie','git','[{"archivo":"f","altas":4,"bajas":1},{"archivo":"f","altas":1,"bajas":6}]')['outputs']==[3,-2]
         assert cli('notas','X')=={'objetivo':'conservar esto'}
+        assert cli('cuantica','medir','[3,0,0,4]')['values']==[9,16]
+        assert cli('progreso')['partial']==227
         assert cli('interpretar','Emma bought 13 boxes of pencils in New York.')['text']=='Emma compró 13 cajas de lápices en New York.'
         assert cli('plan','mover','{"inicio":["inicio"],"meta":["depositada"]}')['coste']==7
         assert cli('elegir','ajuste','[{"id":"a","ram":5,"maximo":3,"perdida":2,"pasos":9}]')['elegidas']==[]
@@ -108,6 +110,8 @@ def run(prior,seed):
         assert cli('predict','page:practica','[[3,4,5,0,0,0,0,0]]')==[37]
         assert cli('flujo','inventario','["entra","entra","sale","consulta"]')['outputs']==['1','2','1','1']
         assert cli('notas','X')=={'objetivo':'conservar esto'}
+        assert cli('cuantica','medir','[3,0,0,4]')['values']==[9,16]
+        assert cli('progreso')['partial']==227
         assert cli('auditar')['skill']==fixed['after']['skill']+1
         assert [file_digest(i) for i in (prior,seed)]==checksums
         return dict(schema='BBYQ-upgrade-1',base=before,upgraded=fixed,repeat_unchanged=True,
