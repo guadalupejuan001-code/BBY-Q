@@ -34,11 +34,22 @@ def run(folder):
         assert query('estado','X')['step']==1
         s=query('auditar')
         invoke('demo')
-        assert query('auditar')==s and s['skill']==835
+        assert query('auditar')==s and s['skill']==865
         stats=query('progreso')
-        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,177,448,0)
+        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,207,418,0)
         assert len(query('progreso','detalle')['items'])==625 and len(query('flujos'))==20
         assert len(query('planes'))==30
+        assert len(query('frases'))==30
+        sample='En mover quiero pasar de inicio a depositada sin usar abrir.'
+        assert query('interpretar',sample)['text']=='mover | inicio | depositada | abrir'
+        assert query('trazar',sample)['route']['coste']==10
+        assert query('trazar',sample.replace('abrir','avanzar'))['route']['situacion']=='sin_ruta'
+        assert query('trazar',sample.replace('abrir','borrar'))['status']=='abstain'
+        assert query('interpretar','Texto desconocido.')['status']=='abstain'
+        assert query('frase','traducir','Emma got 13 boxes of pencils in Lima.')['status']=='abstain'
+        assert 'coste 10' in invoke('dialogo','X',stdin='/trazar '+sample+'\n/salir\n')
+        assert query('interpretar','Para Eva el mínimo es 70 puntos. Su resultado fue 70.')['text'].endswith('alcanza el mínimo de 70.')
+        assert query('frase','pasado','Hoy Luis va a vivir en Madrid. Ayer también.')['status']=='abstain'
         trip=dict(inicio=['inicio'],meta=['depositada'])
         def route(**change):return query('plan','mover',json.dumps(dict(trip,**change)))
         initial=route()

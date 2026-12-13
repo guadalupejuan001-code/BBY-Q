@@ -113,8 +113,10 @@ def run(seed):
         assert len(history)==7 and sum(r['op']=='note' for r in history)==2
         assert all(r['training'] is False and r['name']=='X' for r in history)
         assert {x['name'] for x in cli('sesiones')}=={'X','X2'}
-        assert cli('auditar')['skill']==835
+        assert cli('auditar')['skill']==865
         assert len(cli('planes',node=True))==30
+        assert cli('interpretar','El sensor Sigma indica 16 con desplazamiento de cero 23.',node=True)['text']=='Medida corregida de Sigma: -7 unidades.'
+        assert cli('trazar','En mover quiero pasar de inicio a depositada sin usar abrir.')['route']['coste']==10
         assert cli('plan','mover','{"inicio":["inicio"],"meta":["depositada"]}',node=True)['coste']==7
         assert len(cli('decisiones',node=True))==20
         assert cli('elegir','ajuste','[{"id":"a","ram":3,"maximo":3,"perdida":2,"pasos":9}]',node=True)['elegidas']==['a']
@@ -137,7 +139,7 @@ def run(seed):
         assert cli('probe-file','clean','19','27','21')['verified']
         assert cli('run-cell','clean','[3,24,2,6,0,16]','--fault','0')['status']=='reached'
         final=cli('auditar')
-        assert final['session_count']==2 and final['skill']==835
+        assert final['session_count']==2 and final['skill']==865
         return dict(schema='BBYQ-Genesis-Sessions-1',source_sha256=before,source_unchanged=True,
                     session_count=2,session_x_step=4,session_x2_step=3,restored_copy_step=5,
                     killed_process_survived=True,notes_revised_without_deletion=True,atomic_abort=True,
