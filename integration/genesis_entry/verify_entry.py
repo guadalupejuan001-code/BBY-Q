@@ -113,8 +113,10 @@ def run(seed):
         assert len(history)==7 and sum(r['op']=='note' for r in history)==2
         assert all(r['training'] is False and r['name']=='X' for r in history)
         assert {x['name'] for x in cli('sesiones')}=={'X','X2'}
-        assert cli('auditar')['skill']==915
+        assert cli('auditar')['skill']==945
         assert len(cli('cuanticas',node=True))==20
+        assert len(cli('criterios',node=True))==30
+        assert cli('evaluar','sintesis','{"favor":2,"contra":3,"minimo":2}',node=True)['verdict']=='conflicto'
         assert len(cli('dialogos',node=True))==30
         assert cli('entender','Estoy cansado. Solo quiero que me escuches.',node=True)['name']=='empatia'
         assert cli('circuito','{"n":2,"puertas":[["H",0],["CX",0,1]]}',node=True)['entrelazado']
@@ -143,7 +145,7 @@ def run(seed):
         assert cli('probe-file','clean','19','27','21')['verified']
         assert cli('run-cell','clean','[3,24,2,6,0,16]','--fault','0')['status']=='reached'
         final=cli('auditar')
-        assert final['session_count']==2 and final['skill']==915
+        assert final['session_count']==2 and final['skill']==945
         return dict(schema='BBYQ-Genesis-Sessions-1',source_sha256=before,source_unchanged=True,
                     session_count=2,session_x_step=4,session_x2_step=3,restored_copy_step=5,
                     killed_process_survived=True,notes_revised_without_deletion=True,atomic_abort=True,

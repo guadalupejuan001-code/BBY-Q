@@ -103,6 +103,13 @@ class Session:
                     answer['model'] != header['data']['cursor_sha'] or
                     answer['previous'] != (-1 if old['step'] is None else old['step'])):
                 raise ValueError('El turno y el recuerdo no coinciden')
+        elif data['op']=='evidence':
+            r=data['result']
+            if (data['turns']!=old['turns']or data['step']!=old['step']or
+                    r['inputs']!=data['inputs']or r['case']!=data['case']or
+                    r['status']not in ('ask','answer')or data['answer']!=r['text']or
+                    data['fingerprint']!=digest(['evidence',data['question'],r])):
+                raise ValueError('La revisión no conserva el contexto de la sesión')
         elif data['op']=='dialogue':
             if (data['turns']!=old['turns'] or data['step']!=old['step'] or
                     not isinstance(data.get('context'),list) or len(data['context'])>8 or

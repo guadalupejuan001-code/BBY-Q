@@ -52,11 +52,24 @@ def run(folder):
         assert 'Te escucho.'in query('conversar','Otra','que me oigas')['text']
         assert 'coinciden'in query('entender','Nora cree que la reunión es en el teatro. La nota de la reunión dice el mismo teatro.')['text']
         assert '10 min.'in query('entender','Para practicar tengo veinte minutos. Me piden al menos treinta minutos.')['text']
+        assert len(query('criterios'))==30
+        assert query('revisar','X','sintesis','{"minimo":2,"favor":3}')['missing']==['contra']
+        assert query('revisar','Otra','sintesis','{"minimo":1,"favor":0}')['status']=='ask'
+        assert query('completar','X','{"contra":0}')['verdict']=='respaldada'
+        assert query('completar','Otra','{"contra":1}')['verdict']=='contradicha'
+        assert query('rectificar-dato','X','{"contra":2}')['verdict']=='conflicto'
+        assert query('evaluar','respaldo','{"fuente_vigente":false}')['verdict']=='sin_respaldo'
+        assert query('evaluar','sintesis','{"favor":0,"contra":true,"minimo":1}')['status']=='abstain'
+        report=query('comprobar','Comprueba si la sede es Lima. Según Ana, la sede es Lima. Según Ivo, la sede es Quito.')
+        assert report['verdict']=='conflicto' and report['counts']==dict(favor=1,contra=1,minimo=1)
+        assert 'Te escucho.' in query('conversar','X','Ando bajoneado por lo del trabajo, ¿me oyes un rato?')['text']
+        assert query('conversar','X','Corrijo, quiero un consejo.')['changes']==1
+        assert query('estado','X')['step']==1 and query('estado','Otra')['step']is None
         s=query('auditar')
         invoke('demo')
-        assert query('auditar')==s and s['skill']==915
+        assert query('auditar')==s and s['skill']==945
         stats=query('progreso')
-        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,257,368,0)
+        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,287,338,0)
         assert len(query('progreso','detalle')['items'])==625 and len(query('flujos'))==20
         assert len(query('planes'))==30
         assert len(query('frases'))==30
