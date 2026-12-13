@@ -32,11 +32,27 @@ def run(folder):
         assert 'revisar el coste' in r and 'Paso 2 ' in r
         assert query('estado','Otra')['step'] is None
         assert query('estado','X')['step']==1
+        assert len(query('dialogos'))==30
+        assert query('conversar','X','Me siento frustrado por el proyecto')['status']=='ask'
+        assert query('conversar','Otra','Quiero un consejo')['status']=='ask'
+        reply=query('conversar','X','Solo quiero que me escuches')
+        assert 'Te escucho.'in reply['text'] and reply['name']=='empatia'
+        advice=query('conversar','X','Corrijo, quiero un consejo')
+        assert advice['changes']==1 and 'Podrías empezar'in advice['text']
+        assert query('conversar','Otra','Hoy me siento cansada')['fields']['vivencia']=='cansada'
+        assert query('estado','X')['step']==1 and query('estado','Otra')['step']is None
+        assert query('nuevo-tema','X')['status']=='reset'
+        assert query('conversar','X','Solo quiero que me escuches')['status']=='ask'
+        assert query('entender','Estoy cansada. Quiero ayuda desconocida.')['status']=='abstain'
+        assert query('entender','Estoy cansada. Quiero un consejo. Solo quiero que me escuches.')['status']=='clarify'
+        assert query('entender','Primero hablamos de la escuela y después de la plaza. Volvamos al segundo tema.')['text'].startswith('Retomemos la plaza.')
+        assert query('entender','Isa propone empezar a las 26. Pablo prefiere empezar a las 12.')['status']=='abstain'
+        assert 'Te escucho.' in invoke('dialogo','X',stdin='/nuevo\nEstoy alegre\nSolo quiero que me escuches\n/salir\n')
         s=query('auditar')
         invoke('demo')
-        assert query('auditar')==s and s['skill']==885
+        assert query('auditar')==s and s['skill']==915
         stats=query('progreso')
-        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,227,398,0)
+        assert (stats['total'],stats['partial'],stats['exercise_only'],stats['complete'])==(625,257,368,0)
         assert len(query('progreso','detalle')['items'])==625 and len(query('flujos'))==20
         assert len(query('planes'))==30
         assert len(query('frases'))==30

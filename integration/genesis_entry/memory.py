@@ -103,6 +103,13 @@ class Session:
                     answer['model'] != header['data']['cursor_sha'] or
                     answer['previous'] != (-1 if old['step'] is None else old['step'])):
                 raise ValueError('El turno y el recuerdo no coinciden')
+        elif data['op']=='dialogue':
+            if (data['turns']!=old['turns'] or data['step']!=old['step'] or
+                    not isinstance(data.get('context'),list) or len(data['context'])>8 or
+                    data.get('answer')!=data['result']['text'] or
+                    data['result']['status']not in ('ask','answer','abstain','clarify','reset') or
+                    data['fingerprint']!=digest(['dialogue',data['question']])):
+                raise ValueError('El diálogo no conserva el contexto de la sesión')
         elif (data['op'] not in ('note', 'abstain') or data['turns'] != old['turns']
               or data['step'] != old['step']):
             raise ValueError('Movimiento de sesión no autorizado')
