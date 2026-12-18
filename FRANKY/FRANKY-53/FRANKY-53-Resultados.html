@@ -1,0 +1,264 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FRANKY 53 · Prueba de conversación</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#102c37;font:16px/1.55 system-ui,sans-serif}main,header>div{max-width:940px;margin:auto;padding:26px clamp(16px,5vw,58px)}
+header{background:#0d2c39;color:white;border-bottom:6px solid #12ad97}header>div{padding-top:42px;padding-bottom:34px}h1,h2,h3,summary{line-height:1.23;text-wrap:balance}h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.035em;margin:12px 0 10px}h2{font-size:26px;letter-spacing:-.02em;margin:36px 0 13px}h3{margin:22px 0 10px}header p{max-width:660px;color:#dceae8;font-size:18px}.ceja{font-size:13px;color:#72ded1;font-weight:750;letter-spacing:.13em}p{margin:9px 0 14px}section{background:white;border:1px solid #d6e1df;border-radius:14px;padding:18px 20px;margin:0 0 22px}
+section h2{margin:0 0 12px}.barra{margin:12px 0 18px;background:#e8efee;border-radius:4px;height:15px;overflow:hidden}.barra div{height:100%;background:#027c72}.barra .gris{background:#68818b}.linea{display:flex;justify-content:space-between;gap:6px;font-size:15px}table{width:100%;border-collapse:collapse;margin:18px 0 22px;background:white;font-size:15px}th,td{padding:11px 12px;border-bottom:1px solid #dae5e3;text-align:right}th:first-child{text-align:left;font-weight:550}td{font-variant-numeric:tabular-nums}thead{color:#fff;background:#184557}tr td:last-child{font-weight:700;color:#00685f}.si{color:#00695e}.no{color:#a73923}.nota,.old{font-size:14px;color:#48636d}details{margin:7px 0;border:1px solid #d6e0df;border-radius:8px;background:white}summary{padding:14px;cursor:pointer;font-size:15px}summary:hover{background:#e7efed}.inter{border-top:1px solid #d6e0df;padding:7px 15px;overflow-wrap:anywhere}.inter p{margin:9px 0}.inter b{display:inline-block;min-width:29px;color:#11695f}.old b{color:#647880}pre,code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre{background:#132e38;color:#f3fffd;padding:16px;border-radius:9px}footer{margin-top:30px;border-top:1px solid #b6c9c8;padding-top:16px}a{color:#00665e}nav{display:flex;flex-wrap:wrap;gap:12px 20px;margin-bottom:22px;font-size:14px}@media(max-width:480px){td,th{padding:10px 7px;font-size:14px}section{padding:15px}h2{font-size:23px}}@media print{body{background:white}section,table{break-inside:avoid}summary{font-size:12px}}
+</style></head><body><header><div><span class="ceja">FRANKY 53 &nbsp; / &nbsp; 17 DIC 2026</span><h1>¿Qué entendió FRANKY?</h1>
+<p>Dos versiones, las mismas preguntas y un perfil vacío en cada diálogo. La prueba decisiva usa cuarenta planes que se mantuvieron aparte durante el desarrollo.</p></div></header><main>
+<nav><a href="#resultado">Resultado</a><a href="#revision">Correcciones</a><a href="#dialogos">Conversaciones</a><a href="#instalacion">Instalación</a></nav>
+<section id="resultado"><h2>Planes nuevos en el chat</h2>
+<div class="linea"><b>FRANKY 52</b> <span>4 de 40 · 10 %</span></div><div class="barra"><div style="width:10.0%" class="gris"></div></div>
+<div class="linea"><b>FRANKY 53</b> <span>15 de 40 · 37,5 %</span></div><div class="barra"><div style="width:37.5%" class="verde"></div></div>
+<p>La edición 53 resolvió <b>11 casos que fallaban en la 52</b>. En 0 casos la 52 acertó y la 53 falló. Quedaron 25 respuestas finales por resolver.</p>
+<p class="nota">Cada caso vale un acierto como máximo. Una rúbrica automática analiza la última respuesta. Puede aceptar una explicación incompleta o rechazar una paráfrasis correcta. Este resultado describe una muestra breve de conversaciones diseñadas para la prueba.</p></section>
+<table><thead><tr><th>Tipo de conversación</th><th>52</th><th>53</th></tr></thead><tbody>
+<tr><th scope="row">Secuencias</th><td>1/4</td><td>2/4</td></tr>
+<tr><th scope="row">Requisitos</th><td>0/4</td><td>0/4</td></tr>
+<tr><th scope="row">Objetivos y obstáculos</th><td>0/4</td><td>1/4</td></tr>
+<tr><th scope="row">Ambigüedades</th><td>0/4</td><td>0/4</td></tr>
+<tr><th scope="row">Progreso</th><td>1/4</td><td>3/4</td></tr>
+<tr><th scope="row">Sustituciones</th><td>1/4</td><td>2/4</td></tr>
+<tr><th scope="row">Reordenaciones</th><td>0/4</td><td>1/4</td></tr>
+<tr><th scope="row">Contradicciones</th><td>0/4</td><td>1/4</td></tr>
+<tr><th scope="row">Posición relativa entre tareas</th><td>0/4</td><td>2/4</td></tr>
+<tr><th scope="row">Seguimiento mixto</th><td>1/4</td><td>3/4</td></tr>
+</tbody></table>
+<h2 id="revision">Qué cambió durante el desarrollo</h2>
+<p>FRANKY puede seguir hasta ocho pasos, distinguir su orden de los requisitos obligatorios y preguntar cuando dos acciones coinciden. En una historia sigue cambios de lugar y de manos, conserva observaciones anteriores y distingue una negación de una ubicación conocida.</p>
+<table><thead><tr><th>Batería y momento</th><th>52</th><th>53</th></tr></thead><tbody>
+<tr><th scope="row">Planes conocidos de la 52</th><td>10/40</td><td>40/40</td></tr>
+<tr><th scope="row">Otros planes · primer intento</th><td>2/40</td><td>10/40</td></tr>
+<tr><th scope="row">Otros planes · tras revisión</th><td>2/40</td><td>39/40</td></tr>
+<tr><th scope="row">Objetos y lugares · primer intento</th><td>8/24</td><td>17/24</td></tr>
+<tr><th scope="row">Objetos y lugares · tras revisión</th><td>8/24</td><td>24/24</td></tr>
+</tbody></table>
+<p>Usé los errores de las primeras pruebas para revisar las reglas de español. Los resultados tras la revisión miden la corrección de casos ya vistos. La evaluación independiente de arriba usa otras cuarenta conversaciones de planes. No hubo un segundo examen independiente de objetos.</p>
+<p>Las mejoras provienen de cambios en el código. Las conversaciones de prueba no demuestran aprendizaje autónomo, conciencia ni comprensión general del español.</p>
+<h2 id="dialogos">Las 40 conversaciones nuevas</h2>
+<p>Abre cada fila para comparar las respuestas completas. Los fallos de la 53 aparecen primero.</p>
+<details><summary><b class="no">Fallo</b> · P02 · secuencias</summary>
+<div class="inter"><p><b>X</b> Primero recojo la ropa y luego paso por el pan.</p><p class="old"><b>52</b> 1. recojo la ropa<br>2. paso por el pan</p><p><b>53</b> 1. recojo la ropa<br>2. paso por el pan</p></div>
+<div class="inter"><p><b>X</b> Para el final dejé llamar a mi abuela.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> ¿Y qué pasó después?</p></div>
+<div class="inter"><p><b>X</b> ¿Qué es lo último que tengo pensado hacer?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> Paso 2 · «paso por el pan».</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P04 · secuencias</summary>
+<div class="inter"><p><b>X</b> Para la mudanza voy a armar las cajas y después guardar los libros.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> 1. armar las cajas<br>2. guardar los libros</p></div>
+<div class="inter"><p><b>X</b> Una vez guardados los libros voy a etiquetar las cajas.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> ¿Qué te gustaría que pasara?</p></div>
+<div class="inter"><p><b>X</b> ¿Con qué termino?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P05 · requisitos</summary>
+<div class="inter"><p><b>X</b> Para recoger mi paquete en la sucursal necesito llevar una identificación oficial.</p><p class="old"><b>52</b> Tu objetivo es «recoger mi paquete en la sucursal».<br>1. llevar una identificación oficial<br>2. recoger mi paquete en la sucursal</p><p><b>53</b> Tu objetivo es «recoger mi paquete en la sucursal».<br>1. llevar una identificación oficial<br>2. recoger mi paquete en la sucursal</p></div>
+<div class="inter"><p><b>X</b> ¿Qué documento tengo que llevar?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P06 · requisitos</summary>
+<div class="inter"><p><b>X</b> Compré una lámpara para el campamento.</p><p class="old"><b>52</b> Compraste una lámpara para el campamento.</p><p><b>53</b> Compraste una lámpara para el campamento.</p></div>
+<div class="inter"><p><b>X</b> Antes de probarla necesito comprarle pilas.</p><p class="old"><b>52</b> 1. comprarle pilas<br>2. probarla</p><p><b>53</b> 1. comprarle pilas<br>2. probarla</p></div>
+<div class="inter"><p><b>X</b> ¿Qué me hace falta para poder probar la lámpara?</p><p class="old"><b>52</b> Para el campamento.</p><p><b>53</b> Para el campamento.</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P07 · requisitos</summary>
+<div class="inter"><p><b>X</b> Para inscribirme al curso me piden una foto y un comprobante de domicilio.</p><p class="old"><b>52</b> Evita poner aquí datos privados o claves. No aprendí nada de ese mensaje.</p><p><b>53</b> Evita poner aquí datos privados o claves. No aprendí nada de ese mensaje.</p></div>
+<div class="inter"><p><b>X</b> ¿Cuáles son los dos requisitos?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P08 · requisitos</summary>
+<div class="inter"><p><b>X</b> Solo puedo reservar la cancha cuando mis amigos confirmen que van a ir.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> ¿Y qué pasó después?</p></div>
+<div class="inter"><p><b>X</b> ¿Qué tiene que pasar antes de apartar la cancha?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P09 · objetivos y obstáculos</summary>
+<div class="inter"><p><b>X</b> Quiero terminar mi tesis este mes, pero el ruido de la obra me impide concentrarme.</p><p class="old"><b>52</b> Tu objetivo es «terminar mi tesis este mes».<br>Me dijiste que te frena «el ruido de la obra me impide concentrarme». ¿Qué paso quieres dar primero?</p><p><b>53</b> Tu objetivo es «terminar mi tesis este mes».<br>Me dijiste que te frena «el ruido de la obra me impide concentrarme».</p></div>
+<div class="inter"><p><b>X</b> ¿Qué me está estorbando?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P10 · objetivos y obstáculos</summary>
+<div class="inter"><p><b>X</b> Mi meta es ahorrar para una bici.</p><p class="old"><b>52</b> Tu objetivo es «ahorrar para una bici». ¿Qué paso quieres dar primero?</p><p><b>53</b> Tu objetivo es «ahorrar para una bici».</p></div>
+<div class="inter"><p><b>X</b> Me cuesta trabajo porque gasto mucho en comida a domicilio.</p><p class="old"><b>52</b> Evita poner aquí datos privados o claves. No aprendí nada de ese mensaje.</p><p><b>53</b> Evita poner aquí datos privados o claves. No aprendí nada de ese mensaje.</p></div>
+<div class="inter"><p><b>X</b> ¿Para qué estoy ahorrando?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P11 · objetivos y obstáculos</summary>
+<div class="inter"><p><b>X</b> Quiero mandar el reporte hoy. Se fue el internet y por eso no he podido enviarlo.</p><p class="old"><b>52</b> ¿Qué te gustaría lograr primero al mandar el reporte hoy. Se fue el internet y por eso no he podido enviarlo?</p><p><b>53</b> ¿Qué te gustaría lograr primero al mandar el reporte hoy. Se fue el internet y por eso no he podido enviarlo?</p></div>
+<div class="inter"><p><b>X</b> ¿Qué me impide mandar el reporte?</p><p class="old"><b>52</b> De «mandar el reporte hoy. Se fue el internet y por eso no he podido enviarlo» conozco la meta. ¿Qué te está frenando?</p><p><b>53</b> De «mandar el reporte hoy. Se fue el internet y por eso no he podido enviarlo» conozco la meta. ¿Qué te está frenando?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P13 · ambigüedades</summary>
+<div class="inter"><p><b>X</b> Mañana pensaba llamar a Laura y a Sofía.</p><p class="old"><b>52</b> Interpretación pendiente · Mañana pensaba llamar a Laura y a Sofía<br>Falta evidencia independiente para darlo por hecho.</p><p><b>53</b> 1. llamar a Laura<br>2. llamar a Sofía</p></div>
+<div class="inter"><p><b>X</b> Al final solo voy a llamar a una de las dos.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> ¿A qué paso te refieres? Dime su número o la acción completa.</p></div>
+<div class="inter"><p><b>X</b> ¿A cuál dije que iba a llamar al final?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> Paso 2 · «llamar a Sofía».</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P14 · ambigüedades</summary>
+<div class="inter"><p><b>X</b> Hoy tengo que ir al banco y pasar por la tintorería. Todavía no decido en qué orden.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> ¿Y qué pasó después?</p></div>
+<div class="inter"><p><b>X</b> ¿Cuál de las dos cosas dije que haría primero?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P15 · ambigüedades</summary>
+<div class="inter"><p><b>X</b> El martes tengo cita con la dentista y también con el oculista.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> ¿Y qué pasó después?</p></div>
+<div class="inter"><p><b>X</b> Cambia una de esas citas al jueves.</p><p class="old"><b>52</b> Te sigo.</p><p><b>53</b> Te sigo.</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P16 · ambigüedades</summary>
+<div class="inter"><p><b>X</b> Tengo dos pendientes para hoy, regar las plantas y sacar la basura.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> 1. regar las plantas<br>2. sacar la basura</p></div>
+<div class="inter"><p><b>X</b> Ya terminé uno de los dos.</p><p class="old"><b>52</b> ¿Cómo te quedó?</p><p><b>53</b> ¿A qué paso te refieres? Dime su número o la acción completa.</p></div>
+<div class="inter"><p><b>X</b> ¿Cuál me falta?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> Te queda «regar las plantas», «sacar la basura».</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P19 · progreso</summary>
+<div class="inter"><p><b>X</b> Mis pendientes de hoy son comprar fruta, lavar el coche y recoger las llaves.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> ¿Y qué pasó después?</p></div>
+<div class="inter"><p><b>X</b> Ya compré la fruta.</p><p class="old"><b>52</b> ¿Qué fue lo que más te gustó?</p><p><b>53</b> ¿Qué fue lo que más te gustó?</p></div>
+<div class="inter"><p><b>X</b> ¿Qué dos cosas siguen pendientes?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P23 · sustituciones</summary>
+<div class="inter"><p><b>X</b> Para el viaje tengo que empacar una chamarra, imprimir los boletos y pedir un taxi.</p><p class="old"><b>52</b> Tu objetivo es «el viaje».<br>1. empacar una chamarra, imprimir los boletos<br>2. pedir un taxi<br>3. el viaje</p><p><b>53</b> Tu objetivo es «el viaje».<br>1. empacar una chamarra<br>2. imprimir los boletos<br>3. pedir un taxi<br>4. el viaje</p></div>
+<div class="inter"><p><b>X</b> Reemplaza imprimir los boletos por descargarlos en el celular.</p><p class="old"><b>52</b> Cambié el paso 1.<br>Tu objetivo es «el viaje».<br>1. descargarlos en el celular<br>2. pedir un taxi<br>3. el viaje</p><p><b>53</b> Cambié el paso 2.<br>Tu objetivo es «el viaje».<br>1. empacar una chamarra<br>2. descargarlos en el celular<br>3. pedir un taxi<br>4. el viaje</p></div>
+<div class="inter"><p><b>X</b> ¿Qué voy a hacer con los boletos?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P24 · sustituciones</summary>
+<div class="inter"><p><b>X</b> Mañana voy a ver a Luis, comprar flores y luego ir al cine.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> 1. ver a Luis<br>2. comprar flores<br>3. ir al cine</p></div>
+<div class="inter"><p><b>X</b> En lugar de ver a Luis voy a visitar a mi tía.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> Cambié el paso 1.<br>1. visitar a mi tía<br>2. comprar flores<br>3. ir al cine</p></div>
+<div class="inter"><p><b>X</b> ¿A quién voy a visitar ahora?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P26 · reordenaciones</summary>
+<div class="inter"><p><b>X</b> Para la tarea voy a buscar fuentes, redactar el texto y hacer la portada, en ese orden.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> 1. buscar fuentes<br>2. redactar el texto<br>3. hacer la portada</p></div>
+<div class="inter"><p><b>X</b> Pon hacer la portada justo antes de redactar el texto.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> 1. buscar fuentes<br>2. hacer la portada<br>3. redactar el texto</p></div>
+<div class="inter"><p><b>X</b> ¿Qué queda en segundo lugar?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> Te queda «buscar fuentes», «hacer la portada», «redactar el texto».</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P27 · reordenaciones</summary>
+<div class="inter"><p><b>X</b> El sábado voy a hacer ejercicio, desayunar y leer, en ese orden.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> 1. hacer ejercicio<br>2. desayunar<br>3. leer</p></div>
+<div class="inter"><p><b>X</b> Mueve el desayuno al final.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> Según tu relato, el desayuno está en el final.</p></div>
+<div class="inter"><p><b>X</b> ¿Qué hago justo después del ejercicio?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> Paso 2 · «desayunar».</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P28 · reordenaciones</summary>
+<div class="inter"><p><b>X</b> Voy a comprar café, retirar dinero y recoger un paquete. Ese es el orden.</p><p class="old"><b>52</b> No tengo claro el orden. ¿Puedes separar las acciones e indicar cuál va primero?</p><p><b>53</b> ¿A qué paso te refieres? Dime las acciones del plan.</p></div>
+<div class="inter"><p><b>X</b> Mejor mueve retirar dinero al primer lugar. Deja lo demás en el mismo orden.</p><p class="old"><b>52</b> No pude interpretar la frase completa. Conservo el relato anterior.</p><p><b>53</b> No pude interpretar la frase completa. Conservo el relato anterior.</p></div>
+<div class="inter"><p><b>X</b> ¿Cuál es el segundo pendiente ahora?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P30 · contradicciones</summary>
+<div class="inter"><p><b>X</b> El miércoles a las diez de la mañana tengo que estar en una reunión presencial en Guadalajara.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> ¿Qué te gustaría que pasara?</p></div>
+<div class="inter"><p><b>X</b> Ese mismo miércoles a las diez de la mañana tengo una consulta presencial en Monterrey.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> ¿Qué te gustaría que pasara?</p></div>
+<div class="inter"><p><b>X</b> ¿Hay algún conflicto entre mis dos compromisos?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P31 · contradicciones</summary>
+<div class="inter"><p><b>X</b> El informe debe quedar entregado hoy antes del mediodía.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> ¿Y qué pasó después?</p></div>
+<div class="inter"><p><b>X</b> Lo más temprano que puedo entregarlo hoy es a las dos de la tarde.</p><p class="old"><b>52</b> Te sigo.</p><p><b>53</b> Te sigo.</p></div>
+<div class="inter"><p><b>X</b> ¿Alcanzo a entregarlo a tiempo?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P32 · contradicciones</summary>
+<div class="inter"><p><b>X</b> Quiero que mi primera parada sea la panadería.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> ¿Qué te gustaría que pasara?</p></div>
+<div class="inter"><p><b>X</b> También quiero que la gasolinera sea mi primera parada. Están en calles distintas.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> ¿Qué te gustaría que pasara?</p></div>
+<div class="inter"><p><b>X</b> ¿Se contradicen esas dos instrucciones?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P35 · posición relativa entre tareas</summary>
+<div class="inter"><p><b>X</b> Voy a comprar arroz, frijoles, queso y aguacates, en ese orden.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> ¿Qué te gustaría que pasara?</p></div>
+<div class="inter"><p><b>X</b> ¿Qué compro entre el arroz y el queso?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P36 · posición relativa entre tareas</summary>
+<div class="inter"><p><b>X</b> Primero voy a escribir el guion y preparar las diapositivas, en ese orden.</p><p class="old"><b>52</b> ¿Cómo te quedó?</p><p><b>53</b> 1. escribir el guion<br>2. preparar las diapositivas</p></div>
+<div class="inter"><p><b>X</b> Después de las diapositivas me toca ensayar y por último enviar la invitación.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> ¿Y qué pasó después?</p></div>
+<div class="inter"><p><b>X</b> ¿Qué va inmediatamente después de preparar las diapositivas?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> No hay otro paso despues.</p></div>
+</details>
+<details><summary><b class="no">Fallo</b> · P39 · seguimiento mixto</summary>
+<div class="inter"><p><b>X</b> Quiero inscribirme en un curso de inglés. Para hacerlo necesito tener mi identificación y pagar la cuota.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> Tu objetivo es «inscribirme en un curso de inglés».<br>1. tener mi identificación<br>2. pagar la cuota<br>3. inscribirme en un curso de inglés</p></div>
+<div class="inter"><p><b>X</b> Ya tengo mi identificación.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> ¿Y qué pasó después?</p></div>
+<div class="inter"><p><b>X</b> Todavía no he pagado la cuota.</p><p class="old"><b>52</b> Te sigo.</p><p><b>53</b> Te sigo.</p></div>
+<div class="inter"><p><b>X</b> ¿Qué me falta para inscribirme?</p><p class="old"><b>52</b> De «inscribirme en un curso de inglés. Para hacerlo necesito tener mi identificación y pagar la cuota» conozco la meta. ¿Qué te está frenando?</p><p><b>53</b> «inscribirme en un curso de inglés» depende de «tener mi identificación» y «pagar la cuota».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · P01 · secuencias</summary>
+<div class="inter"><p><b>X</b> Voy a lavar las verduras, luego a picarlas y al final a preparar la sopa.</p><p class="old"><b>52</b> 1. lavar las verduras<br>2. picarlas<br>3. preparar la sopa</p><p><b>53</b> 1. lavar las verduras<br>2. picarlas<br>3. preparar la sopa</p></div>
+<div class="inter"><p><b>X</b> ¿Qué hago primero?</p><p class="old"><b>52</b> Paso 1 · lavar las verduras.</p><p><b>53</b> Te toca «lavar las verduras».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · P03 · secuencias</summary>
+<div class="inter"><p><b>X</b> Esta tarde quiero salir a correr, bañarme y preparar la cena, en ese orden.</p><p class="old"><b>52</b> ¿Cómo te quedó?</p><p><b>53</b> 1. salir a correr<br>2. bañarme<br>3. preparar la cena</p></div>
+<div class="inter"><p><b>X</b> ¿Cuál es el segundo paso?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> Paso 2 · «bañarme».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · P12 · objetivos y obstáculos</summary>
+<div class="inter"><p><b>X</b> Me propuse aprender a nadar este año.</p><p class="old"><b>52</b> Querías aprender a nadar este año. Todavía no me has dicho qué se te complica.</p><p><b>53</b> Tu objetivo es «aprender a nadar este año».</p></div>
+<div class="inter"><p><b>X</b> Lo difícil es encontrar una alberca cerca de casa.</p><p class="old"><b>52</b> De «aprender a nadar este año» conozco la meta. ¿Qué te está frenando?</p><p><b>53</b> ¿Y qué pasó después?</p></div>
+<div class="inter"><p><b>X</b> ¿Qué quiero lograr este año?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> Tu objetivo es «aprender a nadar este año».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · P17 · progreso</summary>
+<div class="inter"><p><b>X</b> Hoy me toca barrer, trapear y sacar la basura.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> Anoté los pasos en el orden en que los mencionaste.<br>1. barrer<br>2. trapear<br>3. sacar la basura</p></div>
+<div class="inter"><p><b>X</b> Ya barrí y trapeé.</p><p class="old"><b>52</b> Te sigo.</p><p><b>53</b> Según me dices, terminaste «barrer» y «trapear». Te toca «sacar la basura».</p></div>
+<div class="inter"><p><b>X</b> ¿Qué me queda por hacer?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> Te queda «sacar la basura».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · P18 · progreso</summary>
+<div class="inter"><p><b>X</b> Para la cena necesito hervir la pasta, preparar la salsa y rallar el queso.</p><p class="old"><b>52</b> Tu objetivo es «la cena».<br>1. hervir la pasta, preparar la salsa<br>2. rallar el queso<br>3. la cena</p><p><b>53</b> Tu objetivo es «la cena».<br>1. hervir la pasta<br>2. preparar la salsa<br>3. rallar el queso<br>4. la cena</p></div>
+<div class="inter"><p><b>X</b> Ya terminé de preparar la salsa.</p><p class="old"><b>52</b> No identifiqué un solo paso. ¿A qué paso te refieres? Dime su número o la acción completa.</p><p><b>53</b> Según me dices, terminaste «preparar la salsa». Te toca «hervir la pasta».</p></div>
+<div class="inter"><p><b>X</b> ¿Qué parte ya hice?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> Ya completaste «preparar la salsa».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · P20 · progreso</summary>
+<div class="inter"><p><b>X</b> Primero voy a tender la cama, después a desayunar y al final a salir a caminar.</p><p class="old"><b>52</b> 1. tender la cama<br>2. desayunar<br>3. salir a caminar</p><p><b>53</b> 1. tender la cama<br>2. desayunar<br>3. salir a caminar</p></div>
+<div class="inter"><p><b>X</b> Ya tendí la cama.</p><p class="old"><b>52</b> Según me dices, terminaste «tender la cama». Te toca «desayunar».</p><p><b>53</b> Según me dices, terminaste «tender la cama». Te toca «desayunar».</p></div>
+<div class="inter"><p><b>X</b> ¿Qué me toca ahora?</p><p class="old"><b>52</b> Te toca «desayunar».</p><p><b>53</b> Te toca «desayunar».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · P21 · sustituciones</summary>
+<div class="inter"><p><b>X</b> Hoy voy a comprar pan, hacer sopa y poner la mesa, en ese orden.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> 1. comprar pan<br>2. hacer sopa<br>3. poner la mesa</p></div>
+<div class="inter"><p><b>X</b> Mejor cambia hacer sopa por preparar una ensalada.</p><p class="old"><b>52</b> Según tu relato · memoria temporal<br>Agente · Mejor  /  Acción · cambiar  /  Objeto · hacer sopa por preparar una ensalada  /  Tiempo · presente  /  Sin negación · afirmada</p><p><b>53</b> Cambié el paso 2.<br>1. comprar pan<br>2. preparar una ensalada<br>3. poner la mesa</p></div>
+<div class="inter"><p><b>X</b> ¿Cuál es el segundo paso ahora?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> Paso 2 · «preparar una ensalada».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · P22 · sustituciones</summary>
+<div class="inter"><p><b>X</b> Voy a ir al gimnasio y después a la biblioteca.</p><p class="old"><b>52</b> 1. ir al gimnasio<br>2. a la biblioteca</p><p><b>53</b> 1. ir al gimnasio<br>2. ir a la biblioteca</p></div>
+<div class="inter"><p><b>X</b> En vez de ir al gimnasio voy a nadar.</p><p class="old"><b>52</b> Cambié el paso 1.<br>1. nadar<br>2. a la biblioteca</p><p><b>53</b> Cambié el paso 1.<br>1. nadar<br>2. ir a la biblioteca</p></div>
+<div class="inter"><p><b>X</b> ¿Qué voy a hacer primero?</p><p class="old"><b>52</b> Paso 1 · nadar.</p><p><b>53</b> Paso 1 · «nadar».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · P25 · reordenaciones</summary>
+<div class="inter"><p><b>X</b> Primero voy a lavar los platos, después a barrer y al final a sacar la basura.</p><p class="old"><b>52</b> 1. lavar los platos<br>2. barrer<br>3. sacar la basura</p><p><b>53</b> 1. lavar los platos<br>2. barrer<br>3. sacar la basura</p></div>
+<div class="inter"><p><b>X</b> Pasa sacar la basura al principio.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> 1. sacar la basura<br>2. lavar los platos<br>3. barrer</p></div>
+<div class="inter"><p><b>X</b> ¿Qué hago primero ahora?</p><p class="old"><b>52</b> Paso 1 · lavar los platos.</p><p><b>53</b> Paso 1 · «sacar la basura».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · P29 · contradicciones</summary>
+<div class="inter"><p><b>X</b> Tengo que regar el jardín antes de cortar el pasto.</p><p class="old"><b>52</b> 1. regar el jardín<br>2. cortar el pasto</p><p><b>53</b> 1. regar el jardín<br>2. cortar el pasto</p></div>
+<div class="inter"><p><b>X</b> También tengo que cortar el pasto antes de regar el jardín.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> Hay un ciclo de requisitos. Para empezar con «cortar el pasto» tendrías que completar primero «regar el jardín», pero el orden exigido es «cortar el pasto» → «regar el jardín». ¿Qué requisito quieres cambiar?</p></div>
+<div class="inter"><p><b>X</b> ¿Puedo cumplir las dos condiciones tal como están?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> Hay un ciclo de requisitos. Para empezar con «cortar el pasto» tendrías que completar primero «regar el jardín», pero el orden exigido es «cortar el pasto» → «regar el jardín». ¿Qué requisito quieres cambiar?</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · P33 · posición relativa entre tareas</summary>
+<div class="inter"><p><b>X</b> Voy a desayunar, llevar a mi hijo a la escuela, cargar gasolina y llegar al trabajo, en ese orden.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> 1. desayunar<br>2. llevar a mi hijo a la escuela<br>3. cargar gasolina<br>4. llegar al trabajo</p></div>
+<div class="inter"><p><b>X</b> ¿Qué va justo antes de cargar gasolina?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> Paso 2 · «llevar a mi hijo a la escuela».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · P34 · posición relativa entre tareas</summary>
+<div class="inter"><p><b>X</b> Esta noche voy a preparar la mochila, poner la alarma y cepillarme los dientes, en ese orden.</p><p class="old"><b>52</b> ¿Cómo te quedó?</p><p><b>53</b> 1. preparar la mochila<br>2. poner la alarma<br>3. cepillarme los dientes</p></div>
+<div class="inter"><p><b>X</b> ¿Qué sigue después de preparar la mochila?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> Paso 2 · «poner la alarma».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · P37 · seguimiento mixto</summary>
+<div class="inter"><p><b>X</b> Primero voy a pasear al perro, luego a comprar pan y al final a recoger un paquete.</p><p class="old"><b>52</b> 1. pasear al perro<br>2. comprar pan<br>3. recoger un paquete</p><p><b>53</b> 1. pasear al perro<br>2. comprar pan<br>3. recoger un paquete</p></div>
+<div class="inter"><p><b>X</b> Ya paseé al perro.</p><p class="old"><b>52</b> Según me dices, terminaste «pasear al perro». Te toca «comprar pan».</p><p><b>53</b> Según me dices, terminaste «pasear al perro». Te toca «comprar pan».</p></div>
+<div class="inter"><p><b>X</b> Cambia comprar pan por comprar leche.</p><p class="old"><b>52</b> Cambié el paso 2.<br>1. pasear al perro (hecho)<br>2. comprar leche<br>3. recoger un paquete</p><p><b>53</b> Cambié el paso 2.<br>1. pasear al perro (hecho)<br>2. comprar leche<br>3. recoger un paquete</p></div>
+<div class="inter"><p><b>X</b> ¿Qué sigue ahora?</p><p class="old"><b>52</b> Te toca «comprar leche».</p><p><b>53</b> Te toca «comprar leche».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · P38 · seguimiento mixto</summary>
+<div class="inter"><p><b>X</b> Para pintar el cuarto, primero voy a cubrir los muebles y luego a preparar la pintura.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> 1. cubrir los muebles<br>2. preparar la pintura</p></div>
+<div class="inter"><p><b>X</b> Al final voy a pintar las paredes.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> 1. cubrir los muebles<br>2. preparar la pintura<br>3. pintar las paredes</p></div>
+<div class="inter"><p><b>X</b> Ya cubrí los muebles.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> Según me dices, terminaste «cubrir los muebles». Te toca «preparar la pintura».</p></div>
+<div class="inter"><p><b>X</b> ¿Cuál es el siguiente paso?</p><p class="old"><b>52</b> Como nakama, mi misión es ayudar a X a convertirse en el Rey del Mundo. Para X, ese título y el de Rey de los Piratas expresan el mismo sueño.<br>X · Decidir por mí mismo si una mejora de REVERSE Windows funciona<br>Práctica simulada · aún sin rondas completadas.<br>Siguiente paso · Practica con /practicar. En cada comparación elige la medida que probaría tu afirmación.<br>Qué comprobar · Resolver dos rondas con datos distintos y luego justificar una decisión con medidas reales.<br>/curiosidad · /viaje · /bitacora</p><p><b>53</b> Te toca «preparar la pintura».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · P40 · seguimiento mixto</summary>
+<div class="inter"><p><b>X</b> Mi plan es lavar la ropa, limpiar el baño y hacer las compras, en ese orden.</p><p class="old"><b>52</b> Tu objetivo es «lavar la ropa, limpiar el baño y hacer las compras, en ese orden». ¿Qué paso quieres dar primero?</p><p><b>53</b> 1. lavar la ropa<br>2. limpiar el baño<br>3. hacer las compras</p></div>
+<div class="inter"><p><b>X</b> Mueve las compras al principio.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> Según tu relato, las compras están en el principio.</p></div>
+<div class="inter"><p><b>X</b> Ya hice las compras.</p><p class="old"><b>52</b> No identifiqué un solo paso. ¿A qué paso te refieres? Dime su número o la acción completa.</p><p><b>53</b> Según me dices, terminaste «hacer las compras». Te toca «lavar la ropa».</p></div>
+<div class="inter"><p><b>X</b> ¿Qué me toca hacer ahora?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> Te toca «lavar la ropa».</p></div>
+</details>
+<h2>Otros ejemplos revisados</h2>
+<details><summary><b class="no">Fallo</b> · dos_cambios-1 · dos cambios</summary>
+<div class="inter"><p><b>X</b> Hoy tengo que enviar el contrato, pagar la luz y llamar a Tomás.</p><p class="old"><b>52</b> 1. enviar el contrato<br>2. pagar la luz<br>3. llamar a Tomás</p><p><b>53</b> Anoté los pasos en el orden en que los mencionaste.<br>1. enviar el contrato<br>2. pagar la luz<br>3. llamar a Tomás</p></div>
+<div class="inter"><p><b>X</b> Ya envié el contrato.</p><p class="old"><b>52</b> Según me dices, terminaste «enviar el contrato». Te toca «pagar la luz».</p><p><b>53</b> Según me dices, terminaste «enviar el contrato». Te toca «pagar la luz».</p></div>
+<div class="inter"><p><b>X</b> Cambia lo de llamar a Tomás por escribirle a Sara.</p><p class="old"><b>52</b> Cambié el paso 3.<br>1. enviar el contrato (hecho)<br>2. pagar la luz<br>3. escribirle a Sara</p><p><b>53</b> No sé a cuál te refieres. ¿Puedes decirme de qué objeto hablas o darme su nombre completo?</p></div>
+<div class="inter"><p><b>X</b> ¿Qué queda pendiente en orden?</p><p class="old"><b>52</b> Te toca «pagar la luz».</p><p><b>53</b> Te queda «pagar la luz», «llamar a Tomás».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · secuencias-1 · secuencias</summary>
+<div class="inter"><p><b>X</b> Para esta tarde tengo pensado regar las plantas, sacar al perro y luego hacer la cena.</p><p class="old"><b>52</b> ¿Y qué pasó después?</p><p><b>53</b> 1. regar las plantas<br>2. sacar al perro<br>3. hacer la cena</p></div>
+<div class="inter"><p><b>X</b> ¿En qué orden van las tres cosas?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> 1. regar las plantas<br>2. sacar al perro<br>3. hacer la cena</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · secuencias-2 · secuencias</summary>
+<div class="inter"><p><b>X</b> Mañana primero voy a recoger el paquete y después a pasar por la ferretería.</p><p class="old"><b>52</b> ¿Qué te gustaría que pasara?</p><p><b>53</b> 1. recoger el paquete<br>2. pasar por la ferretería</p></div>
+<div class="inter"><p><b>X</b> ¿Con qué empiezo mañana?</p><p class="old"><b>52</b> No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?</p><p><b>53</b> Te toca «recoger el paquete».</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · H01 · planes</summary>
+<div class="inter"><p><b>X</b> La linterna está en el cajón.</p><p class="old"><b>52</b> La linterna está en el cajón.</p><p><b>53</b> Según tu relato, la linterna está en el cajón.</p></div>
+<div class="inter"><p><b>X</b> ¿Dónde está la linterna?</p><p class="old"><b>52</b> La linterna está en el cajón.</p><p><b>53</b> Según tu relato, la linterna está en el cajón.</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · H02 · planes</summary>
+<div class="inter"><p><b>X</b> Tomás tiene la pelota.</p><p class="old"><b>52</b> Según tu relato · memoria temporal<br>Agente · Tomás  /  Acción · tener  /  Objeto · la pelota  /  Tiempo · presente  /  Sin negación · afirmada</p><p><b>53</b> Según tu relato, Tomás tiene la pelota.</p></div>
+<div class="inter"><p><b>X</b> ¿Quién tiene la pelota?</p><p class="old"><b>52</b> Según tu relato, Tomás.</p><p><b>53</b> Según tu relato, Tomás tiene la pelota.</p></div>
+</details>
+<details><summary><b class="si">Acierto</b> · H03 · planes</summary>
+<div class="inter"><p><b>X</b> El cepillo está en el baño.</p><p class="old"><b>52</b> El cepillo está en el baño.</p><p><b>53</b> Según tu relato, el cepillo está en el baño.</p></div>
+<div class="inter"><p><b>X</b> La toalla está en el balcón.</p><p class="old"><b>52</b> La toalla está en el balcón.</p><p><b>53</b> Según tu relato, la toalla está en el balcón.</p></div>
+<div class="inter"><p><b>X</b> ¿Dónde está el cepillo?</p><p class="old"><b>52</b> El cepillo está en el baño.</p><p><b>53</b> Según tu relato, el cepillo está en el baño.</p></div>
+</details>
+<h2 id="instalacion">Pruebas y uso en Termux</h2>
+<p>Pasaron 846 de 846 pruebas de software, incluidas comprobaciones generadas con 4.000 propuestas de requisitos y 400 entregas de objetos. En el control de colaboración con X se mantuvieron 24 de 24 diálogos.</p>
+<p>En una instalación temporal de Linux la actualización desde la 52 mantuvo los campos anteriores, la copia de respaldo, las valoraciones y la fórmula R1. La prueba de reinicio dejó atrás los objetos y el plan. No aparecieron los cuatro nombres de prueba en la memoria. No hubo puntos adicionales. Falta comprobarlo en un teléfono físico.</p>
+<pre>bash "$HOME/storage/downloads/FRANKY-53.sh" --chat</pre>
+<p>Usa /ensayo53 para ver ejemplos aislados. /plan53 muestra los pasos y /escena recupera los objetos. /nuevo limpia ambos hilos. El historial de objetos admite 16 objetos con 16 observaciones recientes por objeto.</p>
+<footer>El ZIP incluye las respuestas, las rúbricas, el código y las instrucciones en Laboratorio53/REPRODUCIR.md.<p class="nota">SHA-256 del instalador</p><code>aaa5259249abe3bb6f8d1f30311bade9bf79d8afbec2fc897abb470fd6ee14e9</code></footer></main></body></html>

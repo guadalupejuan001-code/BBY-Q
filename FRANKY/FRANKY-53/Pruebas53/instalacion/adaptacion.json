@@ -1,0 +1,1865 @@
+[
+  {
+    "edicion": 51,
+    "sha256": "4a4dbde03f9d9bc40a8e9186d84e30c7d4b7c9442a8400ef7251ba2a59f5d601",
+    "pasos": [
+      {
+        "problema": {
+          "id": "previa",
+          "ajuste": [
+            [
+              [
+                3,
+                4,
+                -6
+              ],
+              15
+            ],
+            [
+              [
+                9,
+                1,
+                7
+              ],
+              63
+            ],
+            [
+              [
+                -6,
+                3,
+                8
+              ],
+              27
+            ],
+            [
+              [
+                7,
+                9,
+                -1
+              ],
+              57
+            ]
+          ],
+          "control": [
+            [
+              [
+                12,
+                9,
+                6
+              ],
+              93
+            ],
+            [
+              [
+                1,
+                0,
+                -19
+              ],
+              -42
+            ],
+            [
+              [
+                13,
+                24,
+                -6
+              ],
+              105
+            ],
+            [
+              [
+                31,
+                -7,
+                1
+              ],
+              87
+            ],
+            [
+              [
+                -3,
+                21,
+                18
+              ],
+              120
+            ],
+            [
+              [
+                24,
+                9,
+                3
+              ],
+              120
+            ]
+          ]
+        },
+        "resultado": {
+          "id": "previa",
+          "metodos": [
+            "directo",
+            "componer",
+            "inducir",
+            "transferir"
+          ],
+          "candidatos": 6,
+          "puntos": 1,
+          "capacidad": 6,
+          "metodo": "inducir",
+          "estado": "verificada",
+          "a": [
+            "afin",
+            [
+              "f",
+              5
+            ],
+            3,
+            12
+          ],
+          "formula": "3·(suma) + 12",
+          "usa": [],
+          "guardada": true,
+          "controles": 6,
+          "reservados": 3,
+          "aviso": "Prueba superada · previa · recompensa +1 · racha 1 · plazo de 180 min."
+        },
+        "puntos": 1
+      },
+      {
+        "problema": {
+          "id": "isla",
+          "ajuste": [
+            [
+              [
+                -45,
+                -6,
+                62
+              ],
+              45
+            ],
+            [
+              [
+                54,
+                1,
+                -41
+              ],
+              54
+            ],
+            [
+              [
+                -63,
+                -3,
+                83
+              ],
+              63
+            ],
+            [
+              [
+                72,
+                4,
+                -56
+              ],
+              72
+            ]
+          ],
+          "control": [
+            [
+              [
+                -81,
+                0,
+                104
+              ],
+              81
+            ],
+            [
+              [
+                90,
+                -4,
+                -60
+              ],
+              90
+            ],
+            [
+              [
+                -99,
+                3,
+                125
+              ],
+              99
+            ],
+            [
+              [
+                108,
+                -11,
+                -75
+              ],
+              108
+            ],
+            [
+              [
+                -117,
+                -15,
+                157
+              ],
+              117
+            ],
+            [
+              [
+                126,
+                -8,
+                -90
+              ],
+              126
+            ]
+          ]
+        },
+        "resultado": {
+          "id": "isla",
+          "metodos": [
+            "memoria"
+          ],
+          "candidatos": 1,
+          "puntos": 0,
+          "capacidad": 8,
+          "metodo": "memoria",
+          "estado": "refutada por control reservado"
+        },
+        "puntos": 0
+      },
+      {
+        "problema": {
+          "id": "cabo",
+          "ajuste": [
+            [
+              [
+                -171,
+                -6,
+                230
+              ],
+              171
+            ],
+            [
+              [
+                180,
+                1,
+                -125
+              ],
+              180
+            ],
+            [
+              [
+                -189,
+                -3,
+                251
+              ],
+              189
+            ],
+            [
+              [
+                198,
+                4,
+                -140
+              ],
+              198
+            ]
+          ],
+          "control": [
+            [
+              [
+                -207,
+                0,
+                272
+              ],
+              207
+            ],
+            [
+              [
+                216,
+                -4,
+                -144
+              ],
+              216
+            ],
+            [
+              [
+                -225,
+                3,
+                293
+              ],
+              225
+            ],
+            [
+              [
+                234,
+                -11,
+                -159
+              ],
+              234
+            ],
+            [
+              [
+                -243,
+                -15,
+                325
+              ],
+              243
+            ],
+            [
+              [
+                252,
+                -8,
+                -174
+              ],
+              252
+            ]
+          ]
+        },
+        "resultado": {
+          "id": "cabo",
+          "metodos": [
+            "memoria",
+            "directo",
+            "componer",
+            "inducir",
+            "transferir"
+          ],
+          "candidatos": 41,
+          "puntos": 0,
+          "capacidad": 8,
+          "revisadaPorAntecedente": true,
+          "metodo": "directo",
+          "estado": "ambigua",
+          "contraste": {
+            "entrada": [
+              0,
+              -2,
+              -2
+            ],
+            "opciones": [
+              {
+                "formula": "|primero|",
+                "prediccion": 0
+              },
+              {
+                "formula": "|moda|",
+                "prediccion": 2
+              }
+            ]
+          },
+          "pregunta": "¿Qué resultado observas para [0,-2,-2]? Con «|primero|» obtendría 0. Con «|moda|» obtendría 2. Añade ese par al ajuste (hasta 16 ejemplos) y vuelve a probar con los controles reservados."
+        },
+        "puntos": 0
+      },
+      {
+        "problema": {
+          "id": "cabo",
+          "ajuste": [
+            [
+              [
+                -171,
+                -6,
+                230
+              ],
+              171
+            ],
+            [
+              [
+                180,
+                1,
+                -125
+              ],
+              180
+            ],
+            [
+              [
+                -189,
+                -3,
+                251
+              ],
+              189
+            ],
+            [
+              [
+                198,
+                4,
+                -140
+              ],
+              198
+            ],
+            [
+              [
+                0,
+                -2,
+                -2
+              ],
+              0
+            ]
+          ],
+          "control": [
+            [
+              [
+                -207,
+                0,
+                272
+              ],
+              207
+            ],
+            [
+              [
+                216,
+                -4,
+                -144
+              ],
+              216
+            ],
+            [
+              [
+                -225,
+                3,
+                293
+              ],
+              225
+            ],
+            [
+              [
+                234,
+                -11,
+                -159
+              ],
+              234
+            ],
+            [
+              [
+                -243,
+                -15,
+                325
+              ],
+              243
+            ],
+            [
+              [
+                252,
+                -8,
+                -174
+              ],
+              252
+            ]
+          ]
+        },
+        "resultado": {
+          "id": "cabo",
+          "metodos": [
+            "memoria",
+            "directo",
+            "componer",
+            "inducir",
+            "transferir"
+          ],
+          "candidatos": 30,
+          "puntos": 1,
+          "capacidad": 8,
+          "revisadaPorAntecedente": true,
+          "metodo": "directo",
+          "estado": "verificada",
+          "a": [
+            "abs",
+            [
+              "f",
+              0
+            ]
+          ],
+          "formula": "|primero|",
+          "usa": [],
+          "guardada": true,
+          "controles": 6,
+          "reservados": 3,
+          "aviso": "Prueba superada · cabo · recompensa +1 · racha 1 · plazo de 180 min."
+        },
+        "puntos": 1
+      },
+      {
+        "problema": {
+          "id": "cabo",
+          "ajuste": [
+            [
+              [
+                -171,
+                -6,
+                230
+              ],
+              171
+            ],
+            [
+              [
+                180,
+                1,
+                -125
+              ],
+              180
+            ],
+            [
+              [
+                -189,
+                -3,
+                251
+              ],
+              189
+            ],
+            [
+              [
+                198,
+                4,
+                -140
+              ],
+              198
+            ],
+            [
+              [
+                0,
+                -2,
+                -2
+              ],
+              0
+            ]
+          ],
+          "control": [
+            [
+              [
+                -207,
+                0,
+                272
+              ],
+              207
+            ],
+            [
+              [
+                216,
+                -4,
+                -144
+              ],
+              216
+            ],
+            [
+              [
+                -225,
+                3,
+                293
+              ],
+              225
+            ],
+            [
+              [
+                234,
+                -11,
+                -159
+              ],
+              234
+            ],
+            [
+              [
+                -243,
+                -15,
+                325
+              ],
+              243
+            ],
+            [
+              [
+                252,
+                -8,
+                -174
+              ],
+              252
+            ]
+          ]
+        },
+        "resultado": {
+          "id": "cabo",
+          "metodos": [
+            "memoria"
+          ],
+          "candidatos": 2,
+          "puntos": 0,
+          "capacidad": 10,
+          "metodo": "memoria",
+          "estado": "verificada",
+          "a": [
+            "abs",
+            [
+              "f",
+              0
+            ]
+          ],
+          "formula": "|primero|",
+          "usa": [
+            "cabo"
+          ],
+          "guardada": true,
+          "controles": 6,
+          "reservados": 3,
+          "aviso": "Prueba reservada repetida o insuficiente. No suma ni renueva el plazo."
+        },
+        "puntos": 0
+      }
+    ],
+    "historial": {
+      "metodos": {
+        "inducir": {
+          "aciertos": 1,
+          "fallos": 0
+        },
+        "memoria": {
+          "aciertos": 0,
+          "fallos": 1
+        },
+        "directo": {
+          "aciertos": 1,
+          "fallos": 0
+        }
+      },
+      "alertas": [
+        "71aae960c9ef0cf3973c55e71d5fd5f6"
+      ],
+      "revisiones": 1
+    }
+  },
+  {
+    "edicion": 52,
+    "sha256": "a9c370d75b7e6c4693ce6ee5b0bb250bdde277126a140895bc901d2819c374be",
+    "pasos": [
+      {
+        "problema": {
+          "id": "previa",
+          "ajuste": [
+            [
+              [
+                3,
+                4,
+                -6
+              ],
+              15
+            ],
+            [
+              [
+                9,
+                1,
+                7
+              ],
+              63
+            ],
+            [
+              [
+                -6,
+                3,
+                8
+              ],
+              27
+            ],
+            [
+              [
+                7,
+                9,
+                -1
+              ],
+              57
+            ]
+          ],
+          "control": [
+            [
+              [
+                12,
+                9,
+                6
+              ],
+              93
+            ],
+            [
+              [
+                1,
+                0,
+                -19
+              ],
+              -42
+            ],
+            [
+              [
+                13,
+                24,
+                -6
+              ],
+              105
+            ],
+            [
+              [
+                31,
+                -7,
+                1
+              ],
+              87
+            ],
+            [
+              [
+                -3,
+                21,
+                18
+              ],
+              120
+            ],
+            [
+              [
+                24,
+                9,
+                3
+              ],
+              120
+            ]
+          ]
+        },
+        "resultado": {
+          "id": "previa",
+          "metodos": [
+            "directo",
+            "componer",
+            "inducir",
+            "transferir"
+          ],
+          "candidatos": 6,
+          "puntos": 1,
+          "capacidad": 6,
+          "metodo": "inducir",
+          "estado": "verificada",
+          "a": [
+            "afin",
+            [
+              "f",
+              5
+            ],
+            3,
+            12
+          ],
+          "formula": "3·(suma) + 12",
+          "usa": [],
+          "guardada": true,
+          "controles": 6,
+          "reservados": 3,
+          "aviso": "Prueba superada · previa · recompensa +1 · racha 1 · plazo de 180 min."
+        },
+        "puntos": 1
+      },
+      {
+        "problema": {
+          "id": "isla",
+          "ajuste": [
+            [
+              [
+                -45,
+                -6,
+                62
+              ],
+              45
+            ],
+            [
+              [
+                54,
+                1,
+                -41
+              ],
+              54
+            ],
+            [
+              [
+                -63,
+                -3,
+                83
+              ],
+              63
+            ],
+            [
+              [
+                72,
+                4,
+                -56
+              ],
+              72
+            ]
+          ],
+          "control": [
+            [
+              [
+                -81,
+                0,
+                104
+              ],
+              81
+            ],
+            [
+              [
+                90,
+                -4,
+                -60
+              ],
+              90
+            ],
+            [
+              [
+                -99,
+                3,
+                125
+              ],
+              99
+            ],
+            [
+              [
+                108,
+                -11,
+                -75
+              ],
+              108
+            ],
+            [
+              [
+                -117,
+                -15,
+                157
+              ],
+              117
+            ],
+            [
+              [
+                126,
+                -8,
+                -90
+              ],
+              126
+            ]
+          ]
+        },
+        "resultado": {
+          "id": "isla",
+          "metodos": [
+            "memoria"
+          ],
+          "candidatos": 1,
+          "puntos": 0,
+          "capacidad": 8,
+          "metodo": "memoria",
+          "estado": "refutada por control reservado"
+        },
+        "puntos": 0
+      },
+      {
+        "problema": {
+          "id": "cabo",
+          "ajuste": [
+            [
+              [
+                -171,
+                -6,
+                230
+              ],
+              171
+            ],
+            [
+              [
+                180,
+                1,
+                -125
+              ],
+              180
+            ],
+            [
+              [
+                -189,
+                -3,
+                251
+              ],
+              189
+            ],
+            [
+              [
+                198,
+                4,
+                -140
+              ],
+              198
+            ]
+          ],
+          "control": [
+            [
+              [
+                -207,
+                0,
+                272
+              ],
+              207
+            ],
+            [
+              [
+                216,
+                -4,
+                -144
+              ],
+              216
+            ],
+            [
+              [
+                -225,
+                3,
+                293
+              ],
+              225
+            ],
+            [
+              [
+                234,
+                -11,
+                -159
+              ],
+              234
+            ],
+            [
+              [
+                -243,
+                -15,
+                325
+              ],
+              243
+            ],
+            [
+              [
+                252,
+                -8,
+                -174
+              ],
+              252
+            ]
+          ]
+        },
+        "resultado": {
+          "id": "cabo",
+          "metodos": [
+            "memoria",
+            "directo",
+            "componer",
+            "inducir",
+            "transferir"
+          ],
+          "candidatos": 41,
+          "puntos": 0,
+          "capacidad": 8,
+          "revisadaPorAntecedente": true,
+          "metodo": "directo",
+          "estado": "ambigua",
+          "contraste": {
+            "entrada": [
+              0,
+              -2,
+              -2
+            ],
+            "opciones": [
+              {
+                "formula": "|primero|",
+                "prediccion": 0
+              },
+              {
+                "formula": "|moda|",
+                "prediccion": 2
+              }
+            ]
+          },
+          "pregunta": "¿Qué resultado observas para [0,-2,-2]? Con «|primero|» obtendría 0. Con «|moda|» obtendría 2. Añade ese par al ajuste (hasta 16 ejemplos) y vuelve a probar con los controles reservados."
+        },
+        "puntos": 0
+      },
+      {
+        "problema": {
+          "id": "cabo",
+          "ajuste": [
+            [
+              [
+                -171,
+                -6,
+                230
+              ],
+              171
+            ],
+            [
+              [
+                180,
+                1,
+                -125
+              ],
+              180
+            ],
+            [
+              [
+                -189,
+                -3,
+                251
+              ],
+              189
+            ],
+            [
+              [
+                198,
+                4,
+                -140
+              ],
+              198
+            ],
+            [
+              [
+                0,
+                -2,
+                -2
+              ],
+              0
+            ]
+          ],
+          "control": [
+            [
+              [
+                -207,
+                0,
+                272
+              ],
+              207
+            ],
+            [
+              [
+                216,
+                -4,
+                -144
+              ],
+              216
+            ],
+            [
+              [
+                -225,
+                3,
+                293
+              ],
+              225
+            ],
+            [
+              [
+                234,
+                -11,
+                -159
+              ],
+              234
+            ],
+            [
+              [
+                -243,
+                -15,
+                325
+              ],
+              243
+            ],
+            [
+              [
+                252,
+                -8,
+                -174
+              ],
+              252
+            ]
+          ]
+        },
+        "resultado": {
+          "id": "cabo",
+          "metodos": [
+            "memoria",
+            "directo",
+            "componer",
+            "inducir",
+            "transferir"
+          ],
+          "candidatos": 30,
+          "puntos": 1,
+          "capacidad": 8,
+          "revisadaPorAntecedente": true,
+          "metodo": "directo",
+          "estado": "verificada",
+          "a": [
+            "abs",
+            [
+              "f",
+              0
+            ]
+          ],
+          "formula": "|primero|",
+          "usa": [],
+          "guardada": true,
+          "controles": 6,
+          "reservados": 3,
+          "aviso": "Prueba superada · cabo · recompensa +1 · racha 1 · plazo de 180 min."
+        },
+        "puntos": 1
+      },
+      {
+        "problema": {
+          "id": "cabo",
+          "ajuste": [
+            [
+              [
+                -171,
+                -6,
+                230
+              ],
+              171
+            ],
+            [
+              [
+                180,
+                1,
+                -125
+              ],
+              180
+            ],
+            [
+              [
+                -189,
+                -3,
+                251
+              ],
+              189
+            ],
+            [
+              [
+                198,
+                4,
+                -140
+              ],
+              198
+            ],
+            [
+              [
+                0,
+                -2,
+                -2
+              ],
+              0
+            ]
+          ],
+          "control": [
+            [
+              [
+                -207,
+                0,
+                272
+              ],
+              207
+            ],
+            [
+              [
+                216,
+                -4,
+                -144
+              ],
+              216
+            ],
+            [
+              [
+                -225,
+                3,
+                293
+              ],
+              225
+            ],
+            [
+              [
+                234,
+                -11,
+                -159
+              ],
+              234
+            ],
+            [
+              [
+                -243,
+                -15,
+                325
+              ],
+              243
+            ],
+            [
+              [
+                252,
+                -8,
+                -174
+              ],
+              252
+            ]
+          ]
+        },
+        "resultado": {
+          "id": "cabo",
+          "metodos": [
+            "memoria"
+          ],
+          "candidatos": 2,
+          "puntos": 0,
+          "capacidad": 10,
+          "metodo": "memoria",
+          "estado": "verificada",
+          "a": [
+            "abs",
+            [
+              "f",
+              0
+            ]
+          ],
+          "formula": "|primero|",
+          "usa": [
+            "cabo"
+          ],
+          "guardada": true,
+          "controles": 6,
+          "reservados": 3,
+          "aviso": "Prueba reservada repetida o insuficiente. No suma ni renueva el plazo."
+        },
+        "puntos": 0
+      }
+    ],
+    "historial": {
+      "metodos": {
+        "inducir": {
+          "aciertos": 1,
+          "fallos": 0
+        },
+        "memoria": {
+          "aciertos": 0,
+          "fallos": 1
+        },
+        "directo": {
+          "aciertos": 1,
+          "fallos": 0
+        }
+      },
+      "alertas": [
+        "71aae960c9ef0cf3973c55e71d5fd5f6"
+      ],
+      "revisiones": 1
+    }
+  },
+  {
+    "edicion": 53,
+    "sha256": "aaa5259249abe3bb6f8d1f30311bade9bf79d8afbec2fc897abb470fd6ee14e9",
+    "pasos": [
+      {
+        "problema": {
+          "id": "previa",
+          "ajuste": [
+            [
+              [
+                3,
+                4,
+                -6
+              ],
+              15
+            ],
+            [
+              [
+                9,
+                1,
+                7
+              ],
+              63
+            ],
+            [
+              [
+                -6,
+                3,
+                8
+              ],
+              27
+            ],
+            [
+              [
+                7,
+                9,
+                -1
+              ],
+              57
+            ]
+          ],
+          "control": [
+            [
+              [
+                12,
+                9,
+                6
+              ],
+              93
+            ],
+            [
+              [
+                1,
+                0,
+                -19
+              ],
+              -42
+            ],
+            [
+              [
+                13,
+                24,
+                -6
+              ],
+              105
+            ],
+            [
+              [
+                31,
+                -7,
+                1
+              ],
+              87
+            ],
+            [
+              [
+                -3,
+                21,
+                18
+              ],
+              120
+            ],
+            [
+              [
+                24,
+                9,
+                3
+              ],
+              120
+            ]
+          ]
+        },
+        "resultado": {
+          "id": "previa",
+          "metodos": [
+            "directo",
+            "componer",
+            "inducir",
+            "transferir"
+          ],
+          "candidatos": 6,
+          "puntos": 1,
+          "capacidad": 6,
+          "metodo": "inducir",
+          "estado": "verificada",
+          "a": [
+            "afin",
+            [
+              "f",
+              5
+            ],
+            3,
+            12
+          ],
+          "formula": "3·(suma) + 12",
+          "usa": [],
+          "guardada": true,
+          "controles": 6,
+          "reservados": 3,
+          "aviso": "Prueba superada · previa · recompensa +1 · racha 1 · plazo de 180 min."
+        },
+        "puntos": 1
+      },
+      {
+        "problema": {
+          "id": "isla",
+          "ajuste": [
+            [
+              [
+                -45,
+                -6,
+                62
+              ],
+              45
+            ],
+            [
+              [
+                54,
+                1,
+                -41
+              ],
+              54
+            ],
+            [
+              [
+                -63,
+                -3,
+                83
+              ],
+              63
+            ],
+            [
+              [
+                72,
+                4,
+                -56
+              ],
+              72
+            ]
+          ],
+          "control": [
+            [
+              [
+                -81,
+                0,
+                104
+              ],
+              81
+            ],
+            [
+              [
+                90,
+                -4,
+                -60
+              ],
+              90
+            ],
+            [
+              [
+                -99,
+                3,
+                125
+              ],
+              99
+            ],
+            [
+              [
+                108,
+                -11,
+                -75
+              ],
+              108
+            ],
+            [
+              [
+                -117,
+                -15,
+                157
+              ],
+              117
+            ],
+            [
+              [
+                126,
+                -8,
+                -90
+              ],
+              126
+            ]
+          ]
+        },
+        "resultado": {
+          "id": "isla",
+          "metodos": [
+            "memoria"
+          ],
+          "candidatos": 1,
+          "puntos": 0,
+          "capacidad": 8,
+          "metodo": "memoria",
+          "estado": "refutada por control reservado"
+        },
+        "puntos": 0
+      },
+      {
+        "problema": {
+          "id": "cabo",
+          "ajuste": [
+            [
+              [
+                -171,
+                -6,
+                230
+              ],
+              171
+            ],
+            [
+              [
+                180,
+                1,
+                -125
+              ],
+              180
+            ],
+            [
+              [
+                -189,
+                -3,
+                251
+              ],
+              189
+            ],
+            [
+              [
+                198,
+                4,
+                -140
+              ],
+              198
+            ]
+          ],
+          "control": [
+            [
+              [
+                -207,
+                0,
+                272
+              ],
+              207
+            ],
+            [
+              [
+                216,
+                -4,
+                -144
+              ],
+              216
+            ],
+            [
+              [
+                -225,
+                3,
+                293
+              ],
+              225
+            ],
+            [
+              [
+                234,
+                -11,
+                -159
+              ],
+              234
+            ],
+            [
+              [
+                -243,
+                -15,
+                325
+              ],
+              243
+            ],
+            [
+              [
+                252,
+                -8,
+                -174
+              ],
+              252
+            ]
+          ]
+        },
+        "resultado": {
+          "id": "cabo",
+          "metodos": [
+            "memoria",
+            "directo",
+            "componer",
+            "inducir",
+            "transferir"
+          ],
+          "candidatos": 41,
+          "puntos": 0,
+          "capacidad": 8,
+          "revisadaPorAntecedente": true,
+          "metodo": "directo",
+          "estado": "ambigua",
+          "contraste": {
+            "entrada": [
+              0,
+              -2,
+              -2
+            ],
+            "opciones": [
+              {
+                "formula": "|primero|",
+                "prediccion": 0
+              },
+              {
+                "formula": "|moda|",
+                "prediccion": 2
+              }
+            ]
+          },
+          "pregunta": "¿Qué resultado observas para [0,-2,-2]? Con «|primero|» obtendría 0. Con «|moda|» obtendría 2. Añade ese par al ajuste (hasta 16 ejemplos) y vuelve a probar con los controles reservados."
+        },
+        "puntos": 0
+      },
+      {
+        "problema": {
+          "id": "cabo",
+          "ajuste": [
+            [
+              [
+                -171,
+                -6,
+                230
+              ],
+              171
+            ],
+            [
+              [
+                180,
+                1,
+                -125
+              ],
+              180
+            ],
+            [
+              [
+                -189,
+                -3,
+                251
+              ],
+              189
+            ],
+            [
+              [
+                198,
+                4,
+                -140
+              ],
+              198
+            ],
+            [
+              [
+                0,
+                -2,
+                -2
+              ],
+              0
+            ]
+          ],
+          "control": [
+            [
+              [
+                -207,
+                0,
+                272
+              ],
+              207
+            ],
+            [
+              [
+                216,
+                -4,
+                -144
+              ],
+              216
+            ],
+            [
+              [
+                -225,
+                3,
+                293
+              ],
+              225
+            ],
+            [
+              [
+                234,
+                -11,
+                -159
+              ],
+              234
+            ],
+            [
+              [
+                -243,
+                -15,
+                325
+              ],
+              243
+            ],
+            [
+              [
+                252,
+                -8,
+                -174
+              ],
+              252
+            ]
+          ]
+        },
+        "resultado": {
+          "id": "cabo",
+          "metodos": [
+            "memoria",
+            "directo",
+            "componer",
+            "inducir",
+            "transferir"
+          ],
+          "candidatos": 30,
+          "puntos": 1,
+          "capacidad": 8,
+          "revisadaPorAntecedente": true,
+          "metodo": "directo",
+          "estado": "verificada",
+          "a": [
+            "abs",
+            [
+              "f",
+              0
+            ]
+          ],
+          "formula": "|primero|",
+          "usa": [],
+          "guardada": true,
+          "controles": 6,
+          "reservados": 3,
+          "aviso": "Prueba superada · cabo · recompensa +1 · racha 1 · plazo de 180 min."
+        },
+        "puntos": 1
+      },
+      {
+        "problema": {
+          "id": "cabo",
+          "ajuste": [
+            [
+              [
+                -171,
+                -6,
+                230
+              ],
+              171
+            ],
+            [
+              [
+                180,
+                1,
+                -125
+              ],
+              180
+            ],
+            [
+              [
+                -189,
+                -3,
+                251
+              ],
+              189
+            ],
+            [
+              [
+                198,
+                4,
+                -140
+              ],
+              198
+            ],
+            [
+              [
+                0,
+                -2,
+                -2
+              ],
+              0
+            ]
+          ],
+          "control": [
+            [
+              [
+                -207,
+                0,
+                272
+              ],
+              207
+            ],
+            [
+              [
+                216,
+                -4,
+                -144
+              ],
+              216
+            ],
+            [
+              [
+                -225,
+                3,
+                293
+              ],
+              225
+            ],
+            [
+              [
+                234,
+                -11,
+                -159
+              ],
+              234
+            ],
+            [
+              [
+                -243,
+                -15,
+                325
+              ],
+              243
+            ],
+            [
+              [
+                252,
+                -8,
+                -174
+              ],
+              252
+            ]
+          ]
+        },
+        "resultado": {
+          "id": "cabo",
+          "metodos": [
+            "memoria"
+          ],
+          "candidatos": 2,
+          "puntos": 0,
+          "capacidad": 10,
+          "metodo": "memoria",
+          "estado": "verificada",
+          "a": [
+            "abs",
+            [
+              "f",
+              0
+            ]
+          ],
+          "formula": "|primero|",
+          "usa": [
+            "cabo"
+          ],
+          "guardada": true,
+          "controles": 6,
+          "reservados": 3,
+          "aviso": "Prueba reservada repetida o insuficiente. No suma ni renueva el plazo."
+        },
+        "puntos": 0
+      }
+    ],
+    "historial": {
+      "metodos": {
+        "inducir": {
+          "aciertos": 1,
+          "fallos": 0
+        },
+        "memoria": {
+          "aciertos": 0,
+          "fallos": 1
+        },
+        "directo": {
+          "aciertos": 1,
+          "fallos": 0
+        }
+      },
+      "alertas": [
+        "71aae960c9ef0cf3973c55e71d5fd5f6"
+      ],
+      "revisiones": 1
+    }
+  }
+]

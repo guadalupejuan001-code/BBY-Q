@@ -1,0 +1,311 @@
+[
+ {
+  "id": "M1",
+  "titulo": "Pico de tareas simultáneas del bloque con intervalos semiabiertos",
+  "canales": [
+   "inicio relativo en µs",
+   "fin relativo en µs",
+   "índice de hilo"
+  ],
+  "unidad": "tareas",
+  "a": {
+   "tipo": "barrido",
+   "i": 0,
+   "j": 1,
+   "u": 1,
+   "v": -1,
+   "orden": 0,
+   "op": "alto"
+  },
+  "formula": "alto del acumulado por tiempo, C1 × 1 y C2 × -1, empates simultáneos",
+  "controles": 560
+ },
+ {
+  "id": "M2",
+  "titulo": "Trabajos iniciados mientras quedaba al menos otro esperando",
+  "canales": [
+   "registros renderizados",
+   "trabajos en espera tras retirar el actual",
+   "espera en µs",
+   "compresión en µs"
+  ],
+  "unidad": "trabajos",
+  "a": [
+   "positivos",
+   [
+    "c",
+    1
+   ]
+  ],
+  "formula": "cantidad de positivos(canal 2)",
+  "controles": 48
+ },
+ {
+  "id": "M3",
+  "titulo": "Cambio firmado del tamaño del primer al último texto del bloque",
+  "canales": [
+   "registros renderizados",
+   "puntos de código Unicode",
+   "bytes del texto UTF-8"
+  ],
+  "unidad": "bytes",
+  "a": [
+   "suma",
+   [
+    "delta",
+    [
+     "c",
+     2
+    ]
+   ]
+  ],
+  "formula": "suma(diferencias consecutivas(canal 3))",
+  "controles": 48
+ },
+ {
+  "id": "M4",
+  "titulo": "Hilos distintos que iniciaron trabajo en el bloque",
+  "canales": [
+   "índice de hilo",
+   "duración en µs"
+  ],
+  "unidad": "hilos",
+  "a": [
+   "distintos",
+   [
+    "c",
+    0
+   ]
+  ],
+  "formula": "cantidad de valores distintos(canal 1)",
+  "controles": 48
+ },
+ {
+  "id": "M5",
+  "titulo": "Variación absoluta acumulada de la duración entre tareas consecutivas",
+  "canales": [
+   "duración en µs",
+   "índice de hilo",
+   "opciones"
+  ],
+  "unidad": "µs",
+  "a": [
+   "variacion",
+   [
+    "c",
+    0
+   ]
+  ],
+  "formula": "variación total(canal 1)",
+  "controles": 48
+ },
+ {
+  "id": "M6",
+  "titulo": "Mediana inferior del tiempo de espera en cola",
+  "canales": [
+   "ingreso en µs",
+   "inicio de servicio en µs",
+   "registros renderizados"
+  ],
+  "unidad": "µs",
+  "a": [
+   "mediana",
+   [
+    "-",
+    [
+     "c",
+     1
+    ],
+    [
+     "c",
+     0
+    ]
+   ]
+  ],
+  "formula": "mediana inferior((canal 2 − canal 1))",
+  "controles": 48
+ },
+ {
+  "id": "M7",
+  "titulo": "Ocupación acumulada de los hilos del bloque",
+  "canales": [
+   "inicio relativo en µs",
+   "fin relativo en µs"
+  ],
+  "unidad": "µs de hilo",
+  "a": [
+   "suma",
+   [
+    "-",
+    [
+     "c",
+     1
+    ],
+    [
+     "c",
+     0
+    ]
+   ]
+  ],
+  "formula": "suma((canal 2 − canal 1))",
+  "controles": 48
+ },
+ {
+  "id": "M8",
+  "titulo": "Volumen comprimido escrito y comprobado",
+  "canales": [
+   "registros renderizados",
+   "bytes del texto UTF-8",
+   "bytes tras DEFLATE",
+   "tiempo de servicio en µs"
+  ],
+  "unidad": "bytes",
+  "a": [
+   "suma",
+   [
+    "c",
+    2
+   ]
+  ],
+  "formula": "suma(canal 3)",
+  "controles": 48
+ },
+ {
+  "id": "M9",
+  "titulo": "Máximo de trabajos en espera justo después de retirar uno",
+  "canales": [
+   "trabajos en espera tras retirar el actual",
+   "trabajos ya activos antes de iniciar el actual",
+   "bytes del texto UTF-8"
+  ],
+  "unidad": "trabajos",
+  "a": [
+   "alto",
+   [
+    "c",
+    0
+   ]
+  ],
+  "formula": "máximo(canal 1)",
+  "controles": 48
+ },
+ {
+  "id": "M10",
+  "titulo": "Mayor intervalo entre dos inicios consecutivos",
+  "canales": [
+   "índice de hilo",
+   "inicio relativo en µs",
+   "duración en µs"
+  ],
+  "unidad": "µs",
+  "a": [
+   "alto",
+   [
+    "delta",
+    [
+     "c",
+     1
+    ]
+   ]
+  ],
+  "formula": "máximo(diferencias consecutivas(canal 2))",
+  "controles": 48
+ },
+ {
+  "id": "M11",
+  "titulo": "Mayor duración de una tarea del bloque",
+  "canales": [
+   "índice de hilo",
+   "inicio relativo en µs",
+   "fin relativo en µs"
+  ],
+  "unidad": "µs",
+  "a": [
+   "alto",
+   [
+    "-",
+    [
+     "c",
+     2
+    ],
+    [
+     "c",
+     1
+    ]
+   ]
+  ],
+  "formula": "máximo((canal 3 − canal 2))",
+  "controles": 48
+ },
+ {
+  "id": "M12",
+  "titulo": "Total de refutaciones registradas en el bloque",
+  "canales": [
+   "opciones",
+   "refutadas",
+   "antes",
+   "índice de hilo"
+  ],
+  "unidad": "refutaciones",
+  "a": [
+   "suma",
+   [
+    "c",
+    1
+   ]
+  ],
+  "formula": "suma(canal 2)",
+  "controles": 48
+ },
+ {
+  "id": "M13",
+  "titulo": "Mayor tiempo combinado de escritura y lectura por archivo",
+  "canales": [
+   "escritura en µs",
+   "lectura en µs",
+   "bytes tras DEFLATE"
+  ],
+  "unidad": "µs",
+  "a": [
+   "alto",
+   [
+    "+",
+    [
+     "c",
+     0
+    ],
+    [
+     "c",
+     1
+    ]
+   ]
+  ],
+  "formula": "máximo((canal 1 + canal 2))",
+  "controles": 48
+ },
+ {
+  "id": "M14",
+  "titulo": "Ahorro neto de espacio entre texto UTF-8 y archivo comprimido",
+  "canales": [
+   "bytes del texto UTF-8",
+   "bytes tras DEFLATE"
+  ],
+  "unidad": "bytes",
+  "a": [
+   "suma",
+   [
+    "-",
+    [
+     "c",
+     0
+    ],
+    [
+     "c",
+     1
+    ]
+   ]
+  ],
+  "formula": "suma((canal 1 − canal 2))",
+  "controles": 48
+ }
+]

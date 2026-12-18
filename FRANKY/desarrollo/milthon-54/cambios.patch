@@ -1,0 +1,526 @@
+diff --git a/codigo37/app/charla46.mjs b/codigo37/app/charla46.mjs
+index 3c2f557..c237bbe 100644
+--- a/codigo37/app/charla46.mjs
++++ b/codigo37/app/charla46.mjs
+@@ -7,7 +7,7 @@ import {sinRegistro45} from './habla45.mjs'
+ import {analizar45} from './significado45.mjs'
+ 
+ export const ayuda46=[
+- 'FRANKY 53 · Revisión automática en la conversación y en el Loto',
++ 'FRANKY 54 · Revisión automática en la conversación y en el Loto',
+  'Describe lo ocurrido. «El vecino cerró la puerta para molestarme». Luego prueba «¿Qué se puede observar?» y «¿Qué estoy suponiendo?».',
+  '«Según Eva, Ana entregó el mapa a Luis» · «¿Quién lo afirma?» · «¿Es seguro que Luis recibió el mapa de Ana?»',
+  '/revision46 · Cómo clasifiqué la última frase y qué método estoy usando. /revision46 borrar · Descartar evaluación y etiquetas.',
+@@ -88,5 +88,5 @@ export function ensayo46(){
+  const c=charla46()
+  const preguntas=['El vecino cerró la puerta para molestarme','¿Qué se puede observar?','¿Qué estoy suponiendo?','/revision46',
+  'Según Eva, Ana entregó el mapa a Luis','¿Quién lo afirma?','¿Es seguro que Luis recibió el mapa de Ana?']
+- return ['FRANKY 53 · Ensayo temporal sin puntos ni cambios de perfil.',...preguntas.map(q=>'X · '+q+'\nFRANKY · '+(c.turno(q)??'Falta información.'))].join('\n\n')
++ return ['FRANKY 54 · Ensayo temporal sin puntos ni cambios de perfil.',...preguntas.map(q=>'X · '+q+'\nFRANKY · '+(c.turno(q)??'Falta información.'))].join('\n\n')
+ }
+diff --git a/codigo37/app/contexto45.mjs b/codigo37/app/contexto45.mjs
+index ce57169..3dc0135 100644
+--- a/codigo37/app/contexto45.mjs
++++ b/codigo37/app/contexto45.mjs
+@@ -2,7 +2,7 @@ import {fuente46,analizar45,comparar45,responder45} from './significado45.mjs'
+ import {habilitado37} from './investigacion37.mjs'
+ import {aprender45,compararCriterios45} from './criterio45.mjs'
+ export const ayuda45=[
+- 'FRANKY 53 · Significado y metacognición de segundo orden',
++ 'FRANKY 54 · Significado y metacognición de segundo orden',
+  '/sentido45 Ana le entregó el mapa a Luis · Inicia un relato temporal. Prueba después «¿Quién recibió el mapa?».',
+  '«Luego Luis se lo entregó a Sara» · «¿Quién fue la última en recibirlo?» · «Corrijo, Luis le entregó el mapa a Leo».',
+  '/preguntar45 ¿Qué recibió Luis? · /contexto45 · /contexto45 borrar · /corregir45 frase',
+diff --git a/codigo37/app/continuidad51.mjs b/codigo37/app/continuidad51.mjs
+index bede532..22ed7d6 100644
+--- a/codigo37/app/continuidad51.mjs
++++ b/codigo37/app/continuidad51.mjs
+@@ -7,7 +7,7 @@ import {anota28,categoria51,sinAnotar28} from './memoria28.mjs'
+ import {sinRegistro45} from './habla45.mjs'
+ 
+ export const ayuda51=[
+- 'FRANKY 53 · Continuidad del aprendizaje',
++ 'FRANKY 54 · Continuidad del aprendizaje',
+  '/continuidad · Consultar el diario, el último evento adaptativo y las previsiones.',
+  '/diario ver · Últimos 20 eventos. /diario ver 1 · Desde el primero. /diario verificar · Revisar todas las páginas.',
+  '/diario desactivar · Detener el registro de categorías. /diario activar · Retomarlo. La elección se conserva.',
+diff --git a/codigo37/app/conversacion.mjs b/codigo37/app/conversacion.mjs
+index 908b924..59251b9 100644
+--- a/codigo37/app/conversacion.mjs
++++ b/codigo37/app/conversacion.mjs
+@@ -195,7 +195,7 @@ function process(input){
+    return out('gesto06','Te leo. ¿Qué pasó?','rescue')
+  }
+  if(/^(?:quien eres|como te llamas|como te llamo|cual es tu nombre|como te dicen|eres bby q|eres reverse|que version eres)$/.test(k)){
+-   return out('identidad06','Soy FRANKY, edición 53. '+(/^eres (?:bby q|reverse)$/.test(k)?'Antes me llamaba REVERSE IA y, antes de eso, BBY Q. ':'Soy el nakama y el ingeniero de X. ')+(nick?'¿Qué traes en mente, '+nick+'?':'¿Cómo te digo?'),'primary',{focus:'intro'})
++   return out('identidad06','Soy FRANKY, edición 54. '+(/^eres (?:bby q|reverse)$/.test(k)?'Antes me llamaba REVERSE IA y, antes de eso, BBY Q. ':'Soy el nakama y el ingeniero de X. ')+(nick?'¿Qué traes en mente, '+nick+'?':'¿Cómo te digo?'),'primary',{focus:'intro'})
+  }
+  if(/^(?:que sabes hacer|en que me puedes ayudar|que puedes hacer|para que sirves|como te uso|que puedo probar|que me puedes contar|ayuda)$/.test(k))return out('capacidad06','Puedo seguir una historia, recordar detalles de este chat, aclarar palabras o pensar contigo una idea. Prueba contarme algo que te haya pasado hoy.','portable');
+  if(/^(?:que recuerdas de mi|que sabes de mi|que sabes sobre mi|dime algo sobre mi|que te he dicho de mi|que te conte de mi|que recuerdas sobre mi)$/.test(k)){
+diff --git a/codigo37/app/cuaderno36.mjs b/codigo37/app/cuaderno36.mjs
+index f12ea1e..6e33035 100644
+--- a/codigo37/app/cuaderno36.mjs
++++ b/codigo37/app/cuaderno36.mjs
+@@ -34,7 +34,7 @@ const inicios='¿Qué te gustaría que fuera posible? Cuéntamelo con tus palabr
+ const pausa='El aprendizaje está en pausa. Puedes leer /cuaderno. Para anotar cambios usa /reanuda.';
+ const sin='Todavía no hay una idea abierta. Usa /idea y dime qué quieres lograr, o /ideas para retomar una anterior.';
+ export const ayuda36=[
+- 'FRANKY 53 · Aprender contigo',
++ 'FRANKY 54 · Aprender contigo',
+  '/curiosidad elige la siguiente pregunta. /investiga retoma la idea activa. /explorar examina de una a cuatro expresiones locales según el flow.',
+  '/tabla JSON incorpora un estudio a la idea. /analizar-tabla JSON calcula sin guardar. /predecir-idea [4,7,9] aplica la regla.',
+  '/contraste-idea N [total,entrada1,entrada2,…] añade una medición a una tabla pendiente y conserva los controles originales.',
+diff --git a/codigo37/app/entrenamiento38.mjs b/codigo37/app/entrenamiento38.mjs
+index d9f305f..6b30baf 100644
+--- a/codigo37/app/entrenamiento38.mjs
++++ b/codigo37/app/entrenamiento38.mjs
+@@ -56,7 +56,7 @@ export function instalarBanco38(p){
+ }
+ const mostrar=t=>t.id+' · '+forma29(t.a);
+ export const ayuda38=[
+- 'FRANKY 53 · /entrenamiento muestra los resultados del laboratorio.',
++ 'FRANKY 54 · /entrenamiento muestra los resultados del laboratorio.',
+  '/aprendidas filtra el catálogo. Prueba /aprendidas cuadrados pares o /aprendidas r00001j.',
+  '/aplicar r00001j [4,1,3] evalúa una fórmula sin modificar el perfil.',
+  'Con el chat cerrado, bash ~/REVERSE/iniciar --lote8 tareas.json pide hasta ocho tareas a la vez.',
+diff --git a/codigo37/app/franky37.mjs b/codigo37/app/franky37.mjs
+index 111a747..0b03cab 100644
+--- a/codigo37/app/franky37.mjs
++++ b/codigo37/app/franky37.mjs
+@@ -86,5 +86,5 @@ export function demo37(){
+  const qs=['/idea Encontrar la fórmula del ancho en el puerto','/tabla '+JSON.stringify(a),'/curiosidad','/idea Aprender la fórmula del ancho en el almacén','/tabla '+JSON.stringify(b),'/retomar-idea 1','/predecir-idea [4,7,90]','/tabla '+JSON.stringify(a),
+  '/idea Calcular el área de cubierta','/tabla '+JSON.stringify(producto),'/idea Encontrar la fórmula de la altura','/tabla '+JSON.stringify(alto),
+  '/retomar-idea 3','/predecir-idea [4,7,9]','/flujo'];
+- return ['FRANKY 53 · Ensayo aislado. Los puntos de este ejemplo son temporales.',...qs.map(q=>'X · '+q+'\nFRANKY · '+hablar(q))].join('\n\n')
++ return ['FRANKY 54 · Ensayo aislado. Los puntos de este ejemplo son temporales.',...qs.map(q=>'X · '+q+'\nFRANKY · '+hablar(q))].join('\n\n')
+ }
+diff --git a/codigo37/app/guardia32.cjs b/codigo37/app/guardia32.cjs
+index 58c4fa7..fd4ae00 100644
+--- a/codigo37/app/guardia32.cjs
++++ b/codigo37/app/guardia32.cjs
+@@ -5,7 +5,7 @@ const hash32=b=>crypto32.createHash('sha256').update(b).digest('hex');
+ function comprobar32(dir,huella){
+  const inicio=process.hrtime.bigint(),raiz=p32.join(require('node:os').homedir(),'REVERSE');
+  const incidencias=[];let revisados=0,esperados=0,bytes=0,extras=0;
+- const fin=()=>({edicion:53,estado:!incidencias.length&&revisados===esperados&&esperados>0?'coincide':'detenido',revisados,esperados,bytes,extras,incidencias,ms:Number(process.hrtime.bigint()-inicio)/1e6});
++ const fin=()=>({edicion:54,estado:!incidencias.length&&revisados===esperados&&esperados>0?'coincide':'detenido',revisados,esperados,bytes,extras,incidencias,ms:Number(process.hrtime.bigint()-inicio)/1e6});
+  function registrar(k,motivo){if(incidencias.length<12)incidencias.push({archivo:k,motivo})}
+  function privado(s){return (s.mode&0o077)===0&&(!process.getuid||s.uid===process.getuid())}
+  function carpeta(path){
+@@ -25,7 +25,7 @@ function comprobar32(dir,huella){
+    return b
+   }finally{fs32.closeSync(h)}
+  }
+- if(p32.dirname(dir)!==p32.join(raiz,'versiones')||!/^53-[a-f0-9]{12}(?:-r[a-f0-9]{12})?$/.test(p32.basename(dir))||!/^[a-f0-9]{64}$/.test(huella||'')){
++ if(p32.dirname(dir)!==p32.join(raiz,'versiones')||!/^54-[a-f0-9]{12}(?:-r[a-f0-9]{12})?$/.test(p32.basename(dir))||!/^[a-f0-9]{64}$/.test(huella||'')){
+   registrar('edición','referencia ausente');return fin()
+  }
+  let tabla;
+diff --git a/codigo37/app/hilo47.mjs b/codigo37/app/hilo47.mjs
+index 8ee4dcd..2611158 100644
+--- a/codigo37/app/hilo47.mjs
++++ b/codigo37/app/hilo47.mjs
+@@ -133,12 +133,12 @@ export function hilo47(){
+  return {borrar,turno,objetivo:()=>objetivo}
+ }
+ export const ayuda47=[
+- 'FRANKY 53 · Las habilidades compatibles pueden combinarse desde el primer turno.',
++ 'FRANKY 54 · Las habilidades compatibles pueden combinarse desde el primer turno.',
+  'Habla sin comandos. Prueba «Quiero entender por qué se retrasa la salida», «Si llueve, sube el río», «Si sube el río, cierran el puente», «¿Y si llueve?» y «me perdí».',
+  '«Corrijo, si sube el río, revisan el puente» sustituye la última relación. «Sigue» recorre más ramas. «Borra el hilo» descarta esta exploración.',
+  'Las hipótesis duran en memoria durante esta sesión. No dan puntos. /nuevo descarta el contexto. /flujo muestra el refuerzo disponible. /ensayo47 ejecuta un ejemplo independiente.'
+ ].join('\n')
+ export function ensayo47(){
+  const hilo=hilo47(),qs=['Quiero entender el retraso de la salida','Si sopla viento, sube el oleaje','Si sube el oleaje, cierran el puerto','Si cierran el puerto, se retrasa la salida','¿Y si sopla viento?','Me perdí']
+- return ['FRANKY 53 · Exploración temporal sin puntos ni cambios de perfil.',...qs.map(q=>'X · '+q+'\nFRANKY · '+hilo.turno(q))].join('\n\n')
++ return ['FRANKY 54 · Exploración temporal sin puntos ni cambios de perfil.',...qs.map(q=>'X · '+q+'\nFRANKY · '+hilo.turno(q))].join('\n\n')
+ }
+diff --git a/codigo37/app/loto43.mjs b/codigo37/app/loto43.mjs
+index cba8a27..96ad91c 100644
+--- a/codigo37/app/loto43.mjs
++++ b/codigo37/app/loto43.mjs
+@@ -15,7 +15,7 @@ import {balanceDesapego43,suspendido43} from './desapego43.mjs'
+ import {nuevaTabla43,describir43,registrar43,datos43,frase43} from './observacion43.mjs'
+ 
+ export const ayuda43=[
+- 'FRANKY 53 · Loto de Buda 🪷',
++ 'FRANKY 54 · Loto de Buda 🪷',
+  'Escribe «abre el loto» o /loto abrir. Puedes añadir una intención, por ejemplo «abrir espacio antes de decidir».',
+  'Usa frases como «mi intención es entender», «observé que…», «siento…», «me dan ganas de…», «supongo que…» y «otra posibilidad es que…».',
+  'Prueba «¿qué estás suponiendo?», «¿qué cambiaría tu opinión?» y «soltemos esa idea».',
+diff --git a/codigo37/app/meta39.mjs b/codigo37/app/meta39.mjs
+index a7a6531..958294c 100644
+--- a/codigo37/app/meta39.mjs
++++ b/codigo37/app/meta39.mjs
+@@ -26,7 +26,7 @@ const debil=Object.entries(auditoria).filter(([k])=>k!=='alterada').sort(([,a],[
+ const etiquetas={fuera:'residuos de divisiones',afin:'transformaciones afines',compuesta:'composiciones',base:'operaciones básicas',encadenada:'operaciones encadenadas'};
+ const form=n=>n.toLocaleString('es-ES',{useGrouping:true});
+ const codigos=Object.keys(codes),habilidades=codigos.filter(k=>k.includes('-')).length;
+-export const ayuda39=['FRANKY 53 · Metacognición',
++export const ayuda39=['FRANKY 54 · Metacognición',
+  'Pregunta «Antes tardaba 100 segundos y ahora 80. ¿Cuánto mejoró?», luego «¿Y en velocidad?» o «Corrijo, ahora son 70 segundos».',
+  'Prueba «Aplica r00001j a [4,1,3]» y «¿Cómo lo sabes?».',
+  '/revisa · Vuelve a calcular y muestra la comprobación del último turno compatible.',
+@@ -268,13 +268,13 @@ export function ensayo39(){
+ export function ensayo48(){
+  const m=metacognicion39(),p={viaje35:{...perfilViaje35(),elegida:'tiempo'}}
+  const preguntas=['¿Quién te creó y para qué?','Antes tardaba 100 s y ahora 80 s. ¿Cuánto mejoró?','¿Esto me acerca a mi sueño?','Corrijo, ahora tarda 110 s.','¿Y esto me acerca a mi sueño?','¿Ya soy el Rey del Mundo?']
+- return ['FRANKY 53 · Ensayo aislado con tiempos ficticios, sin puntos ni cambios de perfil.',...preguntas.map(q=>'X · '+q+'\nFRANKY · '+m.turno(q,p))].join('\n\n')
++ return ['FRANKY 54 · Ensayo aislado con tiempos ficticios, sin puntos ni cambios de perfil.',...preguntas.map(q=>'X · '+q+'\nFRANKY · '+m.turno(q,p))].join('\n\n')
+ }
+ 
+ export function ensayo49(){
+  const m=metacognicion39(),p={viaje35:{...perfilViaje35(),elegida:'tiempo'}},s={}
+  const turnos=['¿Qué eres para mí?','Solo quiero compañía','Hoy no salió como esperaba.','Ahora sí, pensemos juntos','Antes tardaba 100 s y ahora 80 s. ¿Cuánto mejoró?','Como mi nakama, cuestiona mi idea','¿Qué hago yo y qué haces tú?']
+- return ['FRANKY 53 · Ejemplo aislado con tiempos ficticios, sin puntos ni cambios de perfil.',...turnos.map(q=>'X · '+q+'\nFRANKY · '+m.turno(q,p,s))].join('\n\n')
++ return ['FRANKY 54 · Ejemplo aislado con tiempos ficticios, sin puntos ni cambios de perfil.',...turnos.map(q=>'X · '+q+'\nFRANKY · '+m.turno(q,p,s))].join('\n\n')
+ }
+ 
+ export function ensayo50(){
+diff --git a/codigo37/app/nakama49.mjs b/codigo37/app/nakama49.mjs
+index bc6cd55..a5bce20 100644
+--- a/codigo37/app/nakama49.mjs
++++ b/codigo37/app/nakama49.mjs
+@@ -9,7 +9,7 @@ import {evaluar48} from './rumbo48.mjs'
+ import {identidad48} from './proposito35.mjs'
+ 
+ export const ayuda49=[
+- 'FRANKY 53 · Propósito de FRANKY · Ser compañero de X',
++ 'FRANKY 54 · Propósito de FRANKY · Ser compañero de X',
+  'Puedes hablar directamente. /nakama explica mi papel y /ensayo49 muestra una conversación de ejemplo.',
+  '«Solo escucha» o «solo quiero compañía» deja los consejos en pausa. «Ahora sí, pensemos juntos» vuelve al trabajo compartido.',
+  '«Pensemos juntos en el casco del barco» · «Me frena el peso» · «¿Qué hago yo y qué haces tú?» · «¿Qué acordamos?»',
+diff --git a/codigo37/app/proposito35.mjs b/codigo37/app/proposito35.mjs
+index 82cc453..5d13cfa 100644
+--- a/codigo37/app/proposito35.mjs
++++ b/codigo37/app/proposito35.mjs
+@@ -131,7 +131,7 @@ export function bitacora35(v){
+  return [activa35(v).meta,criterio35(v),...hechos.map((e,i)=>(i+1)+'. '+e.tipo+' · '+e.nota),hechos.length?'Estos informes proceden de X. Una anotación no es una verificación independiente.':'Todavía no hay informes de X para esta meta.'].join('\n')
+ }
+ export const guiaViaje35=[
+- 'FRANKY 53 · Tu propósito y tu viaje',
++ 'FRANKY 54 · Tu propósito y tu viaje',
+  '/proposito · /nakama · /rumbo · /principios · /capitan · /viaje · /elegir tiempo · /bitacora',
+  '/objetivo taller | Fabricar mi propia herramienta | Probar una copia local | Repetirla en un entorno limpio',
+  '/condicion permiso · rechazo · esenciales · privacidad · riesgo · desacuerdo · pausa',
+diff --git a/codigo37/app/puente52.mjs b/codigo37/app/puente52.mjs
+index 2dadd4e..de2bdab 100644
+--- a/codigo37/app/puente52.mjs
++++ b/codigo37/app/puente52.mjs
+@@ -7,7 +7,7 @@ import {sinRegistro45} from './habla45.mjs'
+ import {registro37} from './registro37.mjs'
+ 
+ export const ayuda52=[
+- 'FRANKY 53 · Aprender reglas y revisar una interpretación',
++ 'FRANKY 54 · Aprender reglas y revisar una interpretación',
+  'Dime «Para cruzar el río necesito reparar el puente» y luego «Cambia lo primero por alquilar una barca». /plan52 muestra el plan de este chat.',
+  '«Sí, me entendiste» o «No, me entendiste mal» evalúa la última interpretación pendiente. /espejo muestra el pronóstico antes y después de tu valoración.',
+  '«¿Qué sabes de ti?» · /conciencia · /loto espejo52 · /espejo prueba compara un acierto y un fallo. /espejo borrar reinicia las estadísticas de contraste.',
+@@ -127,10 +127,10 @@ export function ensayo52(){
+  const frases=['Para cruzar el río necesito reparar el puente','Cambia lo primero por alquilar una barca','Sí, me entendiste','/espejo',
+   '/inventar52 [[[],2],[[0],5],[[1],8],[[-2],-1],[[2,3],32],[[3,-1],26],[[-1,0,2],17],[[1,2,3],56]]',
+   '/medir52 [[0,0],11]','/validar52 [[[4],17],[[-3],-4],[[5,0],41],[[-7,4],-19],[[-1,2,0],23],[[2,-2,1,0],77]]','/aplicar52 R1 [4,1,-2]']
+- return ['Ensayo aislado de FRANKY 53. Este ejemplo no cambia tu perfil.',...frases.map(q=>'X · '+q+'\nFRANKY · '+puente.turno(q,p,{},loto,()=>{}))].join('\n')
++ return ['Ensayo aislado de FRANKY 54. Este ejemplo no cambia tu perfil.',...frases.map(q=>'X · '+q+'\nFRANKY · '+puente.turno(q,p,{},loto,()=>{}))].join('\n')
+ }
+ export const ayuda53=[
+- 'FRANKY 53 · Planes e historias en este chat',
++ 'FRANKY 54 · Planes e historias en este chat',
+  'Dime los pasos como los dirías normalmente. Puedo seguir hasta ocho, recordar los requisitos y pedirte precisión cuando algo sea ambiguo.',
+  'Prueba «Primero voy a cortar la tela, luego a coser y al final a planchar». Después «Ya corté la tela. ¿Qué sigue?»',
+  'También puedo seguir objetos y lugares. Prueba «El reloj está en la bolsa». Luego «La bolsa está en la cocina». Pregunta «¿Dónde está el reloj?»',
+@@ -140,7 +140,7 @@ export const ayuda53=[
+ function ensayo53(){
+  const plan=planes53(),relato=escena53()
+  const muestra=(motor,qs)=>qs.map(q=>'X · '+q+'\nFRANKY · '+(motor.turno(q)?.texto||'Me falta contexto.'))
+- return ['FRANKY 53 · Ejemplos temporales sin cambios de perfil',
++ return ['FRANKY 54 · Ejemplos temporales sin cambios de perfil',
+  ...muestra(plan,['Primero voy a cortar la tela, luego a coser y al final a planchar','Ya corté la tela. ¿Qué sigue?','Cambia planchar por doblar la camisa','¿Qué me queda por hacer?']),
+  ...muestra(relato,['Mar tiene la brújula','Mar se la presta a Saúl','¿Quién la tiene?','¿Quién la tenía antes?'])].join('\n\n')
+ }
+diff --git a/codigo37/app/reverse.mjs b/codigo37/app/reverse.mjs
+index 9dea052..108fb02 100644
+--- a/codigo37/app/reverse.mjs
++++ b/codigo37/app/reverse.mjs
+@@ -60,7 +60,7 @@ import {archivo15} from './programas15.mjs';
+ import {leerLocal,ordenarLocal,demostrar,demoTexto} from './local14.mjs';
+ import {practicar} from './curso14.mjs';
+ import {chat48,execute48,demo48} from './r48.mjs';
+-// FRANKY 53 · Una sola entrada. No se ejecutan acciones de OpenCode ni texto del modelo.
++// FRANKY 54 · Una sola entrada. No se ejecutan acciones de OpenCode ni texto del modelo.
+ import {readFileSync as read,writeFileSync as write,mkdirSync,renameSync,unlinkSync,lstatSync,existsSync,openSync,closeSync,fsyncSync} from 'node:fs';
+ import {join,dirname,resolve,isAbsolute} from 'node:path';
+ import {homedir} from 'node:os';
+@@ -147,9 +147,9 @@ function publicarPerfil(){
+  const serial=JSON.stringify(profile)+'\n';
+  if(Buffer.byteLength(serial)>2000000)throw Error('El perfil superaría el tamaño admitido. Se conserva el archivo anterior.');
+  if(backup!==null){
+-  let b=join(memory,'antes-de-53.json');
++  let b=join(memory,'antes-de-54.json');
+   if(existsSync(b)&&regular(b,2_000_000)!==backup){
+-   b=join(memory,'antes-de-53-'+randomBytes(8).toString('hex')+'.json')
++   b=join(memory,'antes-de-54-'+randomBytes(8).toString('hex')+'.json')
+   }
+   if(!existsSync(b))publicar37(b,backup);
+   if(regular(b,2_000_000)!==backup)throw Error('Copia anterior incompleta. Se dejó el perfil intacto.');
+@@ -163,11 +163,12 @@ function load(alternativa32){
+  model=conversador23(makeReverse11(...cursos),leerCurso('voz23'),cursos[0].topics,leerCurso('temas23'));
+  const original=alternativa32??(existsSync(path)?regular(path,2_000_000):null);
+  profile=original!==null?JSON.parse(original):{version:12,topics:model.learn.blank(),work:initial(),tasks:{},messages:0};
+- if(profile?.version!==12||!model.learn.valid(profile.topics)||!Array.isArray(profile.work?.seen)||!Number.isSafeInteger(profile.messages)||!profile.tasks||typeof profile.tasks!=='object')throw Error('Perfil de FRANKY 53 incompatible. Se conservó intacto.');
++ if(profile?.version!==12||!model.learn.valid(profile.topics)||!Array.isArray(profile.work?.seen)||!Number.isSafeInteger(profile.messages)||!profile.tasks||typeof profile.tasks!=='object')throw Error('Perfil de FRANKY 54 incompatible. Se conservó intacto.');
+  profile.dialogo23??=[];revisar23(profile.dialogo23);
+  const anterior51=profile.revision51===undefined;
+  const anterior52=profile.revision52===undefined;
+- if(original!==null&&profile.revision53===undefined)backup=original;
++ if(original!==null&&profile.revision54===undefined)backup=original;
++ cargarMilthon(profile);
+  cargar37(profile);instalarBanco38(profile);validarInventos40(profile);validarPerfil41(profile);validarOperaciones42(profile);cargar52(profile,anterior52);
+  profile.asociaciones24??=[];revisar24(profile.asociaciones24);
+  model=conversador24(model,leerCurso('actos24'),profile.asociaciones24);
+@@ -191,7 +192,7 @@ function connectPath(){
+ }
+ function status(){
+  const m=model.learn.stats(profile.topics),names=Object.keys(profile.tasks).map(k=>k.slice(2));
+- return ['FRANKY 53 · '+(m.paused?'aprendizaje en pausa':'aprendizaje activo'),'Perfil · '+memory,
++ return ['FRANKY 54 · '+(m.paused?'aprendizaje en pausa':'aprendizaje activo'),'Perfil · '+memory,
+  resumen52(profile),continuidad.resumen(profile)+' /continuidad · /vida · /diario ver',estado37(profile),balance40(),balance41(profile),balance42(profile),
+  'Loto de Buda · '+(loto.abierto()?'práctica abierta':'disponible')+' · /loto · /ayuda46 · /ayuda45',balanceDesapego43(profile),
+  'Taller · '+(profile.inventos40?.length??0)+' herramientas personales · /ingenio · /ayuda40',
+@@ -241,7 +242,7 @@ function estado32(){
+ }
+ const taller31=aula31(leer27('defensa31'),leer27('recuerdos31'),leer27('selector31'),leer27('practica30'));
+ const taller30=aula30(leer27('practica30'),leer27('selector30'));
+-const help=ayuda53+'\n\n'+ayuda52+'\n\nFRANKY 53 · /continuidad y /ayuda51 · Consulta /vida para ver el estado actual, /ensayo50 para explorar un ejemplo y /ayuda50 para leer la guía.\n\n'+ayuda49+'\n\n'+ayuda48+'\n\n'+ayuda47+'\n\n'+ayuda46+'\n\n'+ayuda45+'\n\n'+ayuda44+'\n\n'+ayuda43+'\n\n'+ayuda42+'\n\n'+ayuda41+'\n\n'+ayuda40+'\n\n'+ayuda39+'\n\n'+ayuda38+'\n\n'+ayuda36+'\n\n'+guia35+'\n\n'+help34+'\n\n'+guia33+'\n\n'+guia32+'\n\n'+guia31.replaceAll('/defensa ','/defensa31 ')+'\n\n'+guia30+'\n\n'+guia29+'\n\n'+guia28+'\n\n'+guia27+'\n\nFRANKY 53 · Charla, Termux y OpenCode\nPrueba «¿Qué aprendiste de mí?», «guarda mis asociaciones», «olvida mis asociaciones», «¿cómo lo sabes?». Escribe con naturalidad. Prueba «solo escucha», «¿y tú qué opinas?», «volvamos a lo anterior» o «recuerda que cuando digo foco quiero decir más corto».\n'+ayuda26+'\n'+guia25+'\n'+guia22+'\n'+guia21+'\n'+guia20+'\n'+guia19+'\n'+ayuda18+'\n--sintetizar-py casos.json · --reparar-py modulo.py casos.json · --parche-py modulo.py casos.json · --datos PEDIDO · --probar-datos RUTA PEDIDO\n'+
++const help=ayuda53+'\n\n'+ayuda52+'\n\nFRANKY 54 · /continuidad y /ayuda51 · Consulta /vida para ver el estado actual, /ensayo50 para explorar un ejemplo y /ayuda50 para leer la guía.\n\n'+ayuda49+'\n\n'+ayuda48+'\n\n'+ayuda47+'\n\n'+ayuda46+'\n\n'+ayuda45+'\n\n'+ayuda44+'\n\n'+ayuda43+'\n\n'+ayuda42+'\n\n'+ayuda41+'\n\n'+ayuda40+'\n\n'+ayuda39+'\n\n'+ayuda38+'\n\n'+ayuda36+'\n\n'+guia35+'\n\n'+help34+'\n\n'+guia33+'\n\n'+guia32+'\n\n'+guia31.replaceAll('/defensa ','/defensa31 ')+'\n\n'+guia30+'\n\n'+guia29+'\n\n'+guia28+'\n\n'+guia27+'\n\nFRANKY 54 · Charla, Termux y OpenCode\nPrueba «¿Qué aprendiste de mí?», «guarda mis asociaciones», «olvida mis asociaciones», «¿cómo lo sabes?». Escribe con naturalidad. Prueba «solo escucha», «¿y tú qué opinas?», «volvamos a lo anterior» o «recuerda que cuando digo foco quiero decir más corto».\n'+ayuda26+'\n'+guia25+'\n'+guia22+'\n'+guia21+'\n'+guia20+'\n'+guia19+'\n'+ayuda18+'\n--sintetizar-py casos.json · --reparar-py modulo.py casos.json · --parche-py modulo.py casos.json · --datos PEDIDO · --probar-datos RUTA PEDIDO\n'+
+  'bash ~/REVERSE/iniciar                 Conectar al OpenCode abierto\n'+
+  'bash ~/REVERSE/iniciar --retomar FRANKY-XXXXXXXX   Reabrir desde tu marca anterior\n'+
+  'bash ~/REVERSE/iniciar --chat          Hablar solo con FRANKY\n'+
+@@ -469,7 +470,7 @@ function accept(frame){
+ }
+ async function link(debug=false,once=false,old=null,drain=false){
+  const file=connectPath();
+- print('FRANKY 53 · Node '+process.version+' · Entorno '+(process.env.REVERSE_DISTRO||'actual'));
++ print('FRANKY 54 · Node '+process.version+' · Entorno '+(process.env.REVERSE_DISTRO||'actual'));
+  print('Base local de OpenCode · '+file);
+  const db=await reader(file,process.env.REVERSE_SQLITE==='python');
+  try{
+@@ -602,7 +603,7 @@ async function start(args){
+     const r=await resolverLote35(datos,perfil,{guardar,parar:()=>closing,...opciones});
+     if(!ensayo){r.retomadas=retomadas;r.puntosInvestigacion=perfil.flujo35.puntos-inicio-r.puntosNuevos;r.puntosTotales=perfil.flujo35.puntos}
+     if(ensayo&&!json){
+-      print(['FRANKY 53 · Ensayo aislado de tareas numéricas · '+r.minutos+' min renovables',
++      print(['FRANKY 54 · Ensayo aislado de tareas numéricas · '+r.minutos+' min renovables',
+        r.verificadas+' de '+r.total+' tareas superadas · '+r.hilosUsados+' hilos · hasta '+r.maximoTareasSimultaneas+' tareas distintas y '+r.maximoSimultaneo+' búsquedas simultáneas.',
+        ...r.tareas.filter(t=>t.metodo==='transferir'&&t.estado==='verificada').map(t=>'Combiné habilidades para '+t.id+' · '+t.formula+'.'),
+        ...r.tareas.filter(t=>t.estado!=='verificada').map(t=>t.id+' · '+t.estado+' · sin recompensa.'),
+@@ -643,7 +644,7 @@ async function start(args){
+       }},30000);
+       reloj.unref()
+      }
+-     print('FRANKY 53 · Cuéntame una idea o retomemos una pregunta pendiente.\n/ayuda53 · /ensayo53 · /ayuda52 · /espejo · /ensayo52 · /continuidad · /ayuda51 · /vida · /ensayo50 · /ayuda50 · /nakama · /ayuda49 · /ensayo49 · /rumbo · /ensayo48 · /ayuda48 · /ensayo47 · /ayuda47 · /ensayo46 · /ayuda46 · /revision46 · /ayuda45 · /criterio45 · /loto · /loto calibrar · /ensayo44 · /ayuda44 · /idea · /cuaderno · /curiosidad · /investiga · /hallazgos · /flujo · /crear42 · /ensayo42 · /operaciones42 · /ayuda42 · /ensayo41 · /autonomia41 · /instrumentos · /ayuda41 · /ingenio · /experimento40 · /ayuda40 · /metacognicion · /revisa · /entrenamiento · /aprendidas · /ensayo · /ayuda · /salir\n'+(profile.dialogo23.find(v=>v.tipo==='nombre')?'Hola, '+profile.dialogo23.find(v=>v.tipo==='nombre').v+'. ¿Qué me cuentas?':'Hola, soy FRANKY. ¿Qué me cuentas?'));input();
++     print('FRANKY 54 · Cuéntame una idea o retomemos una pregunta pendiente.\n/ayuda53 · /ensayo53 · /ayuda52 · /espejo · /ensayo52 · /continuidad · /ayuda51 · /vida · /ensayo50 · /ayuda50 · /nakama · /ayuda49 · /ensayo49 · /rumbo · /ensayo48 · /ayuda48 · /ensayo47 · /ayuda47 · /ensayo46 · /ayuda46 · /revision46 · /ayuda45 · /criterio45 · /loto · /loto calibrar · /ensayo44 · /ayuda44 · /idea · /cuaderno · /curiosidad · /investiga · /hallazgos · /flujo · /crear42 · /ensayo42 · /operaciones42 · /ayuda42 · /ensayo41 · /autonomia41 · /instrumentos · /ayuda41 · /ingenio · /experimento40 · /ayuda40 · /metacognicion · /revisa · /entrenamiento · /aprendidas · /ensayo · /ayuda · /salir\n'+(profile.dialogo23.find(v=>v.tipo==='nombre')?'Hola, '+profile.dialogo23.find(v=>v.tipo==='nombre').v+'. ¿Qué me cuentas?':'Hola, soy FRANKY. ¿Qué me cuentas?'));input();
+      await new Promise(done=>terminal.once('close',done));return
+    }
+    if(cmd==='--retomar'){
+diff --git a/codigo37/app/rondas44.mjs b/codigo37/app/rondas44.mjs
+index 95dfbfd..63ca6d3 100644
+--- a/codigo37/app/rondas44.mjs
++++ b/codigo37/app/rondas44.mjs
+@@ -4,7 +4,7 @@ import {nuevaTabla43} from './observacion43.mjs'
+ import {evaluar44} from './ruido44.mjs'
+ 
+ export const ayuda44=[
+- 'FRANKY 53 · Loto de Buda 🪷',
++ 'FRANKY 54 · Loto de Buda 🪷',
+  'Para empezar escribe «abre el loto». Puedes expresar varias cosas juntas y preguntar «¿Qué estoy dando por hecho?».',
+  '/loto aprender impulso se me antoja · Enseñar un inicio de frase. /loto expresiones · Ver los aprendidos. /loto olvidar se me antoja · Retirar uno.',
+  'Campos · intencion, observacion, sensacion, impulso, hipotesis, alternativa. El diccionario se descarta al cerrar la práctica.',
+diff --git a/codigo37/app/rumbo48.mjs b/codigo37/app/rumbo48.mjs
+index f25e882..76d226c 100644
+--- a/codigo37/app/rumbo48.mjs
++++ b/codigo37/app/rumbo48.mjs
+@@ -6,7 +6,7 @@ import {normal36} from './criterio36.mjs'
+ import {sinRegistro45} from './habla45.mjs'
+ 
+ export const ayuda48=[
+- 'FRANKY 53 · Mi creador y el sentido de una decisión',
++ 'FRANKY 54 · Mi creador y el sentido de una decisión',
+  'Pregúntame «¿Quién te creó y para qué?», «¿Cuál es mi sueño?» o «¿Esto me acerca a mi meta?».',
+  '/rumbo · Relaciono la meta actual con lo que pude comprobar, lo que falta y el próximo paso.',
+  '/metacognicion · Reviso también los controles, errores y métodos. /capitan · Plan de trabajo. /proposito · Misión de FRANKY.',
+@@ -72,7 +72,7 @@ export function reflexion48(p,e,foco){
+  return ['Meta actual · '+r.meta,r.relacion,r.punto?.texto?r.punto.tipo+' · «'+r.punto.texto+'». Su relación con la meta está por comprobar.':'',
+   r.observacion,'Siguiente paso · '+r.paso,'Prueba de avance · '+r.prueba].filter(Boolean).join('\n')
+ }
+-const persona='Soy FRANKY, edición 53. X es mi creador. '+proposito49+' '+destino48
++const persona='Soy FRANKY, edición 54. X es mi creador. '+proposito49+' '+destino48
+ const distincion='El sueño es de X. '+proposito49+' La tripulación es humana. X elige el rumbo.'
+ const logros='X llama a su sueño «Rey del Mundo» o «Rey de los Piratas». No puedo afirmar que ya lo haya cumplido. Los puntos y el Flow miden actividad del programa.'
+ const duda='Como tu nakama, X, te diré lo que veo. Si la evidencia contradice una idea, debo señalarlo y cambiar mi recomendación. Tú decides el rumbo.'
+diff --git a/codigo37/app/taller40.mjs b/codigo37/app/taller40.mjs
+index 25c8bef..787a919 100644
+--- a/codigo37/app/taller40.mjs
++++ b/codigo37/app/taller40.mjs
+@@ -19,7 +19,7 @@ const json=JSON.stringify;
+ const ejemplo='{"ajuste":[[[-6,2],-1],[[4,0,-11,2],-2],[[-3],0],[[8,4,7],22],[[10,0,6,-4,2],17],[[-6,-4,-1,1],-7]]}';
+ const controles='[[[8,2],13],[[4,-9,3],1],[[7,7,-1],16]]';
+ export const ayuda40=[
+- 'FRANKY 53 · Taller de programas para listas de enteros',
++ 'FRANKY 54 · Taller de programas para listas de enteros',
+  '/ingenio · Revisa el banco, tus herramientas y la investigación en curso.',
+  '/experimento40 1 · Inspecciona el resultado posterior de la duda 1. /medir40 activa un experimento en el taller.',
+  '/duda40 1 · Compara dos programas que coincidían en el ajuste y discrepan al extrapolar.',
+@@ -260,7 +260,7 @@ export function ensayo40(){
+  const taller=taller40(),p={topics:{paused:false}};
+  const hablar=q=>taller.turno(q,p,{},()=>{});
+  hablar('/inventar '+ejemplo);
+- const salida=['FRANKY 53 · Ensayo aislado sin cambios en tu perfil.',
++ const salida=['FRANKY 54 · Ensayo aislado sin cambios en tu perfil.',
+   hablar('/investigar40'),hablar('/validar40 '+controles),hablar('/aplicar40 I1 [4,1,-2]')];
+  exigir(p.inventos40?.length===1&&computar40(p.inventos40[0].a,[4,1,-2])===6,'El ensayo del taller no superó la comprobación.');
+  const ajuste=JSON.parse(ejemplo).ajuste.map(([x,y])=>[x,y+4]);
+diff --git a/codigo37/app/taller41.mjs b/codigo37/app/taller41.mjs
+index 090a768..26541fd 100644
+--- a/codigo37/app/taller41.mjs
++++ b/codigo37/app/taller41.mjs
+@@ -37,7 +37,7 @@ export function balance41(p){
+  return 'Instrumentos · '+banco.length+' de laboratorio · '+d.propios.length+' personales · '+d.fuentes.length+' fuentes · /ayuda41'
+ }
+ export const ayuda41=[
+- 'FRANKY 53 · Instrumentos y vigilancia',
++ 'FRANKY 54 · Instrumentos y vigilancia',
+  '/autonomia41 · Crea un experimento para intentar refutar una regla y pide una lectura al simulador.',
+  '/ensayo41 · Explora 240 trabajos de una cola local sin darle una pregunta. /instrumentos muestra tu catálogo.',
+  '/descubrir41 MATRIZ · Busca predicciones y reconstrucciones en 80 a 4096 filas ordenadas de 2 a 12 canales. No guarda los datos.',
+diff --git a/codigo37/app/taller42.mjs b/codigo37/app/taller42.mjs
+index 060b22e..d14dc6a 100644
+--- a/codigo37/app/taller42.mjs
++++ b/codigo37/app/taller42.mjs
+@@ -16,7 +16,7 @@ function resumen(r){
+   r.tabla?'Propuesta · '+r.tabla.salidas.length+' estados y '+r.tabla.alfabeto.length+' símbolos.':r.motivo].join('\n')
+ }
+ export const ayuda42=[
+- 'FRANKY 53 · Aprender a recordar el orden de una secuencia',
++ 'FRANKY 54 · Aprender a recordar el orden de una secuencia',
+  '/crear42 · Investiga por tu cuenta el cierre de UTF-16LE. Solo se guarda si pasa 128 controles inéditos.',
+  '/ensayo42 · Repite cinco investigaciones con API locales. Sin cambios en el perfil.',
+  '/operaciones42 · Ver las operaciones útiles. /operaciones42 2 · Consultar otra página.',
+diff --git a/codigo37/app/vida50.mjs b/codigo37/app/vida50.mjs
+index d1651a3..694d403 100644
+--- a/codigo37/app/vida50.mjs
++++ b/codigo37/app/vida50.mjs
+@@ -11,7 +11,7 @@ const estados={verificada:'sin incidencia',correccion:'corrección',conflicto:'c
+ const pct=n=>(100*n).toFixed(1).replace('.',',')+' %'
+ const valor=x=>x.toFixed(4).replace('.',',')
+ export const ayuda50=[
+- 'FRANKY 53 · Mi forma de revisar',
++ 'FRANKY 54 · Mi forma de revisar',
+  '«¿Qué cambió en ti?» · /vida · Mis comprobaciones y mi previsión para la próxima tarea del mismo tipo.',
+  '«¿Por qué revisaste dos veces?» · /vida contraste · Comparación con la misma señal al empezar de cero.',
+  '/loto pulso · Consultar el mismo modelo durante el Loto. /ensayo50 · Comparar dos historias aisladas.',
+diff --git a/codigo37/empaqueta.py b/codigo37/empaqueta.py
+index 109fec3..bc777ce 100644
+--- a/codigo37/empaqueta.py
++++ b/codigo37/empaqueta.py
+@@ -2,9 +2,9 @@ from pathlib import Path
+ import json, base64, gzip, hashlib
+ here=Path(__file__).resolve().parent
+ src=here/'app'
+-f={str(p.relative_to(src)):p.read_text() for p in sorted(src.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc' and not p.name.endswith('.test.mjs')}
++f={str(p.relative_to(src)):p.read_text() for p in sorted(src.rglob('*')) if p.is_file() and not p.is_symlink() and '__pycache__' not in p.parts and p.suffix!='.pyc' and not p.name.endswith('.test.mjs')}
+ f['inicio.sh']=(here/'inicio.sh').read_text().replace('/*GUARDIA32*/',f['guardia32.cjs'])
+-assert 'inventario32.json' not in f
++assert 'inventario32.json' not in f and len(f) <= 600 and 'reverse.mjs' in f
+ tabla={k:[len(v.encode()),hashlib.sha256(v.encode()).hexdigest()] for k,v in f.items()}
+ f['inventario32.json']=json.dumps(tabla,separators=(',',':'))
+ buf=gzip.compress(json.dumps(f,ensure_ascii=False,separators=(',',':')).encode(),compresslevel=9,mtime=0)
+@@ -13,19 +13,19 @@ script=(here/'instalar.sh').read_text().replace('__CHECK__',hashlib.sha256(buf).
+ import io,zipfile
+ raiz=here.parent
+ contenido=io.BytesIO()
+-admitidos={'codigo37','Curso23','Curso26','Ejemplo35.json','Experimento16','Experimento17','Muestras14','Pruebas19','Pruebas20','Pruebas21','LEEME.md'}
++admitidos={'codigo37','Curso23','Curso26','Ejemplo35.json','Experimento16','Experimento17','Muestras14','Pruebas19','Pruebas20','Pruebas21','LEEME.md','Laboratorio54'}
+ with zipfile.ZipFile(contenido,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+  for archivo in sorted(raiz.rglob('*')):
+   r=archivo.relative_to(raiz)
+   if r.parts[0] not in admitidos or not archivo.is_file() or archivo.is_symlink() or '__pycache__' in r.parts or archivo.suffix in {'.pyc','.log'}: continue
+-  info=zipfile.ZipInfo('FRANKY-53/'+r.as_posix(),(2026,12,17,0,0,0))
++  info=zipfile.ZipInfo('FRANKY-54/'+r.as_posix(),(2026,12,17,0,0,0))
+   info.create_system=3;info.external_attr=0o100600<<16
+   z.writestr(info,archivo.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+ raw=contenido.getvalue()
+ fuentes=base64.b64encode(raw).decode('ascii')
+-script=script.replace('__ZIP_HASH__',hashlib.sha256(raw).hexdigest()).replace('# __FUENTES53__','\n'.join('#@53 '+fuentes[i:i+120] for i in range(0,len(fuentes),120)))
++script=script.replace('__ZIP_HASH__',hashlib.sha256(raw).hexdigest()).replace('# __FUENTES54__','\n'.join('#@54 '+fuentes[i:i+120] for i in range(0,len(fuentes),120)))
+ assert script.endswith('\n__REVERSE_PAYLOAD__\n')and len('\n__REVERSE_PAYLOAD__\n')==21
+-out=here.parent/'FRANKY-53.sh'
++out=here.parent/'FRANKY-54.sh'
+ payload=base64.b64encode(buf).decode('ascii')
+ out.write_text(script+''.join(payload[i:i+120]+'\n' for i in range(0,len(payload),120)),encoding='utf-8')
+ out.chmod(0o700)
+diff --git a/codigo37/inicio.sh b/codigo37/inicio.sh
+index ddc663f..d55758f 100644
+--- a/codigo37/inicio.sh
++++ b/codigo37/inicio.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env bash
+-# FRANKY · Arranque privado de la edición 53
++# FRANKY · Arranque privado de la edición 54
+ set -eu
+ umask 077
+ R="$HOME/REVERSE"
+diff --git a/codigo37/instalar.sh b/codigo37/instalar.sh
+index 46e8002..7a58662 100644
+--- a/codigo37/instalar.sh
++++ b/codigo37/instalar.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env bash
+-# FRANKY 53 · instalación autocontenida y privada. Repetir conserva la memoria.
++# FRANKY 54 · instalación autocontenida y privada. Repetir conserva la memoria.
+ set -euo pipefail
+ umask 077
+ R="$HOME/REVERSE"
+@@ -14,14 +14,14 @@ fail(){ printf '\nFRANKY · %s\n' "$*" >&2;exit 1; }
+ if [[ "${1:-}" == --fuentes ]];then
+   command -v sha256sum >/dev/null && command -v base64 >/dev/null || fail 'Necesito base64 y sha256sum para extraer las fuentes.'
+   destino=$(mktemp -d "$HOME/FRANKY-fuentes.XXXXXXXX")
+-  salida="$destino/FRANKY-53.zip"
+-  sed -n 's/^#@53 //p' "$SELF" | base64 -d > "$salida"
++  salida="$destino/FRANKY-54.zip"
++  sed -n 's/^#@54 //p' "$SELF" | base64 -d > "$salida"
+   digest=$(sha256sum < "$salida")
+   [[ "${digest%% *}" == '__ZIP_HASH__' ]] || fail 'Las fuentes no pasaron la verificación.'
+   printf 'Fuentes verificadas · %s\n' "$salida"
+   exit 0
+ fi
+-printf '\nFRANKY 53 · Buscando el perfil de FRANKY y el entorno de OpenCode…\n'
++printf '\nFRANKY 54 · Buscando el perfil de FRANKY y el entorno de OpenCode…\n'
+ probe='
+ mem="$HOME/REVERSE/memoria/aprendizaje.json"
+ if [[ -f "$mem" && ! -L "$mem" && -O "$mem" ]];then
+@@ -94,7 +94,7 @@ mkdir -p "$R"
+ [[ -d "$R" && -O "$R" ]] || fail 'Se necesita una carpeta propia en ~/REVERSE.'
+ [[ ! -L "$R/iniciar" ]] || fail 'El lanzador no es un archivo regular.'
+ if [[ -e "$R/iniciar" && ! -f "$R/iniciar" ]];then fail 'No se puede actualizar el lanzador.';fi
+-if [[ -e "$R/iniciar" ]] && ! grep -Eq '^# (REVERSE · Arranque privado de la edición (1[2-9]|2[0-9]|3[0-5])|FRANKY · Arranque privado de la edición (3[5-9]|4[0-9]|5[0-3]))$' "$R/iniciar";then
++if [[ -e "$R/iniciar" ]] && ! grep -Eq '^# (REVERSE · Arranque privado de la edición (1[2-9]|2[0-9]|3[0-5])|FRANKY · Arranque privado de la edición (3[5-9]|4[0-9]|5[0-4]))$' "$R/iniciar";then
+   fail 'Ya hay otro programa en ~/REVERSE/iniciar. No se reemplazó.'
+ fi
+ if [[ "$(stat -c %a "$R")" != 700 ]];then
+@@ -143,7 +143,7 @@ const bytes=Buffer.from(file.slice(file.lastIndexOf('\n__REVERSE_PAYLOAD__\n')+2
+ const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+ const sum=sha(bytes);
+ if(sum!=='__CHECK__')throw Error('Descarga incompleta de FRANKY.');
+-const files=JSON.parse(gzip.gunzipSync(bytes)),dir=path.join(root,'versiones'),v='53-'+sum.slice(0,12)+(reponer==='1'?'-r'+crypto.randomBytes(6).toString('hex'):''),to=path.join(dir,v);
++const files=JSON.parse(gzip.gunzipSync(bytes)),dir=path.join(root,'versiones'),v='54-'+sum.slice(0,12)+(reponer==='1'?'-r'+crypto.randomBytes(6).toString('hex'):''),to=path.join(dir,v);
+ function check(p){if(!fs.lstatSync(p).isDirectory()||(fs.lstatSync(p).mode&0o077))throw Error('Carpeta insegura en '+p)}
+ if(!fs.existsSync(dir))fs.mkdirSync(dir,{mode:0o700});
+ check(dir);
+@@ -173,5 +173,5 @@ if [[ "$reponer" = 1 ]] && (( $# == 0 ));then exec bash "$R/iniciar" --integrida
+ if (( $# == 0 ));then set -- --chat;fi
+ exec bash "$R/iniciar" "$@"
+ exit 1
+-# __FUENTES53__
++# __FUENTES54__
+ __REVERSE_PAYLOAD__

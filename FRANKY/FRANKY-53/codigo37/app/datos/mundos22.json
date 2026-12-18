@@ -1,0 +1,129 @@
+[
+  {
+    "nombre": "GPU · residencia de páginas",
+    "acciones": [
+      "Pedir A",
+      "Pedir B",
+      "Pedir C",
+      "Completar trabajo pendiente"
+    ],
+    "salida": "−1 indica espera, 0 reutilización, 1 carga nueva y 2 fin del trabajo pendiente.",
+    "solicitud": {
+      "desde": [
+        0,
+        1,
+        2
+      ],
+      "meta": [
+        1,
+        0
+      ],
+      "evitar": [
+        -1
+      ],
+      "hasta": 16,
+      "con": [
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "nombre": "Ratón PS/2 · estado",
+    "acciones": [
+      "Activar",
+      "Pausar",
+      "Activar eco",
+      "Escala 2 a 1",
+      "Modo remoto",
+      "Leer estado",
+      "Salir del eco",
+      "Restablecer valores"
+    ],
+    "salida": "Estado al consultarlo, acuse o eco en las otras órdenes.",
+    "solicitud": {
+      "meta": 112,
+      "hasta": 12
+    }
+  },
+  {
+    "nombre": "HPET · contador",
+    "acciones": [
+      "Detener",
+      "Avanzar 1",
+      "Avanzar 7",
+      "Iniciar",
+      "Avanzar 13"
+    ],
+    "salida": "Ticks acumulados.",
+    "solicitud": {
+      "meta": 1001,
+      "hasta": 84
+    }
+  },
+  {
+    "nombre": "HPET · pulso periódico",
+    "acciones": [
+      "Detener",
+      "Avanzar 1",
+      "Avanzar 2",
+      "Iniciar",
+      "Avanzar 4"
+    ],
+    "salida": "Máscara de líneas con un nuevo pulso. El valor 65536 indica la línea 16.",
+    "solicitud": {
+      "meta": [
+        65536,
+        0,
+        0,
+        65536
+      ],
+      "hasta": 24
+    }
+  },
+  {
+    "nombre": "PCIe · lecturas",
+    "acciones": [
+      "MPS 128",
+      "MPS 256",
+      "MPS 512",
+      "MRRS 128",
+      "MRRS 512",
+      "Leer 4096 alineados",
+      "Leer 1026 desde 127"
+    ],
+    "salida": "Total de paquetes de finalización de lecturas modelados.",
+    "solicitud": {
+      "meta": 27,
+      "hasta": 12
+    }
+  },
+  {
+    "nombre": "Teclado PS/2 · traducción",
+    "acciones": [
+      "Selección del juego",
+      "Pausar",
+      "Activar",
+      "Dato 1",
+      "Dato 2",
+      "Valores iniciales",
+      "Pulsar A"
+    ],
+    "salida": "Primer byte de respuesta o −1 si se rechaza la pulsación.",
+    "solicitud": {
+      "desde": [
+        1,
+        6
+      ],
+      "meta": [
+        30,
+        30
+      ],
+      "evitar": [
+        -1,
+        254
+      ],
+      "hasta": 12
+    }
+  }
+]

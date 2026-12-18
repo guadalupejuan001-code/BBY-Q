@@ -1,0 +1,32 @@
+from pathlib import Path
+import json, base64, gzip, hashlib
+here=Path(__file__).resolve().parent
+src=here/'app'
+f={str(p.relative_to(src)):p.read_text() for p in sorted(src.rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc' and not p.name.endswith('.test.mjs')}
+f['inicio.sh']=(here/'inicio.sh').read_text().replace('/*GUARDIA32*/',f['guardia32.cjs'])
+assert 'inventario32.json' not in f
+tabla={k:[len(v.encode()),hashlib.sha256(v.encode()).hexdigest()] for k,v in f.items()}
+f['inventario32.json']=json.dumps(tabla,separators=(',',':'))
+buf=gzip.compress(json.dumps(f,ensure_ascii=False,separators=(',',':')).encode(),compresslevel=9,mtime=0)
+script=(here/'instalar.sh').read_text().replace('__CHECK__',hashlib.sha256(buf).hexdigest())
+# Un único instalador también puede devolver el proyecto y sus pruebas para revisión.
+import io,zipfile
+raiz=here.parent
+contenido=io.BytesIO()
+admitidos={'codigo37','Curso23','Curso26','Ejemplo35.json','Experimento16','Experimento17','Muestras14','Pruebas19','Pruebas20','Pruebas21','LEEME.md'}
+with zipfile.ZipFile(contenido,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+ for archivo in sorted(raiz.rglob('*')):
+  r=archivo.relative_to(raiz)
+  if r.parts[0] not in admitidos or not archivo.is_file() or archivo.is_symlink() or '__pycache__' in r.parts or archivo.suffix in {'.pyc','.log'}: continue
+  info=zipfile.ZipInfo('FRANKY-53/'+r.as_posix(),(2026,12,17,0,0,0))
+  info.create_system=3;info.external_attr=0o100600<<16
+  z.writestr(info,archivo.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
+raw=contenido.getvalue()
+fuentes=base64.b64encode(raw).decode('ascii')
+script=script.replace('__ZIP_HASH__',hashlib.sha256(raw).hexdigest()).replace('# __FUENTES53__','\n'.join('#@53 '+fuentes[i:i+120] for i in range(0,len(fuentes),120)))
+assert script.endswith('\n__REVERSE_PAYLOAD__\n')and len('\n__REVERSE_PAYLOAD__\n')==21
+out=here.parent/'FRANKY-53.sh'
+payload=base64.b64encode(buf).decode('ascii')
+out.write_text(script+''.join(payload[i:i+120]+'\n' for i in range(0,len(payload),120)),encoding='utf-8')
+out.chmod(0o700)
+print(len(f),out.stat().st_size,hashlib.sha256(out.read_bytes()).hexdigest())

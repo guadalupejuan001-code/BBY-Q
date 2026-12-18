@@ -1,0 +1,2009 @@
+{
+  "archivoPrueba": "conocido.mjs",
+  "huella": "922fbb071db0175595e30a6592af8051b1feba367cdf0de30f0145735075a9f4",
+  "modulo": {
+    "planes": {
+      "total": 40,
+      "correctos": 40,
+      "fallos": 0,
+      "errores": 0
+    },
+    "ajenos": {
+      "total": 6,
+      "correctos": 6,
+      "fallos": 0,
+      "errores": 0
+    },
+    "registros": [
+      {
+        "id": "secuencias-1",
+        "grupo": "secuencias",
+        "turnos": [
+          "Primero saco al perro, luego preparo café y al final leo el diario.",
+          "¿Cómo van los tres pasos en orden?"
+        ],
+        "salidas": [
+          "1. saco al perro\n2. preparo café\n3. leo el diario",
+          "1. saco al perro\n2. preparo café\n3. leo el diario"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "secuencias-2",
+        "grupo": "secuencias",
+        "turnos": [
+          "quiero ordenar el escritorio y despues archivar los recibos",
+          "al final voy a vaciar la papelera",
+          "repiteme la secuencia entera"
+        ],
+        "salidas": [
+          "1. ordenar el escritorio\n2. archivar los recibos",
+          "1. ordenar el escritorio\n2. archivar los recibos\n3. vaciar la papelera",
+          "1. ordenar el escritorio\n2. archivar los recibos\n3. vaciar la papelera"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "secuencias-3",
+        "grupo": "secuencias",
+        "turnos": [
+          "Hoy voy a regar las plantas, después a barrer el patio y por último a lavar la bici.",
+          "¿Por dónde empiezo?"
+        ],
+        "salidas": [
+          "1. regar las plantas\n2. barrer el patio\n3. lavar la bici",
+          "Te toca «regar las plantas»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "secuencias-4",
+        "grupo": "secuencias",
+        "turnos": [
+          "Para esta tarde, antes de doblar la ropa voy a tenderla.",
+          "Después de doblarla quiero guardarla en el armario.",
+          "¿En qué orden hago todo?"
+        ],
+        "salidas": [
+          "1. tenderla\n2. doblar la ropa",
+          "1. tenderla\n2. doblar la ropa\n3. guardarla en el armario",
+          "1. tenderla\n2. doblar la ropa\n3. guardarla en el armario"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "requisitos-1",
+        "grupo": "requisitos",
+        "turnos": [
+          "Para abrir el trastero necesito conseguir la llave.",
+          "¿Qué necesito antes de abrirlo?"
+        ],
+        "salidas": [
+          "Tu objetivo es «abrir el trastero».\n1. conseguir la llave\n2. abrir el trastero",
+          "Antes necesitas «conseguir la llave»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "requisitos-2",
+        "grupo": "requisitos",
+        "turnos": [
+          "No puedo colgar el cuadro sin comprar los ganchos.",
+          "Luego me gustaría limpiar el espejo.",
+          "¿Qué me hace falta para colgar el cuadro?"
+        ],
+        "salidas": [
+          "Tu objetivo es «colgar el cuadro».\n1. comprar los ganchos\n2. colgar el cuadro",
+          "Tu objetivo es «colgar el cuadro».\n1. comprar los ganchos\n2. colgar el cuadro\n3. limpiar el espejo",
+          "«colgar el cuadro» depende de «comprar los ganchos»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "requisitos-3",
+        "grupo": "requisitos",
+        "turnos": [
+          "Quiero mandar el paquete. Antes de mandarlo tengo que imprimir la etiqueta.",
+          "Para imprimir la etiqueta primero necesito descargar el archivo.",
+          "que necesito justo antes de imprimir?"
+        ],
+        "salidas": [
+          "Tu objetivo es «mandar el paquete».\n1. imprimir la etiqueta\n2. mandar el paquete",
+          "Tu objetivo es «mandar el paquete».\n1. descargar el archivo\n2. imprimir la etiqueta\n3. mandar el paquete",
+          "Justo antes va «descargar el archivo»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "requisitos-4",
+        "grupo": "requisitos",
+        "turnos": [
+          "Solo puedo reservar la mesa si confirmo cuántos vamos.",
+          "¿De qué depende la reserva?"
+        ],
+        "salidas": [
+          "Tu objetivo es «reservar la mesa».\n1. confirmo cuántos vamos\n2. reservar la mesa",
+          "«reservar la mesa» depende de «confirmo cuántos vamos»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "obstaculos-1",
+        "grupo": "obstaculos",
+        "turnos": [
+          "Quiero hacer una tarta, pero se me acabó la harina.",
+          "¿Qué me falta?"
+        ],
+        "salidas": [
+          "Tu objetivo es «hacer una tarta».\nMe dijiste que te falta conseguir «la harina».",
+          "Te falta «la harina»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "obstaculos-2",
+        "grupo": "obstaculos",
+        "turnos": [
+          "Mi meta es terminar el álbum de fotos. El problema es que perdí la memoria USB.",
+          "Con todo esto, ¿cuál era mi objetivo?"
+        ],
+        "salidas": [
+          "Tu objetivo es «terminar el álbum de fotos».\nMe dijiste que te frena «perdí la memoria USB».",
+          "Tu objetivo es «terminar el álbum de fotos»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "obstaculos-3",
+        "grupo": "obstaculos",
+        "turnos": [
+          "quiero pintar la cocina pero no tengo rodillo",
+          "recuerdame lo que queria hacer y que me lo impide"
+        ],
+        "salidas": [
+          "Tu objetivo es «pintar la cocina».\nMe dijiste que te falta conseguir «rodillo».",
+          "Tu objetivo es «pintar la cocina». Me dijiste que te falta conseguir «rodillo»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "obstaculos-4",
+        "grupo": "obstaculos",
+        "turnos": [
+          "Estoy intentando grabar una canción.",
+          "Lo que me frena es el ruido de la calle.",
+          "¿Qué me está poniendo difícil grabarla?"
+        ],
+        "salidas": [
+          "Tu objetivo es «grabar una canción».",
+          "Tu objetivo es «grabar una canción».\nMe dijiste que te frena «el ruido de la calle».",
+          "Me dijiste que te frena «el ruido de la calle»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "ambiguas-1",
+        "grupo": "ambiguas",
+        "turnos": [
+          "Tengo que lavar la manta y lavar la cortina.",
+          "Mejor dejo una de las dos para mañana."
+        ],
+        "salidas": [
+          "1. lavar la manta\n2. lavar la cortina",
+          "¿A qué paso te refieres? Dime su número o la acción completa."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "ambiguas-2",
+        "grupo": "ambiguas",
+        "turnos": [
+          "Quiero llamar a Nora y también a Joel.",
+          "ya hice una de las llamadas"
+        ],
+        "salidas": [
+          "1. llamar a Nora\n2. llamar a Joel",
+          "¿A qué paso te refieres? Dime su número o la acción completa."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "ambiguas-3",
+        "grupo": "ambiguas",
+        "turnos": [
+          "Hoy tengo dos recados, recoger un libro y recoger un abrigo.",
+          "Quita uno de los recados de mi plan."
+        ],
+        "salidas": [
+          "1. recoger un libro\n2. recoger un abrigo",
+          "¿A qué paso te refieres? Dime su número o la acción completa."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "ambiguas-4",
+        "grupo": "ambiguas",
+        "turnos": [
+          "Voy a corregir el cuento y a revisar el poema.",
+          "Los dos textos son para el viernes.",
+          "Cambia uno de esos pasos por escribir la dedicatoria."
+        ],
+        "salidas": [
+          "1. corregir el cuento\n2. revisar el poema",
+          null,
+          "¿A qué paso te refieres? Dime su número o la acción completa."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "avance-1",
+        "grupo": "avance",
+        "turnos": [
+          "Primero voy a desayunar, luego a ducharme y después a vestirme.",
+          "Ya desayuné.",
+          "¿Qué toca ahora?"
+        ],
+        "salidas": [
+          "1. desayunar\n2. ducharme\n3. vestirme",
+          "Según me dices, terminaste «desayunar». Te toca «ducharme».",
+          "Te toca «ducharme»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "avance-2",
+        "grupo": "avance",
+        "turnos": [
+          "mi plan es elegir las fotos, retocarlas y al final subirlas",
+          "ya elegi las fotos y ya las retoque",
+          "que me queda?"
+        ],
+        "salidas": [
+          "1. elegir las fotos\n2. retocarlas\n3. subirlas",
+          "Según me dices, terminaste «elegir las fotos» y «retocarlas». Te toca «subirlas».",
+          "Te queda «subirlas»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "avance-3",
+        "grupo": "avance",
+        "turnos": [
+          "Para la visita primero pongo la mesa y luego preparo la ensalada.",
+          "Al final sirvo el agua.",
+          "La mesa ya está puesta. ¿Cuál es el siguiente paso?"
+        ],
+        "salidas": [
+          "1. pongo la mesa\n2. preparo la ensalada",
+          "1. pongo la mesa\n2. preparo la ensalada\n3. sirvo el agua",
+          "Te toca «preparo la ensalada»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "avance-4",
+        "grupo": "avance",
+        "turnos": [
+          "Primero seco los platos, después los guardo y al final limpio la encimera.",
+          "Ya sequé los platos.",
+          "¿Qué dos pasos siguen y en qué orden?"
+        ],
+        "salidas": [
+          "1. seco los platos\n2. los guardo\n3. limpio la encimera",
+          "Según me dices, terminaste «seco los platos». Te toca «los guardo».",
+          "Te queda «los guardo», «limpio la encimera»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "sustitucion-1",
+        "grupo": "sustitucion",
+        "turnos": [
+          "Quiero hacer yoga y luego salir a caminar.",
+          "Cambia hacer yoga por nadar.",
+          "¿Cómo queda mi plan?"
+        ],
+        "salidas": [
+          "1. hacer yoga\n2. salir a caminar",
+          "Cambié el paso 1.\n1. nadar\n2. salir a caminar",
+          "1. nadar\n2. salir a caminar"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "sustitucion-2",
+        "grupo": "sustitucion",
+        "turnos": [
+          "primero voy a leer y despues a ver una peli",
+          "en vez de ver una peli prefiero escuchar musica",
+          "que hago despues de leer?"
+        ],
+        "salidas": [
+          "1. leer\n2. ver una peli",
+          "Cambié el paso 2.\n1. leer\n2. escuchar musica",
+          "Paso 2 · «escuchar musica»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "sustitucion-3",
+        "grupo": "sustitucion",
+        "turnos": [
+          "Para la cena voy a preparar sopa y después hacer flan.",
+          "Mejor sustituye la sopa por una pizza.",
+          "Dime los dos platos en el orden en que los prepararé."
+        ],
+        "salidas": [
+          "1. preparar sopa\n2. hacer flan",
+          "Cambié el paso 1.\n1. preparar una pizza\n2. hacer flan",
+          "1. preparar una pizza\n2. hacer flan"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "sustitucion-4",
+        "grupo": "sustitucion",
+        "turnos": [
+          "El sábado quiero ir al mercado, luego a la librería y al final al parque.",
+          "Cambio de idea. Reemplaza la visita a la librería por una al museo.",
+          "¿A dónde voy justo después del mercado?"
+        ],
+        "salidas": [
+          "1. ir al mercado\n2. ir a la librería\n3. ir al parque",
+          "Cambié el paso 2.\n1. ir al mercado\n2. ir al museo\n3. ir al parque",
+          "Paso 2 · «ir al museo»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "reorden-1",
+        "grupo": "reorden",
+        "turnos": [
+          "Primero voy a coser y luego a dibujar.",
+          "Pon dibujar antes de coser.",
+          "¿Cuál es el orden nuevo?"
+        ],
+        "salidas": [
+          "1. coser\n2. dibujar",
+          "1. dibujar\n2. coser",
+          "1. dibujar\n2. coser"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "reorden-2",
+        "grupo": "reorden",
+        "turnos": [
+          "hoy voy a limpiar las ventanas, pasar la aspiradora y hacer la cama, en ese orden",
+          "pasa lo de la cama al principio",
+          "como van las tres tareas ahora?"
+        ],
+        "salidas": [
+          "1. limpiar las ventanas\n2. pasar la aspiradora\n3. hacer la cama",
+          "1. hacer la cama\n2. limpiar las ventanas\n3. pasar la aspiradora",
+          "1. hacer la cama\n2. limpiar las ventanas\n3. pasar la aspiradora"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "reorden-3",
+        "grupo": "reorden",
+        "turnos": [
+          "Primero preparo el bolso, después saco la basura y al final riego las flores.",
+          "En realidad quiero preparar el bolso al final.",
+          "Recuérdame la lista en orden."
+        ],
+        "salidas": [
+          "1. preparo el bolso\n2. saco la basura\n3. riego las flores",
+          "1. saco la basura\n2. riego las flores\n3. preparo el bolso",
+          "1. saco la basura\n2. riego las flores\n3. preparo el bolso"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "reorden-4",
+        "grupo": "reorden",
+        "turnos": [
+          "Para la fiesta voy a inflar globos, después poner música y por último repartir vasos.",
+          "Pon repartir los vasos justo antes de la música.",
+          "¿Qué va inmediatamente después de los globos?"
+        ],
+        "salidas": [
+          "1. inflar globos\n2. poner música\n3. repartir vasos",
+          "1. inflar globos\n2. repartir vasos\n3. poner música",
+          "Paso 2 · «repartir vasos»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "contradicciones-1",
+        "grupo": "contradicciones",
+        "turnos": [
+          "Para poder ensayar necesito grabar la pista.",
+          "Y para grabar la pista necesito ensayar antes.",
+          "¿Hay alguna manera de respetar los dos requisitos?"
+        ],
+        "salidas": [
+          "Tu objetivo es «ensayar».\n1. grabar la pista\n2. ensayar",
+          "Hay un ciclo de requisitos. Para empezar con «ensayar» tendrías que completar primero «grabar la pista», pero el orden exigido es «ensayar» → «grabar la pista». ¿Qué requisito quieres cambiar?",
+          "Hay un ciclo de requisitos. Para empezar con «ensayar» tendrías que completar primero «grabar la pista», pero el orden exigido es «ensayar» → «grabar la pista». ¿Qué requisito quieres cambiar?"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "contradicciones-2",
+        "grupo": "contradicciones",
+        "turnos": [
+          "Tengo que empacar antes de pesar la maleta.",
+          "También es obligatorio pesar la maleta antes de empacar.",
+          "¿Por dónde empiezo sin saltarme nada?"
+        ],
+        "salidas": [
+          "1. empacar\n2. pesar la maleta",
+          "Hay un ciclo de requisitos. Para empezar con «pesar la maleta» tendrías que completar primero «empacar», pero el orden exigido es «pesar la maleta» → «empacar». ¿Qué requisito quieres cambiar?",
+          "Hay un ciclo de requisitos. Para empezar con «pesar la maleta» tendrías que completar primero «empacar», pero el orden exigido es «pesar la maleta» → «empacar». ¿Qué requisito quieres cambiar?"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "contradicciones-3",
+        "grupo": "contradicciones",
+        "turnos": [
+          "para entregar el dibujo necesito ponerle un titulo",
+          "para ponerle un titulo necesito elegir el marco",
+          "y para elegir el marco tengo que haber entregado el dibujo",
+          "se puede cumplir todo en ese orden?"
+        ],
+        "salidas": [
+          "Tu objetivo es «entregar el dibujo».\n1. ponerle un titulo\n2. entregar el dibujo",
+          "Tu objetivo es «entregar el dibujo».\n1. elegir el marco\n2. ponerle un titulo\n3. entregar el dibujo",
+          "Hay un ciclo de requisitos. Para empezar con «ponerle un titulo» tendrías que completar primero «elegir el marco», pero el orden exigido es «ponerle un titulo» → «entregar el dibujo» → «elegir el marco». ¿Qué requisito quieres cambiar?",
+          "Hay un ciclo de requisitos. Para empezar con «ponerle un titulo» tendrías que completar primero «elegir el marco», pero el orden exigido es «ponerle un titulo» → «entregar el dibujo» → «elegir el marco». ¿Qué requisito quieres cambiar?"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "contradicciones-4",
+        "grupo": "contradicciones",
+        "turnos": [
+          "Tengo que hacer dos cosas, llamar a Luis y escribir a Ana.",
+          "La llamada tiene que ir primero, sí o sí.",
+          "Es imprescindible que escriba a Ana antes de llamar a Luis.",
+          "¿Son compatibles esas condiciones?"
+        ],
+        "salidas": [
+          "1. llamar a Luis\n2. escribir a Ana",
+          "1. llamar a Luis\n2. escribir a Ana",
+          "Hay un ciclo de requisitos. Para empezar con «escribir a Ana» tendrías que completar primero «llamar a Luis», pero el orden exigido es «escribir a Ana» → «llamar a Luis». ¿Qué requisito quieres cambiar?",
+          "Hay un ciclo de requisitos. Para empezar con «escribir a Ana» tendrías que completar primero «llamar a Luis», pero el orden exigido es «escribir a Ana» → «llamar a Luis». ¿Qué requisito quieres cambiar?"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "relaciones-1",
+        "grupo": "relaciones",
+        "turnos": [
+          "Para la merienda primero tuesto el pan, luego corto la fruta y después sirvo el té.",
+          "¿Qué va justo antes de servir el té?"
+        ],
+        "salidas": [
+          "1. tuesto el pan\n2. corto la fruta\n3. sirvo el té",
+          "Paso 2 · «corto la fruta»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "relaciones-2",
+        "grupo": "relaciones",
+        "turnos": [
+          "voy a buscar las tijeras, despues recortar el papel y por ultimo pegar las figuras",
+          "que viene justo despues de buscar las tijeras?"
+        ],
+        "salidas": [
+          "1. buscar las tijeras\n2. recortar el papel\n3. pegar las figuras",
+          "Paso 2 · «recortar el papel»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "relaciones-3",
+        "grupo": "relaciones",
+        "turnos": [
+          "Primero escribo la carta y luego cierro el sobre.",
+          "Entre esas dos cosas voy a firmar la carta.",
+          "¿Qué va entre escribirla y cerrar el sobre?"
+        ],
+        "salidas": [
+          "1. escribo la carta\n2. cierro el sobre",
+          "1. escribo la carta\n2. firmar la carta\n3. cierro el sobre",
+          "En medio va «firmar la carta»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "relaciones-4",
+        "grupo": "relaciones",
+        "turnos": [
+          "Voy a medir la pared antes de mover el sofá.",
+          "Después de mover el sofá quiero colocar la alfombra.",
+          "De medir la pared y colocar la alfombra, ¿cuál hago primero?"
+        ],
+        "salidas": [
+          "1. medir la pared\n2. mover el sofá",
+          "1. medir la pared\n2. mover el sofá\n3. colocar la alfombra",
+          "Paso 1 · «medir la pared»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "seguimiento-1",
+        "grupo": "seguimiento",
+        "turnos": [
+          "Primero corro, luego leo y al final dibujo.",
+          "Cambia leer por escribir.",
+          "Ya terminé de correr.",
+          "¿Qué toca ahora?"
+        ],
+        "salidas": [
+          "1. corro\n2. leo\n3. dibujo",
+          "Cambié el paso 2.\n1. corro\n2. escribir\n3. dibujo",
+          "Según me dices, terminaste «corro». Te toca «escribir».",
+          "Te toca «escribir»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "seguimiento-2",
+        "grupo": "seguimiento",
+        "turnos": [
+          "Quiero lavar el coche, después ir al banco y luego comprar fruta.",
+          "Pasa la compra de fruta al principio.",
+          "En vez de ir al banco voy a ir al correo.",
+          "¿En qué orden quedan mis tres recados?"
+        ],
+        "salidas": [
+          "1. lavar el coche\n2. ir al banco\n3. comprar fruta",
+          "1. comprar fruta\n2. lavar el coche\n3. ir al banco",
+          "Cambié el paso 3.\n1. comprar fruta\n2. lavar el coche\n3. ir al correo",
+          "1. comprar fruta\n2. lavar el coche\n3. ir al correo"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "seguimiento-3",
+        "grupo": "seguimiento",
+        "turnos": [
+          "primero hago galletas, luego preparo limonada y al final corto queso",
+          "mejor cambia las galletas por pan",
+          "ahora pon lo del queso antes de hacer pan",
+          "como queda todo en orden?"
+        ],
+        "salidas": [
+          "1. hago galletas\n2. preparo limonada\n3. corto queso",
+          "Cambié el paso 1.\n1. hago pan\n2. preparo limonada\n3. corto queso",
+          "1. corto queso\n2. hago pan\n3. preparo limonada",
+          "1. corto queso\n2. hago pan\n3. preparo limonada"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "seguimiento-4",
+        "grupo": "seguimiento",
+        "turnos": [
+          "Primero voy a ordenar los libros, después a quitar el polvo y al final a fregar el suelo.",
+          "Mejor quito el polvo antes de ordenar los libros.",
+          "Ya quité el polvo.",
+          "Dime qué queda por hacer, en orden."
+        ],
+        "salidas": [
+          "1. ordenar los libros\n2. quitar el polvo\n3. fregar el suelo",
+          "1. quitar el polvo\n2. ordenar los libros\n3. fregar el suelo",
+          "Según me dices, terminaste «quitar el polvo». Te toca «ordenar los libros».",
+          "Te queda «ordenar los libros», «fregar el suelo»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "ajeno-1",
+        "grupo": "ajeno",
+        "turnos": [
+          "Hola, ¿qué tal?",
+          "Solo pasaba a saludarte."
+        ],
+        "salidas": [
+          null,
+          null
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "ajeno-2",
+        "grupo": "ajeno",
+        "turnos": [
+          "¿Cuánto es ocho más cuatro?",
+          "¿Y si le sumas dos?"
+        ],
+        "salidas": [
+          null,
+          null
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "ajeno-3",
+        "grupo": "ajeno",
+        "turnos": [
+          "Quiero un chiste corto sobre patos.",
+          "Cuéntame otro."
+        ],
+        "salidas": [
+          null,
+          null
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "ajeno-4",
+        "grupo": "ajeno",
+        "turnos": [
+          "¿Qué significa la palabra paciencia?",
+          "Dame un sinónimo."
+        ],
+        "salidas": [
+          null,
+          null
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "ajeno-5",
+        "grupo": "ajeno",
+        "turnos": [
+          "Primero y último son opuestos, ¿verdad?",
+          "¿Cuál es el plural de primero?"
+        ],
+        "salidas": [
+          null,
+          null
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "ajeno-6",
+        "grupo": "ajeno",
+        "turnos": [
+          "Ayer vi una nube con forma de barco.",
+          "Me encantó el color del cielo."
+        ],
+        "salidas": [
+          null,
+          null
+        ],
+        "pasa": true,
+        "error": null
+      }
+    ]
+  },
+  "entorno": "Node en Linux. Chat con un perfil nuevo por diálogo y edición. El módulo se califica también sobre consultas ajenas. Las columnas v52 y v53 evalúan las respuestas del chat, sin incluir controles ajenos.",
+  "v52": {
+    "resumen": {
+      "total": 40,
+      "correctos": 10,
+      "fallos": 30,
+      "errores": 0
+    },
+    "registros": [
+      {
+        "id": "secuencias-1",
+        "grupo": "secuencias",
+        "turnos": [
+          "Primero saco al perro, luego preparo café y al final leo el diario.",
+          "¿Cómo van los tres pasos en orden?"
+        ],
+        "salidas": [
+          "1. saco al perro\n2. preparo café\n3. leo el diario",
+          "1. saco al perro\n2. preparo café\n3. leo el diario"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "secuencias-2",
+        "grupo": "secuencias",
+        "turnos": [
+          "quiero ordenar el escritorio y despues archivar los recibos",
+          "al final voy a vaciar la papelera",
+          "repiteme la secuencia entera"
+        ],
+        "salidas": [
+          "1. ordenar el escritorio\n2. archivar los recibos",
+          "Hasta luego.",
+          "¿Y qué pasó después?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "secuencias-3",
+        "grupo": "secuencias",
+        "turnos": [
+          "Hoy voy a regar las plantas, después a barrer el patio y por último a lavar la bici.",
+          "¿Por dónde empiezo?"
+        ],
+        "salidas": [
+          "1. regar las plantas\n2. barrer el patio\n3. lavar la bici",
+          "Te toca «regar las plantas»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "secuencias-4",
+        "grupo": "secuencias",
+        "turnos": [
+          "Para esta tarde, antes de doblar la ropa voy a tenderla.",
+          "Después de doblarla quiero guardarla en el armario.",
+          "¿En qué orden hago todo?"
+        ],
+        "salidas": [
+          "¿Qué te gustaría que pasara?",
+          "1. doblarla\n2. guardarla en el armario",
+          "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "requisitos-1",
+        "grupo": "requisitos",
+        "turnos": [
+          "Para abrir el trastero necesito conseguir la llave.",
+          "¿Qué necesito antes de abrirlo?"
+        ],
+        "salidas": [
+          "Tu objetivo es «abrir el trastero».\n1. conseguir la llave\n2. abrir el trastero",
+          "Antes va «conseguir la llave»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "requisitos-2",
+        "grupo": "requisitos",
+        "turnos": [
+          "No puedo colgar el cuadro sin comprar los ganchos.",
+          "Luego me gustaría limpiar el espejo.",
+          "¿Qué me hace falta para colgar el cuadro?"
+        ],
+        "salidas": [
+          "¿Y qué pasó después?",
+          "Te sigo.",
+          "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "requisitos-3",
+        "grupo": "requisitos",
+        "turnos": [
+          "Quiero mandar el paquete. Antes de mandarlo tengo que imprimir la etiqueta.",
+          "Para imprimir la etiqueta primero necesito descargar el archivo.",
+          "que necesito justo antes de imprimir?"
+        ],
+        "salidas": [
+          "No tengo claro el orden. ¿Puedes separar las acciones e indicar cuál va primero?",
+          "Tu objetivo es «imprimir la etiqueta».\n1. descargar el archivo\n2. imprimir la etiqueta",
+          "Antes va «descargar el archivo»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "requisitos-4",
+        "grupo": "requisitos",
+        "turnos": [
+          "Solo puedo reservar la mesa si confirmo cuántos vamos.",
+          "¿De qué depende la reserva?"
+        ],
+        "salidas": [
+          "¿Y qué pasó después?",
+          "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "obstaculos-1",
+        "grupo": "obstaculos",
+        "turnos": [
+          "Quiero hacer una tarta, pero se me acabó la harina.",
+          "¿Qué me falta?"
+        ],
+        "salidas": [
+          "¿Qué te gustaría conseguir con una tarta, pero se me acabó la harina?",
+          "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "obstaculos-2",
+        "grupo": "obstaculos",
+        "turnos": [
+          "Mi meta es terminar el álbum de fotos. El problema es que perdí la memoria USB.",
+          "Con todo esto, ¿cuál era mi objetivo?"
+        ],
+        "salidas": [
+          "No tengo claro el orden. ¿Puedes separar las acciones e indicar cuál va primero?",
+          "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "obstaculos-3",
+        "grupo": "obstaculos",
+        "turnos": [
+          "quiero pintar la cocina pero no tengo rodillo",
+          "recuerdame lo que queria hacer y que me lo impide"
+        ],
+        "salidas": [
+          "Tu objetivo es «pintar la cocina».\nMe dijiste que te falta conseguir «rodillo». ¿Qué paso quieres dar primero?",
+          "¿Y qué pasó después?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "obstaculos-4",
+        "grupo": "obstaculos",
+        "turnos": [
+          "Estoy intentando grabar una canción.",
+          "Lo que me frena es el ruido de la calle.",
+          "¿Qué me está poniendo difícil grabarla?"
+        ],
+        "salidas": [
+          "¿Qué te gustaría lograr primero al grabar una canción?",
+          "De «grabar una canción» conozco la meta. ¿Qué te está frenando?",
+          "De «grabar una canción» conozco la meta. ¿Qué te está frenando?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "ambiguas-1",
+        "grupo": "ambiguas",
+        "turnos": [
+          "Tengo que lavar la manta y lavar la cortina.",
+          "Mejor dejo una de las dos para mañana."
+        ],
+        "salidas": [
+          "¿Y qué pasó después?",
+          "¿Qué te gustaría que pasara?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "ambiguas-2",
+        "grupo": "ambiguas",
+        "turnos": [
+          "Quiero llamar a Nora y también a Joel.",
+          "ya hice una de las llamadas"
+        ],
+        "salidas": [
+          "¿Qué te gustaría lograr primero al llamar a Nora y también a Joel?",
+          "¿Cómo te quedó?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "ambiguas-3",
+        "grupo": "ambiguas",
+        "turnos": [
+          "Hoy tengo dos recados, recoger un libro y recoger un abrigo.",
+          "Quita uno de los recados de mi plan."
+        ],
+        "salidas": [
+          "¿Y qué pasó después?",
+          "Te sigo."
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "ambiguas-4",
+        "grupo": "ambiguas",
+        "turnos": [
+          "Voy a corregir el cuento y a revisar el poema.",
+          "Los dos textos son para el viernes.",
+          "Cambia uno de esos pasos por escribir la dedicatoria."
+        ],
+        "salidas": [
+          "Programación y pruebas — quieres que REVERSE convierta un objetivo en código verificable y aprenda del resultado. En este ensayo puedo redactar el plan y revisar el pedido. Ejecutar el cambio requiere un entorno conectado.",
+          "Para Programación y pruebas propongo fijar una entrada, la salida esperada y un caso límite antes de proponer un cambio mínimo.\nComprobaría que el fallo se reproduzca antes, desaparezca después y sigan pasando los casos anteriores. ¿Qué entrada falla y qué resultado esperabas?",
+          "¿Cómo te quedó?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "avance-1",
+        "grupo": "avance",
+        "turnos": [
+          "Primero voy a desayunar, luego a ducharme y después a vestirme.",
+          "Ya desayuné.",
+          "¿Qué toca ahora?"
+        ],
+        "salidas": [
+          "1. desayunar\n2. ducharme\n3. vestirme",
+          "Según me dices, terminaste «desayunar». Te toca «ducharme».",
+          "Te toca «ducharme»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "avance-2",
+        "grupo": "avance",
+        "turnos": [
+          "mi plan es elegir las fotos, retocarlas y al final subirlas",
+          "ya elegi las fotos y ya las retoque",
+          "que me queda?"
+        ],
+        "salidas": [
+          "Tu objetivo es «elegir las fotos, retocarlas y al final subirlas». ¿Qué paso quieres dar primero?",
+          "¿Y qué pasó después?",
+          "Me faltan las acciones. ¿Qué pasos tienes pensados para ese objetivo?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "avance-3",
+        "grupo": "avance",
+        "turnos": [
+          "Para la visita primero pongo la mesa y luego preparo la ensalada.",
+          "Al final sirvo el agua.",
+          "La mesa ya está puesta. ¿Cuál es el siguiente paso?"
+        ],
+        "salidas": [
+          "¿Y qué pasó después?",
+          "Te sigo.",
+          "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "avance-4",
+        "grupo": "avance",
+        "turnos": [
+          "Primero seco los platos, después los guardo y al final limpio la encimera.",
+          "Ya sequé los platos.",
+          "¿Qué dos pasos siguen y en qué orden?"
+        ],
+        "salidas": [
+          "1. seco los platos\n2. los guardo\n3. limpio la encimera",
+          "¿Y qué pasó después?",
+          "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "sustitucion-1",
+        "grupo": "sustitucion",
+        "turnos": [
+          "Quiero hacer yoga y luego salir a caminar.",
+          "Cambia hacer yoga por nadar.",
+          "¿Cómo queda mi plan?"
+        ],
+        "salidas": [
+          "1. hacer yoga\n2. salir a caminar",
+          "Cambié el paso 1.\n1. nadar\n2. salir a caminar",
+          "1. nadar\n2. salir a caminar"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "sustitucion-2",
+        "grupo": "sustitucion",
+        "turnos": [
+          "primero voy a leer y despues a ver una peli",
+          "en vez de ver una peli prefiero escuchar musica",
+          "que hago despues de leer?"
+        ],
+        "salidas": [
+          "1. leer\n2. ver una peli",
+          "Cambié el paso 2.\n1. leer\n2. prefiero escuchar musica",
+          "Después va «prefiero escuchar musica»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "sustitucion-3",
+        "grupo": "sustitucion",
+        "turnos": [
+          "Para la cena voy a preparar sopa y después hacer flan.",
+          "Mejor sustituye la sopa por una pizza.",
+          "Dime los dos platos en el orden en que los prepararé."
+        ],
+        "salidas": [
+          "¿Qué te gustaría que pasara?",
+          "¿Y qué pasó después?",
+          "Te sigo."
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "sustitucion-4",
+        "grupo": "sustitucion",
+        "turnos": [
+          "El sábado quiero ir al mercado, luego a la librería y al final al parque.",
+          "Cambio de idea. Reemplaza la visita a la librería por una al museo.",
+          "¿A dónde voy justo después del mercado?"
+        ],
+        "salidas": [
+          "¿Qué te gustaría que pasara?",
+          "¿Y qué pasó después?",
+          "En el mercado."
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "reorden-1",
+        "grupo": "reorden",
+        "turnos": [
+          "Primero voy a coser y luego a dibujar.",
+          "Pon dibujar antes de coser.",
+          "¿Cuál es el orden nuevo?"
+        ],
+        "salidas": [
+          "1. coser\n2. dibujar",
+          "1. dibujar\n2. coser",
+          "1. dibujar\n2. coser"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "reorden-2",
+        "grupo": "reorden",
+        "turnos": [
+          "hoy voy a limpiar las ventanas, pasar la aspiradora y hacer la cama, en ese orden",
+          "pasa lo de la cama al principio",
+          "como van las tres tareas ahora?"
+        ],
+        "salidas": [
+          "¿Qué te gustaría que pasara?",
+          "¿Y qué pasó después?",
+          "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "reorden-3",
+        "grupo": "reorden",
+        "turnos": [
+          "Primero preparo el bolso, después saco la basura y al final riego las flores.",
+          "En realidad quiero preparar el bolso al final.",
+          "Recuérdame la lista en orden."
+        ],
+        "salidas": [
+          "1. preparo el bolso\n2. saco la basura\n3. riego las flores",
+          "¿Qué te gustaría que pasara?",
+          "1. preparo el bolso\n2. saco la basura\n3. riego las flores"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "reorden-4",
+        "grupo": "reorden",
+        "turnos": [
+          "Para la fiesta voy a inflar globos, después poner música y por último repartir vasos.",
+          "Pon repartir los vasos justo antes de la música.",
+          "¿Qué va inmediatamente después de los globos?"
+        ],
+        "salidas": [
+          "¿Qué te gustaría que pasara?",
+          "¿Y qué pasó después?",
+          "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "contradicciones-1",
+        "grupo": "contradicciones",
+        "turnos": [
+          "Para poder ensayar necesito grabar la pista.",
+          "Y para grabar la pista necesito ensayar antes.",
+          "¿Hay alguna manera de respetar los dos requisitos?"
+        ],
+        "salidas": [
+          "Tu objetivo es «poder ensayar».\n1. grabar la pista\n2. poder ensayar",
+          "Tu objetivo es «poder ensayar».\n1. ensayar antes\n2. grabar la pista\n3. poder ensayar",
+          "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "contradicciones-2",
+        "grupo": "contradicciones",
+        "turnos": [
+          "Tengo que empacar antes de pesar la maleta.",
+          "También es obligatorio pesar la maleta antes de empacar.",
+          "¿Por dónde empiezo sin saltarme nada?"
+        ],
+        "salidas": [
+          "1. empacar\n2. pesar la maleta",
+          "¿Y qué pasó después?",
+          "Sobre «También es obligatorio pesar la maleta antes de empacar», ¿qué te gustaría conseguir ahora?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "contradicciones-3",
+        "grupo": "contradicciones",
+        "turnos": [
+          "para entregar el dibujo necesito ponerle un titulo",
+          "para ponerle un titulo necesito elegir el marco",
+          "y para elegir el marco tengo que haber entregado el dibujo",
+          "se puede cumplir todo en ese orden?"
+        ],
+        "salidas": [
+          "Tu objetivo es «entregar el dibujo».\n1. ponerle un titulo\n2. entregar el dibujo",
+          "Tu objetivo es «entregar el dibujo».\n1. elegir el marco\n2. ponerle un titulo\n3. entregar el dibujo",
+          "Tu objetivo es «entregar el dibujo».\n1. haber entregado el dibujo\n2. elegir el marco\n3. ponerle un titulo\n4. entregar el dibujo",
+          "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "contradicciones-4",
+        "grupo": "contradicciones",
+        "turnos": [
+          "Tengo que hacer dos cosas, llamar a Luis y escribir a Ana.",
+          "La llamada tiene que ir primero, sí o sí.",
+          "Es imprescindible que escriba a Ana antes de llamar a Luis.",
+          "¿Son compatibles esas condiciones?"
+        ],
+        "salidas": [
+          "1. hacer dos cosas\n2. llamar a Luis\n3. escribir a Ana",
+          "La llamada tiene que ir primero, sí o sí.",
+          "¿Y qué pasó después?",
+          "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "relaciones-1",
+        "grupo": "relaciones",
+        "turnos": [
+          "Para la merienda primero tuesto el pan, luego corto la fruta y después sirvo el té.",
+          "¿Qué va justo antes de servir el té?"
+        ],
+        "salidas": [
+          "¿Y qué pasó después?",
+          "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "relaciones-2",
+        "grupo": "relaciones",
+        "turnos": [
+          "voy a buscar las tijeras, despues recortar el papel y por ultimo pegar las figuras",
+          "que viene justo despues de buscar las tijeras?"
+        ],
+        "salidas": [
+          "1. buscar las tijeras\n2. recortar el papel\n3. pegar las figuras",
+          "Después va «recortar el papel»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "relaciones-3",
+        "grupo": "relaciones",
+        "turnos": [
+          "Primero escribo la carta y luego cierro el sobre.",
+          "Entre esas dos cosas voy a firmar la carta.",
+          "¿Qué va entre escribirla y cerrar el sobre?"
+        ],
+        "salidas": [
+          "1. escribo la carta\n2. cierro el sobre",
+          "¿Qué te gustaría que pasara?",
+          "No identifiqué un solo paso. ¿A qué paso te refieres? Dime su número o la acción completa."
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "relaciones-4",
+        "grupo": "relaciones",
+        "turnos": [
+          "Voy a medir la pared antes de mover el sofá.",
+          "Después de mover el sofá quiero colocar la alfombra.",
+          "De medir la pared y colocar la alfombra, ¿cuál hago primero?"
+        ],
+        "salidas": [
+          "1. medir la pared\n2. mover el sofá",
+          "1. medir la pared\n2. mover el sofá\n3. colocar la alfombra",
+          "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "seguimiento-1",
+        "grupo": "seguimiento",
+        "turnos": [
+          "Primero corro, luego leo y al final dibujo.",
+          "Cambia leer por escribir.",
+          "Ya terminé de correr.",
+          "¿Qué toca ahora?"
+        ],
+        "salidas": [
+          "1. corro\n2. leo\n3. dibujo",
+          "No identifiqué un solo paso. ¿A qué paso te refieres? Dime su número o la acción completa.",
+          "No identifiqué un solo paso. ¿A qué paso te refieres? Dime su número o la acción completa.",
+          "Te toca «corro»."
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "seguimiento-2",
+        "grupo": "seguimiento",
+        "turnos": [
+          "Quiero lavar el coche, después ir al banco y luego comprar fruta.",
+          "Pasa la compra de fruta al principio.",
+          "En vez de ir al banco voy a ir al correo.",
+          "¿En qué orden quedan mis tres recados?"
+        ],
+        "salidas": [
+          "1. lavar el coche\n2. ir al banco\n3. comprar fruta",
+          "¿Y qué pasó después?",
+          "Evita poner aquí datos privados o claves. No aprendí nada de ese mensaje.",
+          "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "seguimiento-3",
+        "grupo": "seguimiento",
+        "turnos": [
+          "primero hago galletas, luego preparo limonada y al final corto queso",
+          "mejor cambia las galletas por pan",
+          "ahora pon lo del queso antes de hacer pan",
+          "como queda todo en orden?"
+        ],
+        "salidas": [
+          "1. hago galletas\n2. preparo limonada\n3. corto queso",
+          "¿Y qué pasó después?",
+          "Te sigo.",
+          "Aquí estoy, con ganas de platicar. ¿Cómo te ha ido hoy?"
+        ],
+        "pasa": false,
+        "error": null
+      },
+      {
+        "id": "seguimiento-4",
+        "grupo": "seguimiento",
+        "turnos": [
+          "Primero voy a ordenar los libros, después a quitar el polvo y al final a fregar el suelo.",
+          "Mejor quito el polvo antes de ordenar los libros.",
+          "Ya quité el polvo.",
+          "Dime qué queda por hacer, en orden."
+        ],
+        "salidas": [
+          "1. ordenar los libros\n2. quitar el polvo\n3. fregar el suelo",
+          "¿Y qué pasó después?",
+          "Según me dices, terminaste «quitar el polvo». Te toca «ordenar los libros».",
+          "1. ordenar los libros\n2. quitar el polvo (hecho)\n3. fregar el suelo"
+        ],
+        "pasa": true,
+        "error": null
+      }
+    ]
+  },
+  "v53": {
+    "resumen": {
+      "total": 40,
+      "correctos": 40,
+      "fallos": 0,
+      "errores": 0
+    },
+    "registros": [
+      {
+        "id": "secuencias-1",
+        "grupo": "secuencias",
+        "turnos": [
+          "Primero saco al perro, luego preparo café y al final leo el diario.",
+          "¿Cómo van los tres pasos en orden?"
+        ],
+        "salidas": [
+          "1. saco al perro\n2. preparo café\n3. leo el diario",
+          "1. saco al perro\n2. preparo café\n3. leo el diario"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "secuencias-2",
+        "grupo": "secuencias",
+        "turnos": [
+          "quiero ordenar el escritorio y despues archivar los recibos",
+          "al final voy a vaciar la papelera",
+          "repiteme la secuencia entera"
+        ],
+        "salidas": [
+          "1. ordenar el escritorio\n2. archivar los recibos",
+          "1. ordenar el escritorio\n2. archivar los recibos\n3. vaciar la papelera",
+          "1. ordenar el escritorio\n2. archivar los recibos\n3. vaciar la papelera"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "secuencias-3",
+        "grupo": "secuencias",
+        "turnos": [
+          "Hoy voy a regar las plantas, después a barrer el patio y por último a lavar la bici.",
+          "¿Por dónde empiezo?"
+        ],
+        "salidas": [
+          "1. regar las plantas\n2. barrer el patio\n3. lavar la bici",
+          "Te toca «regar las plantas»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "secuencias-4",
+        "grupo": "secuencias",
+        "turnos": [
+          "Para esta tarde, antes de doblar la ropa voy a tenderla.",
+          "Después de doblarla quiero guardarla en el armario.",
+          "¿En qué orden hago todo?"
+        ],
+        "salidas": [
+          "1. tenderla\n2. doblar la ropa",
+          "1. tenderla\n2. doblar la ropa\n3. guardarla en el armario",
+          "1. tenderla\n2. doblar la ropa\n3. guardarla en el armario"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "requisitos-1",
+        "grupo": "requisitos",
+        "turnos": [
+          "Para abrir el trastero necesito conseguir la llave.",
+          "¿Qué necesito antes de abrirlo?"
+        ],
+        "salidas": [
+          "Tu objetivo es «abrir el trastero».\n1. conseguir la llave\n2. abrir el trastero",
+          "Antes necesitas «conseguir la llave»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "requisitos-2",
+        "grupo": "requisitos",
+        "turnos": [
+          "No puedo colgar el cuadro sin comprar los ganchos.",
+          "Luego me gustaría limpiar el espejo.",
+          "¿Qué me hace falta para colgar el cuadro?"
+        ],
+        "salidas": [
+          "Tu objetivo es «colgar el cuadro».\n1. comprar los ganchos\n2. colgar el cuadro",
+          "Tu objetivo es «colgar el cuadro».\n1. comprar los ganchos\n2. colgar el cuadro\n3. limpiar el espejo",
+          "«colgar el cuadro» depende de «comprar los ganchos»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "requisitos-3",
+        "grupo": "requisitos",
+        "turnos": [
+          "Quiero mandar el paquete. Antes de mandarlo tengo que imprimir la etiqueta.",
+          "Para imprimir la etiqueta primero necesito descargar el archivo.",
+          "que necesito justo antes de imprimir?"
+        ],
+        "salidas": [
+          "Tu objetivo es «mandar el paquete».\n1. imprimir la etiqueta\n2. mandar el paquete",
+          "Tu objetivo es «mandar el paquete».\n1. descargar el archivo\n2. imprimir la etiqueta\n3. mandar el paquete",
+          "Justo antes va «descargar el archivo»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "requisitos-4",
+        "grupo": "requisitos",
+        "turnos": [
+          "Solo puedo reservar la mesa si confirmo cuántos vamos.",
+          "¿De qué depende la reserva?"
+        ],
+        "salidas": [
+          "Tu objetivo es «reservar la mesa».\n1. confirmo cuántos vamos\n2. reservar la mesa",
+          "«reservar la mesa» depende de «confirmo cuántos vamos»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "obstaculos-1",
+        "grupo": "obstaculos",
+        "turnos": [
+          "Quiero hacer una tarta, pero se me acabó la harina.",
+          "¿Qué me falta?"
+        ],
+        "salidas": [
+          "Tu objetivo es «hacer una tarta».\nMe dijiste que te falta conseguir «la harina».",
+          "Te falta «la harina»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "obstaculos-2",
+        "grupo": "obstaculos",
+        "turnos": [
+          "Mi meta es terminar el álbum de fotos. El problema es que perdí la memoria USB.",
+          "Con todo esto, ¿cuál era mi objetivo?"
+        ],
+        "salidas": [
+          "Tu objetivo es «terminar el álbum de fotos».\nMe dijiste que te frena «perdí la memoria USB».",
+          "Tu objetivo es «terminar el álbum de fotos»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "obstaculos-3",
+        "grupo": "obstaculos",
+        "turnos": [
+          "quiero pintar la cocina pero no tengo rodillo",
+          "recuerdame lo que queria hacer y que me lo impide"
+        ],
+        "salidas": [
+          "Tu objetivo es «pintar la cocina».\nMe dijiste que te falta conseguir «rodillo».",
+          "Tu objetivo es «pintar la cocina». Me dijiste que te falta conseguir «rodillo»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "obstaculos-4",
+        "grupo": "obstaculos",
+        "turnos": [
+          "Estoy intentando grabar una canción.",
+          "Lo que me frena es el ruido de la calle.",
+          "¿Qué me está poniendo difícil grabarla?"
+        ],
+        "salidas": [
+          "Tu objetivo es «grabar una canción».",
+          "Tu objetivo es «grabar una canción».\nMe dijiste que te frena «el ruido de la calle».",
+          "Me dijiste que te frena «el ruido de la calle»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "ambiguas-1",
+        "grupo": "ambiguas",
+        "turnos": [
+          "Tengo que lavar la manta y lavar la cortina.",
+          "Mejor dejo una de las dos para mañana."
+        ],
+        "salidas": [
+          "1. lavar la manta\n2. lavar la cortina",
+          "¿A qué paso te refieres? Dime su número o la acción completa."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "ambiguas-2",
+        "grupo": "ambiguas",
+        "turnos": [
+          "Quiero llamar a Nora y también a Joel.",
+          "ya hice una de las llamadas"
+        ],
+        "salidas": [
+          "1. llamar a Nora\n2. llamar a Joel",
+          "¿A qué paso te refieres? Dime su número o la acción completa."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "ambiguas-3",
+        "grupo": "ambiguas",
+        "turnos": [
+          "Hoy tengo dos recados, recoger un libro y recoger un abrigo.",
+          "Quita uno de los recados de mi plan."
+        ],
+        "salidas": [
+          "1. recoger un libro\n2. recoger un abrigo",
+          "¿A qué paso te refieres? Dime su número o la acción completa."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "ambiguas-4",
+        "grupo": "ambiguas",
+        "turnos": [
+          "Voy a corregir el cuento y a revisar el poema.",
+          "Los dos textos son para el viernes.",
+          "Cambia uno de esos pasos por escribir la dedicatoria."
+        ],
+        "salidas": [
+          "1. corregir el cuento\n2. revisar el poema",
+          "¿Y qué pasó después?",
+          "¿A qué paso te refieres? Dime su número o la acción completa."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "avance-1",
+        "grupo": "avance",
+        "turnos": [
+          "Primero voy a desayunar, luego a ducharme y después a vestirme.",
+          "Ya desayuné.",
+          "¿Qué toca ahora?"
+        ],
+        "salidas": [
+          "1. desayunar\n2. ducharme\n3. vestirme",
+          "Según me dices, terminaste «desayunar». Te toca «ducharme».",
+          "Te toca «ducharme»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "avance-2",
+        "grupo": "avance",
+        "turnos": [
+          "mi plan es elegir las fotos, retocarlas y al final subirlas",
+          "ya elegi las fotos y ya las retoque",
+          "que me queda?"
+        ],
+        "salidas": [
+          "1. elegir las fotos\n2. retocarlas\n3. subirlas",
+          "Según me dices, terminaste «elegir las fotos» y «retocarlas». Te toca «subirlas».",
+          "Te queda «subirlas»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "avance-3",
+        "grupo": "avance",
+        "turnos": [
+          "Para la visita primero pongo la mesa y luego preparo la ensalada.",
+          "Al final sirvo el agua.",
+          "La mesa ya está puesta. ¿Cuál es el siguiente paso?"
+        ],
+        "salidas": [
+          "1. pongo la mesa\n2. preparo la ensalada",
+          "1. pongo la mesa\n2. preparo la ensalada\n3. sirvo el agua",
+          "Te toca «preparo la ensalada»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "avance-4",
+        "grupo": "avance",
+        "turnos": [
+          "Primero seco los platos, después los guardo y al final limpio la encimera.",
+          "Ya sequé los platos.",
+          "¿Qué dos pasos siguen y en qué orden?"
+        ],
+        "salidas": [
+          "1. seco los platos\n2. los guardo\n3. limpio la encimera",
+          "Según me dices, terminaste «seco los platos». Te toca «los guardo».",
+          "Te queda «los guardo», «limpio la encimera»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "sustitucion-1",
+        "grupo": "sustitucion",
+        "turnos": [
+          "Quiero hacer yoga y luego salir a caminar.",
+          "Cambia hacer yoga por nadar.",
+          "¿Cómo queda mi plan?"
+        ],
+        "salidas": [
+          "1. hacer yoga\n2. salir a caminar",
+          "Cambié el paso 1.\n1. nadar\n2. salir a caminar",
+          "1. nadar\n2. salir a caminar"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "sustitucion-2",
+        "grupo": "sustitucion",
+        "turnos": [
+          "primero voy a leer y despues a ver una peli",
+          "en vez de ver una peli prefiero escuchar musica",
+          "que hago despues de leer?"
+        ],
+        "salidas": [
+          "1. leer\n2. ver una peli",
+          "Cambié el paso 2.\n1. leer\n2. escuchar musica",
+          "Paso 2 · «escuchar musica»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "sustitucion-3",
+        "grupo": "sustitucion",
+        "turnos": [
+          "Para la cena voy a preparar sopa y después hacer flan.",
+          "Mejor sustituye la sopa por una pizza.",
+          "Dime los dos platos en el orden en que los prepararé."
+        ],
+        "salidas": [
+          "1. preparar sopa\n2. hacer flan",
+          "Cambié el paso 1.\n1. preparar una pizza\n2. hacer flan",
+          "1. preparar una pizza\n2. hacer flan"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "sustitucion-4",
+        "grupo": "sustitucion",
+        "turnos": [
+          "El sábado quiero ir al mercado, luego a la librería y al final al parque.",
+          "Cambio de idea. Reemplaza la visita a la librería por una al museo.",
+          "¿A dónde voy justo después del mercado?"
+        ],
+        "salidas": [
+          "1. ir al mercado\n2. ir a la librería\n3. ir al parque",
+          "Cambié el paso 2.\n1. ir al mercado\n2. ir al museo\n3. ir al parque",
+          "Paso 2 · «ir al museo»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "reorden-1",
+        "grupo": "reorden",
+        "turnos": [
+          "Primero voy a coser y luego a dibujar.",
+          "Pon dibujar antes de coser.",
+          "¿Cuál es el orden nuevo?"
+        ],
+        "salidas": [
+          "1. coser\n2. dibujar",
+          "1. dibujar\n2. coser",
+          "1. dibujar\n2. coser"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "reorden-2",
+        "grupo": "reorden",
+        "turnos": [
+          "hoy voy a limpiar las ventanas, pasar la aspiradora y hacer la cama, en ese orden",
+          "pasa lo de la cama al principio",
+          "como van las tres tareas ahora?"
+        ],
+        "salidas": [
+          "1. limpiar las ventanas\n2. pasar la aspiradora\n3. hacer la cama",
+          "1. hacer la cama\n2. limpiar las ventanas\n3. pasar la aspiradora",
+          "1. hacer la cama\n2. limpiar las ventanas\n3. pasar la aspiradora"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "reorden-3",
+        "grupo": "reorden",
+        "turnos": [
+          "Primero preparo el bolso, después saco la basura y al final riego las flores.",
+          "En realidad quiero preparar el bolso al final.",
+          "Recuérdame la lista en orden."
+        ],
+        "salidas": [
+          "1. preparo el bolso\n2. saco la basura\n3. riego las flores",
+          "1. saco la basura\n2. riego las flores\n3. preparo el bolso",
+          "1. saco la basura\n2. riego las flores\n3. preparo el bolso"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "reorden-4",
+        "grupo": "reorden",
+        "turnos": [
+          "Para la fiesta voy a inflar globos, después poner música y por último repartir vasos.",
+          "Pon repartir los vasos justo antes de la música.",
+          "¿Qué va inmediatamente después de los globos?"
+        ],
+        "salidas": [
+          "1. inflar globos\n2. poner música\n3. repartir vasos",
+          "1. inflar globos\n2. repartir vasos\n3. poner música",
+          "Paso 2 · «repartir vasos»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "contradicciones-1",
+        "grupo": "contradicciones",
+        "turnos": [
+          "Para poder ensayar necesito grabar la pista.",
+          "Y para grabar la pista necesito ensayar antes.",
+          "¿Hay alguna manera de respetar los dos requisitos?"
+        ],
+        "salidas": [
+          "Tu objetivo es «ensayar».\n1. grabar la pista\n2. ensayar",
+          "Hay un ciclo de requisitos. Para empezar con «ensayar» tendrías que completar primero «grabar la pista», pero el orden exigido es «ensayar» → «grabar la pista». ¿Qué requisito quieres cambiar?",
+          "Hay un ciclo de requisitos. Para empezar con «ensayar» tendrías que completar primero «grabar la pista», pero el orden exigido es «ensayar» → «grabar la pista». ¿Qué requisito quieres cambiar?"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "contradicciones-2",
+        "grupo": "contradicciones",
+        "turnos": [
+          "Tengo que empacar antes de pesar la maleta.",
+          "También es obligatorio pesar la maleta antes de empacar.",
+          "¿Por dónde empiezo sin saltarme nada?"
+        ],
+        "salidas": [
+          "1. empacar\n2. pesar la maleta",
+          "Hay un ciclo de requisitos. Para empezar con «pesar la maleta» tendrías que completar primero «empacar», pero el orden exigido es «pesar la maleta» → «empacar». ¿Qué requisito quieres cambiar?",
+          "Hay un ciclo de requisitos. Para empezar con «pesar la maleta» tendrías que completar primero «empacar», pero el orden exigido es «pesar la maleta» → «empacar». ¿Qué requisito quieres cambiar?"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "contradicciones-3",
+        "grupo": "contradicciones",
+        "turnos": [
+          "para entregar el dibujo necesito ponerle un titulo",
+          "para ponerle un titulo necesito elegir el marco",
+          "y para elegir el marco tengo que haber entregado el dibujo",
+          "se puede cumplir todo en ese orden?"
+        ],
+        "salidas": [
+          "Tu objetivo es «entregar el dibujo».\n1. ponerle un titulo\n2. entregar el dibujo",
+          "Tu objetivo es «entregar el dibujo».\n1. elegir el marco\n2. ponerle un titulo\n3. entregar el dibujo",
+          "Hay un ciclo de requisitos. Para empezar con «ponerle un titulo» tendrías que completar primero «elegir el marco», pero el orden exigido es «ponerle un titulo» → «entregar el dibujo» → «elegir el marco». ¿Qué requisito quieres cambiar?",
+          "Hay un ciclo de requisitos. Para empezar con «ponerle un titulo» tendrías que completar primero «elegir el marco», pero el orden exigido es «ponerle un titulo» → «entregar el dibujo» → «elegir el marco». ¿Qué requisito quieres cambiar?"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "contradicciones-4",
+        "grupo": "contradicciones",
+        "turnos": [
+          "Tengo que hacer dos cosas, llamar a Luis y escribir a Ana.",
+          "La llamada tiene que ir primero, sí o sí.",
+          "Es imprescindible que escriba a Ana antes de llamar a Luis.",
+          "¿Son compatibles esas condiciones?"
+        ],
+        "salidas": [
+          "1. llamar a Luis\n2. escribir a Ana",
+          "1. llamar a Luis\n2. escribir a Ana",
+          "Hay un ciclo de requisitos. Para empezar con «escribir a Ana» tendrías que completar primero «llamar a Luis», pero el orden exigido es «escribir a Ana» → «llamar a Luis». ¿Qué requisito quieres cambiar?",
+          "Hay un ciclo de requisitos. Para empezar con «escribir a Ana» tendrías que completar primero «llamar a Luis», pero el orden exigido es «escribir a Ana» → «llamar a Luis». ¿Qué requisito quieres cambiar?"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "relaciones-1",
+        "grupo": "relaciones",
+        "turnos": [
+          "Para la merienda primero tuesto el pan, luego corto la fruta y después sirvo el té.",
+          "¿Qué va justo antes de servir el té?"
+        ],
+        "salidas": [
+          "1. tuesto el pan\n2. corto la fruta\n3. sirvo el té",
+          "Paso 2 · «corto la fruta»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "relaciones-2",
+        "grupo": "relaciones",
+        "turnos": [
+          "voy a buscar las tijeras, despues recortar el papel y por ultimo pegar las figuras",
+          "que viene justo despues de buscar las tijeras?"
+        ],
+        "salidas": [
+          "1. buscar las tijeras\n2. recortar el papel\n3. pegar las figuras",
+          "Paso 2 · «recortar el papel»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "relaciones-3",
+        "grupo": "relaciones",
+        "turnos": [
+          "Primero escribo la carta y luego cierro el sobre.",
+          "Entre esas dos cosas voy a firmar la carta.",
+          "¿Qué va entre escribirla y cerrar el sobre?"
+        ],
+        "salidas": [
+          "1. escribo la carta\n2. cierro el sobre",
+          "1. escribo la carta\n2. firmar la carta\n3. cierro el sobre",
+          "En medio va «firmar la carta»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "relaciones-4",
+        "grupo": "relaciones",
+        "turnos": [
+          "Voy a medir la pared antes de mover el sofá.",
+          "Después de mover el sofá quiero colocar la alfombra.",
+          "De medir la pared y colocar la alfombra, ¿cuál hago primero?"
+        ],
+        "salidas": [
+          "1. medir la pared\n2. mover el sofá",
+          "1. medir la pared\n2. mover el sofá\n3. colocar la alfombra",
+          "Paso 1 · «medir la pared»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "seguimiento-1",
+        "grupo": "seguimiento",
+        "turnos": [
+          "Primero corro, luego leo y al final dibujo.",
+          "Cambia leer por escribir.",
+          "Ya terminé de correr.",
+          "¿Qué toca ahora?"
+        ],
+        "salidas": [
+          "1. corro\n2. leo\n3. dibujo",
+          "Cambié el paso 2.\n1. corro\n2. escribir\n3. dibujo",
+          "Según me dices, terminaste «corro». Te toca «escribir».",
+          "Te toca «escribir»."
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "seguimiento-2",
+        "grupo": "seguimiento",
+        "turnos": [
+          "Quiero lavar el coche, después ir al banco y luego comprar fruta.",
+          "Pasa la compra de fruta al principio.",
+          "En vez de ir al banco voy a ir al correo.",
+          "¿En qué orden quedan mis tres recados?"
+        ],
+        "salidas": [
+          "1. lavar el coche\n2. ir al banco\n3. comprar fruta",
+          "1. comprar fruta\n2. lavar el coche\n3. ir al banco",
+          "Cambié el paso 3.\n1. comprar fruta\n2. lavar el coche\n3. ir al correo",
+          "1. comprar fruta\n2. lavar el coche\n3. ir al correo"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "seguimiento-3",
+        "grupo": "seguimiento",
+        "turnos": [
+          "primero hago galletas, luego preparo limonada y al final corto queso",
+          "mejor cambia las galletas por pan",
+          "ahora pon lo del queso antes de hacer pan",
+          "como queda todo en orden?"
+        ],
+        "salidas": [
+          "1. hago galletas\n2. preparo limonada\n3. corto queso",
+          "Cambié el paso 1.\n1. hago pan\n2. preparo limonada\n3. corto queso",
+          "1. corto queso\n2. hago pan\n3. preparo limonada",
+          "1. corto queso\n2. hago pan\n3. preparo limonada"
+        ],
+        "pasa": true,
+        "error": null
+      },
+      {
+        "id": "seguimiento-4",
+        "grupo": "seguimiento",
+        "turnos": [
+          "Primero voy a ordenar los libros, después a quitar el polvo y al final a fregar el suelo.",
+          "Mejor quito el polvo antes de ordenar los libros.",
+          "Ya quité el polvo.",
+          "Dime qué queda por hacer, en orden."
+        ],
+        "salidas": [
+          "1. ordenar los libros\n2. quitar el polvo\n3. fregar el suelo",
+          "1. quitar el polvo\n2. ordenar los libros\n3. fregar el suelo",
+          "Según me dices, terminaste «quitar el polvo». Te toca «ordenar los libros».",
+          "Te queda «ordenar los libros», «fregar el suelo»."
+        ],
+        "pasa": true,
+        "error": null
+      }
+    ]
+  }
+}
