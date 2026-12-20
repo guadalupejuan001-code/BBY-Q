@@ -1,38 +1,53 @@
-# FRANKY · Guía técnica de desarrollo
+# FRANKY 54 · Reverse Verse no Mi, modelo Milthon
 
-**Base de trabajo** [FRANKY-53](FRANKY-53). Esta es la edición ejecutable. Conserva el código, los bancos de aprendizaje, los ejemplos, el instalador, las pruebas y los resultados originales. El nombre interno `codigo37` se mantiene por compatibilidad. Para desarrollar usa los archivos de [codigo37/app](FRANKY-53/codigo37/app). El instalador se genera desde ellos.
+La edición ejecutable se encuentra en [FRANKY-54](FRANKY-54). Reúne el [motor](FRANKY-54/codigo37/app), los [pesos entrenados](FRANKY-54/codigo37/app/datos/milthon54.json), el [laboratorio](FRANKY-54/Laboratorio54/REPRODUCIR.md), las [pruebas](FRANKY-54/codigo37/pruebas) y los [resultados](FRANKY-54/Pruebas54). La [edición 53](FRANKY-53) permanece como referencia. La carpeta [desarrollo/milthon-54](desarrollo/milthon-54) conserva la propuesta inicial únicamente para comparar la implementación.
 
-El [borrador 54 de Milthon](desarrollo/milthon-54/README.md) está separado. Contiene el prototipo del selector, un parche de trabajo y material de evaluación. Faltan el entrenamiento y la integración. No hay pesos listos para usar en esa edición.
+## Primer arranque
 
-## Ejecutar y reproducir
-
-Partir de la carpeta `FRANKY` de esta rama. Entorno verificado en Linux con Bash, Git, Node.js 24.24.0, Python 3.12.16, zlib 1.4 y GNU coreutils. Las comprobaciones se ejecutan localmente, sin servicios de inferencia. Evitar conversiones de fin de línea y usar una copia limpia para comprobar la entrega.
+Desde la raíz de esta rama de BBY-Q, con Bash y Node.js disponibles, ejecutar lo siguiente.
 
 ```bash
 cd FRANKY
-bash preparar.sh
-sha256sum -c --quiet ENTREGA.sha256
-bash verificar.sh rapida
+bash verificar54.sh rapida
+bash FRANKY-54/FRANKY-54.sh --chat
 ```
 
-El instalador original de 20 917 545 bytes se conserva en dos partes por el límite de transferencia. `bash preparar.sh` las reúne en `FRANKY-53/FRANKY-53.sh`, comprueba su SHA-256 y preserva cualquier archivo local distinto. También se ejecuta al iniciar las pruebas. El código fuente está disponible directamente.
-
-La prueba rápida reconstruye el instalador, comprueba sus huellas, revisa la sintaxis y aplicabilidad del borrador, regenera el banco numérico y ejecuta las pruebas específicas de la 53. Para repetir la batería de instalación, migraciones, pruebas generales y diálogos comparativos, ejecutar `bash verificar.sh completa`. El script recupera las ediciones 51 y 52, trabaja en un directorio temporal y lo elimina al terminar. Para conservar informes recién producidos, seguir las [instrucciones del laboratorio](FRANKY-53/Laboratorio53/REPRODUCIR.md) en una copia de trabajo.
-
-Abrir el chat en un perfil temporal, escribir `/ensayo53`, después `/plan53` y terminar con `/salir`.
+Para abrirlo sin instalar ni reutilizar el perfil personal, desde la carpeta `FRANKY` ejecutar lo siguiente.
 
 ```bash
 (
   hogar=$(mktemp -d) || exit 1
   trap 'rm -rf -- "$hogar"' EXIT
   HOME="$hogar" XDG_DATA_HOME="$hogar/datos" OPENCODE_DB="" \
-    node FRANKY-53/codigo37/app/reverse.mjs --chat
+    node FRANKY-54/codigo37/app/reverse.mjs --chat
 )
 ```
 
-Para una instalación persistente en Termux, consultar [LEEME.md](FRANKY-53/LEEME.md). Las comprobaciones de esta entrega se realizaron en Linux. La selección de entornos Android se ensaya por simulación.
+En el chat, `/ayuda54` enumera las órdenes y `/milthon` muestra el modo. La [guía de uso](FRANKY-54/LEEME.md) incluye ejemplos reproducibles de corrección, medición y síntesis. `bash preparar54.sh` reúne los dos fragmentos del instalador y verifica el SHA-256. También se puede reconstruir con `python3 -B FRANKY-54/codigo37/empaqueta.py`. Para la edición 53 se mantienen `preparar.sh` y `verificar.sh`.
 
-## Qué modificar
+## Cómo evolucionar el motor
+
+1. **Enrutamiento.** En [reverse.mjs](FRANKY-54/codigo37/app/reverse.mjs), `local51` prioriza comandos, planes y funciones ya existentes. [milthon54.mjs](FRANKY-54/codigo37/app/milthon54.mjs) gestiona el modo de observación, el tono, la salida y la corrección. En la siguiente iteración separar las omisiones por falta de indicios de las preguntas que ya resuelve otra función.
+2. **Entrenamiento.** Los 210 ejemplos sintéticos se reparten por igual entre siete acciones. [criterio54.mjs](FRANKY-54/codigo37/app/criterio54.mjs) extrae 24 indicadores y ajusta una regresión logística. Separar por familia los siguientes ejemplos antes de generar paráfrasis. Guardar una evaluación fuera del árbol hasta congelar la versión. Ejecutar `node Laboratorio54/entrenar.mjs` dentro de una copia de FRANKY-54. Si se cambia el significado o el orden de los rasgos, versionar las correcciones locales y migrar los perfiles.
+3. **Memoria.** Conservar el límite de 48 correcciones y el respaldo previo a la primera escritura. La similitud de indicadores puede trasladar una corrección a una consulta diferente. Evaluar pares de frases con el mismo vector y distinta intención. Evitar incorporar perfiles, conversaciones o bases de OpenCode al repositorio.
+4. **Problemas numéricos.** [inferir54.mjs](FRANKY-54/codigo37/app/inferir54.mjs) propone operaciones sobre ternas con aritmética entera. [taller54.mjs](FRANKY-54/codigo37/app/taller54.mjs) separa ejemplos, sondas y validación. Para ampliar la búsqueda, añadir pruebas de valores negativos, magnitudes nuevas y ambigüedad. Conservar las abstenciones cuando falte evidencia.
+5. **Control de cambios.** Ejecutar `bash verificar54.sh completa` en una copia limpia para repetir entrenamiento, pruebas generales, instalación, migración, evaluación de estrategias, síntesis y continuidad. La comparación exacta de resultados detecta diferencias frente a esta edición. Comparar los cambios en la candidata antes de renovar las huellas. Mantener intactos los resultados de referencia.
+
+## Resultados y límites
+
+| Ensayo | Resultado | Interpretación |
+| --- | ---: | --- |
+| [Validación cruzada agrupada](FRANKY-54/Pruebas54/cruzada.json) | 199/210 | Cinco particiones por vector dentro del corpus |
+| [Desarrollo](FRANKY-54/Pruebas54/conocida.json) | 38/40 selector, 37/40 chat | Casos usados para mejorar el sistema |
+| [Evaluación independiente](FRANKY-54/Pruebas54/independiente.json) | 43/56 selector, 37/56 chat | El chat cedió 16 veces cuando se esperaba intervención. Respetó los 8 controles de cesión |
+| [Comparación con la 53](FRANKY-54/Pruebas54/continuidad-chat.json) | 142/168 en ambas | Ningún caso que antes pasaba empeoró. La serie final de planes sigue en 15/40 |
+| [Síntesis numérica](FRANKY-54/Pruebas54/numeros.json) | 40/48 completos | 1 639/1 920 controles, 16 sondas, 7 abstenciones y una fórmula con un error |
+| [Pruebas de software](FRANKY-54/Pruebas54/instalacion/general.log) | 861/861 | Incluye el selector, el perfil y el motor numérico |
+| [Migración](FRANKY-54/Pruebas54/migracion.json) | 53 → 54 | Respaldo idéntico, reinicio, pausa, fórmulas anteriores, reparación e integridad en Linux |
+
+Los resultados de conversación miden la acción elegida. La generación usa reglas y textos preparados. El perfil local corrige estrategias y ajusta el tono. Las cifras no permiten afirmar una reproducción integral de la personalidad de X. Todas las tandas publicadas pasan a ser conocidas.
+
+## Referencia de la 53
 
 Las rutas de la tabla son relativas a `FRANKY-53/codigo37/app`. FRANKY combina reglas, búsqueda de programas, bancos de ejemplos, selectores y memoria local. El método de actualización depende del componente.
 
@@ -62,10 +77,6 @@ El laboratorio de la 53 pasó **846 de 846 pruebas de software**, incluidas 52 e
 2. Reproducir **P27**. El módulo aislado acierta y el chat falla. Registrar qué manejador consume la pregunta y qué estado encuentra al llegar. No asumir la causa a partir de la salida final.
 3. Al corregir una familia, añadir un caso equivalente con otros sustantivos, una negación y un caso vecino donde el intérprete deba ceder. Comparar el módulo y el chat completo con hogares vacíos, incluida la persistencia tras `/nuevo` y el reinicio.
 4. Estas series ya son conocidas. Antes de ajustar los parámetros, separar nuevos escenarios por familia y reservar una tanda final fuera del entrenamiento. Congelar el candidato, registrar la semilla y las huellas, y medir aciertos, abstenciones, falsas intervenciones y regresiones. La rúbrica léxica puede premiar una coincidencia parcial o rechazar una paráfrasis válida. Revisar los desacuerdos manualmente.
-
-## Publicar la siguiente edición
-
-Mantener la 53 como referencia. Trabajar en una copia fuera de la entrega. Al cambiar el motor, ejecutar en la raíz de esa copia `python3 -B codigo37/empaqueta.py`, después `bash -n FRANKY-53.sh` mientras conserve esa versión. Si se incrementa el número, actualizar también marcadores, resguardo, nombre de salida y pruebas de migración. El empaquetador genera el inventario del programa y el ZIP de fuentes. Conservar el instalador anterior hasta verificar arranque, copia de seguridad, recuperación y continuidad en el nuevo. Generar huellas nuevas únicamente para los artefactos de la edición nueva.
 
 ## Recuperar versiones anteriores
 

@@ -1,3 +1,7 @@
+# Antecedente de Milthon 54
+
+El desarrollo se completó en [FRANKY-54](../../FRANKY-54/LEEME.md). Esta carpeta se conserva como registro del prototipo. Para utilizar la versión publicada, sigue la [guía actual](../../README.md). Las notas que siguen describen el estado previo a la integración.
+
 # Reverse Verse no Mi, modelo Milthon · borrador 54
 
 Este directorio conserva el trabajo parcial. La versión que se puede usar y medir es la 53. El parche cambia 24 archivos existentes, en su mayoría rótulos, guardas, instalación y migración de perfil. El archivo nuevo `criterio54.mjs` va aparte para facilitar la revisión.
