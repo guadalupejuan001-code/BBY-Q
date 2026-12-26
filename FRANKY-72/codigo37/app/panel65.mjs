@@ -1,0 +1,40 @@
+// Vistas locales. Los textos de una página nunca se insertan como marcado.
+const h=x=>String(x??'').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]))
+const numero=x=>Number(x||0).toLocaleString('es-MX')
+const reloj=x=>Number(x||0)<1000?numero(x)+' ms':(x/1000).toFixed(1)+' s'
+const nombres=(e,x)=>x.fuentes.map(id=>e.fuentes.find(y=>y.id===id)?.dominio||id).join(' · ')
+const estilo=`
+*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#172d33;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}main,.linea{max-width:1176px;margin:auto;padding:0 28px}header{background:#102e35;color:white}header .linea{min-height:72px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:12px}header b{letter-spacing:2px}header em{color:#b7f795;font-style:normal;margin-left:auto}main{padding-bottom:48px}h1,h2,h3,p{margin:0}h1{max-width:900px;line-height:1.12;letter-spacing:-.035em;font-size:clamp(1.8rem,4vw,3rem);margin:10px 0 16px}h2{font-size:1.22rem;margin-bottom:12px;letter-spacing:-.025em}h3{font-size:1.05rem}small,.sub{color:#4e666b;font-size:.88rem}.tag,summary{font-weight:700;color:#06664f}.tag{font:700 .78rem/1.5 ui-monospace,monospace;letter-spacing:.055em;text-transform:uppercase}.inicio{padding:32px 0 23px}.datos{display:flex;gap:24px;flex-wrap:wrap;border-block:1px solid #cdd9d5;padding:14px 0}.datos b{font:650 1.34rem ui-monospace,monospace}.datos span{display:block;font-size:.84rem}.lecturas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px;margin-top:15px}.pagina,article,aside{background:#fff;border:1px solid #d6e1dc;border-radius:12px;padding:19px}.pagina{border-top:4px solid #077659}.pagina.leyendo{border-color:#765fcc}.pagina.error{border-top-color:#bc6825}.pagina h3{font-size:.99rem;margin:7px 0}.estado{display:flex;justify-content:space-between;gap:8px}.bloques{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;margin-top:28px}article,aside{margin-bottom:14px}article h3{font-size:1.1em;margin-bottom:6px}article p{margin-bottom:10px}summary{cursor:pointer;font-size:.86rem}blockquote{margin:11px 0;padding-left:14px;border-left:3px solid #adc5bb}a{color:#00654d;text-underline-offset:3px}.nota{border-left:3px solid #ac591d;background:#fff6e8}aside p+p{margin-top:12px}ul,ol{padding-left:20px;margin:0}li{margin:7px 0}details li{font-size:.92rem}.registro{display:grid;grid-template-columns:6em auto;font-size:.87rem;gap:6px}footer{margin-top:20px;border-top:1px solid #cdd9d5;padding-top:15px}header .tag{color:#e7f3ef}.pista{margin:10px 0;color:#41595d}.vacio{padding:14px 0}.modo{padding:10px 14px;background:#e5eee7;color:#214f43;border-radius:9px;margin-top:16px}section{min-width:0}
+@media(max-width:740px){.bloques{grid-template-columns:1fr;gap:6px}main,.linea{padding-inline:16px}.datos{gap:13px 22px}.inicio{padding-top:23px}header .linea{gap:8px}.lecturas{grid-template-columns:1fr 1fr;gap:8px}.pagina{padding:12px}.pagina .estado{display:block}.pagina h3{font-size:.9rem}}@media(max-width:380px){.lecturas{grid-template-columns:1fr}}@media print{article,.pagina{break-inside:avoid}}
+`
+function ficha(e,i){
+ return '<article'+(i.motivo?' class="nota"':'')+'><h3>'+h(i.tema)+'</h3><p>'+h(i.motivo||i.resumen)+'</p><details><summary>'+h(nombres(e,i))+'</summary>'+i.citas.map(c=>'<blockquote>'+h(c.fragmento)+'<br><small>'+h(c.id)+'</small></blockquote>').join('')+'</details></article>'
+}
+export function panel65(e,{enVivo=false}={}){
+ const docs=e.fuentes.map(f=>{
+  const leer=e.vistasLocales?.includes(f.id)?'<a href="./pagina/'+encodeURIComponent(f.id)+'" target="_blank" rel="noreferrer">Abrir lectura</a>':''
+  return '<div class="pagina '+(f.error?'error':f.estado==='Leyendo'?'leyendo':'')+'"><div class="estado"><span class="tag">'+h(f.id)+'</span><small>'+h(f.estado)+'</small></div><h3>'+h(f.dominio)+'</h3><p class="sub">'+h(f.error||f.titulo||'Preparando documento')+'</p><small>'+numero(f.caracteres)+' caracteres · '+reloj(f.ms)+'</small><br>'+leer+'</div>'
+ }).join('')
+ const metrica=(n,t)=>'<span><b>'+n+'</b><br>'+h(t)+'</span>'
+ const subtitulo=e.inicio?new Date(e.inicio).toISOString().slice(0,16).replace('T',' ')+' UTC':''
+ return '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">'+(enVivo?'<meta http-equiv="refresh" content="3">':'')+'<title>FRANKY 70 · Investigación</title><style>'+estilo+'</style></head><body><header><div class="linea"><b>FRANKY 70</b><span> / Investigación de X</span><em>● '+h(e.estado)+'</em></div></header><main>'+
+ '<div class="inicio"><div class="tag">Ronda '+h(e.numero)+' · '+h(subtitulo)+'</div><h1>'+h(e.tema)+'</h1><p>'+h(e.motivo)+'</p><div class="modo">'+h(e.modo)+(e.siguiente?' · '+h(e.siguiente):'')+'</div></div>'+
+ '<div class="datos">'+metrica(numero(e.fuentes.length),'páginas intentadas')+metrica(numero(e.pico)+' / 4','máximo en paralelo')+metrica(numero(e.documentos),'lecturas distintas')+metrica(numero(e.ideas.length),'ideas seleccionadas')+metrica(reloj(e.ms),'tiempo de ronda')+'</div>'+
+ '<div class="lecturas">'+docs+'</div><div class="bloques"><section><h2>Ideas y evidencia</h2>'+
+ (e.ideas.map(i=>ficha(e,i)).join('')||'<p class="vacio">Todavía no hay coincidencias relevantes para resumir.</p>')+
+ '<h2>Diferencias por comprobar</h2>'+(e.contrastes.map(i=>ficha(e,i)).join('')||'<p class="sub">Sin diferencias detectadas. Esto no demuestra que las fuentes estén de acuerdo.</p>')+'</section>'+
+ '<section><h2>Qué investigar después</h2><aside>'+(e.preguntas.length?'<ol>'+e.preguntas.map(x=>'<li>'+h(x)+'</li>').join('')+'</ol>':'Falta una pregunta con suficiente apoyo.')+(e.ampliacion?'<p class="pista"><b>Posible búsqueda</b><br>'+h(e.ampliacion)+'</p>':'')+'</aside>'+
+ (e.practica?'<h2>Práctica local</h2><aside>'+h(e.practica)+'</aside>':'')+
+ '<h2>Actividad</h2><aside><div class="registro">'+e.eventos.slice(-10).reverse().map(x=>'<small>+'+reloj(x.ms)+'</small><span>'+h(x.mensaje)+'</span>').join('')+'</div></aside></section></div>'+
+ '<footer><details><summary>Fuentes y tiempos de consulta</summary><ul>'+e.fuentes.map(f=>'<li>'+h(f.id)+' · '+h(f.url)+' · '+reloj(f.ms)+'</li>').join('')+'</ul></details><p class="sub">Una coincidencia de vocabulario sirve para conectar lecturas. Revisa los pasajes antes de aceptar una conclusión. Las páginas del mismo sitio o con texto duplicado no suman votos.</p></footer></main></body></html>'
+}
+export function panelQt65(e){
+ const tabla=(contenido,color='#f1f6f3',pad=13)=>'<table width="100%" cellspacing="0" cellpadding="'+pad+'" bgcolor="'+color+'"><tr><td>'+contenido+'</td></tr></table>'
+ const cab='<span style="color:#c6f5b1"><b>FRANKY 70 &nbsp; / &nbsp; INVESTIGACIÓN DE X</b></span><span style="color:#ffffff"> &nbsp; · &nbsp; Ronda '+h(e.numero)+' &nbsp; · &nbsp; '+h(e.estado)+'</span>'
+ const bloque=x=>tabla('<b>'+h(x.tema)+'</b><br>'+h(x.motivo||x.resumen)+'<br><span style="color:#14674f">'+h(nombres(e,x))+'</span>',x.motivo?'#fff4e2':'#edf5f2')
+ return '<html><body style="font-family:DejaVu Sans;font-size:11pt;color:#162f36">'+tabla(cab,'#12333b',16)+
+ '<h2>'+h(e.tema)+'</h2><p>'+h(e.modo)+' · '+reloj(e.ms)+'</p>'+
+ tabla('<b>'+e.fuentes.length+'</b> páginas &nbsp;&nbsp; / &nbsp;&nbsp; <b>'+e.pico+'</b> simultáneas &nbsp;&nbsp; / &nbsp;&nbsp; <b>'+e.documentos+'</b> lecturas distintas &nbsp;&nbsp; / &nbsp;&nbsp; <b>'+e.ideas.length+'</b> ideas seleccionadas','#def1cf')+
+ '<table width="100%" cellpadding="6" cellspacing="2">'+e.fuentes.map(f=>'<tr bgcolor="#f0f3f3"><td>'+h(f.id)+'</td><td><b>'+h(f.dominio)+'</b></td><td>'+h(f.estado)+'</td><td>'+h(f.error||f.titulo).slice(0,76)+'</td></tr>').join('')+
+ '</table><h3>Ideas y evidencia</h3>'+e.ideas.map(bloque).join('<br>')+e.contrastes.map(bloque).join('')+'<h3>Preguntas abiertas</h3>'+e.preguntas.map(h).join('<br>')+'<h3>Actividad</h3>'+e.eventos.slice(-8).reverse().map(x=>h(x.mensaje)).join('<br>')+'</body></html>'
+}

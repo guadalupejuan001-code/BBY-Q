@@ -1,0 +1,122 @@
+[
+ {
+  "tema": "Orden descendente",
+  "entrada": "return sorted(patron0)",
+  "salida": "return sorted(patron0)[::-1]",
+  "n": 1
+ },
+ {
+  "tema": "Invertir orden",
+  "entrada": "return patron0",
+  "salida": "return patron0[::-1]",
+  "n": 1
+ },
+ {
+  "tema": "Ignorar ceros",
+  "entrada": "patron0.append(patron1)",
+  "salida": "if patron1 != 0:\n    patron0.append(patron1)",
+  "n": 2
+ },
+ {
+  "tema": "Conservar positivos",
+  "entrada": "patron0.append(patron1)",
+  "salida": "if patron1 > 0:\n    patron0.append(patron1)",
+  "n": 2
+ },
+ {
+  "tema": "Conservar los pares",
+  "entrada": "patron0.append(patron1)",
+  "salida": "if patron1 % 2 == 0:\n    patron0.append(patron1)",
+  "n": 2
+ },
+ {
+  "tema": "Elementos únicos",
+  "entrada": "patron0.append(patron1)",
+  "salida": "if patron1 not in patron0:\n    patron0.append(patron1)",
+  "n": 2
+ },
+ {
+  "tema": "Sustituir un filtro por unicidad",
+  "entrada": "if patron0 != 0:\n    patron1.append(patron0)",
+  "salida": "if patron0 not in patron1:\n    patron1.append(patron0)",
+  "n": 2
+ },
+ {
+  "tema": "Acumular magnitudes",
+  "entrada": "patron0 += patron1",
+  "salida": "patron0 += abs(patron1)",
+  "n": 2
+ },
+ {
+  "tema": "Separar positivos",
+  "entrada": "patron0 += patron1",
+  "salida": "if patron1 > 0:\n    patron0 += patron1",
+  "n": 2
+ },
+ {
+  "tema": "No descartar el primer elemento",
+  "entrada": "return patron0[1:]",
+  "salida": "return patron0",
+  "n": 1
+ },
+ {
+  "tema": "Ordenar la salida",
+  "entrada": "return patron0",
+  "salida": "return sorted(patron0)",
+  "n": 1
+ },
+ {
+  "tema": "Magnitud de cada elemento",
+  "entrada": "patron0.append(patron1)",
+  "salida": "patron0.append(abs(patron1))",
+  "n": 2
+ },
+ {
+  "tema": "Quitar espacios y normalizar",
+  "entrada": "return patron0.lower()",
+  "salida": "return patron0.strip().lower()",
+  "n": 1
+ },
+ {
+  "tema": "Limpiar cada campo",
+  "entrada": "patron0.append(patron1)",
+  "salida": "patron0.append(patron1.strip())",
+  "n": 2
+ },
+ {
+  "tema": "Limpiar el resultado",
+  "entrada": "return patron0",
+  "salida": "return patron0.strip()",
+  "n": 1
+ },
+ {
+  "tema": "Acumulación cuadrática",
+  "entrada": "patron0 += patron1",
+  "salida": "patron0 += patron1 * patron1",
+  "n": 2
+ },
+ {
+  "tema": "Conservar no negativos",
+  "entrada": "patron0.append(patron1)",
+  "salida": "if patron1 >= 0:\n    patron0.append(patron1)",
+  "n": 2
+ },
+ {
+  "tema": "División con redondeo superior",
+  "entrada": "return patron0 // patron1",
+  "salida": "return (patron0 + patron1 - 1) // patron1",
+  "n": 2
+ },
+ {
+  "tema": "Magnitud de una diferencia",
+  "entrada": "return patron0 - patron1",
+  "salida": "return abs(patron0 - patron1)",
+  "n": 2
+ },
+ {
+  "tema": "Limitar por arriba",
+  "entrada": "return patron0",
+  "salida": "return min(patron0, 255)",
+  "n": 1
+ }
+]
