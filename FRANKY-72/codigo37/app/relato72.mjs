@@ -1,3 +1,4 @@
+import {participantes72} from './participantes72.mjs'
 // Memoria de trabajo. El contenido de los turnos no se vuelca al perfil.
 // El analizador conserva la grafía de cada valor y las posiciones de sus
 // premisas. Las preguntas se evalúan sin incorporarlas como nuevos hechos.
@@ -5,6 +6,9 @@ import {analizarVerbo56} from './verbos56.mjs'
 import {cantidad56} from './numero56.mjs'
 import {normal59,raiz59} from './indice59.mjs'
 import {resultado} from './semrespuesta72.mjs'
+import {acciones72} from './acciones72.mjs'
+import {magnitudes72} from './magnitudes72.mjs'
+import {conjuntos72} from './conjuntos72.mjs'
 import {razonarSerie72} from './secuencia72.mjs'
 
 const grupo=s=>new Set(s.split(' '))
@@ -284,10 +288,38 @@ function separarPregunta(q){
  }
  return [q,'']
 }
+export const recursosRelato72=Object.freeze({leer,prueba,igual,tema})
+// Una pregunta elíptica puede reutilizar la relación solicitada en la
+// pregunta inmediatamente anterior. La pregunta nunca afirma un hecho.
+function reponer(q,previa,filas){
+ if(!previa||q[0]?.k!=='y'||q.length<2||q.length>3||contiene(q,interrogativos))return q
+ const ultimo=q.at(-1)
+ const nombre=t=>/^\p{Lu}/u.test(t.t)&&!gramatica.has(t.k)&&!interrogativos.has(t.k)
+ const reemplazos=previa.filter(nombre)
+ if(reemplazos.length!==1)return q
+ const anterior=reemplazos[0]
+ const sujetos=new Map()
+ for(const {s} of filas){
+  const xs=leer(s)
+  for(const [i,x] of xs.entries()){
+   if(!nombre(x))continue
+   if(i>0||xs[i+1]?.v||['e','y'].includes(xs[i+1]?.k))sujetos.set(x.k,x)
+  }
+ }
+ if(!sujetos.has(anterior.k))return q
+ let nuevo=sujetos.get(ultimo.k)
+ if(!nuevo&&['el','ella'].includes(ultimo.k)&&sujetos.size===2){
+  nuevo=[...sujetos.values()].find(x=>x.k!==anterior.k)
+  if(ultimo.k==='ella'&&nuevo.k.endsWith('o')||ultimo.k==='el'&&nuevo.k.endsWith('a'))return q
+ }
+ return nuevo?previa.map(x=>x===anterior?nuevo:x):q
+}
 export function crearRelato72(){
- let filas=[],i=0
- function borrar(){filas=[];i=0}
+ let filas=[],i=0,anterior=null
+ function borrar(){filas=[];i=0;anterior=null}
  function turno(texto){
+  const previa=anterior
+  anterior=null
   if(texto.length>1200||/[\p{C}]/u.test(texto))return null
   const [nuevas,pregunta]=separarPregunta(texto)
   const frases=nuevas.split(/[.!?]/u).map(x=>x.trim()).filter(Boolean)
@@ -298,20 +330,27 @@ export function crearRelato72(){
    filas=filas.filter(f=>f.i>i-12).slice(-24)
   }
   if(!pregunta||!filas.length)return null
-  const q=leer(pregunta)
-  if(!contiene(q,interrogativos))return null
+  const literal=leer(pregunta)
+  const q=frases.length?literal:reponer(literal,previa,filas)
   if(contiene(q,negaciones)||contiene(q,noAfirmar))return null
+  if(!contiene(q,interrogativos))return conjuntos72(filas,q,recursosRelato72)
+  if(q===literal)anterior=q
   const partes=oraciones(filas)
   if(partes.length>64)return null
+  const accion=acciones72(filas,q,recursosRelato72)
+  if(accion)return accion
   // Las equivalencias cuantificadas son propiedad del inventario 57.
   // Para conservar correcciones y respuestas de seguimiento, se le cede
   // también la pregunta sobre datos que ya recibió en otro turno.
   if(q.some(x=>x.k.startsWith('cuant'))&&(
     q.some(x=>x.n!==null||x.k==='cada')||
-    partes.some(({xs})=>xs.some(x=>x.k==='cada')&&xs.some(x=>x.n!==null))))return null
+    partes.some(({xs})=>xs.some(x=>x.k==='cada')&&xs.some(x=>x.n!==null))))return magnitudes72(filas,q,recursosRelato72)
   if(partes.some(p=>p.xs.some(x=>x.k==='excepto'||x.k==='salvo')))return excepciones(filas,q)
-  return razonarSerie72(filas,q,{leer,prueba,igual,tema})??
-      implicaciones(filas,q)??consultarTablas(partes,q)
+  return razonarSerie72(filas,q,recursosRelato72)??
+      magnitudes72(filas,q,recursosRelato72)??
+      conjuntos72(filas,q,recursosRelato72)??
+      implicaciones(filas,q)??consultarTablas(partes,q)??
+      participantes72(filas,q,recursosRelato72)
  }
  return {turno,borrar}
 }

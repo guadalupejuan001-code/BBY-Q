@@ -59,6 +59,7 @@ function difieren(filas,unica){
 
 export function crearSemantica72(){
  let hechos=[],porClave=new Map(),h=contexto(),ultimo=null
+ const pendientes=new Map()
  const recordar=d=>(ultimo=d)
  function insertar(f){
   if(hechos.length>=LIMITE)throw new RangeError('Memoria de la historia llena')
@@ -233,7 +234,7 @@ export function crearSemantica72(){
   const esquema=e.filter((_,i)=>i%2===0).map(f=>f.relacion).join(' → ')
   return recordar(resultado('conocido',valor,valor+'. Ambos pares comparten «'+esquema+'».',e,.7))
  }
- function borrar(){hechos=[];porClave=new Map();h=contexto();ultimo=null}
+ function borrar(){pendientes.clear();hechos=[];porClave=new Map();h=contexto();ultimo=null}
  function exportar(){return {version:1,hechos:hechos.map(f=>({...f})),contexto:{...h}}}
  function cargar(d){
   if(d?.version!==1||!Array.isArray(d.hechos)||d.hechos.length>LIMITE)throw new TypeError('Historia inválida')
@@ -244,7 +245,7 @@ export function crearSemantica72(){
   h=nuevo
  }
  function turno(q,pausa=false){
-  const r=leer(q,pausa,{hecho,consulta,predecir,analogia,borrar,filas,aristas,vigentes:()=>aristas(),h,hechos,ultimo})
+  const r=leer(q,pausa,{hecho,consulta,predecir,analogia,borrar,filas,aristas,vigentes:()=>aristas(),h,hechos,ultimo,pendientes})
   if(!r)return null
   return recordar(r).texto
  }

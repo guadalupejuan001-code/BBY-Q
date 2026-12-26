@@ -10,7 +10,9 @@ const src=fileURLToPath(new URL('../',import.meta.url))
 const dir=mkdtempSync(join(tmpdir(),'genesis-aportes-'))
 const json=(...p)=>JSON.parse(readFileSync(join(dir,...p)))
 const ejecutar=(cwd,cmd,...args)=>execFileSync(cmd,args,{cwd,timeout:300000,stdio:['ignore','pipe','inherit']})
-const leer=nombre=>readFileSync(join(src,'codigo37/app',nombre),'utf8')
+// Reconstruye siempre la versión del cuarto corte para las ablaciones.
+const restaurada=execFileSync(process.execPath,[join(src,'Laboratorio72/repetir-corte.mjs'),'--cuarto','--original','--restaurar'],{encoding:'utf8'}).trim()
+const leer=nombre=>readFileSync(join(restaurada,'codigo37/app',nombre),'utf8')
 const instalar=(nombre,cambios)=>{
  let texto=leer(nombre)
  for(const [a,b] of cambios){
@@ -34,9 +36,9 @@ const diferenciar=(a,b,clave)=>{
 }
 try{
  for(const k of ['codigo37','Laboratorio60',datos+'/chat',datos+'/transferencia']){
-  cpSync(join(src,k),join(dir,k),{recursive:true})
+  cpSync(join(k==='codigo37'?restaurada:src,k),join(dir,k),{recursive:true})
  }
- ejecutar(dir,'sha256sum','--quiet','-c',join(src,'Pruebas72/sello72.sha256'))
+ ejecutar(dir,'sha256sum','--quiet','-c',join(src,'Pruebas72/corte4/sello72.sha256'))
  const chat=join(dir,datos,'chat'),num=join(dir,datos,'transferencia')
  for(const ruta of [chat,num])ejecutar(ruta,'sha256sum','--quiet','-c','SELLO.sha256')
  const informe={examen:'Tercero, de desarrollo',chat:{},numeros:{}}
@@ -67,5 +69,6 @@ try{
  }
  console.log(JSON.stringify(informe,null,2))
 }finally{
+ rmSync(restaurada,{recursive:true,force:true})
  rmSync(dir,{recursive:true,force:true})
 }

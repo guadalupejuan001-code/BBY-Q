@@ -1,3 +1,4 @@
+import {normal59} from './indice59.mjs'
 // Interpretación de sucesos y de sus participantes. Un cambio de lugar no
 // modifica la perspectiva de quienes no lo presenciaron.
 import {grupo,pos,hay,articulo,igual,copula,mental,percepcion,busca,ubicacion,negacion,
@@ -243,6 +244,10 @@ function preguntarLugar(c){
  if(!hechos.some(f=>f.relacion==='en'&&igual(f.sujeto,o))&&m<0&&!h.objeto)return null
  const antes=hay(xs,anterior)&&!xs.includes('buscar')
  const r=ultimas(c,o,'en',p,antes)
+ const pendiente=c.pendientes?.get(normal59(o))
+ if(!p&&!antes&&pendiente!==undefined&&pendiente>=(r.evidencia.at(-1)?.id||0)){
+  return resultado('ambiguo',null,'¿Se movió '+o+'? ¿A qué lugar?',r.evidencia,0,'¿Dónde quedó '+o+'?')
+ }
  if(p&&!antes){
   const duda=c.filas(o,'percepcion incierta',p).at(-1)
   if(duda&&duda.id>(r.evidencia.at(-1)?.id||0))return sinDato(c,[...r.evidencia,duda],'ambiguo')

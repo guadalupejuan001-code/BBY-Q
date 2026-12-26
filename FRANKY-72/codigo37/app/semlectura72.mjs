@@ -5,7 +5,7 @@ import {sinRegistro45} from './habla45.mjs'
 import {normal59} from './indice59.mjs'
 import {dudoso62} from './regla62.mjs'
 import {grupo,pos,hay,igual,copula,negacion,orden,causa,posesion,propiedad,correccion,anterior,ahora,
-  tokens,clausulas,sinInicio,mental,percepcion,articulo,cuantificadores} from './semlexico72.mjs'
+  tokens,clausulas,sinInicio,movimiento,mental,percepcion,articulo,cuantificadores} from './semlexico72.mjs'
 import {registroRegla,preguntaRegla} from './semreglas72.mjs'
 import {registrarEscena,preguntarEscena} from './semescena72.mjs'
 import {registrarGrupo,consultarOrden} from './semgrupo72.mjs'
@@ -179,6 +179,19 @@ export function leer(q,pausa,c){
    continue
   }
   if(esPregunta(t.xs,texto)){
+   // Una partícula interrogativa átona sin signos también podría ser
+   // el sujeto de un traslado. No convertirla en un hecho ni seguir
+   // afirmando la ubicación antigua con certeza si el objeto ya constaba.
+   if(c.pendientes&&consultar.has(t.xs[0])&&movimiento.has(t.xs[1])&&
+      texto.endsWith('.')&&texto.split(/\s/u)[0].toLowerCase()===t.xs[0]&&!/[¿?]/u.test(texto)){
+    const k=t.xs.findIndex((x,i)=>i>2&&['en','a','al','sobre','dentro','hacia'].includes(x))
+    const o=k>2?t.frase(t.xs.slice(2,k)):''
+    if(o&&c.hechos.some(f=>f.relacion==='en'&&igual(f.sujeto,o))){
+     c.pendientes.set(normal59(o),c.hechos.length)
+     r=falta('¿Se trasladó '+o+' o es una pregunta sobre su ubicación?')
+     continue
+    }
+   }
    const i=pos(t.xs,consultar)
    if(i>0&&hay(t.xs.slice(0,i),actitud)&&t.xs[0]!=='si')t.xs=t.xs.slice(i)
    r=preguntar({...c,...t,texto})
