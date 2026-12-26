@@ -141,7 +141,8 @@ export function crearSemantica72(){
  // Un antecedente suficiente puede activar una consecuencia. Una intervención
  // fija el nodo e interrumpe sus entradas. La falta de una causa nunca excluye
  // otras salvo que el usuario declare cerrado el conjunto de causas.
- function predecir(evento,{presentes=[],ausentes=[],cerrado=false,tiempo=null,perspectiva=''}={}){
+ function predecir(evento,{presentes=[],ausentes=[],cerrado=false,fuentesCompletas=true,tiempo=null,perspectiva=''}={}){
+  if(typeof cerrado!=='boolean'||typeof fuentesCompletas!=='boolean')throw new TypeError('Indica los supuestos de cierre como booleanos.')
   const objetivo=clave(cadena(evento))
   const datos=xs=>{
    if(!Array.isArray(xs)||xs.length>LIMITE)throw new TypeError('Intervención inválida')
@@ -178,30 +179,59 @@ export function crearSemantica72(){
    return recordar(binario(v,'En este escenario '+(v?'se activa ':'queda excluido ')+evento+
     (e.length?' por '+e.map(f=>f.sujeto+' → '+f.objeto).join(', '):' por intervención')+'.',e,.8))
   }
+  // En mundo cerrado, el cierre mínimo deja inactivos los ciclos sin
+  // alimentación. Si las fuentes están incompletas la conclusión queda abierta.
+  if(cerrado&&fuentesCompletas){
+   const visitados=new Set([objetivo]),causas=[]
+   for(const k of visitados)for(const f of entradas.get(k)??[]){
+    causas.push(f)
+    if(!no.has(clave(f.sujeto)))visitados.add(clave(f.sujeto))
+   }
+   const disputa=activas.filter(f=>f.positivo&&negativas.has(par(f))&&visitados.has(clave(f.objeto)))
+   if(disputa.length)return recordar(conflicto(activas.filter(f=>disputa.some(v=>par(v)===par(f)))))
+   return recordar(binario(false,'Con las fuentes declaradas y el mundo cerrado, ninguna ruta activa alcanza '+evento+'.',causas,.75))
+  }
   return recordar(falta('¿Qué condiciones bastan para que ocurra '+evento+' y cuáles se cumplen?',entradas.get(objetivo)))
  }
  function analogia(a,b,c,{tiempo=null,perspectiva=''}={}){
   a=cadena(a);b=cadena(b);c=cadena(c)
   const p=cadena(perspectiva,true),t=tiempo===null?Infinity:fecha(tiempo)
-  const positivas=aristas(p,t).filter(f=>f.positivo)
-  const opciones=new Map()
-  for(const f of positivas){
-   const directa=igual(f.sujeto,a)&&igual(f.objeto,b)
-   if(!directa&&!(igual(f.sujeto,b)&&igual(f.objeto,a)))continue
-   const r=f.relacion
-   if(consultar(f.sujeto,r,f.objeto,{tiempo,perspectiva:p}).valor!==true)continue
-   for(const g of positivas){
-    if(r!==g.relacion||!igual(directa?g.sujeto:g.objeto,c))continue
-    if(consultar(g.sujeto,r,g.objeto,{tiempo,perspectiva:p}).valor!==true)continue
-    const valor=directa?g.objeto:g.sujeto.toLowerCase()
-    opciones.set(clave(valor),{valor,e:[f,g]})
+  // Búsqueda simultánea sobre dos copias del grafo. En cada paso se
+  // preservan la relación y la orientación. Solo compiten caminos mínimos.
+  const links=new Map(),opciones=new Map(),cache=new Map()
+  for(const f of aristas(p,t)){
+   if(!f.positivo)continue
+   const u=clave(f.sujeto),v=clave(f.objeto)
+   for(const [s,o,valor,inversa] of [[u,v,f.objeto,false],[v,u,f.sujeto.toLowerCase(),true]]){
+    if(!links.has(s))links.set(s,[])
+    links.get(s).push({s,o,valor,inversa,f})
    }
+  }
+  function valida(f){
+   if(!cache.has(f.id))cache.set(f.id,consultar(f.sujeto,f.relacion,f.objeto,{tiempo,perspectiva:p}).valor===true)
+   return cache.get(f.id)
+  }
+  let frente=[{i:clave(a),j:clave(c),prueba:[],izq:[clave(a)],der:[clave(c)]}],restantes=12000
+  for(let largo=1;largo<=4&&frente.length&&!opciones.size;largo++){
+   const pendientes=[]
+   for(const {i,j,prueba,izq,der} of frente)for(const x of links.get(i)??[]){
+    if(izq.includes(x.o)||!valida(x.f))continue
+    for(const y of links.get(j)??[]){
+     if(--restantes<0)return recordar(falta('¿Qué relación hay que conservar? El grafo excede el presupuesto de búsqueda.'))
+     if(x.inversa!==y.inversa||x.f.relacion!==y.f.relacion||der.includes(y.o)||!valida(y.f))continue
+     const e=[...prueba,x.f,y.f]
+     if(igual(x.o,b))opciones.set(y.o,{valor:y.valor,e})
+     else pendientes.push({i:x.o,j:y.o,prueba:e,izq:[...izq,x.o],der:[...der,y.o]})
+    }
+   }
+   frente=pendientes
   }
   const xs=[...opciones.values()]
   if(!xs.length)return recordar(falta('¿Qué relación verificable comparten ambos pares?'))
   if(xs.length>1)return recordar(ambiguo(xs.flatMap(x=>x.e),'¿Qué relación debe conservar la analogía?'))
   const {valor,e}=xs[0]
-  return recordar(resultado('conocido',valor,valor+'. Ambos pares comparten «'+e[0].relacion+'».',e,.7))
+  const esquema=e.filter((_,i)=>i%2===0).map(f=>f.relacion).join(' → ')
+  return recordar(resultado('conocido',valor,valor+'. Ambos pares comparten «'+esquema+'».',e,.7))
  }
  function borrar(){hechos=[];porClave=new Map();h=contexto();ultimo=null}
  function exportar(){return {version:1,hechos:hechos.map(f=>({...f})),contexto:{...h}}}
@@ -214,7 +244,7 @@ export function crearSemantica72(){
   h=nuevo
  }
  function turno(q,pausa=false){
-  const r=leer(q,pausa,{hecho,consulta,predecir,analogia,borrar,filas,aristas,h,hechos,ultimo})
+  const r=leer(q,pausa,{hecho,consulta,predecir,analogia,borrar,filas,aristas,vigentes:()=>aristas(),h,hechos,ultimo})
   if(!r)return null
   return recordar(r).texto
  }

@@ -107,7 +107,10 @@ function aplicar(r,x){
   }
   if(r.base){
     const z=aplicar(r.base,x)
-    return z===null?null:polinomio(r.p,z)
+    if(z===null)return null
+    if(!r.diferencia)return polinomio(r.p,z)
+    const delta=aplicar(r.diferencia,x)
+    return delta!==null&&salida(z+delta)?z+delta:null
   }
   if(r.corte){
     if(x<=r.corte[0]) return polinomio(r.p,x)
@@ -335,7 +338,7 @@ function recuperar(m,nivel=0){
   return inducir72(datos)
 }
 
-function construir({datos,limpios,contradicciones},reglas,transferencia='ninguna',origen=null,controles=[]){
+function construir({datos,limpios,contradicciones},reglas,transferencia='ninguna',origen=null,controles=[],rivales=[]){
   const coste=reglas[0]?.coste
   // Una regla más compleja que explica incluso los supuestos errores es
   // una alternativa relevante, aun si el criterio de parsimonia empata.
@@ -366,6 +369,7 @@ function construir({datos,limpios,contradicciones},reglas,transferencia='ninguna
     estado:contradicciones.length?'contradiccion':elegidas.length?'candidata':'insuficiente',
     transferencia,nivel:origen?origen.nivel+1:0,
     ...(origen?{origen,controles}:{}),
+    ...(rivales.length?{rivales}:{}),
   })
 }
 
@@ -384,9 +388,65 @@ export function actualizar72(modelo,x,y,{corregir=false}={}){
   return m.origen?transferir72(m.origen,pares):inducir72(pares)
 }
 
-// No se presume que la variable de destino tenga las mismas unidades. Se
-// ajustan dos anclas con salidas de origen distintas. Cada ancla restante
-// es un control obligatorio. Una incompatibilidad devuelve el ajuste local.
+// Un origen con discrepancias o sin margen sobre la interpolación no basta
+// para extrapolar con pocos datos en destino. Tampoco una fase sin medir.
+function respaldado(origen,reglas){
+  return !origen.anomalias.length&&reglas.every(r=>!r.errores.length&&r.soporte-r.parametros>=2)
+}
+function cubierto(m,r,x){
+  return (m.paso<=1||(x-m.referencia)%m.paso===0)&&
+    (!r.periodo||r.presentes.includes(fase(x,r.periodo)))
+}
+
+// Sólo la identidad no gasta parámetros de destino. El primer desfase
+// puede formularse como pregunta, pero hace falta repetirlo para predecir.
+function tantear(origen,reglas,d){
+  if(!respaldado(origen,reglas)||reglas.some(r=>r.tipo==='constante'))return []
+  if(d.some(([x])=>predecir72(origen,x).valor===null))return []
+  const lista=[]
+  for(const base of reglas){
+    const z=d.map(([x])=>cubierto(origen,base,x)?aplicar(base,x):null)
+    if(z.includes(null))return []
+    const delta=d[0][1]-z[0]
+    const afin=d.length===2&&d[1][1]-z[1]!==delta
+    if(afin&&(z[0]===z[1]||d[0][1]===d[1][1]))return []
+    const p=afin?recta([z[0],d[0][1]],[z[1],d[1][1]]):[0,1,delta,1]
+    const parametros=afin?2:Number(delta!==0)
+    lista.push({tipo:'transferida',base,p,formula:texto(p,'('+base.formula+')'),
+      supuesto:afin?'cambio afín':delta?'traslación':'identidad',provisional:true,
+      contrastable:d.length===1?!delta&&z[0]!==0:!afin&&z[0]!==z[1],
+      parametros,soporte:d.length,errores:[],coste:parametros})
+  }
+  return lista
+}
+
+// Si la escala global falla, se puede aprender la diferencia y(x)−f(x).
+// Apartar ambos extremos ANTES de buscar su forma. Sólo se admiten
+// ajustes exactos sobre el interior y dos aciertos fuera de esa muestra.
+function diferencias(origen,reglas,d){
+  if(d.length<8||!respaldado(origen,reglas))return []
+  const lista=[]
+  for(const base of reglas){
+    const cambios=d.map(([x,y])=>{
+      const z=aplicar(base,x)
+      return [x,z!==null&&cubierto(origen,base,x)?y-z:null]
+    })
+    if(cambios.some(([,y])=>!salida(y)))continue
+    const interiores=cambios.slice(1,-1)
+    const ajustes=buscar(interiores)
+    for(const diferencia of ajustes){
+      if(diferencia.provisional||diferencia.errores.length||diferencia.coste!==ajustes[0].coste)continue
+      if(!['lineal','ciclo','residuos','tramos','valor absoluto'].includes(diferencia.tipo))continue
+      const r=verificar({tipo:'transferida',base,diferencia,parametros:diferencia.parametros+1,
+        formula:'('+base.formula+') + ('+diferencia.formula+')'},d,0)
+      if(r)lista.push(r)
+    }
+  }
+  return lista.sort((a,b)=>a.coste-b.coste)
+}
+
+// Para validar la calibración afín se ajustan dos anclas con salidas de
+// origen distintas. Cada ancla restante es un control obligatorio.
 export function transferir72(modelo,anclas){
   const origen=recuperar(modelo)
   if(origen.etapas)throw new TypeError('Transfiere primero las etapas de la composición.')
@@ -394,8 +454,12 @@ export function transferir72(modelo,anclas){
   const local=estado=>construir(tabla,buscar(tabla.limpios),estado,origen)
   if(tabla.contradicciones.length)return local('refutada')
   const reglas=origen.reglas.filter(r=>r.seleccionada)
-  if(origen.estado!=='candidata'||!reglas.length||tabla.limpios.length<3)return local('insuficiente')
+  if(origen.estado!=='candidata'||!reglas.length||!tabla.limpios.length)return local('insuficiente')
   if(tabla.limpios.some(([x])=>origen.anomalias.includes(x)||bordeInestable(origen,x)))return local('insuficiente')
+  if(tabla.limpios.length<3){
+    const tentativas=tantear(origen,reglas,tabla.limpios)
+    return construir(tabla,[...tentativas,...buscar(tabla.limpios)],'insuficiente',origen)
+  }
   const aceptadas=[]
   let controles=[],incompleta=false
   for(const base of reglas){
@@ -416,8 +480,14 @@ export function transferir72(modelo,anclas){
     controles=tabla.limpios.filter((_,j)=>j!==0&&j!==i)
     aceptadas.push(r)
   }
-  return aceptadas.length?construir(tabla,aceptadas,'validada',origen,controles):
-    local(incompleta?'insuficiente':'refutada')
+  const alternativas=buscar(tabla.limpios)
+  const rivales=alternativas.filter(r=>!r.provisional&&!r.errores.length&&r.coste===alternativas[0].coste)
+  if(aceptadas.length)return construir(tabla,aceptadas,'validada',origen,controles,rivales)
+  if(!incompleta&&!alternativas.some(r=>!r.provisional&&!r.errores.length)){
+    const ajustes=diferencias(origen,reglas,tabla.limpios)
+    if(ajustes.length)return construir(tabla,ajustes,'validada',origen,[tabla.limpios[0],tabla.limpios.at(-1)])
+  }
+  return construir(tabla,alternativas,incompleta?'insuficiente':'refutada',origen)
 }
 
 export function componer72(primero,segundo){
@@ -449,6 +519,7 @@ function vecindad(m,x){
     if(m.anomalias.includes(u)){incluir(u-2);incluir(u+2)}
   }
   for(let i=1;i<xs.length;i++)incluir(Math.floor((xs[i-1]+xs[i])/2))
+  if(m.transferencia==='insuficiente')for(const [u] of m.origen.datos)incluir(u)
   if(!xs.length){incluir(0);incluir(1);incluir(-1)}
   return [...unicos]
 }
@@ -457,6 +528,30 @@ function preguntar(m,x){
 }
 function desconocer(estado,motivo,pregunta,evidencia=[]){
   return {estado,valor:null,confianza:0,motivo,pregunta,evidencia}
+}
+function probarTraslado(m,x,tentativas){
+  const pregunta=preguntar(m,x)
+  const evidencia=m.reglas.map(r=>({formula:r.formula,x,pronostico:aplicar(r,x),
+    supuesto:r.supuesto??'ajuste local',soporte:r.soporte,provisional:true}))
+  const [primera]=tentativas
+  const valor=evidencia[0].pronostico
+  if(tentativas.some(r=>r.supuesto==='cambio afín'))return desconocer('desconocido',
+    'Las dos anclas ajustan la escala y el desplazamiento. Falta un control.',pregunta,evidencia)
+  if(tentativas.some(r=>!r.contrastable))return desconocer('desconocido',
+    'Una sola salida de origen deja indeterminado el cambio de escala. Prueba otra salida.',pregunta,evidencia)
+  if(valor===null||tentativas.some(r=>!cubierto(m.origen,r.base,x)||aplicar(r,x)!==valor))
+    return desconocer('ambiguo','El origen no da un valor común en una fase cubierta.',pregunta,evidencia)
+  const fuente=predecir72(m.origen,x)
+  if(fuente.valor===null)return desconocer('ambiguo','El propio origen requiere otra observación.',pregunta,evidencia)
+  // El ajuste local de dos puntos interpola siempre. Se muestra aunque
+  // disienta y se propone una medición que pueda decidir entre los dos.
+  const [a,b]=m.origen.rango, distancia=Math.max(0,x-b,a-x)
+  const limite=(m.datos.length===1?0.12:0.24)/(1+distancia/Math.max(1,b-a))
+  const confianza=+Math.min(limite,fuente.confianza).toFixed(4)
+  if(!confianza)return desconocer('desconocido','La extrapolación necesita un control más cercano.',pregunta,evidencia)
+  return {estado:'hipotesis',valor,confianza,pregunta,evidencia,
+    motivo:'Hipótesis provisional de '+primera.supuesto+' con '+m.datos.length+
+      (m.datos.length===1?' ancla':' anclas')+'. Falta validar la relación con otra medición.'}
 }
 function encadenar(m,x){
   const [a,b]=m.etapas
@@ -492,6 +587,8 @@ export function predecir72(modelo,x){
     '¿Qué salida es correcta para x = '+m.contradicciones[0]+'?')
   const elegidas=m.reglas.filter(r=>r.seleccionada)
   if(!elegidas.length){
+    const tentativas=m.reglas.filter(r=>r.provisional&&r.base)
+    if(tentativas.length)return probarTraslado(m,x,tentativas)
     const alternativas=m.reglas.filter(r=>r.provisional).map(r=>({formula:r.formula,x,pronostico:aplicar(r,x)}))
     if(new Set(alternativas.map(d=>d.pronostico)).size>1)return desconocer('ambiguo',
       'Dos o más reglas explicarían la muestra con continuaciones distintas.',preguntar(m,x),alternativas)
@@ -511,6 +608,15 @@ export function predecir72(modelo,x){
   const valor=evidencia[0].pronostico
   if(evidencia.some(d=>d.pronostico!==valor))return desconocer('ambiguo',
     'Las hipótesis compatibles dan salidas distintas.',preguntar(m,x),evidencia)
+  const locales=(m.rivales??[]).map(r=>({formula:r.formula,soporte:r.soporte,errores:[],x,
+    pronostico:aplicar(r,x),local:true})).filter(e=>e.pronostico!==null)
+  const disenso=locales.some(e=>e.pronostico!==valor)
+  if(disenso){
+    evidencia.push(...locales)
+    // Si los ajustes locales empatan, el origen puede separar los rivales.
+    if(!locales.some(e=>e.pronostico===valor))return desconocer('ambiguo',
+      'El ajuste local y la transferencia discrepan. Hace falta separarlos.',preguntar(m,x),evidencia)
+  }
   const regla=elegidas[0]
   if(valor===null){
     if(regla.corte && x>regla.corte[0]&&x<regla.corte[1]){
@@ -530,10 +636,10 @@ export function predecir72(modelo,x){
   // Se penalizan además los huecos entre observaciones enteras.
   const libres=Math.max(0,respaldo),densidad=m.datos.length/Math.max(1,b-a+1)
   const prudencia=libres/(libres+1.96**2)*Math.sqrt((1+densidad)/2)
-  const confianza=+Math.max(0.1,Math.min(prudencia,lejos?0.74:0.94,faseNueva?0.55:1,
+  const confianza=+Math.max(0.1,Math.min(prudencia,disenso?0.3:1,lejos?0.74:0.94,faseNueva?0.55:1,
     m.anomalias.length?0.66:1,m.origen?0.77:1)/(1+exceso/2)).toFixed(3)
   let pregunta=null
-  if(faseNueva)pregunta=preguntar(m,x)
+  if(disenso||faseNueva)pregunta=preguntar(m,x)
   else if(lejos){
     const l=x>b?b:a,signo=Math.sign(x-l)
     const u=lejos>1?l+signo*Math.floor(lejos/2):x+signo
@@ -541,7 +647,8 @@ export function predecir72(modelo,x){
   }
   if(!pregunta&&prudencia<0.8)pregunta=preguntar(m,x)
   return {estado:'hipotesis',valor,confianza,evidencia,pregunta,
-    motivo:faseNueva?'La muestra no cubre todas las clases de entradas. Hay que probar otra fase.':
+    motivo:disenso?'Sólo una parte de los ajustes locales respalda la transferencia. Hay que distinguirlos.':
+      faseNueva?'La muestra no cubre todas las clases de entradas. Hay que probar otra fase.':
       lejos?'Extrapolación fuera del intervalo medido. Puede haber cambios aún sin observar.':
       'Predicción de una regla compatible dentro del intervalo observado.'}
 }
@@ -554,10 +661,10 @@ export function sugerir72(modelo,candidatos){
   candidatos??=vecindad(m)
   if(!Array.isArray(candidatos)||candidatos.length>2048)throw new RangeError('Hasta 2048 entradas por búsqueda.')
   const vistos=new Set(m.datos.map(([u])=>u))
-  const opciones=m.reglas.filter(r=>r.seleccionada||r.provisional)
+  const opciones=[...m.reglas.filter(r=>r.seleccionada||r.provisional),...(m.rivales??[])]
   const origen=m.transferencia==='insuficiente'?m.origen.reglas.find(r=>r.seleccionada):null
   const z=origen?new Set(m.datos.map(([u])=>aplicar(origen,u))):null
-  let mejor=null,max=-Infinity
+  let mejor=null,max=-Infinity,hayControl=false
   for(let i=0;i<candidatos.length;i++){
     const x=propio(candidatos,i)
     if(!entrada(x))throw new RangeError('Candidato fuera de límites.')
@@ -575,15 +682,19 @@ export function sugerir72(modelo,candidatos){
     if(bordeInestable(m,x))interes=3+1/distancia
     else if(m.anomalias.some(u=>Math.abs(x-u)===1))interes=2
     else if(opciones.some(r=>r.tipo==='tramos'&&r.corte[0]<x&&x<r.corte[1]))interes=1
+    let control=false
     if(origen){
       const v=aplicar(origen,x)
-      if(v!==null&&!z.has(v))interes+=1
+      control=v!==null&&cubierto(m.origen,origen,x)&&opciones.every(r=>!r.base||aplicar(r,x)!==null)
+      if(control&&!z.has(v))interes+=2
     }
     const alcance=vistos.size?Math.log1p(distancia):-Math.log1p(Math.abs(x))
     const explorar=(m.paso>1 && mcd(BigInt(x-m.referencia),BigInt(m.paso))===1n)||
       opciones.some(r=>r.periodo&&!r.presentes.includes(fase(x,r.periodo)))?0.5:0
     const prioridad=100*disenso+interes+explorar+alcance/32
-    if(prioridad>max){max=prioridad;mejor=x}
+    if(control&&!hayControl||control===hayControl&&prioridad>max){
+      max=prioridad;mejor=x;hayControl=control
+    }
   }
   return mejor
 }

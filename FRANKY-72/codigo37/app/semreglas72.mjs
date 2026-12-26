@@ -157,10 +157,13 @@ function recurso(c){
  const persona=frase(xs.slice(0,i).filter(x=>!negacion.has(x)))
  const obj=sinInicio(xs.slice(i+1),grupo('ninguno ninguna ningun de'))
  const [n,j]=numero(obj)
- const objeto=frase(obj.slice(j))||h.requisito
+ const k=obj.indexOf('de',j+1)
+ const dueno=k>0&&k===obj.length-2&&/^\p{Lu}/u.test(c.nombre(obj[k+1]))?c.nombre(obj[k+1]):''
+ const objeto=frase(obj.slice(j,dueno?k:undefined))||h.requisito
  if(!persona||!objeto||obj.length>5)return null
  h.persona=persona
  const tiene=!hay(xs,negacion)&&xs[i]!=='carece'&&n!==0
+ if(dueno&&tiene)escribir(objeto,'titular',dueno,{fuente:'posesivo'})
  return escribir(persona,'tiene',objeto,{positivo:tiene})
 }
 

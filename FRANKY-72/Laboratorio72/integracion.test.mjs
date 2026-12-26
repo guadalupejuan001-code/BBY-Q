@@ -148,3 +148,40 @@ test('La cobertura limita la confianza en una interpolación con huecos grandes'
  assert.ok(a.pregunta&&a.confianza<b.confianza&&a.confianza<.6&&b.confianza>.8)
  assert.equal(a.valor,b.valor)
 })
+test('Las fuentes incompletas y el cierre mínimo tienen semánticas distintas ante ciclos',()=>{
+ const g=crearSemantica72()
+ g.hecho('inicio','causa','a');g.hecho('a','causa','b');g.hecho('b','causa','a')
+ const cerrado={cerrado:true}
+ assert.equal(g.predecir('b',cerrado).valor,false)
+ assert.equal(g.predecir('b',{...cerrado,fuentesCompletas:false}).valor,null)
+ assert.equal(g.predecir('b',{...cerrado,presentes:['inicio']}).valor,true)
+ assert.equal(g.predecir('b',{...cerrado,presentes:['inicio'],ausentes:['a']}).valor,false)
+ g.hecho('a','causa','b',{positivo:false})
+ assert.equal(g.predecir('b',cerrado).estado,'contradiccion')
+})
+test('Analogía larga con inversión, ambigüedad y vigencia temporal',()=>{
+ const g=crearSemantica72()
+ for(const [u,v,w] of [['uno','dos','tres'],['cuatro','cinco','seis']]){
+  g.hecho(u,'asigna',v)
+  g.hecho(w,'compone',v)
+ }
+ assert.equal(g.analogia('uno','tres','cuatro').valor,'seis')
+ g.hecho('siete','compone','cinco',{tiempo:1})
+ assert.equal(g.analogia('uno','tres','cuatro').estado,'ambiguo')
+ assert.equal(g.analogia('uno','tres','cuatro',{tiempo:0}).valor,'seis')
+})
+test('Investigación local sin tabla ni etiquetas adelantadas. Una sonda no concede premios personales',async()=>{
+ const {revelar72}=await import('../codigo37/app/sondas72.mjs')
+ const p={flujo35:perfilFlujo35()},m=abrir(p)
+ const resultado=await m.turno('/explora72 7')
+ assert.match(resultado,/lab_/)
+ const q=m.reiniciar(),c=q.p.genesis72.conceptos[0]
+ assert.equal(c.datos.length,7);assert.equal(c.fuente.filas,undefined)
+ await q.turno('/investiga72 5')
+ assert.equal(q.p.genesis72.diario.length,12)
+ for(const e of q.p.genesis72.diario)assert.equal(revelar72(c.fuente,e.x),e.y)
+ assert.equal(q.p.flujo35.puntos,0)
+ const copia=structuredClone(q.p)
+ copia.genesis72.conceptos[0].fuente.receta[0].peso=20
+ assert.throws(()=>validarPerfil72(copia))
+})

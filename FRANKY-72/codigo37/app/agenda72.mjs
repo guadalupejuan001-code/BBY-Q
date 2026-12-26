@@ -1,3 +1,4 @@
+import {opciones72,revelar72} from './sondas72.mjs'
 import {predecir as predecir14} from './deduccion14.mjs'
 // La agenda sólo entrega abscisas al selector. Una orden /fuente72 autoriza
 // exactamente una lectura pública. Investigar después no vuelve a usar la red.
@@ -87,7 +88,7 @@ export function aplicar72(p,k,x){
  return {...r,pasos}
 }
 function prioridad(p,d,c,f){
- const xs=c.fuente.filas.map(a=>a[0]).filter(x=>!c.datos.some(a=>a[0]===x))
+ const xs=opciones72(c.fuente).filter(x=>!c.datos.some(a=>a[0]===x))
  if(!xs.length||c.datos.length>=256)return null
  const m=modelo72(d,c)
  const h=d.diario.filter(e=>e.nombre===c.nombre&&e.tipo==='prueba').slice(-8)
@@ -133,7 +134,7 @@ function rivales(d,c,x){
 }
 export function premio72(p,d,e){
  const c=buscar72(d,e.nombre)
- if(!p.flujo35||c.fuente.url||c.origen||e.resultado!=='confirmacion')return ''
+ if(!p.flujo35||c.fuente.url||c.fuente.tipo==='sonda'||c.origen||e.resultado!=='confirmacion')return ''
  const pruebas=d.diario.filter(r=>r.nombre===e.nombre).slice(-3)
  if(pruebas.length!==3||pruebas.some(r=>r.tipo!=='prueba'||r.resultado!=='confirmacion'))return ''
  const anteriores=c.datos.slice(0,-3),m=inducir72(anteriores)
@@ -150,7 +151,7 @@ export function paso72(p,d){
  const analogias=rivales(d,c,x)
  const previa=d.diario.findLast(v=>v.nombre===nombre)
  // Primera lectura de la etiqueta de este experimento, después de predecir.
- const y=c.fuente.filas.find(v=>v[0]===x)[1]
+ const y=revelar72(c.fuente,x)
  const resultado=pred.valor===null?'abstencion':pred.valor===y?'confirmacion':'refutacion'
  c.datos.push([x,y])
  const prometedoras=analogias.filter(u=>u.valor===y&&previa?.tipo==='prueba'&&

@@ -1,0 +1,47 @@
+// Reproduce los tres exámenes retirados con la instantánea original, o como
+// regresión con el motor actual. Nunca sobrescribe el material sellado.
+import {cpSync,mkdirSync,readFileSync,writeFileSync,mkdtempSync,existsSync,unlinkSync} from 'node:fs'
+import {join,resolve} from 'node:path'
+import {execFileSync} from 'node:child_process'
+import {fileURLToPath} from 'node:url'
+import {tmpdir} from 'node:os'
+import {gunzipSync} from 'node:zlib'
+const src=fileURLToPath(new URL('../',import.meta.url))
+const dir=mkdtempSync(join(tmpdir(),'franky-corte-'))
+const vieja=process.argv.includes('--original')
+const clonar=(a,b=a)=>cpSync(join(src,a),join(dir,b),{recursive:true})
+clonar('codigo37');clonar('Laboratorio60');clonar('Pruebas72/corte1','Pruebas72/inedita')
+if(vieja){
+ const datos=JSON.parse(gunzipSync(readFileSync(join(src,'Pruebas72/corte1/cambios.json.gz'))))
+ for(const [path,body] of Object.entries(datos)){
+  if(!/^codigo37\/app\/[a-z0-9_-]+\.mjs$/i.test(path))throw Error('Ruta inválida.')
+  const dest=join(dir,path)
+  if(body===null){if(existsSync(dest))unlinkSync(dest)}
+  else writeFileSync(dest,body)
+ }
+}
+const ejecutar=(cwd,programa,args)=>execFileSync(programa,args,{cwd,stdio:['ignore','pipe','inherit'],timeout:120000})
+ejecutar(dir,'sha256sum',['-c','--quiet',vieja?'Pruebas72/inedita/sello72.sha256':join(src,'Pruebas72/sello72.sha256')])
+const resultados={}
+for(const [k,script] of [['estructuras','evaluar.mjs'],['transferencia','medir.mjs'],['lenguaje','correr.mjs']]){
+ const d=join(dir,'Pruebas72/inedita',k)
+ ejecutar(d,'sha256sum',['-c','--quiet','SELLO.sha256'])
+ ejecutar(d,process.execPath,[script])
+ const leer=p=>JSON.parse(readFileSync(join(d,p)))
+ if(k==='lenguaje')resultados[k]=leer('resultado72.json').resumen
+ else if(k==='estructuras')resultados[k]=leer('metricas.json').tramos
+ else resultados[k]=leer('metricas.json')
+ if(vieja)for(const nombre of ['metricas.json','resultado72.json','salidas72.json','registro.ndjson']){
+  const f=join(d,nombre)
+  if(!existsSync(f))continue
+  const anterior=join(src,'Pruebas72/corte1',k,nombre)
+  const normalizar=file=>{
+   if(k!=='estructuras'||nombre!=='metricas.json')return readFileSync(file)
+   const o=JSON.parse(readFileSync(file));delete o.duracionMs
+   return Buffer.from(JSON.stringify(o))
+  }
+  if(!normalizar(f).equals(normalizar(anterior)))throw Error('Diferencia en '+k+'/'+nombre)
+ }
+}
+console.error('Evidencias y copia aislada · '+dir)
+console.log(JSON.stringify(resultados,null,2))

@@ -1,3 +1,4 @@
+import {crearSonda72,validarSonda72} from './sondas72.mjs'
 import {balance72} from './critica72.mjs'
 import {verificarEjemplos72,relacion72} from './relaciones72.mjs'
 // Entrada compartida del chat. El grafo de una conversación es efímero
@@ -18,6 +19,8 @@ export const ayuda72=[
  'Aprende y guarda la regla mapa: 0→3, 1→8, 2→13, 4→23 · ¿Y para 9?',
  '/aprende72 nombre pares · /observa72 nombre pares · /corrige72 nombre pares',
  '/predice72 nombre x · /transfiere72 origen destino pares · /combina72 destino regla1 regla2',
+ '/explora72 [1…32] · investiga localmente. Sin preguntas pendientes diseño un experimento nuevo.',
+ '/sonda72 nombre [semilla] · crea una simulación. /receta72 nombre muestra las operaciones.',
  '/tabla72 nombre [[x,y],…] · /utilidad72 nombre 1…5 · /investiga72 [1…32] · Ctrl+C detiene',
  '/fuente72 nombre URL · autoriza una lectura HTTPS pública JSON y guarda su URL, sin redirecciones.',
  '/sintetiza72 destino {"usar":["f","g"],"ajuste":[…],"control":[…]}',
@@ -75,7 +78,8 @@ export function validarPerfil72(p){
   }
   comprobar(coste<=32,'Composición demasiado profunda.')
   carga.set(c.nombre,coste)
-  if(c.fuente!==null){
+  if(c.fuente?.tipo==='sonda')validarSonda72(c.fuente)
+  else if(c.fuente!==null){
    const {filas,url,utilidad,id}=c.fuente
    comprobar(typeof url==='string'&&fuente72(filas,url,utilidad).id===id)
   }
@@ -116,7 +120,11 @@ function describir(c,d){
 // son dueños de sus cambios. No consumir una orden en dos memorias distintas.
 function especializado(q,grafo){
  const xs=normal59(q).split(' '),contiene=palabras=>palabras.some(x=>xs.includes(x))
- if(contiene(['cada','significa','significan','propiedad','propiedades','recuerda','memoriza','deshaz','olvida']))return true
+ // El narrador personal distingue motivos y reacciones. Un «por» en
+ // una razón cuantitativa tampoco es una arista causal.
+ if(contiene(['porque','por'])&&(contiene(['yo','mi','mis','mí','nosotros','sentir'])||xs.some(x=>cantidad56(x)>1)))return true
+ if(xs[0]==='recuerda'||contiene(['significa','significan','propiedad','propiedades','memoriza','deshaz','olvida']))return true
+ if(xs[0]==='cada'||xs.includes('cada')&&(xs.some(x=>cantidad56(x)!==null)||contiene(['tiene','contiene','lleva','incluye','necesita'])))return true
  if(xs[0]==='para'&&contiene(['necesito','quiero','debo'])&&xs.some(x=>/^(?:[a-zñ]+[aei]r)$/.test(x)))return true
  if(contiene(['tengo','tenia','tenian','tiene','tienen','contiene','contienen'])&&
     xs.some((x,i)=>i+1<xs.length&&!['una','un','uno'].includes(x)&&cantidad56(x)!==null)&&!grafo.exportar().contexto.requisito)return true
@@ -147,14 +155,22 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
   return [r.valor===null?r.estado:r.estado+' · '+k+'('+x+') = '+r.valor,
     r.motivo,'Confianza orientativa '+Math.round(r.confianza*100)+' %.',r.pregunta].filter(Boolean).join(' ')
  }
- async function estudiar(num){
+ async function estudiar(num,explorar=false){
   const f=ritmo37(p.flujo35??{}),n=num?+num:f.exploraciones+1
   comprobar(Number.isInteger(n)&&n>=1&&n<=32,'Usa de 1 a 32 mediciones.')
   const pasos=[],fin=performance.now()+6000
   for(let i=0;i<n&&performance.now()<fin;i++){
    await ceder()
    if(detener())break
-   const d=structuredClone(p.genesis72??vacio72()),e=paso72(p,d)
+   const d=structuredClone(p.genesis72??vacio72())
+   let e=paso72(p,d)
+   if(!e&&explorar){
+    const s=crearSonda72(p)
+    const k='lab_'+s.id.slice(0,10).replace(/\d/g,x=>'ghijklmnop'[+x])
+    if(d.conceptos.some(c=>c.fuente?.id===s.id))break
+    insertar(p,d,k).fuente=s
+    e=paso72(p,d)
+   }
    if(!e)break
    const flujo=p.flujo35
    if(flujo)p.flujo35=structuredClone(flujo)
@@ -180,6 +196,8 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
   }
   const antes=p.genesis72??vacio72()
   if(!orden){
+   const palabras=normal59(q).split(' ')
+   if(['olvida','borra','descarta'].includes(palabras[0])&&palabras.some(x=>['historia','relato','escena','hilo'].includes(x))){borrar();return null}
    const protegida=q.replace(/(-?\d+)\s*(?:→|->|=>|=)\s*(-?\d+)/g,'$1 par $2 coma ')
    if(reservado24(protegida)){borrar();return null}
    const t=normal(q).replace(/[?¿¡!]/g,'').trim()
@@ -205,7 +223,7 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
   if(op==='/balance72')return serial(balance72(antes,resto?nombre(resto):null))
   if(op==='/diario72')return serial(antes.diario.filter(e=>!resto||e.nombre===nombre(resto)).slice(-16))
   if(op==='/pregunta72')return serial(proxima72(p,antes)??'Sin mediciones pendientes.')
-  if(op==='/investiga72')return estudiar(resto)
+  if(op==='/investiga72'||op==='/explora72')return estudiar(resto,op==='/explora72')
   if(op==='/plan72'){
    const r=plan72(p,grafo,json(resto));ultimo=r
    return serial(r)
@@ -267,7 +285,16 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
    return 'Retiré '+k+' del perfil activo.'
   }
   let c=buscar72(d,k),msg
-  if(op==='/tabla72'||op==='/fuente72'){
+  if(op==='/receta72'){
+   comprobar(c?.fuente?.tipo==='sonda','No hay una simulación con ese nombre.')
+   return serial(c.fuente)
+  }
+  if(op==='/sonda72'){
+   c=insertar(p,d,k)
+   c.fuente=crearSonda72(p,args[1]===undefined?undefined:Number(args[1]))
+   comprobar(!antes.conceptos.some(v=>v.fuente?.id===c.fuente.id),'Ese experimento ya existe.')
+   msg='Simulación '+k+' · semilla '+c.fuente.semilla+'. Usa /investiga72.'
+  }else if(op==='/tabla72'||op==='/fuente72'){
    comprobar(!c?.fuente&&!c?.cadena,'El concepto ya tiene una tabla o una composición.')
    c??=insertar(p,d,k)
    c.fuente=op==='/tabla72'?fuente72(pares(datos())):await publica72(datos(),leer)

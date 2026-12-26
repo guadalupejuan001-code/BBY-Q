@@ -3,7 +3,7 @@ import {pathToFileURL} from 'node:url'
 // pruebas con varias condiciones y los diálogos con muchos turnos.
 // node Laboratorio72/fuzz.mjs directorio número semilla [familia [índice]]
 import {createHash} from 'node:crypto'
-import {writeFileSync,readFileSync,existsSync,mkdirSync,renameSync} from 'node:fs'
+import {readdirSync,writeFileSync,readFileSync,existsSync,mkdirSync,renameSync} from 'node:fs'
 import {join} from 'node:path'
 import {Worker,isMainThread,workerData} from 'node:worker_threads'
 import {crearSemantica72} from '../codigo37/app/semantica72.mjs'
@@ -85,7 +85,9 @@ export async function caso(f,i,seed){
    if(padres.includes(true))estados[j]=true
    else if(cerrado&&padres.length&&padres.every(x=>x===false))estados[j]=false
   }
-  const y=sem.predecir(nodos.at(-1),op)
+  // El generador original deja desconocida la activación de raíces sin
+  // observación. Cerrar las causas no implica conocer todas las fuentes.
+  const y=sem.predecir(nodos.at(-1),{...op,fuentesCompletas:false})
   return salir([nodos,arcos,op],estados.at(-1),y.valor,'cerrado '+cerrado,y.confianza)
  }
  if(clave==='tiempo'||clave==='contradicciones'){
@@ -173,7 +175,8 @@ export async function caso(f,i,seed){
 }
 async function ejecutar(dir,n,seed,f){
  const nombre=familias[f],archivo=join(dir,nombre+'.json')
- const version=hash(['./fuzz.mjs',...['agenda','genesis','planes','induccion','semantica','semescena','semreglas','relaciones','semrespuesta','semlexico','semlectura'].map(s=>'../codigo37/app/'+s+'72.mjs')].map(s=>readFileSync(new URL(s,import.meta.url),'utf8')))
+ const archivos=readdirSync(new URL('../codigo37/app/',import.meta.url)).filter(x=>x.endsWith('72.mjs')).sort()
+ const version=hash(['./fuzz.mjs',...archivos.map(x=>'../codigo37/app/'+x)].map(s=>readFileSync(new URL(s,import.meta.url),'utf8')))
  const previo=existsSync(archivo)?JSON.parse(readFileSync(archivo)):null
  if(previo&&(previo.seed!==seed||previo.objetivo!==n||version!==previo.version))throw Error('Usa otro directorio o la configuración original.')
  if(previo?.completado)return

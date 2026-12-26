@@ -8,6 +8,8 @@ import {grupo,pos,hay,igual,copula,negacion,orden,causa,posesion,propiedad,corre
   tokens,clausulas,sinInicio,mental,percepcion,articulo,cuantificadores} from './semlexico72.mjs'
 import {registroRegla,preguntaRegla} from './semreglas72.mjs'
 import {registrarEscena,preguntarEscena} from './semescena72.mjs'
+import {registrarGrupo,consultarOrden} from './semgrupo72.mjs'
+import {registrarRoles,registrarAccion,preguntarRoles} from './semroles72.mjs'
 import {binario,falta} from './semrespuesta72.mjs'
 
 const consultar=grupo('donde cuando quien quienes cual cuales cuanto cuantos cuantas como')
@@ -19,7 +21,7 @@ const esCorreccion=xs=>correccion.has(xs[0])||xs[0]==='me'&&xs[1]==='equivoque'
 const restriccion=grupo('contradiccion contradicciones contradictorio contradictoria contradicen contradice contradigo compatibles incompatible incompatibles coherente incoherente')
 function tiempo(xs,hechos){
  const ultimo=hechos.reduce((t,f)=>Math.max(t,f.tiempo),0)
- if(hay(xs,anterior)&&!hay(xs,orden))return -1
+ if(hay(xs,anterior)&&!hay(xs.slice(1),orden))return xs.includes('ayer')?-1:-2
  if(hay(xs,ahora)||xs[0]==='al'&&xs[1]==='final')return ultimo+1
  return ultimo
 }
@@ -55,8 +57,9 @@ function estado(c){
  if(!q)return null
  const {s,r,o,positivo}=q
  const respuestas=[]
- if(!vista?.soloMental)respuestas.push(escribir(s,r,o,{positivo}))
- for(const p of vista?.testigos??[])respuestas.push(escribir(s,r,o,{positivo,perspectiva:p,fuente:vista.soloMental?'creencia':'observación'}))
+ const fuente=r==='color'?'adjetivo '+c.nombre(a.at(-1)):'relato'
+ if(!vista?.soloMental)respuestas.push(escribir(s,r,o,{positivo,fuente}))
+ for(const p of vista?.testigos??[])respuestas.push(escribir(s,r,o,{positivo,perspectiva:p,fuente:r==='color'?fuente:vista.soloMental?'creencia':'observación'}))
  if(!respuestas.length)return null
  h.sujeto=s
  if(r==='es'&&respuestas.length===1&&respuestas[0].estado==='registrado')return {ceder:true}
@@ -64,7 +67,16 @@ function estado(c){
 }
 function registrar(c){
  let {xs}=c
- if(!xs.length||dudoso62(xs.join(' '))||cuantificadores.has(xs[0])||['quien','quienes'].includes(xs[0]))return null
+ if(dudoso62(xs.join(' '))){
+  const i=pos(xs,percepcion)
+  if(i>=0&&c.h.objeto&&c.h.persona&&c.hechos.some(f=>f.relacion==='en'&&igual(f.sujeto,c.h.objeto))){
+   const p=i>0&&/^\p{Lu}/u.test(c.nombre(xs[i-1]))?c.nombre(xs[i-1]):c.h.persona
+   c.escribir(c.h.objeto,'percepcion incierta','traslado',{perspectiva:p})
+   return {ceder:true}
+  }
+  return null
+ }
+ if(!xs.length||cuantificadores.has(xs[0])||['quien','quienes'].includes(xs[0]))return null
  if(hay(xs,grupo('queria quise planeaba imagine soñe pensaba pedir compre termine ejemplo maquina plan idea compra'))||xs.includes('regla'))return null
  if(xs[0]==='si')return registroRegla(c)
  c.corregir=c.rectificar||esCorreccion(xs)
@@ -74,9 +86,9 @@ function registrar(c){
  if(xs[0]==='en'&&xs[1]==='realidad')xs=sinInicio(xs.slice(2),grupo(','))
  if(!xs.length||xs.includes('quien')||xs.includes('nadie'))return null
  c.xs=xs;c.vista=null
- const escena=registrarEscena(c)
+ const escena=registrarGrupo(c)??registrarRoles(c)??registrarEscena(c)
  if(escena)return escena
- return registroRegla(c)??estado(c)
+ return registroRegla(c)??estado(c)??registrarAccion(c)
 }
 function contradicciones(c){
  const {xs,aristas,consulta}=c
@@ -131,7 +143,7 @@ function preguntarRelacion(c){
 }
 function preguntar(c){
  c.xs=sinInicio(c.xs,grupo('y entonces pero'))
- return contradicciones(c)??preguntarEscena(c)??preguntaRegla(c)??preguntarRelacion(c)
+ return contradicciones(c)??consultarOrden(c)??preguntarEscena(c)??preguntaRegla(c)??preguntarRoles(c)??preguntarRelacion(c)
 }
 function esPregunta(xs,texto){
  if(texto.includes('?')||texto.includes('¿')||consultar.has(xs[0])&&xs[0]!=='quien')return true
@@ -159,11 +171,11 @@ export function leer(q,pausa,c){
   if(esPregunta(t.xs,texto)){
    const i=pos(t.xs,consultar)
    if(i>0&&hay(t.xs.slice(0,i),actitud)&&t.xs[0]!=='si')t.xs=t.xs.slice(i)
-   r=preguntar({...c,...t})
+   r=preguntar({...c,...t,texto})
    continue
   }
   if(c.hechos.length+t.xs.length*3>2048)return falta('La memoria del relato está llena. ¿Abrimos otro hilo?')
-  for(const xs of clausulas(t.xs)){
+  for(const xs of clausulas(t.xs,t.nombre)){
    const contexto={...c,...t,xs,rectificar,tiempo:tiempo(xs,c.hechos)}
    contexto.escribir=(s,r,o,op={})=>c.hecho(s,r,o,{tiempo:contexto.tiempo,corregir:contexto.corregir,fuente:'relato',...op})
    const d=registrar(contexto)

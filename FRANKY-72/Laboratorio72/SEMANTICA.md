@@ -74,3 +74,7 @@ node Laboratorio72/fuzz.mjs /tmp/fuzz-desarrollo-72 130000 200311 conversacion
 ```
 
 El último comando toma la cuota correspondiente a conversación de la campaña de trece familias. Debe usarse un directorio nuevo para iniciar otra corrida. Los lotes históricos están abiertos para depuración y tienen criterios de coincidencia textual. Se detectaron falsos positivos cuando una salida contenía ambos destinos o pedía una aclaración irrelevante. Las pruebas del módulo contrastan valores, referencias, evidencia y la recuperación en otro proceso. Los resultados de estas pruebas deben mantenerse separados de la evaluación final.
+
+## Segundo corte
+
+En el modo cerrado se usa el cierre mínimo del grafo causal. Una realimentación sin estímulo queda inactiva. Si solo se conocen las causas suficientes, pero puede haber entradas externas sin medir, usa `{cerrado:true,fuentesCompletas:false}`. El modo abierto por omisión conserva la incertidumbre. Las analogías buscan simultáneamente en el ejemplo y en el dominio de destino el camino común más corto con las mismas etiquetas y orientaciones, hasta cuatro pasos y 12.000 comparaciones. Cuando varios destinos compiten, se pide otra relación. Una coincidencia estructural no implica equivalencia de significado en cualquier dominio.
