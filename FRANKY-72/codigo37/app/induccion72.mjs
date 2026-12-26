@@ -525,7 +525,12 @@ export function predecir72(modelo,x){
   const lejos=Math.max(0,x-b,a-x),exceso=lejos/Math.max(1,b-a)
   const respaldo=Math.min(...elegidas.map(r=>r.soporte-r.parametros))
   const faseNueva=fueraDeMalla||elegidas.some(r=>r.periodo&&!r.presentes.includes(fase(x,r.periodo)))
-  const confianza=+Math.max(0.1,Math.min(0.58+0.06*respaldo,lejos?0.74:0.94,faseNueva?0.55:1,
+  // Índice conservador inspirado en el límite inferior de Wilson para
+  // aciertos sin fallos. Los residuos de ajuste no son controles aleatorios.
+  // Se penalizan además los huecos entre observaciones enteras.
+  const libres=Math.max(0,respaldo),densidad=m.datos.length/Math.max(1,b-a+1)
+  const prudencia=libres/(libres+1.96**2)*Math.sqrt((1+densidad)/2)
+  const confianza=+Math.max(0.1,Math.min(prudencia,lejos?0.74:0.94,faseNueva?0.55:1,
     m.anomalias.length?0.66:1,m.origen?0.77:1)/(1+exceso/2)).toFixed(3)
   let pregunta=null
   if(faseNueva)pregunta=preguntar(m,x)
@@ -534,6 +539,7 @@ export function predecir72(modelo,x){
     const u=lejos>1?l+signo*Math.floor(lejos/2):x+signo
     if(entrada(u))pregunta=cuestion(u)
   }
+  if(!pregunta&&prudencia<0.8)pregunta=preguntar(m,x)
   return {estado:'hipotesis',valor,confianza,evidencia,pregunta,
     motivo:faseNueva?'La muestra no cubre todas las clases de entradas. Hay que probar otra fase.':
       lejos?'Extrapolación fuera del intervalo medido. Puede haber cambios aún sin observar.':

@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url'
 // Campaña de DESARROLLO. Cada caso cuenta una sola vez, incluidas las
 // pruebas con varias condiciones y los diálogos con muchos turnos.
 // node Laboratorio72/fuzz.mjs directorio número semilla [familia [índice]]
@@ -10,7 +11,7 @@ import {inducir72,transferir72,predecir72} from '../codigo37/app/induccion72.mjs
 import {plan72} from '../codigo37/app/planes72.mjs'
 import {crearGenesis72,validarPerfil72} from '../codigo37/app/genesis72.mjs'
 import {base72,vacio72} from '../codigo37/app/agenda72.mjs'
-const familias=['semantica','conversacion','logica','matematicas','metamorfica','memoria','transferencia','contradicciones','tiempo','causalidad','composicion','generalizacion','incertidumbre']
+export const familias=['semantica','conversacion','logica','matematicas','metamorfica','memoria','transferencia','contradicciones','tiempo','causalidad','composicion','generalizacion','incertidumbre']
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex')
 const guardar=(path,x)=>{writeFileSync(path+'.tmp',JSON.stringify(x,null,1)+'\n');renameSync(path+'.tmp',path)}
 const lista=(n,fn)=>Array.from({length:n},(_,i)=>fn(i))
@@ -19,7 +20,7 @@ function generador(seed){
  let x=seed>>>0||101
  return n=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)%n}
 }
-async function caso(f,i,seed){
+export async function caso(f,i,seed){
  const r=generador((Math.imul(i+1,2654435761)^Math.imul(f+1,23457689)^seed)>>>0)
  const el=a=>a[r(a.length)],ent=n=>r(2*n+1)-n
  const letras='bcdfgjklmnprstvz'
@@ -35,7 +36,14 @@ async function caso(f,i,seed){
   const grafo=barajar([...pares.map(([s,o])=>[s,R,o]),[c,z,w],[v,R,a],[a,w,z],[b,v,c]])
   for(const x of grafo)sem.hecho(...x)
   const y=sem.analogia(a,b,c)
-  return salir([grafo,a,b,c],d,y.valor,'analogía '+inv,y.confianza)
+  // Un nombre generado puede coincidir con la etiqueta de una arista
+  // distractora. Enumera también los pares inversos, sin asumir unicidad.
+  const dirigidas=grafo.flatMap(([s,r,o])=>[[s,r,1,o],[o,r,-1,s]])
+  const destinos=new Set()
+  for(const [s,r,dir,o] of dirigidas)if(s===a&&o===b)
+   for(const [u,v,t,w] of dirigidas)if(u===c&&v===r&&dir===t)destinos.add(w)
+  const esperado=destinos.size===1?[...destinos][0]:'ambiguo'
+  return salir([grafo,a,b,c],esperado,y.estado==='ambiguo'?y.estado:y.valor,'analogía '+inv,y.confianza)
  }
  if(clave==='conversacion'){
   const [a,obj,otro,...lugares]=nuevos(7)
@@ -158,14 +166,14 @@ async function caso(f,i,seed){
   const d=xs.map(u=>[u,f(u)]),j=1+r(n-2)
   d[j][1]+=el([-1,1])*(1+r(100))
   const modelo=inducir72(d),y=predecir72(modelo,x)
-  return salir([d,x],[f(x),[xs[j]]],[y.valor,modelo.anomalias],impares?'recta':'cuadrática',y.confianza)
+  return {medir:u=>u===xs[j]?d[j][1]:f(u),...salir([d,x],[f(x),[xs[j]]],[y.valor,modelo.anomalias],impares?'recta':'cuadrática',y.confianza)}
  }
  const y=predecir72(inducir72(filas),x)
- return salir([filas,x],f0(x),y.valor,tipo,y.confianza)
+ return {medir:f0,...salir([filas,x],f0(x),y.valor,tipo,y.confianza)}
 }
 async function ejecutar(dir,n,seed,f){
  const nombre=familias[f],archivo=join(dir,nombre+'.json')
- const version=hash(['./fuzz.mjs',...['agenda','genesis','planes','induccion','semantica','semescena','semreglas','semrespuesta','semlexico','semlectura'].map(s=>'../codigo37/app/'+s+'72.mjs')].map(s=>readFileSync(new URL(s,import.meta.url),'utf8')))
+ const version=hash(['./fuzz.mjs',...['agenda','genesis','planes','induccion','semantica','semescena','semreglas','relaciones','semrespuesta','semlexico','semlectura'].map(s=>'../codigo37/app/'+s+'72.mjs')].map(s=>readFileSync(new URL(s,import.meta.url),'utf8')))
  const previo=existsSync(archivo)?JSON.parse(readFileSync(archivo)):null
  if(previo&&(previo.seed!==seed||previo.objetivo!==n||version!==previo.version))throw Error('Usa otro directorio o la configuración original.')
  if(previo?.completado)return
@@ -195,7 +203,7 @@ async function ejecutar(dir,n,seed,f){
  console.log(nombre,res.bien+'/'+res.unicos,res.duplicados+' repetidos excluidos',res.excepciones+' excepciones')
 }
 if(!isMainThread)await ejecutar(...workerData)
-else{
+else if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const [dir,total='10000',semilla='20031',solo,indice]=process.argv.slice(2)
  const n=Number(total),seed=Number(semilla)
  if(!dir||!Number.isSafeInteger(n)||n<13||!Number.isSafeInteger(seed))throw Error('Indica directorio, total y semilla.')

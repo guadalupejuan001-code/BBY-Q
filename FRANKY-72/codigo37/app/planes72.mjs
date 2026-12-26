@@ -1,3 +1,5 @@
+import {contrastar72,balance72} from './critica72.mjs'
+import {relacion72} from './relaciones72.mjs'
 // Búsqueda hacia atrás de un plan acotado. Se conservan las dependencias
 // reales de cada resultado. Un plan JSON nunca se evalúa como programa.
 import {run,resolveId,cards,codes} from './genesis13.mjs'
@@ -20,6 +22,11 @@ function simple(v,n=0){
  }else exigir(v===null||Number.isFinite(v)||['boolean','string'].includes(typeof v),'Valor no finito o inválido.')
 }
 function operar(p,g,id,a){
+ if(id.startsWith('^')){
+  const r=relacion72(p.genesis72,id.slice(1),g,a[0])
+  exigir(r.valor!=null,r.pregunta??'Entidad ausente.')
+  return r
+ }
  if(id.startsWith('~')){
   exigir(a.length===1,'La regla aprendida requiere una sola entrada.')
   const r=aplicar72(p,id.slice(1),a[0])
@@ -47,6 +54,15 @@ function operar(p,g,id,a){
   exigir(Array.isArray(origen)&&origen.length>=1&&origen.length<=64&&Array.isArray(velocidad)&&
    origen.length===velocidad.length&&[...origen,...velocidad,t].every(Number.isFinite),'Faltan dos vectores compatibles y un tiempo.')
   return {valor:origen.map((v,i)=>v+t*velocidad[i]),evidencia:'Movimiento uniforme en '+origen.length+' dimensiones'}
+ }
+ if(id==='argumentos')return contrastar72(...a)
+ if(id==='balance'){
+  const r=balance72(p.genesis72??{diario:[]},a[0])
+  return {valor:r,evidencia:'Experimentos del diario activo'}
+ }
+ if(id==='biografia'){
+  const previos=p.archivo51?.total??0,recientes=p.memoria28?.diario??[]
+  return {valor:previos+recientes.length,evidencia:{archivados:previos,recientes:recientes.map(e=>e.tipo)}}
  }
  if(id==='experiencia'){
   const [nombre,x]=a
@@ -83,6 +99,7 @@ export function plan72(p,g,plan){
  function obtener(k){
   if(Object.hasOwn(datos,k))return {valor:datos[k],confianza:1,prueba:[]}
   if(memo.has(k))return memo.get(k)
+  exigir(pendientes.size<16,'Cadena demasiado profunda.')
   exigir(!pendientes.has(k),'Ciclo en '+k)
   pendientes.add(k)
   const exitos=[]

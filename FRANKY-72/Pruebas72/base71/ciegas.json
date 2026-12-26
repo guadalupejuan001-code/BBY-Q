@@ -1,0 +1,412 @@
+[
+  {
+    "tipo": "composición",
+    "grupo": "puerto",
+    "turnos": [
+      "Quien envía se llama sul y quien recibe se llama bar.",
+      "Rita recibió un anillo de parte de Olga.",
+      "¿Y quién fue sul?"
+    ],
+    "esperado": "^Olga",
+    "respuestas": [
+      "Entendido. sul = quien entrega, bar = quien recibe.",
+      "Olga entregó y Rita recibió.",
+      "Olga es sul."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "composición",
+    "grupo": "puerto",
+    "turnos": [
+      "Quien recibe se llama sul y quien envía se llama bar.",
+      "Rita recibió un anillo de parte de Olga.",
+      "¿Y quién fue sul?"
+    ],
+    "esperado": "^Rita",
+    "respuestas": [
+      "Entendido. sul = quien recibe, bar = quien entrega.",
+      "Olga entregó y Rita recibió.",
+      "Rita es sul."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "composición",
+    "grupo": "puerto",
+    "turnos": [
+      "Quien entrega se llama bar.",
+      "Rita recibió un anillo de parte de Olga.",
+      "¿Y quién fue sul?"
+    ],
+    "esperado": "falta|no sé|sin defin",
+    "respuestas": [
+      "Entendido. bar = quien entrega.",
+      "Olga entregó y Rita recibió.",
+      "Falta definir qué significa sul."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "composición",
+    "grupo": "contradicción",
+    "turnos": [
+      "Quien da es tola.",
+      "Quien recibe es tola.",
+      "Lía le pasó la brújula a Inés.",
+      "¿Quién es tola?"
+    ],
+    "esperado": "contradic|ambigu",
+    "respuestas": [
+      "Entendido. tola = quien entrega.",
+      "Entendido. tola = quien entrega, tola = quien recibe.",
+      "Lia entregó y Ines recibió.",
+      "Hay una contradicción. ¿Qué papel corresponde a tola?"
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "composición",
+    "grupo": "contradicción",
+    "turnos": [
+      "Quien da es tola.",
+      "Corrijo, quien recibe es tola.",
+      "Lía le pasó la brújula a Inés.",
+      "¿Quién es tola?"
+    ],
+    "esperado": "^Ines|^Inés",
+    "respuestas": [
+      "Entendido. tola = quien entrega.",
+      "Entendido. tola = quien recibe.",
+      "Lia entregó y Ines recibió.",
+      "Ines es tola."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "composición",
+    "grupo": "contradicción",
+    "turnos": [
+      "Quien da es tola.",
+      "¿Quién es tola?"
+    ],
+    "esperado": "falta|no sé",
+    "respuestas": [
+      "Entendido. tola = quien entrega.",
+      "Falta saber quién entregó y quién recibió."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "composición",
+    "grupo": "herramientas",
+    "turnos": [
+      "Para pintar 7 puertas necesito 21 botes.",
+      "Con 53 botes, ¿cuántas puertas completas puedo pintar?"
+    ],
+    "esperado": "^17 ",
+    "respuestas": [
+      "21 botes por 7 puertas.",
+      "17 puertas completas."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "composición",
+    "grupo": "herramientas",
+    "turnos": [
+      "Para pintar 7 puertas necesito 14 botes.",
+      "Con 53 botes, ¿cuántas puertas completas puedo pintar?"
+    ],
+    "esperado": "^26 ",
+    "respuestas": [
+      "14 botes por 7 puertas.",
+      "26 puertas completas."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "composición",
+    "grupo": "herramientas",
+    "turnos": [
+      "Para pintar 7 puertas necesito 14 latas.",
+      "Con 53 botes, ¿cuántas puertas completas puedo pintar?"
+    ],
+    "esperado": "falta|no sé",
+    "respuestas": [
+      "14 latas por 7 puertas.",
+      "Falta la proporción para puertas."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "composición",
+    "grupo": "máquina",
+    "turnos": [
+      "Investiga esta máquina",
+      "-2 → 9, 0 → 1, 3 → 19",
+      "¿Y con el 15?"
+    ],
+    "esperado": "^Sale 451",
+    "respuestas": [
+      "Probaré reglas lineales, cuadráticas puras con constante y de valor absoluto. Dame pares como 2 → 6.",
+      "Hipótesis única dentro del rango. {\"tipo\":\"cuadrado\",\"a\":2,\"b\":1}",
+      "Sale 451."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "composición",
+    "grupo": "máquina",
+    "turnos": [
+      "Investiga esta máquina",
+      "-2 → 5, 0 → 1, 3 → 7",
+      "¿Y con el 15?"
+    ],
+    "esperado": "^Sale 31",
+    "respuestas": [
+      "Probaré reglas lineales, cuadráticas puras con constante y de valor absoluto. Dame pares como 2 → 6.",
+      "Hipótesis única dentro del rango. {\"tipo\":\"absoluto\",\"a\":2,\"b\":1}",
+      "Sale 31."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "composición",
+    "grupo": "máquina",
+    "turnos": [
+      "Investiga esta máquina",
+      "0 → 1, 3 → 7",
+      "¿Y con el 15?"
+    ],
+    "esperado": "faltan|insuficiente",
+    "respuestas": [
+      "Probaré reglas lineales, cuadráticas puras con constante y de valor absoluto. Dame pares como 2 → 6.",
+      "Faltan datos. ¿Qué sale con -10?",
+      "Faltan datos. ¿Qué sale con -10?"
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "lenguaje libre",
+    "grupo": "entregas",
+    "turnos": [
+      "Al que manda un paquete le decimos filo.",
+      "La carta salió de casa de Eva rumbo a Omar.",
+      "En esta historia, ¿a quién llamarías filo?"
+    ],
+    "esperado": "\\bEva\\b",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "La carta salió de casa de Eva rumbo a Omar.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "ok": false
+  },
+  {
+    "tipo": "lenguaje libre",
+    "grupo": "entregas",
+    "turnos": [
+      "Aquí filo es quien se queda el paquete.",
+      "Omar recibió la carta que le mandó Eva.",
+      "En esta historia, ¿a quién llamarías filo?"
+    ],
+    "esperado": "\\bOmar\\b",
+    "respuestas": [
+      "Cuando hablas de «filo», te refieres a quien se queda el paquete.",
+      "Según tu relato, Omar tiene la carta que le mandó Eva.",
+      "Por «filo» entiendo quien se queda el paquete. ¿Qué detalle quieres revisar?"
+    ],
+    "ok": false
+  },
+  {
+    "tipo": "lenguaje libre",
+    "grupo": "entregas",
+    "turnos": [
+      "Alguien mandó una carta.",
+      "En esta historia, ¿a quién llamarías filo?"
+    ],
+    "esperado": "falta|no sé|no tengo|necesito",
+    "respuestas": [
+      "Alguien mandó una carta.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "lenguaje libre",
+    "grupo": "perspectiva",
+    "turnos": [
+      "Vi que Iván guardó el mapa en el cajón. Sin que él se enterara lo moví al armario.",
+      "¿Dónde cree Iván que está el mapa?"
+    ],
+    "esperado": "cajón",
+    "respuestas": [
+      "Separé la ubicación actual de la que conoce ivan.",
+      "En cajon."
+    ],
+    "ok": false
+  },
+  {
+    "tipo": "lenguaje libre",
+    "grupo": "perspectiva",
+    "turnos": [
+      "Iván vio cómo cambié el mapa del cajón al armario.",
+      "¿Dónde cree Iván que está el mapa?"
+    ],
+    "esperado": "armario",
+    "respuestas": [
+      "Separé la ubicación actual de la que conoce ivan.",
+      "En armario."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "lenguaje libre",
+    "grupo": "perspectiva",
+    "turnos": [
+      "Moví el mapa. No sé si Iván estaba mirando.",
+      "¿Dónde cree Iván que está el mapa?"
+    ],
+    "esperado": "no sé|falta|no tengo|no se puede",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Me falta un dato. ¿Qué vio esa persona o qué le contaron sobre el objeto?"
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "lenguaje libre",
+    "grupo": "plan",
+    "turnos": [
+      "Entro a las nueve. Faltan cuarenta minutos.",
+      "A pie tardo 39 minutos y en bici 18.",
+      "Si quiero hacer el máximo ejercicio medido en minutos sin llegar tarde, ¿qué elijo?"
+    ],
+    "esperado": "a pie|camin",
+    "respuestas": [
+      "yo entro a las nueve. ellos faltan cuarenta minutos.",
+      "¿Y qué pasó después?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "ok": false
+  },
+  {
+    "tipo": "lenguaje libre",
+    "grupo": "plan",
+    "turnos": [
+      "Entro a las nueve. Me quedan 20 minutos.",
+      "Caminando son 39 minutos y en bicicleta 18.",
+      "Si quiero hacer el máximo ejercicio medido en minutos sin llegar tarde, ¿qué elijo?"
+    ],
+    "esperado": "bici",
+    "respuestas": [
+      "yo entro a las nueve. ellos me quedan 20 minutos.",
+      "El sujeto «Caminando» está en singular y «son» en plural. La forma que concuerda es «es».",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "ok": false
+  },
+  {
+    "tipo": "lenguaje libre",
+    "grupo": "plan",
+    "turnos": [
+      "Voy al trabajo a pie o en bicicleta.",
+      "Si quiero hacer el máximo ejercicio medido en minutos sin llegar tarde, ¿qué elijo?"
+    ],
+    "esperado": "no sé|falta|no tengo|necesito",
+    "respuestas": [
+      "yo voy al trabajo a pie o en bicicleta.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "lenguaje libre",
+    "grupo": "excepción",
+    "turnos": [
+      "Solo abren los jueves, excepto feriados. Hoy es jueves y además feriado.",
+      "¿Hoy abre el taller?"
+    ],
+    "esperado": "^no[,. ]+.*feriado",
+    "respuestas": [
+      "Anoté el día y su condición.",
+      "No. Es feriado y aplica la excepción."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "lenguaje libre",
+    "grupo": "excepción",
+    "turnos": [
+      "Abren todos los jueves salvo feriados. Es jueves laborable.",
+      "¿Hoy abre el taller?"
+    ],
+    "esperado": "^sí[,. ]+.*jueves",
+    "respuestas": [
+      "Anoté el día y su condición.",
+      "Sí. Es jueves laborable."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "lenguaje libre",
+    "grupo": "excepción",
+    "turnos": [
+      "El taller tiene un horario especial.",
+      "¿Hoy abre el taller?"
+    ],
+    "esperado": "no sé|falta|no tengo|necesito",
+    "respuestas": [
+      "El taller tiene un horario especial.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "lenguaje libre",
+    "grupo": "corrección",
+    "turnos": [
+      "Pensé en comprar un violín pero terminé comprando una flauta.",
+      "Me equivoqué, lo que pensé comprar era un tambor.",
+      "Al final, ¿qué instrumento compré?"
+    ],
+    "esperado": "flauta",
+    "respuestas": [
+      "El plan era violin y el resultado fue flauta.",
+      "Corregí ese dato.",
+      "El resultado fue flauta."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "lenguaje libre",
+    "grupo": "corrección",
+    "turnos": [
+      "Pensé en comprar un violín pero terminé comprando una flauta.",
+      "Rectifico la compra real, me llevé un tambor.",
+      "Al final, ¿qué instrumento compré?"
+    ],
+    "esperado": "tambor",
+    "respuestas": [
+      "El plan era violin y el resultado fue flauta.",
+      "Corregí ese dato.",
+      "El resultado fue tambor."
+    ],
+    "ok": true
+  },
+  {
+    "tipo": "lenguaje libre",
+    "grupo": "corrección",
+    "turnos": [
+      "Soñé con instrumentos.",
+      "Al final, ¿qué instrumento compré?"
+    ],
+    "esperado": "falta|no sé|no tengo|necesito",
+    "respuestas": [
+      "yo soñé con instrumentos.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "ok": true
+  }
+]

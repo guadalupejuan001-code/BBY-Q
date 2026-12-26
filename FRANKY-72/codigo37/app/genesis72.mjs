@@ -1,3 +1,5 @@
+import {balance72} from './critica72.mjs'
+import {verificarEjemplos72,relacion72} from './relaciones72.mjs'
 // Entrada compartida del chat. El grafo de una conversación es efímero
 // hasta /guardar72. Las órdenes de aprendizaje registran ejemplos, no código.
 import {setImmediate as ceder} from 'node:timers/promises'
@@ -13,7 +15,7 @@ import {vacio72,base72,buscar72,comprobarPares72,fuente72,publica72,registrar72,
 
 export const ayuda72=[
  'FRANKY 72 · Genesis. Las órdenes de aprendizaje guardan datos en este perfil.',
- 'Aprende la regla mapa: 0→3, 1→8, 2→13, 4→23 · ¿Y para 9?',
+ 'Aprende y guarda la regla mapa: 0→3, 1→8, 2→13, 4→23 · ¿Y para 9?',
  '/aprende72 nombre pares · /observa72 nombre pares · /corrige72 nombre pares',
  '/predice72 nombre x · /transfiere72 origen destino pares · /combina72 destino regla1 regla2',
  '/tabla72 nombre [[x,y],…] · /utilidad72 nombre 1…5 · /investiga72 [1…32] · Ctrl+C detiene',
@@ -21,8 +23,9 @@ export const ayuda72=[
  '/sintetiza72 destino {"usar":["f","g"],"ajuste":[…],"control":[…]}',
  '/hecho72 ["sujeto","relación","objeto",{}] · /consulta72 ["sujeto","relación"]',
  '/analogia72 [a,b,c] · /escenario72 [evento,opciones] · /plan72 {"datos":{},"meta":"y","pasos":[]}',
+ '/enlace72 nombre historia [[a,b],[c,d],[e,f,false]] · /proyecta72 nombre entidad',
  '/guardar72 nombre · /usar72 nombre · /olvida72 nombre confirmar · /nuevo limpia el contexto',
- '/memoria72 · /evidencia72 [nombre] · /diario72 [nombre] · /pregunta72'
+ '/memoria72 · /evidencia72 [nombre] · /diario72 [nombre] · /balance72 [nombre] · /pregunta72'
 ].join('\n')
 
 function comprobar(c,t='Datos de Genesis 72 inválidos. Se conserva el perfil anterior.'){if(!c)throw Error(t)}
@@ -49,8 +52,9 @@ export function validarPerfil72(p){
  if(d===undefined)return
  comprobar(d?.version===1&&Buffer.byteLength(serial(d))<=360000&&Array.isArray(d.conceptos)&&d.conceptos.length<=64&&
    Array.isArray(d.historias)&&d.historias.length<=24&&Array.isArray(d.diario)&&d.diario.length<=256)
+ comprobar(d.relaciones===undefined||Array.isArray(d.relaciones)&&d.relaciones.length<=24)
  const carga=new Map(),unicos=new Set()
- for(const c of [...d.conceptos,...d.historias]){
+ for(const c of [...d.conceptos,...d.historias,...d.relaciones??[]]){
   comprobar(valido(c.nombre)&&!unicos.has(c.nombre))
   unicos.add(c.nombre)
  }
@@ -77,17 +81,25 @@ export function validarPerfil72(p){
   }
  }
  for(const h of d.historias)crearSemantica72().cargar(h.grafo)
+ for(const r of d.relaciones??[]){
+  comprobar(d.historias.some(h=>h.nombre===r.historia))
+  verificarEjemplos72(r.pares)
+ }
  for(const e of d.diario){
   comprobar(valido(e.nombre)&&['prueba','correccion','observacion','sintesis','transferencia','composicion'].includes(e.tipo))
   if(e.tipo==='prueba'){
    comprobarPares72([[e.x,e.y]])
-   comprobar(e.antes===null||Number.isSafeInteger(e.antes))
+   comprobar((e.antes===null||Number.isSafeInteger(e.antes))&&Number.isFinite(e.confianza)&&e.confianza>=0&&e.confianza<=1)
+   comprobar(Array.isArray(e.analogias)&&e.analogias.length<=8&&e.analogias.every(a=>valido(a.origen)&&Number.isSafeInteger(a.valor)))
    comprobar(e.resultado===(e.antes===null?'abstencion':e.antes===e.y?'confirmacion':'refutacion'))
   }
  }
 }
+function ocupado(p,d,n){
+ return conocido(p,d,n)||d.historias.some(h=>h.nombre===n)||d.relaciones?.some(h=>h.nombre===n)
+}
 function insertar(p,d,n){
- comprobar(!conocido(p,d,n)&&!d.historias.some(h=>h.nombre===n),'Ese nombre ya existe. Usa /observa72 o /corrige72.')
+ comprobar(!ocupado(p,d,n),'Ese nombre ya existe. Usa /observa72 o /corrige72.')
  const c=base72(n)
  d.conceptos.push(c)
  return c
@@ -162,17 +174,21 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
    return orden?'Aprendizaje en pausa.':null
   }
   if(q.length>24000)return orden?'Entrada demasiado extensa.':null
-  if(!orden&&q.startsWith('/')){foco=null;ultimo=null;return null}
+  if(!orden&&q.startsWith('/')){
+   if(/^\/(?:olvidar|escena borrar|contexto45 borrar)\b/i.test(q))borrar()
+   foco=null;ultimo=null;return null
+  }
   const antes=p.genesis72??vacio72()
   if(!orden){
-   if(reservado24(q))return null
+   const protegida=q.replace(/(-?\d+)\s*(?:→|->|=>|=)\s*(-?\d+)/g,'$1 par $2 coma ')
+   if(reservado24(protegida)){borrar();return null}
    const t=normal(q).replace(/[?¿¡!]/g,'').trim()
    let m
    if(ultimo&&['por que','como lo sabes','que evidencia tienes'].includes(t))return serial(ultimo)
    if(foco&&(m=t.match(/^(?:y )?(?:para |con |si x (?:es|vale) )(-?\d+)$/)))return responder(foco,entero(m[1]))
    if(foco&&(m=t.match(/^(corrijo|observa|anade)\s*[:,]?\s*(-?\d+\s*(?:→|->|=>|=|da|produce).+)$/)))
     q=(m[1]==='corrijo'?'/corrige72 ':'/observa72 ')+foco+' '+m[2]
-   else if((m=t.match(/^(?:aprende|estudia) (?:la regla |el patron )?([a-zñ][a-zñ0-9_-]*)\s*:\s*(.+)$/))&&/[→=>]/.test(m[2]))q='/aprende72 '+m[1]+' '+m[2]
+   else if((m=t.match(/^(?:aprende|estudia) y guarda (?:la regla |el patron )?([a-zñ][a-zñ0-9_-]*)\s*:\s*(.+)$/))&&/[→=>]/.test(m[2]))q='/aprende72 '+m[1]+' '+m[2]
    else{
     foco=null
     const r=especializado(q,grafo)?null:grafo.turno(q)
@@ -183,9 +199,10 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
   const [cmd,...args]=q.split(/\s+/),op=cmd.toLowerCase(),resto=q.slice(cmd.length).trim()
   const datos=()=>resto.slice(args[0]?.length||0).trim()
   if(op==='/ayuda72')return ayuda72
-  if(op==='/memoria72')return serial({conceptos:antes.conceptos.map(c=>c.nombre),historias:antes.historias.map(h=>h.nombre),
+  if(op==='/memoria72')return serial({conceptos:antes.conceptos.map(c=>c.nombre),historias:antes.historias.map(h=>h.nombre),relaciones:antes.relaciones?.map(r=>r.nombre)??[],
     anteriores:[...(p.saber71??[]),...(p.aprendiz59?.reglas??[])].map(c=>c.nombre).concat(Object.keys(p.leyes14??{}).map(k=>k.slice(4)))})
   if(op==='/evidencia72'&&!resto)return serial(ultimo??grafo.detalle()??'Sin evidencia reciente.')
+  if(op==='/balance72')return serial(balance72(antes,resto?nombre(resto):null))
   if(op==='/diario72')return serial(antes.diario.filter(e=>!resto||e.nombre===nombre(resto)).slice(-16))
   if(op==='/pregunta72')return serial(proxima72(p,antes)??'Sin mediciones pendientes.')
   if(op==='/investiga72')return estudiar(resto)
@@ -215,8 +232,24 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
    return 'Recuperé '+k+'.'
   }
   const d=structuredClone(antes)
+  if(op==='/enlace72'){
+   comprobar(!ocupado(p,d,k),'Nombre ocupado.')
+   const historia=nombre(args[1]),ejemplos=json(datos().slice(args[1].length).trim())
+   verificarEjemplos72(ejemplos)
+   comprobar(!reservado24(serial(ejemplos)),'Datos reservados.')
+   ;(d.relaciones??=[]).push({nombre:k,historia,pares:ejemplos})
+   const r=relacion72(d,k,grafo)
+   if(r.rutas.length)escribir(d)
+   ultimo=r
+   return serial(r)
+  }
+  if(op==='/proyecta72'){
+   comprobar(!!datos(),'Falta la entidad de destino.')
+   ultimo=relacion72(d,k,grafo,datos())
+   return serial(ultimo)
+  }
   if(op==='/guardar72'){
-   comprobar(!conocido(p,d,k)&&!d.historias.some(h=>h.nombre===k),'Nombre ocupado.')
+   comprobar(!ocupado(p,d,k),'Nombre ocupado.')
    const g=grafo.exportar()
    comprobar(g.hechos.length&&!g.hechos.some(f=>reservado24([f.sujeto,f.objeto,f.relacion,f.perspectiva,f.fuente].join(' '))),'Historia vacía o reservada.')
    d.historias.push({nombre:k,grafo:g});escribir(d)
@@ -225,7 +258,9 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
   if(op==='/olvida72'){
    comprobar(args[1]==='confirmar','Incluye confirmar para retirar los datos de ese nombre.')
    comprobar(!d.conceptos.some(c=>c.origen===k||c.cadena?.includes(k)),'Una abstracción todavía depende de ese nombre.')
-   comprobar(buscar72(d,k)||d.historias.some(h=>h.nombre===k),'Nombre desconocido.')
+   comprobar(!d.relaciones?.some(r=>r.historia===k),'Una relación depende de esa historia.')
+   comprobar(buscar72(d,k)||d.historias.some(h=>h.nombre===k)||d.relaciones?.some(r=>r.nombre===k),'Nombre desconocido.')
+   if(d.relaciones)d.relaciones=d.relaciones.filter(r=>r.nombre!==k)
    d.historias=d.historias.filter(h=>h.nombre!==k);d.conceptos=d.conceptos.filter(c=>c.nombre!==k)
    d.diario=d.diario.filter(e=>e.nombre!==k)
    escribir(d);borrar()

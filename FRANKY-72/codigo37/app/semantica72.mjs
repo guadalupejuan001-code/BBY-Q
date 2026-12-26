@@ -218,5 +218,5 @@ export function crearSemantica72(){
   if(!r)return null
   return recordar(r).texto
  }
- return {turno,hecho,consulta,predecir,analogia,detalle:()=>ultimo,exportar,cargar,borrar}
+ return {turno,hecho,consulta,predecir,analogia,vigentes:()=>aristas(),detalle:()=>ultimo,exportar,cargar,borrar}
 }
