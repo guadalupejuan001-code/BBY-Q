@@ -10,6 +10,7 @@ import {registroRegla,preguntaRegla} from './semreglas72.mjs'
 import {registrarEscena,preguntarEscena} from './semescena72.mjs'
 import {registrarGrupo,consultarOrden} from './semgrupo72.mjs'
 import {registrarRoles,registrarAccion,preguntarRoles} from './semroles72.mjs'
+import {registrarDiscurso,preguntarDiscurso} from './semdiscurso72.mjs'
 import {binario,falta} from './semrespuesta72.mjs'
 
 const consultar=grupo('donde cuando quien quienes cual cuales cuanto cuantos cuantas como')
@@ -77,7 +78,7 @@ function registrar(c){
   return null
  }
  if(!xs.length||cuantificadores.has(xs[0])||['quien','quienes'].includes(xs[0]))return null
- if(hay(xs,grupo('queria quise planeaba imagine soñe pensaba pedir compre termine ejemplo maquina plan idea compra'))||xs.includes('regla'))return null
+ if(hay(xs,grupo('queria quise planeaba imagine soñe pensaba pedir termine ejemplo maquina plan idea compra'))||xs.includes('regla'))return null
  if(xs[0]==='si')return registroRegla(c)
  c.corregir=c.rectificar||esCorreccion(xs)
  if(c.corregir&&xs[0]==='me')xs=xs.slice(2)
@@ -86,6 +87,9 @@ function registrar(c){
  if(xs[0]==='en'&&xs[1]==='realidad')xs=sinInicio(xs.slice(2),grupo(','))
  if(!xs.length||xs.includes('quien')||xs.includes('nadie'))return null
  c.xs=xs;c.vista=null
+ const discurso=registrarDiscurso(c)
+ if(discurso)return discurso
+ if(xs.includes('compre'))return null
  const escena=registrarGrupo(c)??registrarRoles(c)??registrarEscena(c)
  if(escena)return escena
  return registroRegla(c)??estado(c)??registrarAccion(c)
@@ -143,7 +147,7 @@ function preguntarRelacion(c){
 }
 function preguntar(c){
  c.xs=sinInicio(c.xs,grupo('y entonces pero'))
- return contradicciones(c)??consultarOrden(c)??preguntarEscena(c)??preguntaRegla(c)??preguntarRoles(c)??preguntarRelacion(c)
+ return contradicciones(c)??consultarOrden(c)??preguntarDiscurso(c)??preguntarEscena(c)??preguntaRegla(c)??preguntarRoles(c)??preguntarRelacion(c)
 }
 function esPregunta(xs,texto){
  if(texto.includes('?')||texto.includes('¿')||consultar.has(xs[0])&&xs[0]!=='quien')return true

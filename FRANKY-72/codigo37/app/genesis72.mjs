@@ -12,7 +12,7 @@ import {ritmo37} from './ritmo40.mjs'
 import {reservado24} from './aprender24.mjs'
 import {sinRegistro45} from './habla45.mjs'
 import {vacio72,base72,buscar72,comprobarPares72,fuente72,publica72,registrar72,modelo72,
- resumen72,aplicar72,proxima72,paso72,premio72} from './agenda72.mjs'
+ resumen72,aplicar72,estratega72,proxima72,paso72,premio72} from './agenda72.mjs'
 
 export const ayuda72=[
  'FRANKY 72 · Genesis. Las órdenes de aprendizaje guardan datos en este perfil.',
@@ -28,6 +28,7 @@ export const ayuda72=[
  '/analogia72 [a,b,c] · /escenario72 [evento,opciones] · /plan72 {"datos":{},"meta":"y","pasos":[]}',
  '/enlace72 nombre historia [[a,b],[c,d],[e,f,false]] · /proyecta72 nombre entidad',
  '/guardar72 nombre · /usar72 nombre · /olvida72 nombre confirmar · /nuevo limpia el contexto',
+ '/estrategia72 [nombre] · compara métodos de muestreo con observaciones de otros conceptos',
  '/memoria72 · /evidencia72 [nombre] · /diario72 [nombre] · /balance72 [nombre] · /pregunta72'
 ].join('\n')
 
@@ -209,7 +210,16 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
    else if((m=t.match(/^(?:aprende|estudia) y guarda (?:la regla |el patron )?([a-zñ][a-zñ0-9_-]*)\s*:\s*(.+)$/))&&/[→=>]/.test(m[2]))q='/aprende72 '+m[1]+' '+m[2]
    else{
     foco=null
-    const r=especializado(q,grafo)?null:grafo.turno(q)
+    const derivar=especializado(q,grafo)
+    // Un recuento al final de un turno mixto se deriva al motor anterior.
+    // La primera oración, si es declarativa e independiente, puede aportar
+    // referentes. Los vetos de privacidad se comprueban sobre el turno entero.
+    if(derivar&&q.length<=1200&&!/[?¿]/u.test(q)){
+     const frases=q.split(/(?<=[.!;])\s+/u)
+     if(frases.length===2&&!especializado(frases[0],grafo)&&especializado(frases[1],grafo)&&
+       normal59(frases[1]).split(' ').some(x=>cantidad56(x)>1))grafo.turno(frases[0])
+    }
+    const r=derivar?null:grafo.turno(q)
     ultimo=r===null?null:grafo.detalle()
     return r
    }
@@ -220,6 +230,7 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
   if(op==='/memoria72')return serial({conceptos:antes.conceptos.map(c=>c.nombre),historias:antes.historias.map(h=>h.nombre),relaciones:antes.relaciones?.map(r=>r.nombre)??[],
     anteriores:[...(p.saber71??[]),...(p.aprendiz59?.reglas??[])].map(c=>c.nombre).concat(Object.keys(p.leyes14??{}).map(k=>k.slice(4)))})
   if(op==='/evidencia72'&&!resto)return serial(ultimo??grafo.detalle()??'Sin evidencia reciente.')
+  if(op==='/estrategia72')return serial(estratega72(p,antes,resto?nombre(resto):null))
   if(op==='/balance72')return serial(balance72(antes,resto?nombre(resto):null))
   if(op==='/diario72')return serial(antes.diario.filter(e=>!resto||e.nombre===nombre(resto)).slice(-16))
   if(op==='/pregunta72')return serial(proxima72(p,antes)??'Sin mediciones pendientes.')

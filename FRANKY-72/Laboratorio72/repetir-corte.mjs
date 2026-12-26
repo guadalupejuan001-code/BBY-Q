@@ -9,10 +9,12 @@ import {gunzipSync} from 'node:zlib'
 const src=fileURLToPath(new URL('../',import.meta.url))
 const dir=mkdtempSync(join(tmpdir(),'franky-corte-'))
 const vieja=process.argv.includes('--original')
+const segundo=process.argv.includes('--segundo')
+const origen=segundo?'Pruebas72/corte2':'Pruebas72/corte1'
 const clonar=(a,b=a)=>cpSync(join(src,a),join(dir,b),{recursive:true})
-clonar('codigo37');clonar('Laboratorio60');clonar('Pruebas72/corte1','Pruebas72/inedita')
+clonar('codigo37');clonar('Laboratorio60');clonar(origen,'Pruebas72/inedita')
 if(vieja){
- const datos=JSON.parse(gunzipSync(readFileSync(join(src,'Pruebas72/corte1/cambios.json.gz'))))
+ const datos=JSON.parse(gunzipSync(readFileSync(join(src,origen,'cambios.json.gz'))))
  for(const [path,body] of Object.entries(datos)){
   if(!/^codigo37\/app\/[a-z0-9_-]+\.mjs$/i.test(path))throw Error('Ruta inválida.')
   const dest=join(dir,path)
@@ -23,7 +25,28 @@ if(vieja){
 const ejecutar=(cwd,programa,args)=>execFileSync(programa,args,{cwd,stdio:['ignore','pipe','inherit'],timeout:120000})
 ejecutar(dir,'sha256sum',['-c','--quiet',vieja?'Pruebas72/inedita/sello72.sha256':join(src,'Pruebas72/sello72.sha256')])
 const resultados={}
-for(const [k,script] of [['estructuras','evaluar.mjs'],['transferencia','medir.mjs'],['lenguaje','correr.mjs']]){
+if(segundo){
+ for(const [k,script,control] of [
+  ['dialogo','ejecutar.mjs','repeticion72.sha256'],
+  ['series','evaluar.mjs','RESULTADOS.sha256'],
+  ['grafos','evaluar.mjs','SALIDA.sha256']
+ ]){
+  const d=join(dir,'Pruebas72/inedita',k)
+  ejecutar(d,'sha256sum',['-c','--quiet','SELLO.sha256'])
+  const out=ejecutar(d,process.execPath,[script])
+  if(k==='grafos'){
+   writeFileSync(join(d,'respuestas.jsonl'),out)
+   const md=ejecutar(d,process.execPath,['medir.mjs'])
+   writeFileSync(join(d,'resultados.md'),md)
+   resultados.grafos=md.toString().split('\n').filter(x=>x.startsWith('| total ')||x.startsWith('| balanceado '))
+  }else if(k==='series'){
+   const x=JSON.parse(readFileSync(join(d,'resultados.json')))
+   resultados.series={errores:x.errores,validas:x.validas,informativas:x.informativas,
+     bloques:Object.fromEntries(Object.entries(x.grupos).filter(([k])=>k.split('/').length<=2))}
+  }else resultados.dialogo=JSON.parse(readFileSync(join(d,'resumen72.json')))
+  if(vieja)ejecutar(d,'sha256sum',['-c','--quiet',control])
+ }
+}else for(const [k,script] of [['estructuras','evaluar.mjs'],['transferencia','medir.mjs'],['lenguaje','correr.mjs']]){
  const d=join(dir,'Pruebas72/inedita',k)
  ejecutar(d,'sha256sum',['-c','--quiet','SELLO.sha256'])
  ejecutar(d,process.execPath,[script])
@@ -34,7 +57,7 @@ for(const [k,script] of [['estructuras','evaluar.mjs'],['transferencia','medir.m
  if(vieja)for(const nombre of ['metricas.json','resultado72.json','salidas72.json','registro.ndjson']){
   const f=join(d,nombre)
   if(!existsSync(f))continue
-  const anterior=join(src,'Pruebas72/corte1',k,nombre)
+  const anterior=join(src,origen,k,nombre)
   const normalizar=file=>{
    if(k!=='estructuras'||nombre!=='metricas.json')return readFileSync(file)
    const o=JSON.parse(readFileSync(file));delete o.duracionMs

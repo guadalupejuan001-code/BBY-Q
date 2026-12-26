@@ -1,4 +1,4 @@
-# Revisión humana posterior
+# Revisión posterior por el agente evaluador
 
 He cotejado las 64 respuestas finales de cada versión con sus objetivos. Las anotaciones siguientes no cambian las puntuaciones selladas.
 

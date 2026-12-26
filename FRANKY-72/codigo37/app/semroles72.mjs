@@ -2,6 +2,7 @@
 // en preguntas. El hecho conserva el sintagma nominal, incluido su complemento.
 import {grupo,hay,pos,igual,verbo,articulo,negacion,mental,copula,ahora,anterior,sinInicio,percepcion,movimiento} from './semlexico72.mjs'
 import {sinDato,expresar} from './semconsulta72.mjs'
+import {resolver} from './semdiscurso72.mjs'
 import {resultado,ambiguo} from './semrespuesta72.mjs'
 import {cantidad56} from './numero56.mjs'
 
@@ -170,7 +171,7 @@ function propiedad(c){
  const a=xs.slice(j>i?j+1:i+2,seg>i?seg:undefined).filter(x=>!marco.has(x)&&!/^(hech|fabricad|compuest)/.test(x))
  const s=frase(a)||h.sujeto
  if(!legitimo(s)||!hechos.some(f=>f.relacion===r||igual(s,f.sujeto))&&!igual(s,h.sujeto))return null
- const d=consulta(s,r,null,{perspectiva:p||''})
+ const d=resolver(c,s,r,p||'')
  if(d.estado!=='conocido')return expresar(c,d)
  if(r==='hora'&&Number.isInteger(+d.valor))return expresar(c,d,Math.floor(d.valor/60)+':'+String(d.valor%60).padStart(2,'0'))
  if(r==='color'){
@@ -215,7 +216,7 @@ function preguntaAccion(c){
  if(fin>=0)a=a.slice(0,fin)
  const s=persona(c,a,v)
  if(!legitimo(s))return null
- return expresar(c,c.consulta(s,rel))
+ return expresar(c,resolver(c,s,rel))
 }
 export function preguntarRoles(c){
  return propiedad(c)??preguntaAccion(c)

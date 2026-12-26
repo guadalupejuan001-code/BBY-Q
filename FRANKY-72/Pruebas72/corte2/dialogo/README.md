@@ -20,7 +20,7 @@ Se redactaron a ciegas 32 pares de conversaciones independientes de dos o tres t
 
 Se recibieron 180 respuestas no vacías de cada versión. Una segunda ejecución independiente de la 72 reprodujo byte por byte las respuestas, las fichas, el resumen y los fallos. De las 64 finales, 58 son idénticas entre versiones. En 27 de las 32 parejas de la 72 y en 28 de la 71, el texto final se mantiene idéntico al cambiar la situación. En la 72, 41 respuestas finales se concentran en dos fórmulas genéricas de falta de información, con 23 y 18 apariciones.
 
-Ambas versiones recuperan el peso de la cápsula principal en N12a. La 72 también indica específicamente que desconoce el color del cuadro en C10b, pero responde igual cuando sí se ha dado en C10a. La 71 comunica el color correcto en C10a con un giro que la expresión regular excluye. Véase [la revisión humana](auditoria.md). Las tasas describen estos ejemplos, con dependencia dentro de los pares y pocos controles por tipo.
+Ambas versiones recuperan el peso de la cápsula principal en N12a. La 72 también indica específicamente que desconoce el color del cuadro en C10b, pero responde igual cuando sí se ha dado en C10a. La 71 comunica el color correcto en C10a con un giro que la expresión regular excluye. Véase [la revisión del agente](auditoria.md). Las tasas describen estos ejemplos, con dependencia dentro de los pares y pocos controles por tipo.
 
 ## Reproducción
 

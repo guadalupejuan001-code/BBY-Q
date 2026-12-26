@@ -4,7 +4,7 @@ import {conjugar56} from './verbos56.mjs'
 import {verbo,grupo} from './semlexico72.mjs'
 import {resultado} from './semrespuesta72.mjs'
 
-const interrogativos=grupo('que quien quienes cual cuales donde adonde cuando como')
+const interrogativos=grupo('que quien quienes cual cuales donde adonde cuando como cuanto cuanta cuantos cuantas')
 const preposiciones=grupo('en de por a con para')
 const segunda=new Map([['mi','tu'],['mis','tus'],['me','te'],['nos','os']])
 export function sinDato(c,e=[],estado='desconocido'){
@@ -14,6 +14,7 @@ export function sinDato(c,e=[],estado='desconocido'){
  let conjugado=false
  const partes=a.map((x,j)=>{
   if(x==='yo')return ''
+  if(['se','de','del','como','a','en','le','la','las','lo','los','el','un','una'].includes(x)&&j>0)return x
   if(segunda.has(x))return segunda.get(x)
   const v=verbo(x,nombre)
   const opciones=!conjugado&&v?.persona===1&&v.numero==='singular'&&v.modo==='simple'

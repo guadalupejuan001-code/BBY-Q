@@ -1,6 +1,7 @@
 // Inducción escalar abierta a nuevos parámetros. Los perfiles conservan datos
 // y parámetros JSON. Nunca se interpreta como código el texto de una fórmula.
 import {inferir59, predecir59} from './induccion59.mjs'
+import {buscarEstructuras72,evaluarEstructura72} from './estructuras72.mjs'
 
 const MAX_X = 1_000_000, MAX_Y = 1_000_000_000_000, MAX_PARES = 256
 const entrada = n => Number.isSafeInteger(n) && Math.abs(n) <= MAX_X
@@ -95,6 +96,10 @@ function extenderCubica(d,lista){
   if(r)lista.push(r)
 }
 function aplicar(r,x){
+  if(r.terminos){
+    const y=evaluarEstructura72(r,x)
+    return salida(y)?y:null
+  }
   if(r.cubica){
     const [a,b,c,d,h]=r.cubica.map(BigInt),t=BigInt(x)
     const y=((a*t+b)*t+c)*t+d
@@ -304,6 +309,9 @@ function buscar(d){
     // de una fila es prospectiva, la evidencia original sigue intacta.
     for(let i=0;i<n;i++) tramos([...d.slice(0,i),...d.slice(i+1)],lista,d)
   }
+  // Búsqueda de último recurso. Conservar la vía rápida para tendencias,
+  // familias exactas y anomalías que ya tienen una explicación.
+  if(!lista.length&&n>=7)lista.push(...buscarEstructuras72(d,verificar,mcd))
   if(!lista.length)return provisionales(d)
   return lista.sort((a,b)=>a.coste-b.coste || a.errores.length-b.errores.length ||
     (a.formula<b.formula?-1:a.formula>b.formula?1:0))
@@ -393,9 +401,20 @@ export function actualizar72(modelo,x,y,{corregir=false}={}){
 function respaldado(origen,reglas){
   return !origen.anomalias.length&&reglas.every(r=>!r.errores.length&&r.soporte-r.parametros>=2)
 }
+function fasePendiente(r,x){
+  if(r.base)return fasePendiente(r.base,x)||(r.diferencia&&fasePendiente(r.diferencia,x))
+  if(r.terminos)return r.terminos.some(t=>t.m&&!t.presentes.includes(fase(x,t.m)))
+  return r.periodo&&!r.presentes.includes(fase(x,r.periodo))
+}
+// Una nueva calibración no debe borrar la cautela de una combinación
+// exploratoria ni de una identidad inferida de dos tablas parciales.
+function limiteEstructura(r){
+  if(r.supuesto==='identidad conjunta')return 0.3
+  if(r.terminos)return 0.55
+  return r.base?Math.min(limiteEstructura(r.base),r.diferencia?limiteEstructura(r.diferencia):1):1
+}
 function cubierto(m,r,x){
-  return (m.paso<=1||(x-m.referencia)%m.paso===0)&&
-    (!r.periodo||r.presentes.includes(fase(x,r.periodo)))
+  return (m.paso<=1||(x-m.referencia)%m.paso===0)&&!fasePendiente(r,x)
 }
 
 // Sólo la identidad no gasta parámetros de destino. El primer desfase
@@ -436,13 +455,40 @@ function diferencias(origen,reglas,d){
     const ajustes=buscar(interiores)
     for(const diferencia of ajustes){
       if(diferencia.provisional||diferencia.errores.length||diferencia.coste!==ajustes[0].coste)continue
-      if(!['lineal','ciclo','residuos','tramos','valor absoluto'].includes(diferencia.tipo))continue
+      if(!['lineal','ciclo','residuos','tramos','valor absoluto','combinación'].includes(diferencia.tipo))continue
       const r=verificar({tipo:'transferida',base,diferencia,parametros:diferencia.parametros+1,
         formula:'('+base.formula+') + ('+diferencia.formula+')'},d,0)
       if(r)lista.push(r)
     }
   }
   return lista.sort((a,b)=>a.coste-b.coste)
+}
+
+// Dos tablas insuficientes pueden identificar juntas una regla. Probar
+// identidad de unidades, dejando fuera los extremos nuevos del destino.
+// Las coincidencias en ambas tablas nunca sirven como controles.
+function conjunta(origen,tabla){
+  const d=tabla.limpios
+  if(origen.origen||origen.datos.length<4||d.length<4)return null
+  const comunes=new Map(origen.datos),nuevas=[]
+  for(const par of d){
+    const [x,y]=par
+    if(!comunes.has(x))nuevas.push(par)
+    else if(comunes.get(x)!==y)return null
+  }
+  if(nuevas.length<4||nuevas.length+comunes.size>MAX_PARES)return null
+  const controles=[nuevas[0],nuevas.at(-1)]
+  const ajuste=inducir72([...origen.datos,...nuevas.slice(1,-1)])
+  const reglas=ajuste.reglas.filter(r=>r.seleccionada)
+  if(!reglas.length||!respaldado(ajuste,reglas))return null
+  const propuestas=[]
+  for(const base of reglas){
+    if(base.tipo==='constante')continue
+    const r=verificar({tipo:'transferida',supuesto:'identidad conjunta',base,
+      p:[0,1,0,1],parametros:2,formula:base.formula},d,0)
+    if(r)propuestas.push(r)
+  }
+  return propuestas.length?construir(tabla,propuestas,'validada',origen,controles):null
 }
 
 // Para validar la calibración afín se ajustan dos anclas con salidas de
@@ -454,7 +500,12 @@ export function transferir72(modelo,anclas){
   const local=estado=>construir(tabla,buscar(tabla.limpios),estado,origen)
   if(tabla.contradicciones.length)return local('refutada')
   const reglas=origen.reglas.filter(r=>r.seleccionada)
-  if(origen.estado!=='candidata'||!reglas.length||!tabla.limpios.length)return local('insuficiente')
+  if(origen.estado!=='candidata'||!reglas.length||!tabla.limpios.length){
+    const alternativa=local('insuficiente')
+    if(origen.estado==='insuficiente'&&alternativa.estado==='insuficiente')
+      return conjunta(origen,tabla)??alternativa
+    return alternativa
+  }
   if(tabla.limpios.some(([x])=>origen.anomalias.includes(x)||bordeInestable(origen,x)))return local('insuficiente')
   if(tabla.limpios.length<3){
     const tentativas=tantear(origen,reglas,tabla.limpios)
@@ -630,16 +681,18 @@ export function predecir72(modelo,x){
   const [a,b]=m.rango
   const lejos=Math.max(0,x-b,a-x),exceso=lejos/Math.max(1,b-a)
   const respaldo=Math.min(...elegidas.map(r=>r.soporte-r.parametros))
-  const faseNueva=fueraDeMalla||elegidas.some(r=>r.periodo&&!r.presentes.includes(fase(x,r.periodo)))
+  const faseNueva=fueraDeMalla||elegidas.some(r=>fasePendiente(r,x))
   // Índice conservador inspirado en el límite inferior de Wilson para
   // aciertos sin fallos. Los residuos de ajuste no son controles aleatorios.
   // Se penalizan además los huecos entre observaciones enteras.
   const libres=Math.max(0,respaldo),densidad=m.datos.length/Math.max(1,b-a+1)
   const prudencia=libres/(libres+1.96**2)*Math.sqrt((1+densidad)/2)
-  const confianza=+Math.max(0.1,Math.min(prudencia,disenso?0.3:1,lejos?0.74:0.94,faseNueva?0.55:1,
+  const limite=Math.min(...elegidas.map(limiteEstructura))
+  const conjunta=elegidas.some(r=>r.supuesto==='identidad conjunta')
+  const confianza=+Math.max(0.1,Math.min(prudencia,limite,disenso?0.3:1,lejos?0.74:0.94,faseNueva?0.55:1,
     m.anomalias.length?0.66:1,m.origen?0.77:1)/(1+exceso/2)).toFixed(3)
   let pregunta=null
-  if(disenso||faseNueva)pregunta=preguntar(m,x)
+  if(disenso||faseNueva||limite<1)pregunta=preguntar(m,x)
   else if(lejos){
     const l=x>b?b:a,signo=Math.sign(x-l)
     const u=lejos>1?l+signo*Math.floor(lejos/2):x+signo
@@ -648,6 +701,7 @@ export function predecir72(modelo,x){
   if(!pregunta&&prudencia<0.8)pregunta=preguntar(m,x)
   return {estado:'hipotesis',valor,confianza,evidencia,pregunta,
     motivo:disenso?'Sólo una parte de los ajustes locales respalda la transferencia. Hay que distinguirlos.':
+      conjunta?'Ambas tablas juntas sugieren una regla común. Conviene verificar la identidad en destino.':
       faseNueva?'La muestra no cubre todas las clases de entradas. Hay que probar otra fase.':
       lejos?'Extrapolación fuera del intervalo medido. Puede haber cambios aún sin observar.':
       'Predicción de una regla compatible dentro del intervalo observado.'}
@@ -690,7 +744,7 @@ export function sugerir72(modelo,candidatos){
     }
     const alcance=vistos.size?Math.log1p(distancia):-Math.log1p(Math.abs(x))
     const explorar=(m.paso>1 && mcd(BigInt(x-m.referencia),BigInt(m.paso))===1n)||
-      opciones.some(r=>r.periodo&&!r.presentes.includes(fase(x,r.periodo)))?0.5:0
+      opciones.some(r=>fasePendiente(r,x))?0.5:0
     const prioridad=100*disenso+interes+explorar+alcance/32
     if(control&&!hayControl||control===hayControl&&prioridad>max){
       max=prioridad;mejor=x;hayControl=control

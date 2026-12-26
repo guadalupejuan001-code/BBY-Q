@@ -1,3 +1,4 @@
+import {crearSelector72,elegirEntrada72} from './estrategias72.mjs'
 import {opciones72,revelar72} from './sondas72.mjs'
 import {predecir as predecir14} from './deduccion14.mjs'
 // La agenda sólo entrega abscisas al selector. Una orden /fuente72 autoriza
@@ -7,7 +8,7 @@ import {url65} from './fuentes65.mjs'
 import {crearTransporte61} from './red61.mjs'
 import {ritmo37,premiarControles72} from './flujo35.mjs'
 import {activa35} from './proposito35.mjs'
-import {inducir72,predecir72,sugerir72,transferir72} from './induccion72.mjs'
+import {inducir72,predecir72,transferir72} from './induccion72.mjs'
 import {evaluar} from './laboratorio71.mjs'
 import {inferir59,predecir59} from './induccion59.mjs'
 
@@ -103,6 +104,11 @@ function prioridad(p,d,c,f){
  const peso=utilidad+debilidad*2+incertidumbre+curiosidad+avance*f.intensidad
  return {c,xs,m,peso,criterio:{utilidad,debilidad,incertidumbre,curiosidad,avance}}
 }
+const selectores=new WeakMap()
+export function estratega72(p,d,excluir){
+ if(!selectores.has(p))selectores.set(p,crearSelector72())
+ return selectores.get(p)(d,excluir)
+}
 export function proxima72(p,d){
  const f=ritmo37(p.flujo35??{})
  const opciones=d.conceptos.filter(c=>c.fuente).map(c=>prioridad(p,d,c,f)).filter(Boolean)
@@ -112,10 +118,13 @@ export function proxima72(p,d){
  // Frente a una refutación, buscar la frontera local del error.
  const ultimo=d.diario.findLast(e=>e.nombre===c.nombre&&e.tipo==='prueba')
  const sondear=ultimo?.resultado==='refutacion'
- const x=sondear?xs.sort((a,b)=>Math.abs(a-ultimo.x)-Math.abs(b-ultimo.x))[0]:sugerir72(m,xs)??xs[0]
+ const politica=!sondear&&!c.origen&&c.datos.length<8?estratega72(p,d,c.nombre):null
+ const metodo=politica?.metodo??'separar'
+ const x=sondear?xs.sort((a,b)=>Math.abs(a-ultimo.x)-Math.abs(b-ultimo.x))[0]:elegirEntrada72(m,xs,metodo)??xs[0]
  if(!xs.includes(x))throw Error('No hay medición disponible para esa entrada.')
  const pred=predecir72(m,x)
- return {nombre:c.nombre,x,criterio,pred,estrategia:sondear?'delimitar el error':'separar hipótesis',
+ if(politica?.ensayos.length)criterio.muestreo={metodo,memorias:politica.ensayos.length,ventaja:politica.tabla.find(f=>f.metodo===metodo).puntos}
+ return {nombre:c.nombre,x,criterio,pred,estrategia:sondear?'delimitar el error':metodo==='separar'?'separar hipótesis':metodo,
     alternativas:m.reglas.slice(0,4).map(r=>r.formula)}
 }
 // Una analogía entre dominios compite con el ajuste local en dos controles
