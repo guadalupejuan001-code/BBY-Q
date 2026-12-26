@@ -1,3 +1,4 @@
+import {crearGenesis72,validarPerfil72} from './genesis72.mjs'
 import {hilo71} from "./hilo71.mjs"
 import {archivo51} from './archivo51.mjs'
 import {continuidad51,ayuda51} from './continuidad51.mjs'
@@ -61,7 +62,7 @@ import {archivo15} from './programas15.mjs';
 import {leerLocal,ordenarLocal,demostrar,demoTexto} from './local14.mjs';
 import {practicar} from './curso14.mjs';
 import {chat48,execute48,demo48} from './r48.mjs';
-// FRANKY 71 · Una sola entrada. No se ejecutan acciones de OpenCode ni texto del modelo.
+// FRANKY 72 · Una sola entrada. No se ejecutan acciones de OpenCode ni texto del modelo.
 import {readFileSync as read,writeFileSync as write,mkdirSync,renameSync,unlinkSync,lstatSync,existsSync,openSync,closeSync,fsyncSync} from 'node:fs';
 import {join,dirname,resolve,isAbsolute} from 'node:path';
 import {homedir} from 'node:os';
@@ -153,9 +154,9 @@ function publicarPerfil(){
  const serial=JSON.stringify(profile)+'\n';
  if(Buffer.byteLength(serial)>2000000)throw Error('El perfil superaría el tamaño admitido. Se conserva el archivo anterior.');
  if(backup!==null){
-  let b=join(memory,'antes-de-70.json');
+  let b=join(memory,'antes-de-72.json');
   if(existsSync(b)&&regular(b,2_000_000)!==backup){
-   b=join(memory,'antes-de-70-'+randomBytes(8).toString('hex')+'.json')
+   b=join(memory,'antes-de-72-'+randomBytes(8).toString('hex')+'.json')
   }
   if(!existsSync(b))publicar37(b,backup);
   if(regular(b,2_000_000)!==backup)throw Error('Copia anterior incompleta. Se dejó el perfil intacto.');
@@ -169,59 +170,64 @@ function load(alternativa32){
  model=conversador23(makeReverse11(...cursos),leerCurso('voz23'),cursos[0].topics,leerCurso('temas23'));
  const original=alternativa32??(existsSync(path)?regular(path,2_000_000):null);
  profile=original!==null?JSON.parse(original):{version:12,topics:model.learn.blank(),work:initial(),tasks:{},messages:0};
- if(profile?.version!==12||!model.learn.valid(profile.topics)||!Array.isArray(profile.work?.seen)||!Number.isSafeInteger(profile.messages)||!profile.tasks||typeof profile.tasks!=='object')throw Error('Perfil de FRANKY 71 incompatible. Se conservó intacto.');
+ if(profile?.version!==12||!model.learn.valid(profile.topics)||!Array.isArray(profile.work?.seen)||!Number.isSafeInteger(profile.messages)||!profile.tasks||typeof profile.tasks!=='object')throw Error('Perfil de FRANKY 72 incompatible. Se conservó intacto.');
  profile.dialogo23??=[];revisar23(profile.dialogo23);
  const anterior51=profile.revision51===undefined;
  const anterior52=profile.revision52===undefined;
  if(profile.revision55!==undefined&&(profile.revision55!==1||profile.revision54===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
  if(profile.revision56!==undefined&&(profile.revision56!==1||profile.revision55===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
  if(profile.revision57!==undefined&&(profile.revision57!==1||profile.revision56===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
  if(profile.revision58!==undefined&&(profile.revision58!==1||profile.revision57===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
  if(profile.revision59!==undefined&&(profile.revision59!==1||profile.revision58===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
  if(profile.revision60!==undefined&&(profile.revision60!==1||profile.revision59===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
  if(profile.revision61!==undefined&&(profile.revision61!==1||profile.revision60===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
  if(profile.revision62!==undefined&&(profile.revision62!==1||profile.revision61===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
  if(profile.revision63!==undefined&&(profile.revision63!==1||profile.revision62===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
  if(profile.revision64!==undefined&&(profile.revision64!==1||profile.revision63===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
  if(profile.revision65!==undefined&&(profile.revision65!==1||profile.revision64===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
  if(profile.revision66!==undefined&&(profile.revision66!==1||profile.revision65===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
  if(profile.revision67!==undefined&&(profile.revision67!==1||profile.revision66===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
  if(profile.revision68!==undefined&&(profile.revision68!==1||profile.revision67===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
  if(profile.revision69!==undefined&&(profile.revision69!==1||profile.revision68===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
  if(profile.revision70!==undefined&&(profile.revision70!==1||profile.revision69===undefined)){
-  throw Error('El perfil pertenece a otra revisión de FRANKY 71. Se conserva sin cambios.')
+  throw Error('El perfil pertenece a otra revisión de FRANKY 72. Se conserva sin cambios.')
  }
- if(original!==null&&profile.revision70===undefined)backup=original;
+ if(profile.revision72!==undefined&&(profile.revision72!==1||profile.revision70!==1)){
+  throw Error('El perfil requiere otra revisión de FRANKY 72. Se conserva sin cambios.')
+ }
+ validarPerfil72(profile)
+ if(original!==null&&profile.revision72===undefined)backup=original;
+ profile.revision72=1;
  profile.revision55=1;
  profile.revision56=1;
  profile.revision57=1;
@@ -266,7 +272,7 @@ function connectPath(){
 }
 function status(){
  const m=model.learn.stats(profile.topics),names=Object.keys(profile.tasks).map(k=>k.slice(2));
- return ['FRANKY 71 · '+(m.paused?'aprendizaje en pausa':'aprendizaje activo'),'Perfil · '+memory,
+ return ['FRANKY 72 · '+(m.paused?'aprendizaje en pausa':'aprendizaje activo'),'Perfil · '+memory,
  resumen52(profile),continuidad.resumen(profile)+' /continuidad · /vida · /diario ver',estado37(profile),balance40(),balance41(profile),balance42(profile),
  'Loto de Buda · '+(loto.abierto()?'práctica abierta':'disponible')+' · /loto · /ayuda46 · /ayuda45',balanceDesapego43(profile),
  'Taller · '+(profile.inventos40?.length??0)+' herramientas personales · /ingenio · /ayuda40',
@@ -337,7 +343,7 @@ function estado32(){
 }
 const taller31=aula31(leer27('defensa31'),leer27('recuerdos31'),leer27('selector31'),leer27('practica30'));
 const taller30=aula30(leer27('practica30'),leer27('selector30'));
-const help=ayuda62+'\n\n'+ayuda61+'\n\n'+ayuda60+'\n\n'+ayuda59+'\n\n'+ayuda58+'\n\n'+ayuda57+'\n\n'+ayuda56+'\n\n'+ayuda55+'\n\n'+ayuda54+'\n\n'+ayuda53+'\n\n'+ayuda52+'\n\nFRANKY 71 · /continuidad y /ayuda51 · Consulta /vida para ver el estado actual, /ensayo50 para explorar un ejemplo y /ayuda50 para leer la guía.\n\n'+ayuda49+'\n\n'+ayuda48+'\n\n'+ayuda47+'\n\n'+ayuda46+'\n\n'+ayuda45+'\n\n'+ayuda44+'\n\n'+ayuda43+'\n\n'+ayuda42+'\n\n'+ayuda41+'\n\n'+ayuda40+'\n\n'+ayuda39+'\n\n'+ayuda38+'\n\n'+ayuda36+'\n\n'+guia35+'\n\n'+help34+'\n\n'+guia33+'\n\n'+guia32+'\n\n'+guia31.replaceAll('/defensa ','/defensa31 ')+'\n\n'+guia30+'\n\n'+guia29+'\n\n'+guia28+'\n\n'+guia27+'\n\nFRANKY 71 · Charla, Termux y OpenCode\nPrueba «¿Qué aprendiste de mí?», «guarda mis asociaciones», «olvida mis asociaciones», «¿cómo lo sabes?». Escribe con naturalidad. Prueba «solo escucha», «¿y tú qué opinas?», «volvamos a lo anterior» o «recuerda que cuando digo foco quiero decir más corto».\n'+ayuda26+'\n'+guia25+'\n'+guia22+'\n'+guia21+'\n'+guia20+'\n'+guia19+'\n'+ayuda18+'\n--sintetizar-py casos.json · --reparar-py modulo.py casos.json · --parche-py modulo.py casos.json · --datos PEDIDO · --probar-datos RUTA PEDIDO\n'+
+const help=ayuda62+'\n\n'+ayuda61+'\n\n'+ayuda60+'\n\n'+ayuda59+'\n\n'+ayuda58+'\n\n'+ayuda57+'\n\n'+ayuda56+'\n\n'+ayuda55+'\n\n'+ayuda54+'\n\n'+ayuda53+'\n\n'+ayuda52+'\n\nFRANKY 72 · /continuidad y /ayuda51 · Consulta /vida para ver el estado actual, /ensayo50 para explorar un ejemplo y /ayuda50 para leer la guía.\n\n'+ayuda49+'\n\n'+ayuda48+'\n\n'+ayuda47+'\n\n'+ayuda46+'\n\n'+ayuda45+'\n\n'+ayuda44+'\n\n'+ayuda43+'\n\n'+ayuda42+'\n\n'+ayuda41+'\n\n'+ayuda40+'\n\n'+ayuda39+'\n\n'+ayuda38+'\n\n'+ayuda36+'\n\n'+guia35+'\n\n'+help34+'\n\n'+guia33+'\n\n'+guia32+'\n\n'+guia31.replaceAll('/defensa ','/defensa31 ')+'\n\n'+guia30+'\n\n'+guia29+'\n\n'+guia28+'\n\n'+guia27+'\n\nFRANKY 72 · Charla, Termux y OpenCode\nPrueba «¿Qué aprendiste de mí?», «guarda mis asociaciones», «olvida mis asociaciones», «¿cómo lo sabes?». Escribe con naturalidad. Prueba «solo escucha», «¿y tú qué opinas?», «volvamos a lo anterior» o «recuerda que cuando digo foco quiero decir más corto».\n'+ayuda26+'\n'+guia25+'\n'+guia22+'\n'+guia21+'\n'+guia20+'\n'+guia19+'\n'+ayuda18+'\n--sintetizar-py casos.json · --reparar-py modulo.py casos.json · --parche-py modulo.py casos.json · --datos PEDIDO · --probar-datos RUTA PEDIDO\n'+
  'bash ~/REVERSE/iniciar                 Conectar al OpenCode abierto\n'+
  'bash ~/REVERSE/iniciar --retomar FRANKY-XXXXXXXX   Reabrir desde tu marca anterior\n'+
  'bash ~/REVERSE/iniciar --ayuda66        Taller de proyectos · --mapa66 carpeta · --puente66\n'+
@@ -602,6 +608,7 @@ let mesa65
 // El chat manual se procesa en serie, incluso si la entrada llega por tubería.
 // El lector de OpenCode conserva su flujo independiente y no dispone de la mesa.
 async function chat61(){
+ const motor72=crearGenesis72(profile,save,{detener:suspendido65})
  const motor71=hilo71(profile,save)
  mesa65=arrancar65(true)
  try{
@@ -621,7 +628,7 @@ async function chat61(){
    if(respuesta66!==null){lenguaje67.soltar();if(!closing)print(respuesta66);continue}
    const respuesta65=await mesa65.chat(q)
    if(respuesta65!==null){lenguaje67.soltar();if(!closing)print(respuesta65);continue}
-   const r=motor71(q,pausa)??lenguaje67.turno(q,pausa)??encuentro.turno(q,profile,pausa)??await mesa.turno(q,{perfil:profile,guardar:save,pausa})
+   const r=await motor72.turno(q,pausa)??motor71(q,pausa)??lenguaje67.turno(q,pausa)??encuentro.turno(q,profile,pausa)??await mesa.turno(q,{perfil:profile,guardar:save,pausa})
    if(!closing){
     const respuesta=r??local(q)
     if(mesa65.abierto()&&suspendido65())await mesa65.detener()
@@ -701,7 +708,7 @@ function accept(frame){
 }
 async function link(debug=false,once=false,old=null,drain=false){
  const file=connectPath();
- print('FRANKY 71 · Node '+process.version+' · Entorno '+(process.env.REVERSE_DISTRO||'actual'));
+ print('FRANKY 72 · Node '+process.version+' · Entorno '+(process.env.REVERSE_DISTRO||'actual'));
  print('Base local de OpenCode · '+file);
  const db=await reader(file,process.env.REVERSE_SQLITE==='python');
  try{
@@ -837,7 +844,7 @@ async function start(args){
     const r=await resolverLote35(datos,perfil,{guardar,parar:()=>closing,...opciones});
     if(!ensayo){r.retomadas=retomadas;r.puntosInvestigacion=perfil.flujo35.puntos-inicio-r.puntosNuevos;r.puntosTotales=perfil.flujo35.puntos}
     if(ensayo&&!json){
-      print(['FRANKY 71 · Ensayo aislado de tareas numéricas · '+r.minutos+' min renovables',
+      print(['FRANKY 72 · Ensayo aislado de tareas numéricas · '+r.minutos+' min renovables',
        r.verificadas+' de '+r.total+' tareas superadas · '+r.hilosUsados+' hilos · hasta '+r.maximoTareasSimultaneas+' tareas distintas y '+r.maximoSimultaneo+' búsquedas simultáneas.',
        ...r.tareas.filter(t=>t.metodo==='transferir'&&t.estado==='verificada').map(t=>'Combiné habilidades para '+t.id+' · '+t.formula+'.'),
        ...r.tareas.filter(t=>t.estado!=='verificada').map(t=>t.id+' · '+t.estado+' · sin recompensa.'),
@@ -887,7 +894,7 @@ async function start(args){
     const c=opciones65(args.slice(1))
     mesa65=arrancar65(false)
     try{
-     print('FRANKY 71 · Investigación en '+c.motor+'. Detener con Ctrl+C.')
+     print('FRANKY 72 · Investigación en '+c.motor+'. Detener con Ctrl+C.')
      await mesa65.iniciar(c,false)
     }finally{await mesa65.detener()}
     return
@@ -900,7 +907,7 @@ async function start(args){
       }},30000);
       reloj.unref()
      }
-     print('FRANKY 71 · Cuéntame una idea o retomemos una pregunta pendiente.\n/ayuda71 · /ayuda70 · /ayuda69 · /ayuda68 · /ayuda67 · /balance67 · /patron67 · /ayuda66 · /plan66 · /practica66 · /taller66 · /ayuda65 · /escritorio65 · /informe65 · /ayuda64 · /verifica64 · /fuzz64 · /ayuda63 · /fuzz63 · /ayuda62 · /encargo · /ayuda61 · Mira panel.png · /ayuda60 · /ciencias · /mapa60 · /hilo60 · /memoria59 · /ayuda · /nuevo · /salir\n'+(profile.dialogo23.find(v=>v.tipo==='nombre')?'Hola, '+profile.dialogo23.find(v=>v.tipo==='nombre').v+'. ¿Qué me cuentas?':'Hola, soy FRANKY. ¿Qué me cuentas?'));
+     print('FRANKY 72 · Cuéntame una idea o retomemos una pregunta pendiente.\n/ayuda72 · /ayuda71 · /ayuda70 · /ayuda69 · /ayuda68 · /ayuda67 · /balance67 · /patron67 · /ayuda66 · /plan66 · /practica66 · /taller66 · /ayuda65 · /escritorio65 · /informe65 · /ayuda64 · /verifica64 · /fuzz64 · /ayuda63 · /fuzz63 · /ayuda62 · /encargo · /ayuda61 · Mira panel.png · /ayuda60 · /ciencias · /mapa60 · /hilo60 · /memoria59 · /ayuda · /nuevo · /salir\n'+(profile.dialogo23.find(v=>v.tipo==='nombre')?'Hola, '+profile.dialogo23.find(v=>v.tipo==='nombre').v+'. ¿Qué me cuentas?':'Hola, soy FRANKY. ¿Qué me cuentas?'));
      await chat61();return
    }
    if(cmd==='--retomar'){

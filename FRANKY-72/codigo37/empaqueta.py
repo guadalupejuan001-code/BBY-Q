@@ -13,19 +13,23 @@ script=(here/'instalar.sh').read_text().replace('__CHECK__',hashlib.sha256(buf).
 import io,zipfile
 raiz=here.parent
 contenido=io.BytesIO()
-admitidos={'codigo37','Curso23','Curso26','Ejemplo35.json','Experimento16','Experimento17','Muestras14','Pruebas19','Pruebas20','Pruebas21','LEEME.md','Laboratorio54','Laboratorio55','Laboratorio56','Laboratorio57','Laboratorio58','Laboratorio59','Laboratorio60','Laboratorio61','Laboratorio62','Laboratorio63','Laboratorio64','Laboratorio65','Laboratorio66','Laboratorio67','Laboratorio68','Laboratorio69','Laboratorio70','Laboratorio71'}
+admitidos={'codigo37','Curso23','Curso26','Ejemplo35.json','Experimento16','Experimento17','Muestras14','Pruebas19','Pruebas20','Pruebas21','LEEME.md','Laboratorio54','Laboratorio55','Laboratorio56','Laboratorio57','Laboratorio58','Laboratorio59','Laboratorio60','Laboratorio61','Laboratorio62','Laboratorio63','Laboratorio64','Laboratorio65','Laboratorio66','Laboratorio67','Laboratorio68','Laboratorio69','Laboratorio70','Laboratorio71','Laboratorio72','Pruebas72','README.md','RESULTADOS.md'}
 with zipfile.ZipFile(contenido,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
  for archivo in sorted(raiz.rglob('*')):
   r=archivo.relative_to(raiz)
-  if r.parts[0] not in admitidos or not archivo.is_file() or archivo.is_symlink() or '__pycache__' in r.parts or archivo.suffix in {'.pyc','.log'}: continue
-  info=zipfile.ZipInfo('FRANKY-71/'+r.as_posix(),(2026,12,22,0,0,0))
+  if r.parts[0] not in admitidos or not archivo.is_file() or archivo.is_symlink() or '__pycache__' in r.parts or archivo.suffix=='.pyc': continue
+  info=zipfile.ZipInfo('FRANKY-72/'+r.as_posix(),(2026,12,22,0,0,0))
   info.create_system=3;info.external_attr=0o100600<<16
   z.writestr(info,archivo.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
 raw=contenido.getvalue()
 fuentes=base64.b64encode(raw).decode('ascii')
-script=script.replace('__ZIP_HASH__',hashlib.sha256(raw).hexdigest()).replace('# __FUENTES70__','\n'.join('#@70 '+fuentes[i:i+120] for i in range(0,len(fuentes),120)))
+script=script.replace('__ZIP_HASH__',hashlib.sha256(raw).hexdigest()).replace('# __FUENTES72__','\n'.join('#@72 '+fuentes[i:i+120] for i in range(0,len(fuentes),120)))
 assert script.endswith('\n__REVERSE_PAYLOAD__\n')and len('\n__REVERSE_PAYLOAD__\n')==21
-out=here.parent/'FRANKY-71.sh'
+import sys
+destino=Path(sys.argv[1]) if len(sys.argv)>1 else raiz.parent
+destino.mkdir(parents=True,exist_ok=True)
+(destino/'FRANKY-72.zip').write_bytes(raw)
+out=destino/'FRANKY-72.sh'
 payload=base64.b64encode(buf).decode('ascii')
 out.write_text(script+''.join(payload[i:i+120]+'\n' for i in range(0,len(payload),120)),encoding='utf-8')
 out.chmod(0o700)

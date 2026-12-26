@@ -5,7 +5,7 @@ const hash32=b=>crypto32.createHash('sha256').update(b).digest('hex');
 function comprobar32(dir,huella){
  const inicio=process.hrtime.bigint(),raiz=p32.join(require('node:os').homedir(),'REVERSE');
  const incidencias=[];let revisados=0,esperados=0,bytes=0,extras=0;
- const fin=()=>({edicion:71,estado:!incidencias.length&&revisados===esperados&&esperados>0?'coincide':'detenido',revisados,esperados,bytes,extras,incidencias,ms:Number(process.hrtime.bigint()-inicio)/1e6});
+ const fin=()=>({edicion:72,estado:!incidencias.length&&revisados===esperados&&esperados>0?'coincide':'detenido',revisados,esperados,bytes,extras,incidencias,ms:Number(process.hrtime.bigint()-inicio)/1e6});
  function registrar(k,motivo){if(incidencias.length<12)incidencias.push({archivo:k,motivo})}
  function privado(s){return (s.mode&0o077)===0&&(!process.getuid||s.uid===process.getuid())}
  function carpeta(path){
@@ -25,7 +25,7 @@ function comprobar32(dir,huella){
    return b
   }finally{fs32.closeSync(h)}
  }
- if(p32.dirname(dir)!==p32.join(raiz,'versiones')||!/^71-[a-f0-9]{12}(?:-r[a-f0-9]{12})?$/.test(p32.basename(dir))||!/^[a-f0-9]{64}$/.test(huella||'')){
+ if(p32.dirname(dir)!==p32.join(raiz,'versiones')||!/^72-[a-f0-9]{12}(?:-r[a-f0-9]{12})?$/.test(p32.basename(dir))||!/^[a-f0-9]{64}$/.test(huella||'')){
   registrar('edición','referencia ausente');return fin()
  }
  let tabla;

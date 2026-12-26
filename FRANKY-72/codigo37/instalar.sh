@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FRANKY 71 · instalación autocontenida y privada. Repetir conserva la memoria.
+# FRANKY 72 · instalación autocontenida y privada. Repetir conserva la memoria.
 set -euo pipefail
 umask 077
 # Resolver solo HOME. No seguir enlaces en REVERSE ni en las versiones instaladas.
@@ -25,14 +25,14 @@ fail(){ printf '\nFRANKY · %s\n' "$*" >&2;exit 1; }
 if [[ "${1:-}" == --fuentes ]];then
   command -v sha256sum >/dev/null && command -v base64 >/dev/null || fail 'Necesito base64 y sha256sum para extraer las fuentes.'
   destino=$(mktemp -d "$HOME/FRANKY-fuentes.XXXXXXXX")
-  salida="$destino/FRANKY-71.zip"
-  sed -n 's/^#@70 //p' "$SELF" | base64 -d > "$salida"
+  salida="$destino/FRANKY-72.zip"
+  sed -n 's/^#@72 //p' "$SELF" | base64 -d > "$salida"
   digest=$(sha256sum < "$salida")
   [[ "${digest%% *}" == '__ZIP_HASH__' ]] || fail 'Las fuentes no pasaron la verificación.'
   printf 'Fuentes verificadas · %s\n' "$salida"
   exit 0
 fi
-printf '\nFRANKY 71 · Buscando el perfil de FRANKY y el entorno de OpenCode…\n'
+printf '\nFRANKY 72 · Buscando el perfil de FRANKY y el entorno de OpenCode…\n'
 probe='
 mem="$HOME/REVERSE/memoria/aprendizaje.json"
 if [[ -f "$mem" && ! -L "$mem" && -O "$mem" ]];then
@@ -105,7 +105,7 @@ mkdir -p "$R"
 [[ -d "$R" && -O "$R" ]] || fail 'Se necesita una carpeta propia en ~/REVERSE.'
 [[ ! -L "$R/iniciar" ]] || fail 'El lanzador no es un archivo regular.'
 if [[ -e "$R/iniciar" && ! -f "$R/iniciar" ]];then fail 'No se puede actualizar el lanzador.';fi
-if [[ -e "$R/iniciar" ]] && ! grep -Eq '^# (REVERSE · Arranque privado de la edición (1[2-9]|2[0-9]|3[0-5])|FRANKY · Arranque privado de la edición (3[5-9]|4[0-9]|5[0-9]|60|61|62|63|64|65|66|67|68|69|70|71))$' "$R/iniciar";then
+if [[ -e "$R/iniciar" ]] && ! grep -Eq '^# (REVERSE · Arranque privado de la edición (1[2-9]|2[0-9]|3[0-5])|FRANKY · Arranque privado de la edición (3[5-9]|4[0-9]|5[0-9]|60|61|62|63|64|65|66|67|68|69|70|71|72))$' "$R/iniciar";then
   fail 'Ya hay otro programa en ~/REVERSE/iniciar. No se reemplazó.'
 fi
 if [[ "$(stat -c %a "$R")" != 700 ]];then
@@ -154,7 +154,7 @@ const bytes=Buffer.from(file.slice(file.lastIndexOf('\n__REVERSE_PAYLOAD__\n')+2
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const sum=sha(bytes);
 if(sum!=='__CHECK__')throw Error('Descarga incompleta de FRANKY.');
-const files=JSON.parse(gzip.gunzipSync(bytes)),dir=path.join(root,'versiones'),v='71-'+sum.slice(0,12)+(reponer==='1'?'-r'+crypto.randomBytes(6).toString('hex'):''),to=path.join(dir,v);
+const files=JSON.parse(gzip.gunzipSync(bytes)),dir=path.join(root,'versiones'),v='72-'+sum.slice(0,12)+(reponer==='1'?'-r'+crypto.randomBytes(6).toString('hex'):''),to=path.join(dir,v);
 function check(p){if(!fs.lstatSync(p).isDirectory()||(fs.lstatSync(p).mode&0o077))throw Error('Carpeta insegura en '+p)}
 if(!fs.existsSync(dir))fs.mkdirSync(dir,{mode:0o700});
 check(dir);
@@ -184,5 +184,5 @@ if [[ "$reponer" = 1 ]] && (( $# == 0 ));then exec bash "$R/iniciar" --integrida
 if (( $# == 0 ));then set -- --chat;fi
 exec bash "$R/iniciar" "$@"
 exit 1
-# __FUENTES70__
+# __FUENTES72__
 __REVERSE_PAYLOAD__

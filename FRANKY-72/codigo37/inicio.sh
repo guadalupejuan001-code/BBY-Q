@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FRANKY · Arranque privado de la edición 71
+# FRANKY · Arranque privado de la edición 72
 set -eu
 umask 077
 # Resolver solo HOME. No seguir enlaces en REVERSE ni en las versiones instaladas.

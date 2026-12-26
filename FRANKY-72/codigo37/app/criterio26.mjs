@@ -140,3 +140,8 @@ export function interpretar26(q,m,forzar=false,modo='completo'){
  if(intentos[1]?.score>=t.score-.025&&intentos[1].num>=2&&t.num>=2&&id!=='cola')return duda('¿Quieres resolver '+nombre26(id).toLowerCase()+' o '+nombre26(intentos[1].id).toLowerCase()+'?');
  return {...info,...resolver26(id,x,info.unidad,'lenguaje')};
 }
+
+// Compartir los límites del diálogo con el planificador sin reformatear valores.
+export function limite72(id,x){
+ return Object.hasOwn(alarmas,id)?alarmas[id](x):''
+}

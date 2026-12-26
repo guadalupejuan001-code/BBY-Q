@@ -1,3 +1,4 @@
+import {avanzar72} from './agenda72.mjs'
 import {avanzar71} from './laboratorio71.mjs'
 import {repasar66} from './formacion66.mjs'
 import {normal59,terminos59} from './indice59.mjs'
@@ -89,7 +90,7 @@ export function informe65(e){
   e.ideas.length?'Usa /lectura65 y un tema para ver citas. Una coincidencia no prueba que sea cierta.':'No tengo evidencia web pertinente.'].filter(Boolean).join('\n')
 }
 export function practicar65(p,guardar,numero){
- const anterior71=p.bitacora71
+ const anterior71=p.bitacora71,anterior72=p.genesis72
  const antes=p.curiosidad35,curio=perfilCurioso35(antes),detalle=explorar35(curio)
  const nuevo=curio.length>(antes?.length||0),ultimo=curio.at(-1)
  const r=ronda64((6500+numero)%10000000,p),anterior=p.practica64
@@ -98,14 +99,16 @@ export function practicar65(p,guardar,numero){
  if(nuevo)p.curiosidad35=curio
  if(r.aceptar)p.practica64=r.propuesta
  const informe71=avanzar71(p)
- try{guardar()}catch(err){
+ let informe72
+ try{informe72=avanzar72(p);guardar()}catch(err){
+  if(anterior72===undefined)delete p.genesis72;else p.genesis72=anterior72
   if(anterior71===undefined)delete p.bitacora71;else p.bitacora71=anterior71
   for(const [k,v] of [['curiosidad35',antes],['practica64',anterior],['oficio66',oficio]])if(v===undefined)delete p[k];else p[k]=v
   throw err
  }
  const [a,b,n]=r.desarrollo,[x,y,m]=r.control
  return (nuevo?'Genesis · '+ultimo.id+' · '+ultimo.consultas+' mediciones. '+(detalle.split('\n')[2]||''):'Exploración de Genesis sin fichas nuevas.')+
-  ' Texto · práctica '+a+' → '+b+' de '+n+', control '+x+' → '+y+' de '+m+'. '+(r.aceptar?'Guardé el ajuste sin perder aciertos en estas series.':'Conservé el ajuste anterior.')+' '+entreno.detalle+' '+informe71
+  ' Texto · práctica '+a+' → '+b+' de '+n+', control '+x+' → '+y+' de '+m+'. '+(r.aceptar?'Guardé el ajuste sin perder aciertos en estas series.':'Conservé el ajuste anterior.')+' '+entreno.detalle+' '+informe71+informe72
 }
 export async function abrir65(c,opts){
  const {navegador65}=c.motor==='qt'?await import('./qt65.mjs'):c.motor==='chromium'?await import('./navegador65.mjs'):await import('./local65.mjs')
