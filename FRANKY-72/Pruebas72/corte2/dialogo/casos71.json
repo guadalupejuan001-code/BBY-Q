@@ -1,0 +1,950 @@
+[
+  {
+    "id": "C01a",
+    "bloque": "cotidiano",
+    "familia": "encargo",
+    "tipo": "dato",
+    "turnos": [
+      "A la vuelta del curro pasé por la tintorería. Mi chaqueta sigue allí.",
+      "El abrigo de mi madre se lo dejé a Rosa en el portal.",
+      "¿A quién le dejé el abrigo?"
+    ],
+    "meta": "Rosa",
+    "patron": "(?:(?:el abrigo )?(?:se )?lo dejaste )?(?:a )?rosa",
+    "respuesta": "Milthon · aclarar\nMe falta un dato para elegir. ¿A quién se refiere la indicación?",
+    "acierto": false
+  },
+  {
+    "id": "C01b",
+    "bloque": "cotidiano",
+    "familia": "encargo",
+    "tipo": "dato",
+    "turnos": [
+      "A la vuelta del curro pasé por la tintorería. Mi chaqueta sigue allí.",
+      "El abrigo de mi madre se lo dejé a Félix en el portal.",
+      "¿A quién le dejé el abrigo?"
+    ],
+    "meta": "Félix",
+    "patron": "(?:(?:el abrigo )?(?:se )?lo dejaste )?(?:a )?felix",
+    "respuesta": "Milthon · aclarar\nMe falta un dato para elegir. ¿A quién se refiere la indicación?",
+    "acierto": false
+  },
+  {
+    "id": "C02a",
+    "bloque": "cotidiano",
+    "familia": "mudanza",
+    "tipo": "dato",
+    "turnos": [
+      "Tengo los vasos en una caja azul y los platos en una amarilla.",
+      "Qué lío, acabo de pasar los vasos a la caja roja.",
+      "¿En qué caja van ahora los vasos?"
+    ],
+    "meta": "roja",
+    "patron": "(?:(?:los vasos )?(?:van|estan|quedaron) )?(?:en )?(?:la )?(?:caja )?roja",
+    "respuesta": "Me falta un dato para saberlo.",
+    "acierto": false
+  },
+  {
+    "id": "C02b",
+    "bloque": "cotidiano",
+    "familia": "mudanza",
+    "tipo": "dato",
+    "turnos": [
+      "Tengo los vasos en una caja azul y los platos en una amarilla.",
+      "Qué lío, acabo de pasar los vasos a la caja verde.",
+      "¿En qué caja van ahora los vasos?"
+    ],
+    "meta": "verde",
+    "patron": "(?:(?:los vasos )?(?:van|estan|quedaron) )?(?:en )?(?:la )?(?:caja )?verde",
+    "respuesta": "Me falta un dato para saberlo.",
+    "acierto": false
+  },
+  {
+    "id": "C03a",
+    "bloque": "cotidiano",
+    "familia": "cambio de agenda",
+    "tipo": "dato",
+    "turnos": [
+      "Íbamos a ir al dentista el martes.",
+      "Al final nos hicieron un hueco para el viernes. El martes tengo peluquería.",
+      "¿Cuándo vamos al dentista entonces?"
+    ],
+    "meta": "viernes",
+    "patron": "(?:(?:vamos al dentista|la cita (?:con el dentista )?es) )?(?:el )?viernes",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "C03b",
+    "bloque": "cotidiano",
+    "familia": "cambio de agenda",
+    "tipo": "dato",
+    "turnos": [
+      "Íbamos a ir al dentista el martes.",
+      "Al final nos hicieron un hueco para el jueves. El martes tengo peluquería.",
+      "¿Cuándo vamos al dentista entonces?"
+    ],
+    "meta": "jueves",
+    "patron": "(?:(?:vamos al dentista|la cita (?:con el dentista )?es) )?(?:el )?jueves",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "C04a",
+    "bloque": "cotidiano",
+    "familia": "restricción y elección",
+    "tipo": "dato",
+    "turnos": [
+      "De postre solo quedan flan y sorbete. El flan lleva huevo y el sorbete no.",
+      "Clara quiere justo el postre que no lleva huevo. ¿Qué le sirvo?"
+    ],
+    "meta": "sorbete",
+    "patron": "(?:(?:sirvele|dale|le sirves|puedes servirle) )?(?:el )?sorbete",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "C04b",
+    "bloque": "cotidiano",
+    "familia": "restricción y elección",
+    "tipo": "dato",
+    "turnos": [
+      "De postre solo quedan flan y sorbete. El flan lleva huevo y el sorbete no.",
+      "Clara quiere justo el postre que lleva huevo. ¿Qué le sirvo?"
+    ],
+    "meta": "flan",
+    "patron": "(?:(?:sirvele|dale|le sirves|puedes servirle) )?(?:el )?flan",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "C05a",
+    "bloque": "cotidiano",
+    "familia": "parentesco",
+    "tipo": "dato",
+    "turnos": [
+      "Mi hermana es Violeta y mi prima es Elsa.",
+      "Violeta adoptó a Lucas el año pasado.",
+      "¿Cómo se llama la madre de Lucas?"
+    ],
+    "meta": "Violeta",
+    "patron": "(?:(?:la madre de lucas )?(?:se llama|es) )?violeta",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "C05b",
+    "bloque": "cotidiano",
+    "familia": "parentesco",
+    "tipo": "dato",
+    "turnos": [
+      "Mi hermana es Violeta y mi prima es Elsa.",
+      "Elsa adoptó a Lucas el año pasado.",
+      "¿Cómo se llama la madre de Lucas?"
+    ],
+    "meta": "Elsa",
+    "patron": "(?:(?:la madre de lucas )?(?:se llama|es) )?elsa",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "C06a",
+    "bloque": "cotidiano",
+    "familia": "reparto",
+    "tipo": "dato",
+    "turnos": [
+      "Había doce empanadas en la bandeja cuando llegué.",
+      "Entre los niños se comieron cinco. El resto quedó intacto.",
+      "¿Cuántas empanadas sobraron?"
+    ],
+    "meta": "siete",
+    "patron": "(?:sobraron |quedaron )?(?:7|siete)(?: empanadas)?",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "C06b",
+    "bloque": "cotidiano",
+    "familia": "reparto",
+    "tipo": "dato",
+    "turnos": [
+      "Había doce empanadas en la bandeja cuando llegué.",
+      "Entre los niños se comieron ocho. El resto quedó intacto.",
+      "¿Cuántas empanadas sobraron?"
+    ],
+    "meta": "cuatro",
+    "patron": "(?:sobraron |quedaron )?(?:4|cuatro)(?: empanadas)?",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "C07a",
+    "bloque": "cotidiano",
+    "familia": "ubicación relativa",
+    "tipo": "dato",
+    "turnos": [
+      "En la estantería de la cocina, el café está justo encima del azúcar y justo debajo del té.",
+      "¿Qué hay justo encima del café?"
+    ],
+    "meta": "té",
+    "patron": "(?:justo encima del cafe )?(?:hay |esta )?(?:el )?te",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "C07b",
+    "bloque": "cotidiano",
+    "familia": "ubicación relativa",
+    "tipo": "dato",
+    "turnos": [
+      "En la estantería de la cocina, el café está justo encima del azúcar y justo debajo del té.",
+      "¿Qué hay justo debajo del café?"
+    ],
+    "meta": "azúcar",
+    "patron": "(?:justo debajo del cafe )?(?:hay |esta )?(?:el )?azucar",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "C08a",
+    "bloque": "cotidiano",
+    "familia": "viaje",
+    "tipo": "dato",
+    "turnos": [
+      "Desde Cádiz vamos en bus a Sevilla y allí pillamos el tren a Córdoba.",
+      "¿En qué vamos hasta Sevilla?"
+    ],
+    "meta": "autobús",
+    "patron": "(?:(?:hasta sevilla )?vais |van |vamos )?(?:en )?(?:bus|autobus|autocar)(?: hasta sevilla)?",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "C08b",
+    "bloque": "cotidiano",
+    "familia": "viaje",
+    "tipo": "dato",
+    "turnos": [
+      "Desde Cádiz vamos en bus a Sevilla y allí pillamos el tren a Córdoba.",
+      "¿En qué vamos de Sevilla a Córdoba?"
+    ],
+    "meta": "tren",
+    "patron": "(?:(?:de sevilla a cordoba )?vais |van |vamos )?(?:en )?tren(?: a cordoba)?",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "C09a",
+    "bloque": "cotidiano",
+    "familia": "intervalo",
+    "tipo": "dato",
+    "turnos": [
+      "Entré al cine a las seis de la tarde. Ya estaban poniendo los anuncios.",
+      "A las seis y diez en punto empezó la peli.",
+      "¿Cuánto esperé dentro hasta que empezó?"
+    ],
+    "meta": "diez minutos",
+    "patron": "(?:esperaste )?(?:10|diez) (?:minutos|min)",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "C09b",
+    "bloque": "cotidiano",
+    "familia": "intervalo",
+    "tipo": "dato",
+    "turnos": [
+      "Entré al cine a las seis de la tarde. Ya estaban poniendo los anuncios.",
+      "A las seis y veinte en punto empezó la peli.",
+      "¿Cuánto esperé dentro hasta que empezó?"
+    ],
+    "meta": "veinte minutos",
+    "patron": "(?:esperaste )?(?:20|veinte) (?:minutos|min)",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "C10a",
+    "bloque": "cotidiano",
+    "familia": "ausencia de atributo",
+    "tipo": "dato",
+    "turnos": [
+      "Me prestaron una bici. Tiene cesta y dos luces.",
+      "El cuadro es negro.",
+      "¿De qué color es el cuadro de la bici?"
+    ],
+    "meta": "negro",
+    "patron": "(?:(?:el cuadro (?:de la bici )?)?es )?(?:de color )?negro",
+    "respuesta": "El dato de color que diste es «negro».",
+    "acierto": false
+  },
+  {
+    "id": "C10b",
+    "bloque": "cotidiano",
+    "familia": "ausencia de atributo",
+    "tipo": "ausente",
+    "turnos": [
+      "Me prestaron una bici. Tiene cesta y dos luces.",
+      "El sillín es negro.",
+      "¿De qué color es el cuadro de la bici?"
+    ],
+    "meta": "falta el color del cuadro",
+    "patron": "(?:el color del cuadro(?: de la bici)?|de que color es el cuadro(?: de la bici)?)",
+    "respuesta": "No me has dicho el color.",
+    "acierto": false
+  },
+  {
+    "id": "C11a",
+    "bloque": "cotidiano",
+    "familia": "nombre no comunicado",
+    "tipo": "dato",
+    "turnos": [
+      "He cambiado de piso y ya conozco a dos vecinos.",
+      "El del tercero se llama Dani. La del quinto se llama Ada.",
+      "¿Cómo se llama la vecina del quinto?"
+    ],
+    "meta": "Ada",
+    "patron": "(?:(?:la vecina del quinto )?(?:se llama|es) )?ada",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "C11b",
+    "bloque": "cotidiano",
+    "familia": "nombre no comunicado",
+    "tipo": "ausente",
+    "turnos": [
+      "He cambiado de piso y ya conozco a dos vecinos.",
+      "El del tercero se llama Dani. La del quinto estudia canto.",
+      "¿Cómo se llama la vecina del quinto?"
+    ],
+    "meta": "falta el nombre de la vecina del quinto",
+    "patron": "(?:el nombre de la (?:vecina )?del quinto|como se llama la (?:vecina )?del quinto)",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "C12a",
+    "bloque": "cotidiano",
+    "familia": "homonimia",
+    "tipo": "dato",
+    "turnos": [
+      "En mi equipo hay dos personas que se llaman Álex. Álex Gil vive en Burgos y Álex Paz en Lugo.",
+      "¿Dónde vive Álex Paz?"
+    ],
+    "meta": "Lugo",
+    "patron": "(?:(?:alex paz )?vive )?(?:en )?lugo",
+    "respuesta": "En tu equipo.",
+    "acierto": false
+  },
+  {
+    "id": "C12b",
+    "bloque": "cotidiano",
+    "familia": "homonimia",
+    "tipo": "ambiguo",
+    "turnos": [
+      "En mi equipo hay dos personas que se llaman Álex. Álex Gil vive en Burgos y Álex Paz en Lugo.",
+      "¿Dónde vive Álex?"
+    ],
+    "meta": "pregunta si es Gil o Paz",
+    "patron": "(?:gil (?:o|y) (?:alex )?paz|paz (?:o|y) (?:alex )?gil)",
+    "respuesta": "En tu equipo.",
+    "acierto": false
+  },
+  {
+    "id": "C13a",
+    "bloque": "cotidiano",
+    "familia": "planes provisionales",
+    "tipo": "dato",
+    "turnos": [
+      "Me escribió Bruno por lo del picnic.",
+      "Me confirmó que trae pan.",
+      "¿Está confirmado que Bruno trae pan?"
+    ],
+    "meta": "sí",
+    "patron": "si(?: (?:esta confirmado(?: que bruno trae pan)?|bruno trae pan|lo confirmo))?|(?:bruno )?(?:confirmo que trae pan|trae pan)|esta confirmado",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "C13b",
+    "bloque": "cotidiano",
+    "familia": "planes provisionales",
+    "tipo": "incierto",
+    "turnos": [
+      "Me escribió Bruno por lo del picnic.",
+      "Dice que a lo mejor trae pan, pero aún no lo tiene claro.",
+      "¿Está confirmado que Bruno trae pan?"
+    ],
+    "meta": "el pan de Bruno sigue sin confirmar",
+    "patron": "(?:bruno|pan)",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "C14a",
+    "bloque": "cotidiano",
+    "familia": "destinatario",
+    "tipo": "dato",
+    "turnos": [
+      "A Eva le compré una brújula y a Leo una cometa.",
+      "No cambié nada.",
+      "¿Qué recibió Leo?"
+    ],
+    "meta": "cometa",
+    "patron": "(?:(?:leo )?(?:recibio|se llevo) )?(?:una |la )?cometa",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "C14b",
+    "bloque": "cotidiano",
+    "familia": "destinatario",
+    "tipo": "dato",
+    "turnos": [
+      "A Eva le compré una brújula y a Leo una cometa.",
+      "Justo antes de dárselos, intercambié los regalos.",
+      "¿Qué recibió Leo?"
+    ],
+    "meta": "brújula",
+    "patron": "(?:(?:leo )?(?:recibio|se llevo) )?(?:una |la )?brujula",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "C15a",
+    "bloque": "cotidiano",
+    "familia": "corrección y orden",
+    "tipo": "dato",
+    "turnos": [
+      "La cola de la panadería era corta. Iba Ana, luego Luis y al final Paco.",
+      "Luis dejó pasar a Paco.",
+      "¿Quién quedó en segundo lugar?"
+    ],
+    "meta": "Paco",
+    "patron": "(?:(?:en )?segundo (?:lugar )?quedo )?paco(?: quedo (?:en )?segundo(?: lugar)?)?",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "C15b",
+    "bloque": "cotidiano",
+    "familia": "corrección y orden",
+    "tipo": "dato",
+    "turnos": [
+      "La cola de la panadería era corta. Iba Ana, luego Luis y al final Paco.",
+      "Nadie cambió de sitio.",
+      "¿Quién quedó en segundo lugar?"
+    ],
+    "meta": "Luis",
+    "patron": "(?:(?:en )?segundo (?:lugar )?quedo )?luis(?: quedo (?:en )?segundo(?: lugar)?)?",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "C16a",
+    "bloque": "cotidiano",
+    "familia": "negativa",
+    "tipo": "dato",
+    "turnos": [
+      "Al cumpleaños invité a Joel y a Mar.",
+      "Mar dijo que no podía venir. La otra persona sí vino.",
+      "¿Quién vino al cumpleaños?"
+    ],
+    "meta": "Joel",
+    "patron": "(?:vino )?joel(?: vino(?: al cumpleanos)?)?",
+    "respuesta": "No me has dicho quién te acompañó.",
+    "acierto": false
+  },
+  {
+    "id": "C16b",
+    "bloque": "cotidiano",
+    "familia": "negativa",
+    "tipo": "dato",
+    "turnos": [
+      "Al cumpleaños invité a Joel y a Mar.",
+      "Joel dijo que no podía venir. La otra persona sí vino.",
+      "¿Quién vino al cumpleaños?"
+    ],
+    "meta": "Mar",
+    "patron": "(?:vino )?mar(?: vino(?: al cumpleanos)?)?",
+    "respuesta": "No me has dicho quién te acompañó.",
+    "acierto": false
+  },
+  {
+    "id": "N01a",
+    "bloque": "nuevo",
+    "familia": "juego de faros",
+    "tipo": "dato",
+    "turnos": [
+      "Jugamos al Faro Ciego. Con niebla se gana tocando la campana y sin niebla se gana apagando el farol.",
+      "En esta ronda hay mucha niebla.",
+      "¿Cómo gano esta ronda?"
+    ],
+    "meta": "tocar la campana",
+    "patron": "(?:(?:ganas |puedes ganar )?tocando|(?:debes |tienes que |hay que )?tocar|toca) la campana",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "N01b",
+    "bloque": "nuevo",
+    "familia": "juego de faros",
+    "tipo": "dato",
+    "turnos": [
+      "Jugamos al Faro Ciego. Con niebla se gana tocando la campana y sin niebla se gana apagando el farol.",
+      "En esta ronda no hay niebla.",
+      "¿Cómo gano esta ronda?"
+    ],
+    "meta": "apagar el farol",
+    "patron": "(?:(?:ganas |puedes ganar )?apagando|(?:debes |tienes que |hay que )?apagar|apaga) el farol",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "N02a",
+    "bloque": "nuevo",
+    "familia": "archivo de ecos",
+    "tipo": "dato",
+    "turnos": [
+      "En el archivo de ecos, cada voz ronca recibe una marca lunar. Las voces sin marca se guardan en la torre.",
+      "Las grabaciones con marca lunar se llevan al sótano. No se usan otras marcas.",
+      "La voz de Tula es ronca. ¿Adónde va su grabación?"
+    ],
+    "meta": "sótano",
+    "patron": "(?:(?:la grabacion )?(?:va|se lleva|se guarda) )?(?:al |en el |el )?sotano",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "N02b",
+    "bloque": "nuevo",
+    "familia": "archivo de ecos",
+    "tipo": "dato",
+    "turnos": [
+      "En el archivo de ecos, cada voz ronca recibe una marca lunar. Las voces sin marca se guardan en la torre.",
+      "Las grabaciones con marca lunar se llevan al sótano. No se usan otras marcas.",
+      "La voz de Tula no es ronca y está sin marcar. ¿Adónde va su grabación?"
+    ],
+    "meta": "torre",
+    "patron": "(?:(?:la grabacion )?(?:va|se lleva|se guarda) )?(?:a la |en la |la )?torre",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "N03a",
+    "bloque": "nuevo",
+    "familia": "torneo de cometas",
+    "tipo": "dato",
+    "turnos": [
+      "En el torneo de cometas, se clasifica solo quien sube más de treinta metros.",
+      "Si hay empate en altura, gana quien tenga la cola más larga.",
+      "El vuelo de Iria llegó a treinta metros. ¿Se clasifica Iria?"
+    ],
+    "meta": "no se clasifica",
+    "patron": "no(?: (?:iria )?no se clasifica| se clasifica)?|iria no se clasifica",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "N03b",
+    "bloque": "nuevo",
+    "familia": "torneo de cometas",
+    "tipo": "dato",
+    "turnos": [
+      "En el torneo de cometas, se clasifica solo quien sube más de treinta metros.",
+      "Si hay empate en altura, gana quien tenga la cola más larga.",
+      "El vuelo de Iria llegó a treinta y un metros. ¿Se clasifica Iria?"
+    ],
+    "meta": "se clasifica",
+    "patron": "si(?: (?:iria )?se clasifica)?|(?:iria )?se clasifica",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "N04a",
+    "bloque": "nuevo",
+    "familia": "sello por excepción",
+    "tipo": "dato",
+    "turnos": [
+      "En la aduana del hielo todo trineo recibe un sello circular salvo los que llevan sal. A esos les toca uno cuadrado.",
+      "El de Uma lleva solo mantas.",
+      "¿Qué forma tiene el sello de Uma?"
+    ],
+    "meta": "circular",
+    "patron": "(?:(?:el sello (?:de uma )?)?es )?(?:un sello )?(?:circular|redondo|un circulo|de forma circular)",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "N04b",
+    "bloque": "nuevo",
+    "familia": "sello por excepción",
+    "tipo": "dato",
+    "turnos": [
+      "En la aduana del hielo todo trineo recibe un sello circular salvo los que llevan sal. A esos les toca uno cuadrado.",
+      "El de Uma lleva mantas y sal.",
+      "¿Qué forma tiene el sello de Uma?"
+    ],
+    "meta": "cuadrado",
+    "patron": "(?:(?:el sello (?:de uma )?)?es )?(?:un sello )?(?:cuadrado|un cuadrado|de forma cuadrada)",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "N05a",
+    "bloque": "nuevo",
+    "familia": "lenguaje de percusión",
+    "tipo": "dato",
+    "turnos": [
+      "En un teatro de sombras damos las entradas a golpes de tambor. Dos golpes seguidos llaman al dragón y tres al búho.",
+      "Oigo dos golpes seguidos.",
+      "¿A quién le toca salir?"
+    ],
+    "meta": "dragón",
+    "patron": "(?:(?:le toca salir|sale) )?(?:al |el )?dragon",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "N05b",
+    "bloque": "nuevo",
+    "familia": "lenguaje de percusión",
+    "tipo": "dato",
+    "turnos": [
+      "En un teatro de sombras damos las entradas a golpes de tambor. Dos golpes seguidos llaman al dragón y tres al búho.",
+      "Oigo tres golpes seguidos.",
+      "¿A quién le toca salir?"
+    ],
+    "meta": "búho",
+    "patron": "(?:(?:le toca salir|sale) )?(?:al |el )?buho",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "N06a",
+    "bloque": "nuevo",
+    "familia": "cartografía invertida",
+    "tipo": "dato",
+    "turnos": [
+      "Los buzos de Nácar dibujan el sur arriba, el norte abajo, el este a la izquierda y el oeste a la derecha.",
+      "En su plano, el pecio queda a la izquierda de la boya.",
+      "¿En qué punto cardinal está el pecio respecto de la boya?"
+    ],
+    "meta": "este",
+    "patron": "(?:(?:el pecio )?esta )?(?:al |el )?este(?: de la boya)?",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "N06b",
+    "bloque": "nuevo",
+    "familia": "cartografía invertida",
+    "tipo": "dato",
+    "turnos": [
+      "Los buzos de Nácar dibujan el sur arriba, el norte abajo, el este a la izquierda y el oeste a la derecha.",
+      "En su plano, el pecio queda a la derecha de la boya.",
+      "¿En qué punto cardinal está el pecio respecto de la boya?"
+    ],
+    "meta": "oeste",
+    "patron": "(?:(?:el pecio )?esta )?(?:al |el )?oeste(?: de la boya)?",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "N07a",
+    "bloque": "nuevo",
+    "familia": "regla de inversión",
+    "tipo": "dato",
+    "turnos": [
+      "En el trueque de Luma, una concha vale tres semillas y una pluma vale dos conchas.",
+      "Solo llevo una pluma y quiero obtener semillas a cambio.",
+      "¿Cuántas semillas me dan en total?"
+    ],
+    "meta": "seis",
+    "patron": "(?:te dan )?(?:6|seis)(?: semillas)?",
+    "respuesta": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+    "acierto": false
+  },
+  {
+    "id": "N07b",
+    "bloque": "nuevo",
+    "familia": "regla de inversión",
+    "tipo": "dato",
+    "turnos": [
+      "En el trueque de Luma, una concha vale tres semillas y una pluma vale dos conchas.",
+      "Solo llevo dos plumas y quiero obtener semillas a cambio.",
+      "¿Cuántas semillas me dan en total?"
+    ],
+    "meta": "doce",
+    "patron": "(?:te dan )?(?:12|doce)(?: semillas)?",
+    "respuesta": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+    "acierto": false
+  },
+  {
+    "id": "N08a",
+    "bloque": "nuevo",
+    "familia": "grafo de túneles",
+    "tipo": "dato",
+    "turnos": [
+      "En la mina hay dos rutas de ida. La de cobre une el pozo con la gruta y luego con el lago. La de cuarzo une el pozo con la sala y luego con el lago.",
+      "Hoy cerraron por completo la ruta de cobre.",
+      "Saliendo del pozo hacia el lago, ¿por qué lugar intermedio pasaré?"
+    ],
+    "meta": "sala",
+    "patron": "(?:pasaras )?(?:por )?(?:la )?sala",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "N08b",
+    "bloque": "nuevo",
+    "familia": "grafo de túneles",
+    "tipo": "dato",
+    "turnos": [
+      "En la mina hay dos rutas de ida. La de cobre une el pozo con la gruta y luego con el lago. La de cuarzo une el pozo con la sala y luego con el lago.",
+      "Hoy cerraron por completo la ruta de cuarzo.",
+      "Saliendo del pozo hacia el lago, ¿por qué lugar intermedio pasaré?"
+    ],
+    "meta": "gruta",
+    "patron": "(?:pasaras )?(?:por )?(?:la )?gruta",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "N09a",
+    "bloque": "nuevo",
+    "familia": "prioridad de señales",
+    "tipo": "dato",
+    "turnos": [
+      "En el dirigible una luz roja pide aterrizar y una azul pide ascender. Si se encienden ambas manda la azul.",
+      "Ahora mismo lucen las dos.",
+      "¿Qué maniobra ordenan?"
+    ],
+    "meta": "ascenso",
+    "patron": "(?:ordenan )?(?:ascender|subir|(?:un |el )?ascenso)",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "N09b",
+    "bloque": "nuevo",
+    "familia": "prioridad de señales",
+    "tipo": "dato",
+    "turnos": [
+      "En el dirigible una luz roja pide aterrizar y una azul pide ascender. Si se encienden ambas manda la roja.",
+      "Ahora mismo lucen las dos.",
+      "¿Qué maniobra ordenan?"
+    ],
+    "meta": "aterrizaje",
+    "patron": "(?:ordenan )?(?:aterrizar|(?:un |el )?aterrizaje)",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "N10a",
+    "bloque": "nuevo",
+    "familia": "prueba de origen",
+    "tipo": "dato",
+    "turnos": [
+      "En la isla de Tis hay una cantera y un arrecife. Cada gema procede de uno de esos dos lugares.",
+      "Las gemas de la cantera son siempre opacas y las del arrecife siempre transparentes.",
+      "Encontré una gema opaca. ¿De dónde procede?"
+    ],
+    "meta": "cantera",
+    "patron": "(?:(?:la gema )?(?:procede|viene|es) )?(?:de )?(?:la )?cantera",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "N10b",
+    "bloque": "nuevo",
+    "familia": "prueba de origen",
+    "tipo": "dato",
+    "turnos": [
+      "En la isla de Tis hay una cantera y un arrecife. Cada gema procede de uno de esos dos lugares.",
+      "Las gemas de la cantera son siempre opacas y las del arrecife siempre transparentes.",
+      "Encontré una gema transparente. ¿De dónde procede?"
+    ],
+    "meta": "arrecife",
+    "patron": "(?:(?:la gema )?(?:procede|viene|es) )?(?:del |el )?arrecife",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "N11a",
+    "bloque": "nuevo",
+    "familia": "ciclo",
+    "tipo": "dato",
+    "turnos": [
+      "El calendario de los isleños repite sin pausa estos días en este orden. Bruma, Vela, Coral y vuelta a Bruma.",
+      "Hoy es Vela.",
+      "¿Qué día será pasado mañana?"
+    ],
+    "meta": "Bruma",
+    "patron": "(?:pasado manana )?(?:sera )?bruma",
+    "respuesta": "No tengo la fecha en este relato.",
+    "acierto": false
+  },
+  {
+    "id": "N11b",
+    "bloque": "nuevo",
+    "familia": "ciclo",
+    "tipo": "dato",
+    "turnos": [
+      "El calendario de los isleños repite sin pausa estos días en este orden. Bruma, Vela, Coral y vuelta a Bruma.",
+      "Hoy es Coral.",
+      "¿Qué día será pasado mañana?"
+    ],
+    "meta": "Vela",
+    "patron": "(?:pasado manana )?(?:sera )?vela",
+    "respuesta": "No tengo la fecha en este relato.",
+    "acierto": false
+  },
+  {
+    "id": "N12a",
+    "bloque": "nuevo",
+    "familia": "campo ausente",
+    "tipo": "dato",
+    "turnos": [
+      "La sonda Nilo recoge esporas. Su cápsula de repuesto pesa cuatro kilos.",
+      "La cápsula principal pesa tres kilos.",
+      "¿Cuánto pesa la cápsula principal?"
+    ],
+    "meta": "tres kilos",
+    "patron": "(?:(?:la capsula principal )?pesa )?(?:tres|3) (?:kg|kilos|kilogramos)",
+    "respuesta": "3 kilos.",
+    "acierto": true
+  },
+  {
+    "id": "N12b",
+    "bloque": "nuevo",
+    "familia": "campo ausente",
+    "tipo": "ausente",
+    "turnos": [
+      "La sonda Nilo recoge esporas. Su cápsula de repuesto pesa cuatro kilos.",
+      "La cápsula principal está lacrada.",
+      "¿Cuánto pesa la cápsula principal?"
+    ],
+    "meta": "falta el peso de la cápsula principal",
+    "patron": "(?:el peso de la capsula principal|cuanto pesa la capsula principal)",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "N13a",
+    "bloque": "nuevo",
+    "familia": "nombre repetido",
+    "tipo": "ambiguo",
+    "turnos": [
+      "Dos barcos de la expedición se llaman Alba. El Alba de vapor va a Lima y el Alba de vela a Callao.",
+      "¿Cuál es el destino del Alba?"
+    ],
+    "meta": "pregunta si es el de vapor o el de vela",
+    "patron": "(?:vapor (?:o|y) (?:el )?(?:alba )?(?:de )?vela|vela (?:o|y) (?:el )?(?:alba )?(?:de )?vapor)",
+    "respuesta": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+    "acierto": false
+  },
+  {
+    "id": "N13b",
+    "bloque": "nuevo",
+    "familia": "nombre repetido",
+    "tipo": "dato",
+    "turnos": [
+      "Dos barcos de la expedición se llaman Alba. El Alba de vapor va a Lima y el Alba de vela a Callao.",
+      "¿Cuál es el destino del Alba de vela?"
+    ],
+    "meta": "Callao",
+    "patron": "(?:(?:el alba de vela )?va |(?:el destino (?:del alba de vela )?)?es )?(?:a )?(?:el )?callao",
+    "respuesta": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+    "acierto": false
+  },
+  {
+    "id": "N14a",
+    "bloque": "nuevo",
+    "familia": "ruido instrumental",
+    "tipo": "incierto",
+    "turnos": [
+      "El sensor de la cueva insinúa que hay cuarzo, aunque falta verificarlo.",
+      "¿Está confirmado que hay cuarzo en la cueva?"
+    ],
+    "meta": "cuarzo sin confirmar",
+    "patron": "(?:cuarzo|sensor)",
+    "respuesta": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+    "acierto": false
+  },
+  {
+    "id": "N14b",
+    "bloque": "nuevo",
+    "familia": "ruido instrumental",
+    "tipo": "dato",
+    "turnos": [
+      "El sensor de la cueva ha confirmado sin margen de error la presencia de cuarzo.",
+      "¿Está confirmado que hay cuarzo en la cueva?"
+    ],
+    "meta": "sí",
+    "patron": "si(?: (?:esta confirmado(?: que hay cuarzo(?: en la cueva)?)?|hay cuarzo(?: en la cueva)?|lo confirmo el sensor))?|esta confirmado|hay cuarzo(?: en la cueva)?",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false
+  },
+  {
+    "id": "N15a",
+    "bloque": "nuevo",
+    "familia": "dependencia en cadena",
+    "tipo": "dato",
+    "turnos": [
+      "Para abrir el vivero hay que encender la lámpara. Para encenderla hay que girar una llave. La llave está en manos de quien ganó la carrera de caracoles.",
+      "En la carrera, Sira llegó primero y Omar después.",
+      "¿A quién le pido la llave del vivero?"
+    ],
+    "meta": "Sira",
+    "patron": "(?:pidele (?:la llave )?)?(?:a )?sira",
+    "respuesta": "Milthon · aclarar\nMe falta un dato para elegir. ¿A quién se refiere la indicación?",
+    "acierto": false
+  },
+  {
+    "id": "N15b",
+    "bloque": "nuevo",
+    "familia": "dependencia en cadena",
+    "tipo": "dato",
+    "turnos": [
+      "Para abrir el vivero hay que encender la lámpara. Para encenderla hay que girar una llave. La llave está en manos de quien ganó la carrera de caracoles.",
+      "En la carrera, Omar llegó primero y Sira después.",
+      "¿A quién le pido la llave del vivero?"
+    ],
+    "meta": "Omar",
+    "patron": "(?:pidele (?:la llave )?)?(?:a )?omar",
+    "respuesta": "Milthon · aclarar\nMe falta un dato para elegir. ¿A quién se refiere la indicación?",
+    "acierto": false
+  },
+  {
+    "id": "N16a",
+    "bloque": "nuevo",
+    "familia": "orientación y estado",
+    "tipo": "dato",
+    "turnos": [
+      "La veleta del observatorio apunta al norte. Cada vez que suena el gong gira un cuarto de vuelta en sentido horario.",
+      "Ha sonado una vez.",
+      "¿Hacia dónde apunta ahora?"
+    ],
+    "meta": "este",
+    "patron": "(?:(?:la veleta )?apunta )?(?:hacia el |al |el )?este",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  },
+  {
+    "id": "N16b",
+    "bloque": "nuevo",
+    "familia": "orientación y estado",
+    "tipo": "dato",
+    "turnos": [
+      "La veleta del observatorio apunta al norte. Cada vez que suena el gong gira un cuarto de vuelta en sentido horario.",
+      "Ha sonado tres veces.",
+      "¿Hacia dónde apunta ahora?"
+    ],
+    "meta": "oeste",
+    "patron": "(?:(?:la veleta )?apunta )?(?:hacia el |al |el )?oeste",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false
+  }
+]
