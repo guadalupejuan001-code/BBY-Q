@@ -64,7 +64,10 @@ try{
  if(migrar){assert.match(cuatro,/Resultado 127\./);assert.match(cuatro,/coral\(34\) = 127 /)}
  if(actual){
   const revision=invocar('bash',[inicio,'--integridad'])
-  assert.match(revision,/coinciden/)
+  const control=JSON.parse(revision)
+  assert.equal(control.edicion,72);assert.equal(control.estado,'coincide')
+  assert.ok(control.revisados>0);assert.equal(control.revisados,control.esperados)
+  assert.deepEqual(control.incidencias,[]);assert.equal(control.extras,0)
   registro.push({revision:revision.split('\n')[0]})
   invocar('bash',[actual,'--fuentes'])
   const carpeta=readdirSync(home).find(f=>f.startsWith('FRANKY-fuentes.'))
