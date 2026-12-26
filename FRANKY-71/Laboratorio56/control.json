@@ -1,0 +1,299 @@
+[
+  {
+    "id": "C01",
+    "grupo": "acciones",
+    "turnos": [
+      "Ayer Irene vendió flores.",
+      "Hoy Irene vende frutas.",
+      "Mañana Irene venderá verduras.",
+      "¿Qué vendió Irene ayer?"
+    ],
+    "esperado": [
+      "flores"
+    ],
+    "excluir": [
+      "frutas",
+      "verduras"
+    ],
+    "criterio": "Identificar la mercancía que Irene vendió el día anterior."
+  },
+  {
+    "id": "C02",
+    "grupo": "acciones",
+    "turnos": [
+      "Ayer Mario y Elisa limpiaron el suelo.",
+      "Ahora ellos lavan las cortinas.",
+      "Mañana pintarán las paredes.",
+      "¿Qué hacen Mario y Elisa ahora?"
+    ],
+    "esperado": [
+      "lavan",
+      "lavando",
+      "lavar",
+      "cortinas"
+    ],
+    "excluir": [
+      "suelo",
+      "paredes"
+    ],
+    "criterio": "Reconocer que ambos lavan las cortinas en este momento."
+  },
+  {
+    "id": "C03",
+    "grupo": "participantes",
+    "turnos": [
+      "Ayer Andrés leyó el cuento.",
+      "Hoy Teresa lee el cuento.",
+      "Mañana Simón leerá el cuento.",
+      "¿Quién leerá el cuento mañana?"
+    ],
+    "esperado": [
+      "Simón"
+    ],
+    "excluir": [
+      "Andrés",
+      "Teresa"
+    ],
+    "criterio": "Elegir al lector del día siguiente."
+  },
+  {
+    "id": "C04",
+    "grupo": "tiempo",
+    "turnos": [
+      "El perro durmió en la alfombra.",
+      "¿En qué tiempo está el verbo «durmió»?"
+    ],
+    "esperado": [
+      "pasado",
+      "pretérito"
+    ],
+    "excluir": [
+      "presente",
+      "futuro"
+    ],
+    "criterio": "Identificar el pasado de dormir en tercera persona singular."
+  },
+  {
+    "id": "C05",
+    "grupo": "tiempo",
+    "turnos": [
+      "Los trenes saldrán de la estación.",
+      "¿En qué tiempo está el verbo «saldrán»?"
+    ],
+    "esperado": [
+      "futuro"
+    ],
+    "excluir": [
+      "presente",
+      "pasado",
+      "pretérito"
+    ],
+    "criterio": "Identificar el futuro irregular de salir."
+  },
+  {
+    "id": "C06",
+    "grupo": "tiempo",
+    "turnos": [
+      "Nosotros vemos la montaña desde aquí.",
+      "¿En qué tiempo está el verbo «vemos»?"
+    ],
+    "esperado": [
+      "presente"
+    ],
+    "excluir": [
+      "pasado",
+      "pretérito",
+      "futuro"
+    ],
+    "criterio": "Reconocer el presente de ver con sujeto en primera persona plural."
+  },
+  {
+    "id": "C07",
+    "grupo": "número",
+    "turnos": [
+      "Julia y Diego pusieron un mantel.",
+      "¿En qué número está el verbo «pusieron»?"
+    ],
+    "esperado": [
+      "plural"
+    ],
+    "excluir": [
+      "singular"
+    ],
+    "criterio": "Reconocer que dos personas realizan la acción aunque haya un solo mantel."
+  },
+  {
+    "id": "C08",
+    "grupo": "número",
+    "turnos": [
+      "El caballo saltará las vallas.",
+      "¿El verbo «saltará» está en singular o en plural?"
+    ],
+    "esperado": [
+      "singular"
+    ],
+    "excluir": [
+      "plural"
+    ],
+    "criterio": "Hacer concordar el verbo con el caballo, que es el sujeto."
+  },
+  {
+    "id": "C09",
+    "grupo": "ubicación",
+    "turnos": [
+      "El reloj estaba en la cocina.",
+      "Ahora el reloj está en el dormitorio.",
+      "Esta noche Eva llevará el reloj al salón.",
+      "¿Dónde está ahora el reloj?"
+    ],
+    "esperado": [
+      "dormitorio"
+    ],
+    "excluir": [
+      "cocina",
+      "salón"
+    ],
+    "criterio": "Dar la habitación actual del reloj antes del traslado anunciado."
+  },
+  {
+    "id": "C10",
+    "grupo": "ubicación",
+    "turnos": [
+      "Los libros están en la mochila.",
+      "Los cuadernos están en el cajón.",
+      "Mañana David llevará los libros a la escuela.",
+      "¿Dónde están los libros ahora?"
+    ],
+    "esperado": [
+      "mochila"
+    ],
+    "excluir": [
+      "cajón",
+      "escuela"
+    ],
+    "criterio": "Identificar dónde siguen los libros y distinguirlos de los cuadernos."
+  },
+  {
+    "id": "C11",
+    "grupo": "ubicación",
+    "turnos": [
+      "Ayer la pelota estaba en el jardín.",
+      "Ahora la pelota está en el garaje.",
+      "¿Dónde estaba la pelota ayer?"
+    ],
+    "esperado": [
+      "jardín"
+    ],
+    "excluir": [
+      "garaje"
+    ],
+    "criterio": "Recordar la ubicación anterior de la pelota."
+  },
+  {
+    "id": "C12",
+    "grupo": "ubicación",
+    "turnos": [
+      "Las maletas están en la entrada.",
+      "Mañana Marta y Pedro llevarán las maletas al hotel.",
+      "¿Adónde llevarán Marta y Pedro las maletas?"
+    ],
+    "esperado": [
+      "hotel"
+    ],
+    "excluir": [
+      "entrada"
+    ],
+    "criterio": "Indicar el destino previsto de las maletas."
+  },
+  {
+    "id": "C13",
+    "grupo": "cantidad",
+    "turnos": [
+      "Marcos tenía tres panes.",
+      "Marcos compró cuatro panes.",
+      "Mañana Marcos comprará dos panes más.",
+      "¿Cuántos panes tiene Marcos ahora?"
+    ],
+    "esperado": [
+      "7",
+      "siete"
+    ],
+    "excluir": [
+      "3",
+      "tres",
+      "4",
+      "cuatro",
+      "9",
+      "nueve"
+    ],
+    "criterio": "Sumar los panes iniciales y los comprados sin incluir la compra de mañana."
+  },
+  {
+    "id": "C14",
+    "grupo": "cantidad",
+    "turnos": [
+      "Olga y Ana tenían ocho fresas en total.",
+      "Entre las dos se comieron tres fresas.",
+      "¿Cuántas fresas les quedan en total?"
+    ],
+    "esperado": [
+      "5",
+      "cinco"
+    ],
+    "excluir": [
+      "8",
+      "ocho",
+      "3",
+      "tres",
+      "2",
+      "dos"
+    ],
+    "criterio": "Restar el consumo compartido una sola vez."
+  },
+  {
+    "id": "C15",
+    "grupo": "cantidad",
+    "turnos": [
+      "Yo tenía cinco caramelos.",
+      "Compré dos caramelos más.",
+      "Me comí tres caramelos.",
+      "¿Cuántos caramelos me quedan?"
+    ],
+    "esperado": [
+      "4",
+      "cuatro"
+    ],
+    "excluir": [
+      "5",
+      "cinco",
+      "7",
+      "siete",
+      "2",
+      "dos"
+    ],
+    "criterio": "Actualizar la cantidad del hablante después de comprar y comer."
+  },
+  {
+    "id": "C16",
+    "grupo": "cantidad",
+    "turnos": [
+      "Samuel tenía seis manzanas.",
+      "Samuel no comió ninguna manzana.",
+      "Mañana Samuel comerá dos manzanas.",
+      "¿Cuántas manzanas tiene Samuel ahora?"
+    ],
+    "esperado": [
+      "6",
+      "seis"
+    ],
+    "excluir": [
+      "4",
+      "cuatro",
+      "2",
+      "dos",
+      "0",
+      "cero"
+    ],
+    "criterio": "Conservar el total ante un consumo negado y otro aún pendiente."
+  }
+]

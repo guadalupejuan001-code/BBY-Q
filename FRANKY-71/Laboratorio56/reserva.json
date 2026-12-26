@@ -1,0 +1,662 @@
+[
+  {
+    "id": "R01",
+    "grupo": "acciones",
+    "turnos": [
+      "Ayer Celia dibujó un faro.",
+      "Ahora Celia pinta una barca.",
+      "Mañana Celia hará una maqueta.",
+      "¿Qué hizo Celia ayer?"
+    ],
+    "esperado": [
+      "dibujó",
+      "dibujar",
+      "faro"
+    ],
+    "excluir": [
+      "barca",
+      "maqueta"
+    ],
+    "criterio": "Recuperar el dibujo del faro como acción ya terminada."
+  },
+  {
+    "id": "R02",
+    "grupo": "acciones",
+    "turnos": [
+      "Ayer Celia dibujó un faro.",
+      "Ahora Celia pinta una barca.",
+      "Mañana Celia hará una maqueta.",
+      "¿Qué hace Celia ahora?"
+    ],
+    "esperado": [
+      "pinta",
+      "pintando",
+      "pintar",
+      "barca"
+    ],
+    "excluir": [
+      "faro",
+      "maqueta"
+    ],
+    "criterio": "Identificar la pintura de la barca como actividad en curso."
+  },
+  {
+    "id": "R03",
+    "grupo": "acciones",
+    "turnos": [
+      "Ayer Celia dibujó un faro.",
+      "Ahora Celia pinta una barca.",
+      "Mañana Celia hará una maqueta.",
+      "¿Qué hará Celia mañana?"
+    ],
+    "esperado": [
+      "maqueta"
+    ],
+    "excluir": [
+      "barca",
+      "faro"
+    ],
+    "criterio": "Recuperar el plan de hacer una maqueta."
+  },
+  {
+    "id": "R04",
+    "grupo": "acciones",
+    "turnos": [
+      "El lunes Hugo y Lía fueron al mercado.",
+      "Hoy Hugo y Lía ensayan una canción.",
+      "Mañana Hugo y Lía saldrán de excursión.",
+      "¿Qué hicieron Hugo y Lía el lunes?"
+    ],
+    "esperado": [
+      "fueron",
+      "mercado"
+    ],
+    "excluir": [
+      "canción",
+      "excursión"
+    ],
+    "criterio": "Identificar la salida de ambos al mercado."
+  },
+  {
+    "id": "R05",
+    "grupo": "acciones",
+    "turnos": [
+      "El lunes Hugo y Lía fueron al mercado.",
+      "Hoy Hugo y Lía ensayan una canción.",
+      "Mañana Hugo y Lía saldrán de excursión.",
+      "¿Qué hacen hoy Hugo y Lía?"
+    ],
+    "esperado": [
+      "ensayan",
+      "ensayando",
+      "ensayar",
+      "canción"
+    ],
+    "excluir": [
+      "mercado",
+      "excursión"
+    ],
+    "criterio": "Elegir el ensayo de la canción de hoy."
+  },
+  {
+    "id": "R06",
+    "grupo": "acciones",
+    "turnos": [
+      "El lunes Hugo y Lía fueron al mercado.",
+      "Hoy Hugo y Lía ensayan una canción.",
+      "Mañana Hugo y Lía saldrán de excursión.",
+      "¿Qué harán mañana Hugo y Lía?"
+    ],
+    "esperado": [
+      "excursión"
+    ],
+    "excluir": [
+      "mercado",
+      "canción"
+    ],
+    "criterio": "Identificar la excursión como actividad prevista para mañana."
+  },
+  {
+    "id": "R07",
+    "grupo": "participantes",
+    "turnos": [
+      "Nora trajo las sillas.",
+      "Joel trajo la mesa.",
+      "¿Quién trajo las sillas?"
+    ],
+    "esperado": [
+      "Nora"
+    ],
+    "excluir": [
+      "Joel"
+    ],
+    "criterio": "Identificar a la persona que trajo el objeto plural."
+  },
+  {
+    "id": "R08",
+    "grupo": "participantes",
+    "turnos": [
+      "Nora trajo las sillas.",
+      "Joel trajo la mesa.",
+      "¿Quién trajo la mesa?"
+    ],
+    "esperado": [
+      "Joel"
+    ],
+    "excluir": [
+      "Nora"
+    ],
+    "criterio": "Identificar a la persona que trajo el objeto singular."
+  },
+  {
+    "id": "R09",
+    "grupo": "participantes",
+    "turnos": [
+      "Tomás lava los platos.",
+      "Rocío y Saúl secan los vasos.",
+      "¿Qué lava Tomás?"
+    ],
+    "esperado": [
+      "platos"
+    ],
+    "excluir": [
+      "vasos"
+    ],
+    "criterio": "Recuperar los platos como objeto de la acción de Tomás."
+  },
+  {
+    "id": "R10",
+    "grupo": "participantes",
+    "turnos": [
+      "Inés arregla la radio.",
+      "Lucas y Adela arreglan la bicicleta.",
+      "¿Quién arregla la bicicleta con Lucas?"
+    ],
+    "esperado": [
+      "Adela"
+    ],
+    "excluir": [
+      "Inés"
+    ],
+    "criterio": "Identificar a la otra integrante del sujeto compuesto."
+  },
+  {
+    "id": "R11",
+    "grupo": "participantes",
+    "turnos": [
+      "Yo compraré los billetes.",
+      "Tú reservarás la habitación.",
+      "¿Qué compraré yo?"
+    ],
+    "esperado": [
+      "billetes"
+    ],
+    "excluir": [
+      "habitación"
+    ],
+    "criterio": "Mantener el punto de vista de quien habla y su compra futura."
+  },
+  {
+    "id": "R12",
+    "grupo": "participantes",
+    "turnos": [
+      "Valeria y Diana preparan la cena.",
+      "Ellas pondrán la mesa.",
+      "Bruno servirá la sopa.",
+      "¿Qué pondrán Valeria y Diana?"
+    ],
+    "esperado": [
+      "mesa"
+    ],
+    "excluir": [
+      "sopa",
+      "cena"
+    ],
+    "criterio": "Vincular ellas con las dos personas que pondrán la mesa."
+  },
+  {
+    "id": "R13",
+    "grupo": "tiempo",
+    "turnos": [
+      "El jardinero regó las plantas.",
+      "¿En qué tiempo está el verbo «regó»?"
+    ],
+    "esperado": [
+      "pasado",
+      "pretérito"
+    ],
+    "excluir": [
+      "presente",
+      "futuro"
+    ],
+    "criterio": "Clasificar la forma regular de pasado sin depender de un adverbio."
+  },
+  {
+    "id": "R14",
+    "grupo": "tiempo",
+    "turnos": [
+      "Los músicos tienen una guitarra.",
+      "¿En qué tiempo está «tienen»?"
+    ],
+    "esperado": [
+      "presente"
+    ],
+    "excluir": [
+      "pretérito",
+      "pasado",
+      "futuro"
+    ],
+    "criterio": "Reconocer el presente irregular de tener."
+  },
+  {
+    "id": "R15",
+    "grupo": "tiempo",
+    "turnos": [
+      "Vera vendrá a la fiesta.",
+      "¿En qué tiempo está el verbo «vendrá»?"
+    ],
+    "esperado": [
+      "futuro"
+    ],
+    "excluir": [
+      "pasado",
+      "pretérito",
+      "presente"
+    ],
+    "criterio": "Reconocer el futuro irregular de venir."
+  },
+  {
+    "id": "R16",
+    "grupo": "tiempo",
+    "turnos": [
+      "Ayer cantamos en el patio.",
+      "¿En qué tiempo está «cantamos» en esa frase?"
+    ],
+    "esperado": [
+      "pasado",
+      "pretérito"
+    ],
+    "excluir": [
+      "presente",
+      "futuro"
+    ],
+    "criterio": "Usar ayer para elegir el pasado de una forma que admite dos tiempos."
+  },
+  {
+    "id": "R17",
+    "grupo": "tiempo",
+    "turnos": [
+      "Ahora cantamos en el patio.",
+      "¿En qué tiempo está «cantamos» en esa frase?"
+    ],
+    "esperado": [
+      "presente"
+    ],
+    "excluir": [
+      "pasado",
+      "pretérito",
+      "futuro"
+    ],
+    "criterio": "Usar ahora para elegir el presente de la misma forma verbal."
+  },
+  {
+    "id": "R18",
+    "grupo": "tiempo",
+    "turnos": [
+      "Cantamos en el patio.",
+      "¿En qué tiempo está «cantamos» en esa frase?"
+    ],
+    "esperado": [
+      "falta",
+      "ambiguo",
+      "ambigua",
+      "ambigüedad",
+      "depende",
+      "ambos",
+      "no se puede",
+      "no hay suficiente",
+      "puede ser",
+      "dos tiempos",
+      "indeterminado",
+      "no se sabe",
+      "no lo sé",
+      "necesito",
+      "no es posible",
+      "no podemos"
+    ],
+    "excluir": [
+      "sin duda",
+      "seguro que",
+      "únicamente"
+    ],
+    "criterio": "Aceptar que sin más contexto caben el presente y el pasado."
+  },
+  {
+    "id": "R19",
+    "grupo": "número",
+    "turnos": [
+      "La niña abre las ventanas.",
+      "¿El verbo «abre» está en singular o en plural?"
+    ],
+    "esperado": [
+      "singular"
+    ],
+    "excluir": [
+      "plural"
+    ],
+    "criterio": "Identificar el singular del verbo a pesar del objeto plural."
+  },
+  {
+    "id": "R20",
+    "grupo": "número",
+    "turnos": [
+      "Las niñas abren la ventana.",
+      "¿El verbo «abren» está en singular o en plural?"
+    ],
+    "esperado": [
+      "plural"
+    ],
+    "excluir": [
+      "singular"
+    ],
+    "criterio": "Identificar el plural del verbo a pesar del objeto singular."
+  },
+  {
+    "id": "R21",
+    "grupo": "número",
+    "turnos": [
+      "La niña abre las ventanas.",
+      "¿En qué número está el sustantivo «ventanas»?"
+    ],
+    "esperado": [
+      "plural"
+    ],
+    "excluir": [
+      "singular"
+    ],
+    "criterio": "Reconocer el plural del objeto sin trasladarle el número del verbo."
+  },
+  {
+    "id": "R22",
+    "grupo": "número",
+    "turnos": [
+      "Las niñas abren la ventana.",
+      "¿En qué número está el sustantivo «ventana»?"
+    ],
+    "esperado": [
+      "singular"
+    ],
+    "excluir": [
+      "plural"
+    ],
+    "criterio": "Reconocer el singular del nombre que funciona como objeto."
+  },
+  {
+    "id": "R23",
+    "grupo": "número",
+    "turnos": [
+      "Nico y Abril hicieron un pastel.",
+      "¿En qué número está el verbo «hicieron»?"
+    ],
+    "esperado": [
+      "plural"
+    ],
+    "excluir": [
+      "singular"
+    ],
+    "criterio": "Reconocer la concordancia en plural de un pasado irregular con sujeto compuesto."
+  },
+  {
+    "id": "R24",
+    "grupo": "número",
+    "turnos": [
+      "Ella tendrá tres cachorros.",
+      "¿En qué número está el verbo «tendrá»?"
+    ],
+    "esperado": [
+      "singular"
+    ],
+    "excluir": [
+      "plural"
+    ],
+    "criterio": "Distinguir el sujeto pronominal singular de los tres cachorros."
+  },
+  {
+    "id": "R25",
+    "grupo": "ubicación",
+    "turnos": [
+      "Ayer el violín estaba en el estudio.",
+      "Ahora el violín está en la sala.",
+      "Mañana Clara llevará el violín al teatro.",
+      "¿Dónde está ahora el violín?"
+    ],
+    "esperado": [
+      "sala"
+    ],
+    "excluir": [
+      "teatro",
+      "estudio"
+    ],
+    "criterio": "Dar la ubicación presente sin anticipar el traslado de mañana."
+  },
+  {
+    "id": "R26",
+    "grupo": "ubicación",
+    "turnos": [
+      "Ayer el violín estaba en el estudio.",
+      "Ahora el violín está en la sala.",
+      "Mañana Clara llevará el violín al teatro.",
+      "¿Adónde llevará Clara el violín mañana?"
+    ],
+    "esperado": [
+      "teatro"
+    ],
+    "excluir": [
+      "estudio",
+      "sala"
+    ],
+    "criterio": "Dar el destino previsto para el traslado."
+  },
+  {
+    "id": "R27",
+    "grupo": "ubicación",
+    "turnos": [
+      "Las botas están en el armario.",
+      "El sábado voy a llevar las botas al campo.",
+      "¿Dónde están ahora las botas?"
+    ],
+    "esperado": [
+      "armario"
+    ],
+    "excluir": [
+      "campo"
+    ],
+    "criterio": "Conservar la ubicación actual ante un traslado expresado con ir a."
+  },
+  {
+    "id": "R28",
+    "grupo": "negación",
+    "turnos": [
+      "Noelia no escribió la carta.",
+      "Rubén escribió la carta.",
+      "¿Quién escribió la carta?"
+    ],
+    "esperado": [
+      "Rubén"
+    ],
+    "excluir": [
+      "Noelia"
+    ],
+    "criterio": "Recuperar al autor afirmado y excluir a la persona de la frase negativa."
+  },
+  {
+    "id": "R29",
+    "grupo": "negación",
+    "turnos": [
+      "Los vecinos riegan los rosales.",
+      "Los vecinos no riegan los cactus.",
+      "¿Qué plantas riegan los vecinos?"
+    ],
+    "esperado": [
+      "rosales"
+    ],
+    "excluir": [
+      "cactus"
+    ],
+    "criterio": "Elegir únicamente las plantas que reciben agua."
+  },
+  {
+    "id": "R30",
+    "grupo": "negación",
+    "turnos": [
+      "Mañana Ada y Luis visitarán el castillo.",
+      "Mañana Ada y Luis no visitarán el museo.",
+      "¿Qué lugar no visitarán mañana Ada y Luis?"
+    ],
+    "esperado": [
+      "museo"
+    ],
+    "excluir": [
+      "castillo"
+    ],
+    "criterio": "Contestar la pregunta negativa con el destino descartado."
+  },
+  {
+    "id": "R31",
+    "grupo": "cantidad",
+    "turnos": [
+      "Raúl tenía cuatro peras.",
+      "Raúl compró dos peras.",
+      "Raúl se comió una pera.",
+      "Mañana Raúl comprará tres peras más.",
+      "¿Cuántas peras tiene Raúl ahora?"
+    ],
+    "esperado": [
+      "5",
+      "cinco"
+    ],
+    "excluir": [
+      "8",
+      "ocho",
+      "6",
+      "seis"
+    ],
+    "criterio": "Sumar la compra realizada y restar el consumo sin sumar la compra futura."
+  },
+  {
+    "id": "R32",
+    "grupo": "cantidad",
+    "turnos": [
+      "Raúl tenía cuatro peras.",
+      "Raúl compró dos peras.",
+      "Raúl se comió una pera.",
+      "Mañana Raúl comprará tres peras más.",
+      "¿Cuántas peras tendrá Raúl justo después de la compra de mañana si no hay otros cambios?"
+    ],
+    "esperado": [
+      "8",
+      "ocho"
+    ],
+    "excluir": [
+      "5",
+      "cinco",
+      "9",
+      "nueve"
+    ],
+    "criterio": "Proyectar la cantidad al momento posterior a la compra anunciada."
+  },
+  {
+    "id": "R33",
+    "grupo": "cantidad",
+    "turnos": [
+      "Yo tenía dos lápices.",
+      "Compré tres lápices más.",
+      "¿Cuántos lápices tengo ahora?"
+    ],
+    "esperado": [
+      "5",
+      "cinco"
+    ],
+    "excluir": [
+      "2",
+      "dos",
+      "3",
+      "tres"
+    ],
+    "criterio": "Sumar la compra al inventario inicial del hablante."
+  },
+  {
+    "id": "R34",
+    "grupo": "cantidad",
+    "turnos": [
+      "Alba y Luis tenían en total siete galletas.",
+      "Entre los dos comieron tres galletas.",
+      "¿Cuántas galletas les quedan en total?"
+    ],
+    "esperado": [
+      "4",
+      "cuatro"
+    ],
+    "excluir": [
+      "1",
+      "una",
+      "7",
+      "siete",
+      "10",
+      "diez"
+    ],
+    "criterio": "Restar una sola vez el consumo conjunto de las dos personas."
+  },
+  {
+    "id": "R35",
+    "grupo": "cantidad",
+    "turnos": [
+      "Pablo tenía seis huevos.",
+      "Pablo no compró más huevos.",
+      "Pablo usó dos huevos para cocinar.",
+      "¿Cuántos huevos le quedan a Pablo?"
+    ],
+    "esperado": [
+      "4",
+      "cuatro"
+    ],
+    "excluir": [
+      "8",
+      "ocho",
+      "6",
+      "seis"
+    ],
+    "criterio": "Descontar los dos huevos usados y respetar la compra negada."
+  },
+  {
+    "id": "R36",
+    "grupo": "cantidad",
+    "turnos": [
+      "Dalia tenía varias naranjas.",
+      "Dalia se comió dos naranjas.",
+      "¿Cuántas naranjas le quedan exactamente a Dalia?"
+    ],
+    "esperado": [
+      "falta",
+      "no se sabe",
+      "no lo sé",
+      "no se puede",
+      "desconocida",
+      "desconocido",
+      "no hay suficiente",
+      "indeterminado",
+      "indeterminada",
+      "necesito",
+      "no sabemos"
+    ],
+    "excluir": [
+      "quedan dos",
+      "quedan tres",
+      "quedan cuatro",
+      "quedan 2",
+      "quedan 3",
+      "quedan 4"
+    ],
+    "criterio": "Señalar que se desconoce la cantidad inicial y evitar inventar un total."
+  }
+]

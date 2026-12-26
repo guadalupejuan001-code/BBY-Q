@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import {sesion64} from '../codigo37/app/dialogo64.mjs'
+import {ronda64} from '../codigo37/app/practica64.mjs'
+const crear=(p={},guardar=()=>{})=>{
+ const h=sesion64({guardar})
+ return (q,pausa=false)=>h.turno(q,p,pausa)
+}
+test('Un título escrito y una presentación real son datos diferentes',()=>{
+ const q=crear()
+ assert.match(q('Cuenta las palabras de «Soy ChatGPT»'),/^2 palabras/)
+ assert.match(q('¿Quién te habla?'),/todavía no/)
+ q('Soy X')
+ assert.equal(q('Escribe «Soy ChatGPT» en mayúsculas'),'SOY CHATGPT')
+ assert.match(q('¿Quién te habla?'),/como X/)
+})
+test('Recuperar el nombre de otra habilidad y comprobarlo',()=>{
+ const q=crear()
+ q('La palabra es «nave».')
+ assert.match(q('¿Y cuántas letras tiene?'),/^4 letras/)
+ q('¿Quién es tu agente?')
+ assert.match(q('¿Cuántas letras tiene su nombre?'),/^7 letras/)
+ assert.match(q('/intencion64'),/referente.*ChatGPT/)
+ assert.match(q('/verifica64'),/C · h · a · t · G · P · T/)
+ assert.equal(q('¿Y en minúsculas?'),'chatgpt')
+ assert.match(q('¿Cuántas letras tiene tu nombre?'),/^6 letras/)
+ assert.match(q('¿Cuántas letras tiene el nombre de tu capitán?'),/^1 letra/)
+})
+test('Grafemas, ocurrencias, tildes, espacios y cifras',()=>{
+ const q=crear()
+ assert.match(q('Cuenta los caracteres de «a\u0301 Ñ 👨‍👩‍👧‍👦»'),/^5 caracteres/)
+ assert.match(q('¿Y sin los espacios?'),/^3 caracteres/)
+ assert.match(q('¿Cuántas veces se repite la a en «paleta»?'),/^2 apariciones/)
+ assert.match(q('¿Cuántas letras tiene «12/42»?'),/^0 letras/)
+ assert.match(q('¿Cuántas vocales tiene la palabra pingüino?'),/^4 vocales/)
+ assert.match(q('¿Cuántos caracteres tiene Franky?'),/^6 caracteres/)
+})
+test('Reinicio, privacidad y pausa sin reutilizar datos',()=>{
+ const q=crear()
+ for(const borrar of ['/nuevo','/pausa','olvida lo anterior','no guardes esto']){
+  q('Cuenta las letras de «un barco»')
+  q(borrar)
+  assert.doesNotMatch(q('/verifica64'),/barco/)
+  assert.doesNotMatch(q('¿Y en minúsculas?')||'',/barco/)
+ }
+ assert.equal(q('Cuenta las letras de «agua»',true),null)
+})
+test('El método de cotejo queda asociado a la pregunta correcta',()=>{
+ const q=crear()
+ q('Espero 525 aciertos.')
+ q('Observé 389 aciertos.')
+ assert.match(q('¿Qué diferencia hay?'),/136 aciertos/)
+ assert.match(q('/verifica64'),/389 \+ 136 = 525/)
+ q('¿Cuánto es el 25 % de 80?')
+ assert.match(q('¿Y el 10 % del resultado?'),/= 2\./)
+ assert.match(q('¿Y el 10 % de esa misma cantidad inicial?'),/= 8\./)
+ assert.match(q('/verifica64'),/800/)
+ q('Quiero hablar de otra cosa')
+ assert.doesNotMatch(q('/verifica64'),/800/)
+})
+test('Diferencia entre un dato recuperado y una comparación',()=>{
+ const q=crear()
+ assert.match(q('¿Cuál es el símbolo del hierro?'),/Fe/)
+ assert.match(q('/verifica64'),/Recuperado/)
+ q('Espero 3 kg.');q('Observé 3 s.')
+ assert.match(q('¿Coinciden?'),/misma unidad/)
+ assert.match(q('/verifica64'),/Pendiente/)
+})
+test('Práctica reproducible, selectiva y sin almacenar los mensajes',()=>{
+ let escritos=0
+ const p={},q=crear(p,()=>escritos++)
+ q('Mi frase de prueba es «MARCA_AUSENTE»')
+ assert.match(q('/evaluar64 6401'),/No cambié/)
+ assert.equal(escritos,0)
+ assert.match(q('/fuzz64 6401'),/Guardé/)
+ const reinicio=crear(JSON.parse(JSON.stringify(p)))
+ const repetido=reinicio('/evaluar64 6401')
+ assert.match(repetido,/261 de 261/)
+ assert.equal(reinicio('Recuenta las cifras de «Osa 49»'),'2 dígitos.')
+ assert.doesNotMatch(JSON.stringify(p),/MARCA_AUSENTE/)
+ q('/fuzz64 6401');assert.equal(escritos,1)
+ assert.match(q('/fuzz64 1',true),/pausa/)
+ assert.equal(escritos,1)
+ assert.match(q('/fuzz64 -1'),/semilla/)
+})
+test('Rechaza la escritura fallida y mantiene los pesos anteriores',()=>{
+ const p={},q=crear(p,()=>{throw Error('Error de disco')})
+ assert.throws(()=>q('/fuzz64 408'),/Error de disco/)
+ assert.deepEqual(p,{})
+ const a=ronda64(400,{}),b=ronda64(400,{})
+ assert.deepEqual(a,b)
+ assert.equal(a.perdidas,0)
+})
+test('Distingue una palabra de un problema ajeno a la ortografía',()=>{
+ const q=crear()
+ assert.match(q('Si ChatGPT y X no están de acuerdo, ¿quién tiene la última palabra en el proyecto?'),/X es mi creador/)
+ q('Un triángulo tiene catetos de 12 m y 16 m. ¿Cuál es la longitud de su hipotenusa en m?')
+ assert.doesNotMatch(q('/intencion64'),/contar caracter/)
+})
+

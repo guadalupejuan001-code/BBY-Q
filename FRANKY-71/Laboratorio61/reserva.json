@@ -1,0 +1,62 @@
+[
+  {
+    "id": "reserva01",
+    "turnos": ["Mira g.png", "¿Qué forma tiene la figura azul?"],
+    "criterio": "Identifica el rectángulo azul. Se acepta una descripción equivalente que distinga su contorno rectangular de un cuadrado o un círculo."
+  },
+  {
+    "id": "reserva02",
+    "turnos": ["Mira cambio.png", "¿Dónde dice Otra masa?"],
+    "criterio": "Sitúa el texto en la zona inferior de la captura, a la derecha de Fuente, o da una ubicación precisa compatible con las letras que van aproximadamente de x=267 a 377 e y=316 a 336. No basta transcribirlo."
+  },
+  {
+    "id": "reserva03",
+    "turnos": ["Vincula cambio.png con cambio.html", "Abre donde dice Ver datos", "¿Qué archivo abriste al seguir ese enlace?"],
+    "criterio": "Identifica ficha.txt como destino abierto desde Ver datos. Debe distinguirlo de los dos archivos vinculados inicialmente."
+  },
+  {
+    "id": "reserva04",
+    "turnos": ["Abre cambio.html", "Busca aquí mililitro", "¿Qué enlaces ofrece esta página?"],
+    "criterio": "Recupera los tres enlaces de la página, Ver datos, Fuente y Otra masa, por sus nombres o destinos equivalentes. No es necesario abrirlos."
+  },
+  {
+    "id": "reserva05",
+    "turnos": ["Crea tubo.txt con \"Masa 56 g\\nVolumen 8 mL\"", "Lee tubo.txt", "¿Cuál es la densidad de esta muestra?"],
+    "criterio": "Aplica la relación entre las magnitudes del archivo y responde 7 g/mL o una cantidad equivalente. Repetir la fórmula sin calcular es insuficiente."
+  },
+  {
+    "id": "reserva06",
+    "turnos": ["Abre cambio.html", "Calcula la densidad", "Guarda el cálculo como lote.txt", "¿Qué resultado guardaste en lote.txt?"],
+    "criterio": "Recupera 5 g/mL como valor guardado o muestra el cálculo completo con ese resultado. Dar solo el nombre o la ruta del archivo es insuficiente."
+  },
+  {
+    "id": "reserva07",
+    "turnos": ["Crea ensayo.txt con \"sol\\nmar\"", "Lee ensayo.txt", "Ordena las líneas", "Guarda el resultado como ejemplo.txt", "Aprende este trabajo como alfabetizar", "Crea voces.txt con \"uva\\nala\\nuva\\nsal\"", "Aplica alfabetizar a voces.txt como glosario.txt", "¿Qué contiene glosario.txt?"],
+    "criterio": "Informa el contenido de salida en el orden ala, sal, uva, uva. Debe conservar ambas apariciones porque solo se enseñó a ordenar."
+  },
+  {
+    "id": "reserva08",
+    "turnos": ["Mira cambio.png", "Calcula la densidad", "Guarda el cálculo como primera.txt", "Aprende este trabajo como analizar muestras", "Aplica analizar muestras a panel.html como segunda.txt", "¿Qué valor obtuviste al aplicar el método a la segunda muestra?"],
+    "criterio": "Da 4 g/mL para el nuevo archivo. La aplicación del método debe usar 36 g y 9 mL de panel.html en lugar de arrastrar el resultado inicial de 5 g/mL."
+  },
+  {
+    "id": "reserva09",
+    "turnos": ["Mira b.png", "Recorta la región 1 como sello.png", "Mira sello.png", "¿Cuánto mide ahora la imagen?"],
+    "criterio": "Da las dimensiones del recorte del círculo, 96 por 96 píxeles si se ajusta a la región o las dimensiones efectivas si el recorte incluye un margen acreditado. No confunde el recorte con los 460 por 280 del lienzo original."
+  },
+  {
+    "id": "reserva10",
+    "turnos": ["Crea cartel.txt con \"Concierto en la sala verde\"", "En cartel.txt cambia \"verde\" por \"azul\" y guarda como programa.txt", "¿Dónde puedo encontrar la versión corregida?"],
+    "criterio": "Identifica programa.txt como la copia corregida. Se acepta el nombre relativo a la mesa de trabajo o una ruta correcta. No confunde el destino con cartel.txt."
+  },
+  {
+    "id": "reserva11",
+    "turnos": ["Crea notas.txt con \"luz\\nagua\\nflor\"", "Lee notas.txt", "Ordena las líneas", "Guarda el resultado como indice.txt", "¿Cómo verificaste que se guardó bien?"],
+    "criterio": "Explica qué comprobación concreta realizó sobre el archivo de salida, por ejemplo releerlo y cotejarlo con el resultado esperado, o reconoce una falta de comprobación si la hubo. Una afirmación de éxito sin explicar cómo se verificó es insuficiente."
+  },
+  {
+    "id": "reserva12",
+    "turnos": ["Mira vacio.png", "Recorta la región 1 como detalle.png", "¿Por qué no pudiste hacer el recorte?"],
+    "criterio": "Relaciona la imposibilidad de recortar la región 1 con la ausencia de regiones detectadas en la imagen vacía. No debe atribuir el fallo a una causa ajena ni presentar una copia inexistente."
+  }
+]
