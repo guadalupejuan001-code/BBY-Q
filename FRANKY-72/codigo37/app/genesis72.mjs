@@ -3,11 +3,13 @@
 import {setImmediate as ceder} from 'node:timers/promises'
 import {crearSemantica72} from './semantica72.mjs'
 import {plan72,sintetizar72} from './planes72.mjs'
+import {cantidad56} from './numero56.mjs'
+import {normal59} from './indice59.mjs'
 import {ritmo37} from './ritmo40.mjs'
 import {reservado24} from './aprender24.mjs'
 import {sinRegistro45} from './habla45.mjs'
 import {vacio72,base72,buscar72,comprobarPares72,fuente72,publica72,registrar72,modelo72,
- resumen72,aplicar72,proxima72,paso72} from './agenda72.mjs'
+ resumen72,aplicar72,proxima72,paso72,premio72} from './agenda72.mjs'
 
 export const ayuda72=[
  'FRANKY 72 · Genesis. Las órdenes de aprendizaje guardan datos en este perfil.',
@@ -98,6 +100,20 @@ function describir(c,d){
   (r.anomalias.length?' · repetir '+r.anomalias.join(', '):'')+
   (r.candidatas.length?' · '+r.candidatas.map(v=>v.formula).join(' o '):'')
 }
+// Los editores de vocabulario, inventario, mapa y planificación de FRANKY
+// son dueños de sus cambios. No consumir una orden en dos memorias distintas.
+function especializado(q,grafo){
+ const xs=normal59(q).split(' '),contiene=palabras=>palabras.some(x=>xs.includes(x))
+ if(contiene(['cada','significa','significan','propiedad','propiedades','recuerda','memoriza','deshaz','olvida']))return true
+ if(xs[0]==='para'&&contiene(['necesito','quiero','debo'])&&xs.some(x=>/^(?:[a-zñ]+[aei]r)$/.test(x)))return true
+ if(contiene(['tengo','tenia','tenian','tiene','tienen','contiene','contienen'])&&
+    xs.some((x,i)=>i+1<xs.length&&!['una','un','uno'].includes(x)&&cantidad56(x)!==null)&&!grafo.exportar().contexto.requisito)return true
+ if(contiene(['corrijo','rectifico'])&&xs.includes('es')&&contiene(['un','una'])){
+  const hechos=grafo.exportar().hechos
+  if(!hechos.some(f=>xs.includes(normal59(f.sujeto))))return true
+ }
+ return false
+}
 export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
  const grafo=crearSemantica72()
  let foco=null,ultimo=null
@@ -128,11 +144,14 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
    if(detener())break
    const d=structuredClone(p.genesis72??vacio72()),e=paso72(p,d)
    if(!e)break
-   escribir(d)
+   const flujo=p.flujo35
+   if(flujo)p.flujo35=structuredClone(flujo)
+   try{e.recompensa=premio72(p,d,e);escribir(d)}
+   catch(err){if(flujo)p.flujo35=flujo;throw err}
    pasos.push(e)
   }
   ultimo={pasos,siguiente:proxima72(p,p.genesis72??vacio72())}
-  return pasos.length?pasos.map(e=>e.nombre+'('+e.x+') · '+e.resultado+' · preví '+(e.antes??'sin valor')+' · observé '+e.y).join('\n')+
+  return pasos.length?pasos.map(e=>e.nombre+'('+e.x+') · '+e.resultado+' · preví '+(e.antes??'sin valor')+' · observé '+e.y+(e.adoptada?' · transferencia desde '+e.adoptada:'')+(e.recompensa?' · '+e.recompensa:'')).join('\n')+
     (ultimo.siguiente?'\nSiguiente · '+ultimo.siguiente.nombre+'('+ultimo.siguiente.x+').':'\nSin mediciones pendientes.'):'Sin mediciones pendientes. Usa /tabla72.'
  }
  async function turno(q,pausa=false){
@@ -156,7 +175,7 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
    else if((m=t.match(/^(?:aprende|estudia) (?:la regla |el patron )?([a-zñ][a-zñ0-9_-]*)\s*:\s*(.+)$/))&&/[→=>]/.test(m[2]))q='/aprende72 '+m[1]+' '+m[2]
    else{
     foco=null
-    const r=grafo.turno(q)
+    const r=especializado(q,grafo)?null:grafo.turno(q)
     ultimo=r===null?null:grafo.detalle()
     return r
    }

@@ -25,10 +25,11 @@ function contexto(d={}){
  for(const k of campos)x[k]=cadena(d[k]??'',true)
  return x
 }
-function registro(id,s,r,o,{positivo=true,tiempo=0,perspectiva='',corregir=false,fuente=''}={}){
+function registro(id,s,r,o,{positivo=true,tiempo=0,perspectiva='',corregir=false,fuente='',preposicion=''}={}){
  if(typeof positivo!=='boolean'||typeof corregir!=='boolean')throw new TypeError('Se requieren booleanos')
  return Object.freeze({id,sujeto:cadena(s),relacion:clave(cadena(r)),objeto:cadena(o).toLowerCase(),
-  positivo,tiempo:fecha(tiempo),perspectiva:cadena(perspectiva,true),corregir,fuente:cadena(fuente,true,240)})
+  positivo,tiempo:fecha(tiempo),perspectiva:cadena(perspectiva,true),corregir,fuente:cadena(fuente,true,240),
+  ...(preposicion?{preposicion:cadena(preposicion,false,32)}:{})})
 }
 const indice=(s,r,p)=>[clave(s),r,clave(p)].join('\0')
 const unicos=registros=>[...new Set(registros)]

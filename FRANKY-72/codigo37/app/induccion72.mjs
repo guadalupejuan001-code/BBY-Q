@@ -200,7 +200,9 @@ function ciclos(d,lista,k){
     const grupos=Array.from({length:m},()=>[])
     for(const par of d) grupos[fase(par[0],m)].push(par)
     const repetidas=grupos.filter(g=>g.length>1)
-    if(!repetidas.length)continue
+    // Con fases todas distintas aún puede haber evidencia de reinicios.
+    // Exigir al menos seis puntos, dos fronteras y coincidencia exacta.
+    if(!repetidas.length&&(n<6||Math.floor(d.at(-1)[0]/m)-Math.floor(d[0][0]/m)<2))continue
     let ciclo=null
     if(m<=n/2 && repetidas.length===m){
       const ramas=grupos.map(g=>recta(g[0],g[1]))
@@ -234,8 +236,9 @@ function ciclos(d,lista,k){
     const presentes=grupos.map((g,i)=>g.length?i:null).filter(i=>i!==null)
     // Basta una fase repetida si al menos otras dos fases controlan
     // la pendiente. En tal caso se exige que coincida cada medición.
-    if(repetidas.length===1&&presentes.length<3)continue
-    const primera=repetidas[0],segunda=repetidas[1]??grupos.find(g=>g.length&&g!==primera)
+    if(repetidas.length<2&&presentes.length<3)continue
+    const primera=repetidas[0]??grupos[presentes[0]]
+    const segunda=repetidas[1]??grupos.find(g=>g.length&&g!==primera)
     const vistos=new Set()
     for(const u of primera.slice(0,2))for(const v of segunda.slice(0,2)){
       const p=recta([fase(u[0],m),u[1]],[fase(v[0],m),v[1]])
@@ -243,7 +246,7 @@ function ciclos(d,lista,k){
       if(!p[1]||vistos.has(id))continue
       vistos.add(id)
       const r=verificar({tipo:'residuos',p,periodo:m,presentes,parametros:3,
-        formula:texto(p,'(x mod '+m+')')},d,repetidas.length===1?0:Math.min(k,1))
+        formula:texto(p,'(x mod '+m+')')},d,repetidas.length<2?0:Math.min(k,1))
       if(r && r.soporte>=5){
         lista.push(r)
         if(!r.errores.length)return
@@ -336,8 +339,21 @@ function construir({datos,limpios,contradicciones},reglas,transferencia='ninguna
   const coste=reglas[0]?.coste
   // Una regla más compleja que explica incluso los supuestos errores es
   // una alternativa relevante, aun si el criterio de parsimonia empata.
-  const opciones=reglas.map(r=>({...r,seleccionada:!r.provisional&&(r.coste===coste||
-    (!r.errores.length&&(reglas[0].errores.length>0||limpios.length<=5&&r.coste===coste+1)))}))
+  function seleccionar(r){
+    if(r.provisional)return false
+    if(r.coste===coste)return true
+    if(r.errores.length)return false
+    const principal=reglas[0]
+    if(principal.errores.length || limpios.length<=5&&r.coste===coste+1)return true
+    // Si una fase sólo se midió de un lado de la frontera, la posición
+    // y la fase están confundidas. Es necesario medirlas por separado.
+    const [ciclo,tramo]=r.ramas?[r,principal]:[principal,r]
+    if(!ciclo.ramas||tramo.tipo!=='tramos')return false
+    const m=ciclo.ramas.length
+    const izquierda=new Set(limpios.filter(([x])=>x<=tramo.corte[0]).map(([x])=>fase(x,m)))
+    return limpios.every(([x])=>x<tramo.corte[1]||!izquierda.has(fase(x,m)))
+  }
+  const opciones=reglas.map(r=>({...r,seleccionada:seleccionar(r)}))
   const elegidas=opciones.filter(r=>r.seleccionada)
   const anomalias=elegidas.length?elegidas[0].errores.filter(x=>elegidas.every(r=>r.errores.includes(x))):[]
   // La distancia común revela que solo se ha observado una submalla.

@@ -130,7 +130,13 @@ function localizacion(c,v){
  const desde=m?a.findIndex((x,n)=>n>i&&n<d&&['del','de'].includes(x)):-1
  const quitar=new Set([...ahora,...anterior,'no','todavia','ya','aun',','])
  const objeto=referente((m?a.slice(i+1,desde>i?desde:d):a.slice(0,j)).filter(x=>!quitar.has(x)),c)
- const destino=c.frase(sinInicio(a.slice(hasta+1),omiteLugar))
+ const lugar=sinInicio(a.slice(hasta+1),omiteLugar)
+ const destino=c.frase(lugar)
+ const enlace=a.slice(hasta,a.length-lugar.length)
+ if(enlace[0]==='al')enlace.splice(0,1,'en','el')
+ else if(['a','hacia'].includes(enlace[0]))enlace[0]='en'
+ const preposicion=enlace.join(' ')
+ if(preposicion.length>32)return null
  const origen=desde>i?c.frase(sinInicio(a.slice(desde+1,d),omiteLugar)):''
  if(!objeto||!destino||destino.split(' ').length>6||destino.length>100||objeto.includes(' y '))return null
  const positivo=!hay(a.slice(0,k+1),negacion)
@@ -143,7 +149,7 @@ function localizacion(c,v){
  const vistos=[...new Set([...testigos,...quienes])].filter(x=>!ausentes.some(y=>igual(x,y)))
  const hechos=[]
  const anotar=(p,valor,t,fuente,positivo=true)=>{
-  const dato=escribir(objeto,'en',valor,{tiempo:t,perspectiva:p,fuente,positivo})
+  const dato=escribir(objeto,'en',valor,{tiempo:t,perspectiva:p,fuente,positivo,preposicion:t===tiempo?preposicion:'en'})
   hechos.push(dato)
  }
  if(origen&&!soloMental){
@@ -210,7 +216,9 @@ function preguntarLugar(c){
  const r=ultimas(c,o,'en',p,antes)
  if(r.estado!=='conocido')return r
  const supuesto=r.evidencia.some(f=>f.fuente.startsWith('supuesto'))
- const texto=(p?'Según la información de '+p+', ':'')+'en '+r.valor+'.'+(supuesto?' Supongo que conocía el lugar inicial. ¿Lo había visto allí?':'')
+ const enlace=r.evidencia[0].preposicion||'en'
+ const verbo=xs.includes('estan')?'están':xs.includes('estaba')?'estaba':xs.includes('estaban')?'estaban':'está'
+ const texto=(p?'Según la información de '+p+', ':'')+o+' '+verbo+' '+enlace+' '+r.valor+'.'+(supuesto?' Supongo que conocía el lugar inicial. ¿Lo había visto allí?':'')
  return resultado('conocido',r.valor,titulo(texto),r.evidencia,supuesto?.45:r.confianza)
 }
 function preguntarPropiedad(c){

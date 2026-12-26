@@ -115,7 +115,7 @@ async function caso(f,i,seed){
   return salir(h,[v,w,obj,null],y,rel)
  }
  if(clave==='composicion'){
-  const a=ent(30),b=ent(30),z=ent(30),k=(r(6)+1)*el([-1,1]),c=ent(200),tiempo=1+r(9)
+  const a=ent(30),b=ent(30),z=ent(30),k=(r(6)+1)*el([-1,1]),c=ent(200)
   const xs=[-61,-32,-1,0,9,22,63],datos=xs.map(x=>[x,k*x+c])
   const p={genesis72:{...vacio72(),conceptos:[{...base72('regla'),datos}]}}
   const ini=lista(2+r(6),()=>ent(90)),vel=ini.map(()=>ent(7)),campo=r(ini.length)
@@ -165,10 +165,11 @@ async function caso(f,i,seed){
 }
 async function ejecutar(dir,n,seed,f){
  const nombre=familias[f],archivo=join(dir,nombre+'.json')
+ const version=hash(['./fuzz.mjs',...['agenda','genesis','planes','induccion','semantica','semescena','semreglas','semrespuesta','semlexico','semlectura'].map(s=>'../codigo37/app/'+s+'72.mjs')].map(s=>readFileSync(new URL(s,import.meta.url),'utf8')))
  const previo=existsSync(archivo)?JSON.parse(readFileSync(archivo)):null
- if(previo&&(previo.seed!==seed||previo.objetivo!==n))throw Error('Usa otro directorio o la configuración original.')
+ if(previo&&(previo.seed!==seed||previo.objetivo!==n||version!==previo.version))throw Error('Usa otro directorio o la configuración original.')
  if(previo?.completado)return
- const vistos=new Set(),res={nombre,seed,objetivo:n,unicos:0,duplicados:0,bien:0,erroresAlta:0,excepciones:0,grupos:{},muestras:[],fallos:[]}
+ const vistos=new Set(),res={nombre,version,seed,objetivo:n,unicos:0,duplicados:0,bien:0,erroresAlta:0,excepciones:0,grupos:{},muestras:[],fallos:[]}
  const huella=createHash('sha256')
  for(let i=0;res.unicos<n;i++){
   if(i>n*3+10)throw Error('Diversidad insuficiente. Detuve la campaña.')
@@ -181,7 +182,7 @@ async function ejecutar(dir,n,seed,f){
   huella.update(id)
   const grupo=res.grupos[e.nota]??={n:0,bien:0,abstenciones:0}
   grupo.n++
-  if(e.real===null)grupo.abstenciones++
+  if(e.real===null||nombre==='matematicas'&&e.real[0]===null)grupo.abstenciones++
   if(e.ok){res.bien++;grupo.bien++}
   else{
    if(e.confianza>=.8)res.erroresAlta++

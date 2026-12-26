@@ -1,0 +1,49 @@
+{
+  "modelos": 775,
+  "rondas": 1100,
+  "estados": {
+    "verificada": 850,
+    "refutada": 250
+  },
+  "formulas": 775,
+  "consultas": {
+    "-10,1,0,3,-23,21": 600,
+    "-10,0,3,-23,21": 250,
+    "-10": 250
+  },
+  "anomalias": {
+    "n": 10000,
+    "datoConsultado": 1380,
+    "sinModelo": 1380,
+    "conPrediccionCorrecta": 0,
+    "conPrediccionErronea": 8620
+  },
+  "saltos": {
+    "n": 10000,
+    "sinModelo": 0,
+    "conPrediccionCorrecta": 0,
+    "conPrediccionErronea": 10000
+  },
+  "dialogo": [
+    [
+      "Investiga esta máquina",
+      "Probaré reglas lineales, cuadráticas puras con constante y de valor absoluto. Dame pares como 2 → 6."
+    ],
+    [
+      "1 → 4, 3 → 8, 5 → 12.",
+      "Faltan datos. ¿Qué sale con -10?"
+    ],
+    [
+      "¿Y para 7?",
+      "Faltan datos. ¿Qué sale con -10?"
+    ],
+    [
+      "Corrijo, 3 → 11.",
+      "Ninguna regla del rango encaja. Revisa los datos o amplía la familia."
+    ],
+    [
+      "¿Y para 7?",
+      "Ninguna regla del rango encaja. Revisa los datos o amplía la familia."
+    ]
+  ]
+}

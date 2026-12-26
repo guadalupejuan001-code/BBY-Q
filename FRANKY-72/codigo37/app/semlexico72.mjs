@@ -51,7 +51,10 @@ const omitido=grupo('oye bueno pues vale franky porfa bro ok')
 const omitirFinal=grupo('primero ahora hoy realmente exactamente finalmente antes despues inicialmente actualmente ya entonces')
 const determinantes=grupo('el la los las un una unos unas al del')
 const pronombres=grupo('yo el ella lo la los las te se me le no ni sin luego entonces')
-const reservadas=new Set([...funcionales,...negacion,...posesion,...intercambio,...grupo('y o si para de del que nombre plan antes mientras nadie hecho regla donde')])
+const conectores=grupo('y o si pero sino aunque mientras entonces para de del que como')
+export const cuantificadores=grupo('cada todo toda todos todas nadie alguien')
+const reservadas=new Set([...funcionales,...negacion,...posesion,...intercambio,...omitido,...conectores,...cuantificadores,
+ ...grupo('nombre plan antes mientras hecho regla donde')])
 export function tokens(texto){
  const formas=new Map()
  const voces=texto.normalize('NFC').match(/[\p{L}\d]+(?:[-_][\p{L}\d]+)*|[:,]/gu)??[]

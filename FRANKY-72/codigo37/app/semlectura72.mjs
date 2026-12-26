@@ -5,7 +5,7 @@ import {sinRegistro45} from './habla45.mjs'
 import {normal59} from './indice59.mjs'
 import {dudoso62} from './regla62.mjs'
 import {grupo,pos,hay,igual,copula,negacion,orden,causa,posesion,propiedad,correccion,anterior,ahora,
-  tokens,clausulas,sinInicio,mental,percepcion,articulo} from './semlexico72.mjs'
+  tokens,clausulas,sinInicio,mental,percepcion,articulo,cuantificadores} from './semlexico72.mjs'
 import {registroRegla,preguntaRegla} from './semreglas72.mjs'
 import {registrarEscena,preguntarEscena} from './semescena72.mjs'
 import {binario,falta} from './semrespuesta72.mjs'
@@ -64,10 +64,10 @@ function estado(c){
 }
 function registrar(c){
  let {xs}=c
- if(!xs.length||dudoso62(xs.join(' '))||['quien','quienes','cada','todo','toda','todos','todas'].includes(xs[0]))return null
+ if(!xs.length||dudoso62(xs.join(' '))||cuantificadores.has(xs[0])||['quien','quienes'].includes(xs[0]))return null
  if(hay(xs,grupo('queria quise planeaba imagine soñe pensaba pedir compre termine ejemplo maquina plan idea compra'))||xs.includes('regla'))return null
  if(xs[0]==='si')return registroRegla(c)
- c.corregir=esCorreccion(xs)
+ c.corregir=c.rectificar||esCorreccion(xs)
  if(c.corregir&&xs[0]==='me')xs=xs.slice(2)
  c.tiempo=tiempo(xs,c.hechos)
  xs=sinInicio(xs,quitarInicio)
@@ -148,10 +148,14 @@ export function leer(q,pausa,c){
   c.borrar();return null
  }
  const frases=q.split(/(?<=[.!?;])/u).map(x=>x.trim()).filter(Boolean)
- let r=null
+ let r=null,rectificar=false
  for(const texto of frases){
   const t=tokens(texto)
   if(!t.xs.length||t.xs.length>100||t.xs.some(x=>x.length>64))continue
+  if(esCorreccion(t.xs)&&t.xs.every(x=>correccion.has(x)||['me','equivoque',',',':'].includes(x))){
+   rectificar=true
+   continue
+  }
   if(esPregunta(t.xs,texto)){
    const i=pos(t.xs,consultar)
    if(i>0&&hay(t.xs.slice(0,i),actitud)&&t.xs[0]!=='si')t.xs=t.xs.slice(i)
@@ -160,10 +164,10 @@ export function leer(q,pausa,c){
   }
   if(c.hechos.length+t.xs.length*3>2048)return falta('La memoria del relato está llena. ¿Abrimos otro hilo?')
   for(const xs of clausulas(t.xs)){
-   const contexto={...c,...t,xs,tiempo:tiempo(xs,c.hechos)}
+   const contexto={...c,...t,xs,rectificar,tiempo:tiempo(xs,c.hechos)}
    contexto.escribir=(s,r,o,op={})=>c.hecho(s,r,o,{tiempo:contexto.tiempo,corregir:contexto.corregir,fuente:'relato',...op})
    const d=registrar(contexto)
-   if(d)r=d.ceder?null:d
+   if(d){rectificar=false;r=d.ceder?null:d}
   }
  }
  return r

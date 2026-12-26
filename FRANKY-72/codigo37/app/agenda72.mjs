@@ -4,7 +4,7 @@ import {predecir as predecir14} from './deduccion14.mjs'
 import {createHash} from 'node:crypto'
 import {url65} from './fuentes65.mjs'
 import {crearTransporte61} from './red61.mjs'
-import {ritmo37} from './ritmo40.mjs'
+import {ritmo37,premiarControles72} from './flujo35.mjs'
 import {activa35} from './proposito35.mjs'
 import {inducir72,predecir72,sugerir72,transferir72} from './induccion72.mjs'
 import {evaluar} from './laboratorio71.mjs'
@@ -117,17 +117,49 @@ export function proxima72(p,d){
  return {nombre:c.nombre,x,criterio,pred,estrategia:sondear?'delimitar el error':'separar hipótesis',
     alternativas:m.reglas.slice(0,4).map(r=>r.formula)}
 }
+// Una analogía entre dominios compite con el ajuste local en dos controles
+// prospectivos. Para impedir ciclos sólo se prueban conceptos anteriores.
+function rivales(d,c,x){
+ if(c.origen||c.datos.length<3||c.datos.length>20)return []
+ const otros=d.conceptos.slice(0,d.conceptos.indexOf(c)).filter(o=>!o.cadena&&!o.origen&&o.datos.length>=4)
+ const r=[]
+ for(const o of otros.slice(-8)){
+  const m=transferir72(modelo72(d,o),c.datos)
+  if(m.transferencia!=='validada')continue
+  const y=predecir72(m,x)
+  if(y.valor!==null)r.push({origen:o.nombre,valor:y.valor,confianza:y.confianza})
+ }
+ return r
+}
+export function premio72(p,d,e){
+ const c=buscar72(d,e.nombre)
+ if(!p.flujo35||c.fuente.url||c.origen||e.resultado!=='confirmacion')return ''
+ const pruebas=d.diario.filter(r=>r.nombre===e.nombre).slice(-3)
+ if(pruebas.length!==3||pruebas.some(r=>r.tipo!=='prueba'||r.resultado!=='confirmacion'))return ''
+ const anteriores=c.datos.slice(0,-3),m=inducir72(anteriores)
+ const elegidas=m.reglas.filter(r=>r.seleccionada)
+ if(elegidas.length!==1||m.anomalias.length||pruebas.some((r,i)=>
+  c.datos[anteriores.length+i][0]!==r.x||c.datos[anteriores.length+i][1]!==r.y||
+  anteriores.some(a=>a[0]===r.x)||predecir72(m,r.x).valor!==r.y))return ''
+ return premiarControles72(p.flujo35,pruebas)
+}
 export function paso72(p,d){
  const q=proxima72(p,d)
  if(!q)return null
  const {nombre,x,criterio,pred,estrategia,alternativas}=q,c=buscar72(d,nombre)
+ const analogias=rivales(d,c,x)
+ const previa=d.diario.findLast(v=>v.nombre===nombre)
  // Primera lectura de la etiqueta de este experimento, después de predecir.
  const y=c.fuente.filas.find(v=>v[0]===x)[1]
  const resultado=pred.valor===null?'abstencion':pred.valor===y?'confirmacion':'refutacion'
  c.datos.push([x,y])
+ const prometedoras=analogias.filter(u=>u.valor===y&&previa?.tipo==='prueba'&&
+  previa.analogias?.some(a=>a.origen===u.origen&&a.valor===previa.y)&&
+  (previa.antes!==previa.y||pred.valor!==y))
+ if(prometedoras.length===1)c.origen=prometedoras[0].origen
  const despues=modelo72(d,c)
  const e={tipo:'prueba',nombre,fuente:c.fuente.id,x,y,antes:pred.valor,confianza:pred.confianza,
-  resultado,criterio,estrategia,alternativas,despues:despues.reglas.filter(r=>r.seleccionada).map(r=>r.formula).slice(0,4),
+  resultado,criterio,estrategia,alternativas,analogias,adoptada:prometedoras.length===1?c.origen:null,despues:despues.reglas.filter(r=>r.seleccionada).map(r=>r.formula).slice(0,4),
   motivo:resultado==='refutacion'?'La medición contradice la predicción.':pred.motivo}
  registrar72(d,e)
  return e

@@ -1,0 +1,186 @@
+[
+  {
+    "f": "x=>7*x+1",
+    "modo71": "Ninguna regla del rango encaja. Revisa los datos o amplía la familia.",
+    "modo69": {
+      "patron": "Salida = 7 × entrada + 1.",
+      "prueba": "Comparé la regla con los 7 pares. 0 → 1, 1 → 8, 2 → 15, 3 → 22, 4 → 29, 5 → 36, 6 → 43. El cambio por unidad es 7 y el término fijo es 1.",
+      "fuente": "0 → 1, 1 → 8, 2 → 15, 3 → 22, 4 → 29, 5 → 36, 6 → 43",
+      "limite": "La regla supone que por el mismo incremento de entrada siempre cambia lo mismo la salida. Puede fallar ante un tope, una excepción o un cambio de ritmo. Un ejemplo incompatible basta para descartarla.",
+      "texto": "Una regla que encaja es 7 × entrada + 1. Puedo aplicarla a otro caso si conserva la relación. Los ejemplos también admiten otras reglas.",
+      "enmienda": null
+    },
+    "modo59": {
+      "estado": "candidata",
+      "familia": "lineal",
+      "formula": "y = 7x + 1",
+      "parametros": [
+        "1",
+        "1",
+        "7"
+      ],
+      "ejemplos": 7,
+      "prueba": 7
+    },
+    "laboratorio71": "refutada"
+  },
+  {
+    "f": "x=>x*x-2*x+4",
+    "modo71": "Ninguna regla del rango encaja. Revisa los datos o amplía la familia.",
+    "modo69": {
+      "texto": "Una regla compatible es y = x² − 2x + 4. Usé 6 entradas para proponer y = x² − 2x + 4. Sin usar la última, predije 28 para 6 y coincide.",
+      "prueba": "Usé 6 entradas para proponer y = x² − 2x + 4. Sin usar la última, predije 28 para 6 y coincide.",
+      "fuente": "0 → 4, 1 → 3, 2 → 4, 3 → 7, 4 → 12, 5 → 19, 6 → 28",
+      "patron": "Una regla compatible es y = x² − 2x + 4.",
+      "limite": "Es una hipótesis. Un dato incompatible, otra escala o un cambio de mecanismo obliga a probarla otra vez.",
+      "enmienda": null
+    },
+    "modo59": {
+      "estado": "candidata",
+      "familia": "cuadrática",
+      "formula": "y = x² − 2x + 4",
+      "parametros": [
+        "1",
+        "4",
+        "-2",
+        "1"
+      ],
+      "ejemplos": 7,
+      "prueba": 7
+    },
+    "laboratorio71": "refutada"
+  },
+  {
+    "f": "x=>3**x",
+    "modo71": "Ninguna regla del rango encaja. Revisa los datos o amplía la familia.",
+    "modo69": {
+      "texto": "Una regla compatible es y = 3^x. Usé 6 entradas para proponer y = 3^x. Sin usar la última, predije 729 para 6 y coincide.",
+      "prueba": "Usé 6 entradas para proponer y = 3^x. Sin usar la última, predije 729 para 6 y coincide.",
+      "fuente": "0 → 1, 1 → 3, 2 → 9, 3 → 27, 4 → 81, 5 → 243, 6 → 729",
+      "patron": "Una regla compatible es y = 3^x.",
+      "limite": "Es una hipótesis. Un dato incompatible, otra escala o un cambio de mecanismo obliga a probarla otra vez.",
+      "enmienda": null
+    },
+    "modo59": {
+      "estado": "candidata",
+      "familia": "exponencial",
+      "formula": "y = 3^x",
+      "parametros": [
+        "3",
+        "1",
+        "0",
+        "1"
+      ],
+      "ejemplos": 7,
+      "prueba": 7
+    },
+    "laboratorio71": "Medición inválida"
+  },
+  {
+    "f": "x=>x*x*x-3",
+    "modo71": "Ninguna regla del rango encaja. Revisa los datos o amplía la familia.",
+    "modo69": {
+      "texto": "Una regla compatible es y = x³ − 3. Usé 6 entradas para proponer y = x³ − 3. Sin usar la última, predije 213 para 6 y coincide.",
+      "prueba": "Usé 6 entradas para proponer y = x³ − 3. Sin usar la última, predije 213 para 6 y coincide.",
+      "fuente": "0 → -3, 1 → -2, 2 → 5, 3 → 24, 4 → 61, 5 → 122, 6 → 213",
+      "patron": "Una regla compatible es y = x³ − 3.",
+      "limite": "Es una hipótesis. Un dato incompatible, otra escala o un cambio de mecanismo obliga a probarla otra vez.",
+      "enmienda": null
+    },
+    "modo59": {
+      "estado": "candidata",
+      "familia": "cúbica",
+      "formula": "y = x³ − 3",
+      "parametros": [
+        "1",
+        "-3",
+        "0",
+        "0",
+        "1"
+      ],
+      "ejemplos": 7,
+      "prueba": 7
+    },
+    "laboratorio71": "refutada"
+  },
+  {
+    "f": "x=>Math.abs(x-3)",
+    "modo71": "Ninguna regla del rango encaja. Revisa los datos o amplía la familia.",
+    "modo69": {
+      "texto": "Una regla compatible es y = |x − 3|. Usé 6 entradas para proponer y = |x − 3|. Sin usar la última, predije 3 para 6 y coincide.",
+      "prueba": "Usé 6 entradas para proponer y = |x − 3|. Sin usar la última, predije 3 para 6 y coincide.",
+      "fuente": "0 → 3, 1 → 2, 2 → 1, 3 → 0, 4 → 1, 5 → 2, 6 → 3",
+      "patron": "Una regla compatible es y = |x − 3|.",
+      "limite": "Es una hipótesis. Un dato incompatible, otra escala o un cambio de mecanismo obliga a probarla otra vez.",
+      "enmienda": null
+    },
+    "modo59": {
+      "estado": "candidata",
+      "familia": "valor absoluto",
+      "formula": "y = |x − 3|",
+      "parametros": [
+        "3",
+        "1",
+        "0",
+        "1"
+      ],
+      "ejemplos": 7,
+      "prueba": 7
+    },
+    "laboratorio71": "refutada"
+  },
+  {
+    "f": "x=>Math.min(x,4)",
+    "modo71": "Ninguna regla del rango encaja. Revisa los datos o amplía la familia.",
+    "modo69": {
+      "texto": "El par 5 → 4 contradice la regla que sugerían los dos primeros valores distintos. Esa regla daría 5. Necesito otra explicación o una corrección.",
+      "fuente": "0 → 0, 1 → 1, 2 → 2, 3 → 3, 4 → 4, 5 → 4, 6 → 4",
+      "prueba": "El par 5 → 4 contradice la regla que sugerían los dos primeros valores distintos. Esa regla daría 5. Necesito otra explicación o una corrección.",
+      "limite": "La regla supone que por el mismo incremento de entrada siempre cambia lo mismo la salida. Puede fallar ante un tope, una excepción o un cambio de ritmo. Un ejemplo incompatible basta para descartarla.",
+      "patron": "Pendiente",
+      "duda": true,
+      "enmienda": null
+    },
+    "modo59": {
+      "estado": "incompatible",
+      "motivo": "Ninguna regla de las familias disponibles explica todos los pares."
+    },
+    "laboratorio71": "refutada"
+  },
+  {
+    "f": "x=>x%2",
+    "modo71": "Ninguna regla del rango encaja. Revisa los datos o amplía la familia.",
+    "modo69": {
+      "texto": "El par 2 → 0 contradice la regla que sugerían los dos primeros valores distintos. Esa regla daría 2. Necesito otra explicación o una corrección.",
+      "fuente": "0 → 0, 1 → 1, 2 → 0, 3 → 1, 4 → 0, 5 → 1, 6 → 0",
+      "prueba": "El par 2 → 0 contradice la regla que sugerían los dos primeros valores distintos. Esa regla daría 2. Necesito otra explicación o una corrección.",
+      "limite": "La regla supone que por el mismo incremento de entrada siempre cambia lo mismo la salida. Puede fallar ante un tope, una excepción o un cambio de ritmo. Un ejemplo incompatible basta para descartarla.",
+      "patron": "Pendiente",
+      "duda": true,
+      "enmienda": null
+    },
+    "modo59": {
+      "estado": "incompatible",
+      "motivo": "Ninguna regla de las familias disponibles explica todos los pares."
+    },
+    "laboratorio71": "refutada"
+  },
+  {
+    "f": "x=>x<5?x+3:2*x",
+    "modo71": "Ninguna regla del rango encaja. Revisa los datos o amplía la familia.",
+    "modo69": {
+      "texto": "El par 5 → 10 contradice la regla que sugerían los dos primeros valores distintos. Esa regla daría 8. Necesito otra explicación o una corrección.",
+      "fuente": "0 → 3, 1 → 4, 2 → 5, 3 → 6, 4 → 7, 5 → 10, 6 → 12",
+      "prueba": "El par 5 → 10 contradice la regla que sugerían los dos primeros valores distintos. Esa regla daría 8. Necesito otra explicación o una corrección.",
+      "limite": "La regla supone que por el mismo incremento de entrada siempre cambia lo mismo la salida. Puede fallar ante un tope, una excepción o un cambio de ritmo. Un ejemplo incompatible basta para descartarla.",
+      "patron": "Pendiente",
+      "duda": true,
+      "enmienda": null
+    },
+    "modo59": {
+      "estado": "incompatible",
+      "motivo": "Ninguna regla de las familias disponibles explica todos los pares."
+    },
+    "laboratorio71": "refutada"
+  }
+]

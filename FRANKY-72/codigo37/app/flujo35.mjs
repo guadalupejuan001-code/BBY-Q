@@ -197,3 +197,13 @@ export function premioOperacion42(d,tabla,ahora){
  const marca=huella(['UTF-16LE',control])
  return acreditar(d,'codigo/'+marca,[['operacion42',marca]],ahora)
 }
+
+// Acreditación de una tanda local ya contrastada por el investigador.
+// Cambiar el nombre o el orden de los datos no vuelve a conceder puntos.
+export function premiarControles72(d,pruebas,ahora=Date.now()){
+ if(pruebas.length!==3||pruebas.some(e=>e.tipo!=='prueba'||e.antes!==e.y||e.resultado!=='confirmacion'
+  ||e.nombre!==pruebas[0].nombre||e.fuente!==pruebas[0].fuente)||new Set(pruebas.map(e=>e.y)).size!==3)return ''
+ const claves=pruebas.map(e=>['medicion72',e.x,e.y])
+ if(claves.some(k=>d.vistos.includes(huella(k))))return ''
+ return acreditar(d,'pares/genesis72',claves,ahora)
+}
