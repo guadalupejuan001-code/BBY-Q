@@ -11,6 +11,7 @@ node Laboratorio72/procesos.mjs
 node Laboratorio72/cruces.mjs
 node Laboratorio72/contraste.mjs
 node Laboratorio72/autonomia.mjs
+node Laboratorio72/metaprueba.mjs
 ```
 
 En el repositorio completo puedes instalar las dos versiones en un HOME aislado, comprobar la identidad del respaldo y verificar el ZIP extraíble con `node Laboratorio72/procesos.mjs ../FRANKY-71.sh ../FRANKY-72.sh`. El comando borra su perfil temporal al terminar. `autonomia.mjs` mide sobre las 23 entradas sin usar que quedan tras 18 mediciones, con la misma reserva para los cortes de 6, 12 y 18. Ese estudio es de desarrollo. Las medidas no son diálogos.
@@ -50,7 +51,7 @@ node Laboratorio72/fuzz.mjs "$trabajo/solo" 1000000 93570821 generalizacion
 node Laboratorio72/fuzz.mjs "$trabajo/solo" 1000000 93570821 generalizacion 147
 ```
 
-Los dos primeros millones y las reservas abiertas pertenecen a sus revisiones de desarrollo. Se conservan desde Git en `58edd66` y `2bd7ee6`. La versión del generador, la deduplicación y la interpretación del mundo cerrado deben mantenerse junto con sus resultados originales. El generador actual especifica que las fuentes exógenas pueden ser desconocidas aunque se conozcan todas las causas de cada efecto. Para cerrar también las fuentes, usa `cerrado: true` en la API sin pasar `fuentesCompletas: false`.
+Los tres primeros millones pertenecen a sus revisiones de desarrollo. Se conservan en Git en `58edd66`, `2bd7ee6` y `a332e25`. Para reproducir el cuarto con el código distribuido usa la semilla `91103611` y un directorio vacío. La versión del generador, la deduplicación y la interpretación del mundo cerrado deben mantenerse junto con sus resultados originales. El generador actual especifica que las fuentes exógenas pueden ser desconocidas aunque se conozcan todas las causas de cada efecto. Para cerrar también las fuentes, usa `cerrado: true` en la API sin pasar `fuentesCompletas: false`.
 
 ## Separación de las evaluaciones
 
@@ -61,5 +62,7 @@ Los dos primeros millones y las reservas abiertas pertenecen a sus revisiones de
 5. Separa un conjunto de familias construidas con estructuras diferentes. Ejecuta una sola vez por versión y conserva resultados desfavorables, reservas y errores del oráculo.
 
 Para verificar de nuevo el primer corte sin sobrescribir sus resultados, usa `node Laboratorio72/repetir-corte.mjs --original`. Extrae en una copia temporal únicamente las diferencias de código del primer corte, restaura su sello y comprueba la igualdad de las salidas, salvo la duración de la medición. Con `node Laboratorio72/repetir-corte.mjs` compara el motor actual sobre ese material de desarrollo. Las instrucciones dentro de `Pruebas72/corte1` conservan las rutas vigentes cuando se sellaron. El guion recrea esas rutas.
+
+Para el segundo corte usa `node Laboratorio72/repetir-corte.mjs --segundo --original`. Omite `--original` si quieres ejecutar los mismos casos con el motor actual. En ambos cortes la ruta temporal impresa al final conserva las salidas para inspección. Se puede eliminar después. Las rutas de los informes originales se refieren al momento de cada sello.
 
 La última reserva y sus instrucciones se encuentran en [Pruebas72/inedita](../Pruebas72/inedita/). Trabaja en una copia para reproducir las salidas. Una reserva que se abre para desarrollar mejoras queda retirada. No vuelvas a presentar su puntuación como inédita.

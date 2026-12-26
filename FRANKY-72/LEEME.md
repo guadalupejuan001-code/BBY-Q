@@ -1,3 +1,5 @@
+> **Edición 72.** La guía de instalación y aprendizaje vigente está en [README.md](README.md). Este documento conserva la referencia histórica de las funciones heredadas.
+
 # FRANKY 70 · Preguntar, retomar y comprobar
 
 Edición privada de X para el chat local. La prueba de instalación se realiza en Linux con perfiles temporales. El teléfono y la aplicación Android se prueban por separado.
