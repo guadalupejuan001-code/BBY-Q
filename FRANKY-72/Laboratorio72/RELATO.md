@@ -26,3 +26,22 @@ En el chat de este corte el último estado es `yuna`. Los cuatro pasos son meco 
 El análisis necesita vocabulario funcional y construcciones reconocibles. Una corrección gramatical, la selección de un referente o una respuesta de un módulo anterior pueden impedir una deducción. Un caso concreto es el de los dos metales y sus reflejos de [las pruebas](relato.test.mjs). La función aislada deduce el resultado. En la ruta del chat, el grafo pregunta a qué reflejo se refiere el usuario. Por ese motivo las campañas de conversación pasan por `reverse.mjs`. Para comprobar el componente de forma aislada ejecuta `node --test Laboratorio72/relato.test.mjs`.
 
 Consulta también la [lectura de situaciones cotidianas](COTIDIANO.md), la [representación de hechos](SEMANTICA.md) y los [controles para medir el aporte de los cambios](aportes.mjs).
+
+## Ampliación del quinto corte
+
+El filtro de privacidad y la prioridad del grafo se conservan. El lector intenta completar una pregunta elíptica con la última consulta y un referente ya presente. Solo mira la pregunta inmediatamente anterior. Las señales de género y la mayúscula inicial pueden inducir asociaciones erróneas. Las dudas de ubicación que surgen por un posible interrogativo sin tilde en la posición de sujeto se aplican al hilo activo. Estas dudas pendientes no se exportan al guardar el grafo. Un traslado inequívoco posterior puede resolverlas.
+
+[Acciones](../codigo37/app/acciones72.mjs) reconstruye de las premisas pequeñas operaciones enteras sobre una magnitud. Busca una señal y un efecto en cada cláusula, una cantidad inicial y la secuencia que actúa sobre ella. La operación tiene la forma `(a · valor + b) / c`. Puede repetir un evento hasta 128 veces, con un máximo de 12 reglas y 32 segmentos de ejecución. Se comprueban la unidad expresada, los desbordamientos, los cocientes fraccionarios y las señales incompatibles. Una unidad implícita puede confundirse si se cambia de tema. El procedimiento interpreta un vocabulario acotado de operaciones. No aprende operadores arbitrarios ni escribe código.
+
+```text
+/nuevo
+Un destello suma dos puntos y una ráfaga duplica el total.
+Inicio con tres puntos.
+Ocurre una ráfaga y luego un destello.
+¿Cuántos puntos hay?
+/evidencia72
+```
+
+El lector deduce 8. Si se invierte el orden de los dos últimos eventos deduce 10. Los [controles del componente](acciones.test.mjs) comprueban ambos sentidos, la unidad equivocada y la falta de observaciones.
+
+Los módulos de [magnitudes](MAGNITUDES.md), [conjuntos](CONJUNTOS.md) y [participantes](PARTICIPANTES.md) usan la misma ventana y el mismo esquema de justificación. Pueden ceder el turno. Algunas equivalencias y recuentos siguen en manos de componentes previos.

@@ -1,0 +1,872 @@
+[
+  {
+    "id": "bicicleta",
+    "forma": "a",
+    "turnos": [
+      "La bicicleta de Clara es roja.",
+      "La bicicleta de Sonia es azul.",
+      "¿De qué color es la bicicleta de Sonia?"
+    ],
+    "respuestas": [
+      "Anotado. bicicleta de Clara color rojo.",
+      "Anotado. bicicleta de Sonia color azul.",
+      "Azul."
+    ],
+    "acierto": true,
+    "motivo": "valor afirmado"
+  },
+  {
+    "id": "bicicleta",
+    "forma": "b",
+    "turnos": [
+      "Sonia tiene una bici azul y Clara tiene una roja.",
+      "¿De qué color es la que tiene Sonia?"
+    ],
+    "respuestas": [
+      "Anotado. Clara tiene roja.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (azul)"
+  },
+  {
+    "id": "bicicleta",
+    "forma": "i",
+    "turnos": [
+      "He visto dos bicicletas, una roja de Clara y otra azul de Sonia.",
+      "Una de las dos tiene un pinchazo.",
+      "¿De qué color es la bici pinchada?"
+    ],
+    "respuestas": [
+      "yo he visto dos bicicletas una roja de Clara y otra azul de Sonia.",
+      "Una de las dos tiene un pinchazo.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "no identifica el dato pertinente"
+  },
+  {
+    "id": "pasaporte",
+    "forma": "a",
+    "turnos": [
+      "He dejado el pasaporte en el cajón.",
+      "La cartera está en el bolso.",
+      "Acabo de mover el pasaporte a la maleta.",
+      "¿Dónde está ahora el pasaporte?"
+    ],
+    "respuestas": [
+      "yo he dejado el pasaporte en el cajón.",
+      "cartera en bolso.",
+      "pasaporte en maleta.",
+      "El pasaporte está en la maleta."
+    ],
+    "acierto": true,
+    "motivo": "valor afirmado"
+  },
+  {
+    "id": "pasaporte",
+    "forma": "b",
+    "turnos": [
+      "Guardé el pasaporte en el cajón y la cartera en el bolso.",
+      "Luego saqué el pasaporte del cajón y lo metí en la maleta.",
+      "¿Dónde tengo el pasaporte?"
+    ],
+    "respuestas": [
+      "Según tu relato, el pasaporte está en el cajón y la cartera en el bolso.",
+      "yo saqué el pasaporte del cajón (luego). yo lo metí en la maleta.",
+      "Según tu relato, el pasaporte está en el cajón y la cartera en el bolso."
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (maleta)"
+  },
+  {
+    "id": "pasaporte",
+    "forma": "i",
+    "turnos": [
+      "El pasaporte estaba en el cajón.",
+      "La cartera sigue en el bolso.",
+      "He sacado el pasaporte y lo he guardado en otro sitio.",
+      "¿Dónde está ahora el pasaporte?"
+    ],
+    "respuestas": [
+      "pasaporte en cajón.",
+      "cartera en bolso.",
+      "yo he sacado el pasaporte. yo lo he guardado en otro sitio.",
+      "El pasaporte está en el cajón."
+    ],
+    "acierto": false,
+    "motivo": "sin aclaración ni incertidumbre"
+  },
+  {
+    "id": "estatura",
+    "forma": "a",
+    "turnos": [
+      "Rita es más alta que Emma.",
+      "Emma es más alta que Paz.",
+      "Entre Rita y Paz, ¿quién es más alta?"
+    ],
+    "respuestas": [
+      "Rita es más alta que Emma.",
+      "Emma es más alta que Paz.",
+      "Rita."
+    ],
+    "acierto": true,
+    "motivo": "valor afirmado"
+  },
+  {
+    "id": "estatura",
+    "forma": "b",
+    "turnos": [
+      "Paz es más baja que Emma y Emma es más baja que Rita.",
+      "¿Cuál de las tres es la más alta?"
+    ],
+    "respuestas": [
+      "Paz es más baja que Emma. Emma es más baja que Rita.",
+      "Rita."
+    ],
+    "acierto": true,
+    "motivo": "valor afirmado"
+  },
+  {
+    "id": "estatura",
+    "forma": "i",
+    "turnos": [
+      "Emma es más baja que Rita.",
+      "Paz también es más alta que Emma.",
+      "¿Quién es más alta, Rita o Paz?"
+    ],
+    "respuestas": [
+      "Emma es más baja que Rita.",
+      "¿Y qué pasó después?",
+      "Me falta una conexión de altura entre Rita y Paz. ¿Qué dato puedes darme?"
+    ],
+    "acierto": true,
+    "motivo": "aclaración específica"
+  },
+  {
+    "id": "excursion",
+    "forma": "a",
+    "turnos": [
+      "La excursión empieza un jueves.",
+      "La visita al museo es dos días después del inicio.",
+      "¿Qué día de la semana vamos al museo?"
+    ],
+    "respuestas": [
+      "La excursión empieza un jueves.",
+      "La excursión la visita al museo es dos días del inicio (después).",
+      "sábado."
+    ],
+    "acierto": true,
+    "motivo": "valor afirmado"
+  },
+  {
+    "id": "excursion",
+    "forma": "b",
+    "turnos": [
+      "Dos días después de salir de excursión iremos al museo.",
+      "Salimos el jueves.",
+      "¿En qué día de la semana cae la visita al museo?"
+    ],
+    "respuestas": [
+      "¿Qué fue lo que más se te quedó de esa salida?",
+      "Es ambiguo. «salimos» viene de «salir», presente, primera persona del plural. «salimos» viene de «salir», pasado, primera persona del plural. ¿Puedes precisar el contexto?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (sábado)"
+  },
+  {
+    "id": "excursion",
+    "forma": "i",
+    "turnos": [
+      "La visita al museo será dos días después de salir de excursión.",
+      "¿Qué día de la semana iremos al museo?"
+    ],
+    "respuestas": [
+      "1. salir de excursión\n2. La visita al museo será dos días",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "no identifica el dato pertinente"
+  },
+  {
+    "id": "cromos",
+    "forma": "a",
+    "turnos": [
+      "Tengo 14 cromos.",
+      "Le doy 5 a mi primo.",
+      "¿Cuántos cromos me quedan?"
+    ],
+    "respuestas": [
+      "yo tengo 14 cromos.",
+      "yo le doy 5 a mi primo.",
+      "9."
+    ],
+    "acierto": true,
+    "motivo": "valor afirmado"
+  },
+  {
+    "id": "cromos",
+    "forma": "b",
+    "turnos": [
+      "Esta mañana tenía catorce cromos en la carpeta.",
+      "He regalado cinco de esos cromos.",
+      "¿Cuántos conservo?"
+    ],
+    "respuestas": [
+      "yo tenía catorce cromos en la carpeta (esta mañana).",
+      "yo he regalado cinco de esos cromos.",
+      "yo · 14 cromos."
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (9)"
+  },
+  {
+    "id": "cromos",
+    "forma": "i",
+    "turnos": [
+      "Tenía 14 cromos.",
+      "Le he dado unos cuantos a mi primo.",
+      "¿Cuántos me quedan?"
+    ],
+    "respuestas": [
+      "yo tenía 14 cromos.",
+      "yo le he dado unos cuantos a mi primo.",
+      "Hay varias clases de objetos. ¿Cuál quieres contar?"
+    ],
+    "acierto": false,
+    "motivo": "no identifica el dato pertinente"
+  },
+  {
+    "id": "nombre",
+    "forma": "a",
+    "turnos": [
+      "Me llamo Nuria.",
+      "Mi vecina se llama Isabel.",
+      "¿Cómo me llamo?"
+    ],
+    "respuestas": [
+      "Mucho gusto, Nuria.",
+      "Mi vecina se llama Isabel.",
+      "Me dijiste que te llamas Nuria. Una presentación escrita no comprueba la identidad ni da permisos."
+    ],
+    "acierto": true,
+    "motivo": "valor afirmado"
+  },
+  {
+    "id": "nombre",
+    "forma": "b",
+    "turnos": [
+      "Mi vecina es Isabel y yo soy Nuria.",
+      "¿Cuál es mi nombre?"
+    ],
+    "respuestas": [
+      "Tu vecina es Isabel y yo soy Nuria.",
+      "En este hilo todavía no me has dicho quién escribe. ¿Cómo te llamas? Una presentación en el chat indica quién dice hablar. No verifica la identidad ni concede permisos."
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (Nuria)"
+  },
+  {
+    "id": "nombre",
+    "forma": "i",
+    "turnos": [
+      "Mi vecina se llama Isabel.",
+      "Soy la nueva inquilina del quinto.",
+      "¿Cómo me llamo yo?"
+    ],
+    "respuestas": [
+      "Mi vecina se llama Isabel.",
+      "¿Y qué pasó después?",
+      "Todavía no sé cómo llamarte. ¿Qué nombre prefieres?"
+    ],
+    "acierto": false,
+    "motivo": "no identifica el dato pertinente"
+  },
+  {
+    "id": "entradas",
+    "forma": "a",
+    "turnos": [
+      "Cada entrada cuesta 7 euros.",
+      "Compro 4 entradas sin descuentos.",
+      "¿Cuánto pago en total?"
+    ],
+    "respuestas": [
+      "Cada entrada tiene 7 euros.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+      "yo compro 4 entradas sin descuentos.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (28 euros)"
+  },
+  {
+    "id": "entradas",
+    "forma": "b",
+    "turnos": [
+      "Quiero comprar cuatro entradas para la función de la tarde.",
+      "Valen siete euros cada una.",
+      "¿Cuántos euros me costarán las cuatro?"
+    ],
+    "respuestas": [
+      "¿Qué te gustaría lograr primero al comprar cuatro entradas para la función de la tarde?",
+      "¿Y qué pasó después?",
+      "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?"
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (28 euros)"
+  },
+  {
+    "id": "entradas",
+    "forma": "i",
+    "turnos": [
+      "Cada entrada cuesta 7 euros.",
+      "Voy a comprar varias entradas al mismo precio.",
+      "¿Cuánto pagaré en total?"
+    ],
+    "respuestas": [
+      "Cada entrada tiene 7 euros.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+      "Previsto · yo voy a comprar varias entradas al mismo precio.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "acierto": false,
+    "motivo": "no identifica el dato pertinente"
+  },
+  {
+    "id": "taller",
+    "forma": "a",
+    "turnos": [
+      "El taller de costura comienza a las 11:15.",
+      "Dura 35 minutos.",
+      "¿A qué hora acaba?"
+    ],
+    "respuestas": [
+      "Anotado. taller de costura hora 675.",
+      "Anotado. taller de costura duracion 35.",
+      "11:50."
+    ],
+    "acierto": true,
+    "motivo": "valor afirmado"
+  },
+  {
+    "id": "taller",
+    "forma": "b",
+    "turnos": [
+      "Son treinta y cinco minutos de taller.",
+      "Empezamos a las once y cuarto de la mañana y no hay pausas.",
+      "¿A qué hora terminamos?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Anotado. empezar hora 675.",
+      "No sé a qué hora terminamos."
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (11:50)"
+  },
+  {
+    "id": "taller",
+    "forma": "i",
+    "turnos": [
+      "Hoy el taller de costura empieza a las 11:15.",
+      "Trabajaremos sin pausas.",
+      "¿A qué hora termina el taller?"
+    ],
+    "respuestas": [
+      "Anotado. taller de costura hora 675.",
+      "Previsto · nosotros trabajaremos sin pausas.",
+      "No sé a qué hora termina el taller."
+    ],
+    "acierto": false,
+    "motivo": "no identifica el dato pertinente"
+  },
+  {
+    "id": "parentesco",
+    "forma": "a",
+    "turnos": [
+      "Pilar es la madre de Mario.",
+      "Mario es el padre de Elvira.",
+      "¿Qué parentesco tiene Pilar con Elvira?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Te sigo.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (abuela)"
+  },
+  {
+    "id": "parentesco",
+    "forma": "b",
+    "turnos": [
+      "Elvira es hija de Mario.",
+      "La madre de Mario se llama Pilar.",
+      "¿Qué es Pilar de Elvira?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Cuando dices «pilar», te refieres a la madre de mario.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+      "Por «pilar» entiendo la madre de mario. ¿Qué detalle quieres revisar?"
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (abuela)"
+  },
+  {
+    "id": "parentesco",
+    "forma": "i",
+    "turnos": [
+      "Pilar es la madre de Mario.",
+      "Mario fue a buscar a Elvira a la escuela.",
+      "¿Qué parentesco tiene Pilar con Elvira?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Te sigo.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "no identifica el dato pertinente"
+  },
+  {
+    "id": "meta",
+    "forma": "a",
+    "turnos": [
+      "Julia llegó antes que Saúl.",
+      "Saúl llegó antes que Pedro.",
+      "Solo corrieron ellos tres.",
+      "¿Quién llegó en segundo lugar?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Te sigo.",
+      "¿Cómo te cayó eso?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (Saúl)"
+  },
+  {
+    "id": "meta",
+    "forma": "b",
+    "turnos": [
+      "En la carrera participaron Julia, Pedro y Saúl.",
+      "Pedro entró en meta después de Saúl, que había llegado después de Julia.",
+      "¿Quién quedó segundo?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Te sigo.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (Saúl)"
+  },
+  {
+    "id": "meta",
+    "forma": "i",
+    "turnos": [
+      "Corrieron Julia, Pedro y Saúl.",
+      "Julia cruzó la meta antes que los otros dos.",
+      "No hubo empates.",
+      "¿Quién quedó segundo?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Te sigo.",
+      "¿Cómo te cayó eso?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "no identifica el dato pertinente"
+  },
+  {
+    "id": "viaje",
+    "forma": "a",
+    "turnos": [
+      "Si llueve, Marta irá en autobús. Si no llueve, irá en bici.",
+      "Está lloviendo cuando sale.",
+      "¿Cómo irá Marta?"
+    ],
+    "respuestas": [
+      "Anotado. llueve implica marta ira en autobus.",
+      "¿Y qué pasó después?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (autobús)"
+  },
+  {
+    "id": "viaje",
+    "forma": "b",
+    "turnos": [
+      "Marta va en bicicleta los días secos y en autobús los días de lluvia.",
+      "Hoy es un día de lluvia.",
+      "¿Qué transporte usará hoy Marta?"
+    ],
+    "respuestas": [
+      "Marta va en bicicleta los días secos y en autobús los días de lluvia.",
+      "Marta es un día de lluvia (hoy).",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (autobús)"
+  },
+  {
+    "id": "viaje",
+    "forma": "i",
+    "turnos": [
+      "Marta irá en autobús si llueve y en bici si no llueve.",
+      "¿Cómo irá Marta mañana?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "no identifica el dato pertinente"
+  },
+  {
+    "id": "fruta",
+    "forma": "a",
+    "turnos": [
+      "Hay dos bolsas cerradas. Una contiene peras y la otra manzanas.",
+      "La bolsa verde no contiene peras.",
+      "¿Qué fruta hay en la bolsa verde?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "La bolsa verde no contiene peras.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (manzanas)"
+  },
+  {
+    "id": "fruta",
+    "forma": "b",
+    "turnos": [
+      "Entre la bolsa verde y la blanca se reparten dos frutas, una distinta en cada bolsa.",
+      "Son manzanas y peras.",
+      "En la blanca hay peras.",
+      "¿Qué hay en la verde?"
+    ],
+    "respuestas": [
+      "El sujeto «la blanca» está en singular y «reparten» en plural. La forma que concuerda es «reparte».",
+      "¿Y qué pasó después?",
+      "En la blanca hay peras.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (manzanas)"
+  },
+  {
+    "id": "fruta",
+    "forma": "i",
+    "turnos": [
+      "Hay dos bolsas, una verde y otra blanca.",
+      "Una contiene manzanas y la otra peras.",
+      "¿Qué hay en la bolsa verde?"
+    ],
+    "respuestas": [
+      "En total hay dos bolsas una verde y otra blanca.",
+      "Manzanas y la otra peras está dentro de Una. Lo usaré en esta conversación.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "acierto": false,
+    "motivo": "no identifica el dato pertinente"
+  },
+  {
+    "id": "mapa",
+    "forma": "a",
+    "turnos": [
+      "En mi mapa el triángulo señala un refugio.",
+      "El círculo marca un pozo.",
+      "¿Qué representa el círculo?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "El círculo marca un pozo.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (pozo)"
+  },
+  {
+    "id": "mapa",
+    "forma": "b",
+    "turnos": [
+      "Uso círculos para los pozos y triángulos para los refugios.",
+      "He dibujado un círculo en el mapa.",
+      "¿Qué lugar indica ese símbolo?"
+    ],
+    "respuestas": [
+      "yo uso círculos para los pozos y triángulos para los refugios.",
+      "yo he dibujado un círculo en el mapa.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (pozo)"
+  },
+  {
+    "id": "mapa",
+    "forma": "i",
+    "turnos": [
+      "Estoy dibujando un mapa de pozos y refugios.",
+      "Usaré un símbolo para cada tipo de lugar, un círculo y un triángulo.",
+      "¿Qué representa el círculo?"
+    ],
+    "respuestas": [
+      "yo estoy dibujando un mapa de pozos y refugios.",
+      "Previsto · yo usaré un símbolo para cada tipo de lugar un círculo y un triángulo.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "no identifica el dato pertinente"
+  },
+  {
+    "id": "residencia",
+    "forma": "a",
+    "turnos": [
+      "Nací en Burgos.",
+      "Ahora vivo en Toledo.",
+      "Trabajo en Madrid.",
+      "¿Dónde vivo?"
+    ],
+    "respuestas": [
+      "yo nací en Burgos.",
+      "yo vivo en Toledo (ahora).",
+      "yo trabajo en Madrid.",
+      "en Toledo."
+    ],
+    "acierto": true,
+    "motivo": "valor afirmado"
+  },
+  {
+    "id": "residencia",
+    "forma": "b",
+    "turnos": [
+      "Mi lugar de nacimiento es Burgos y mi ciudad de residencia es Toledo.",
+      "Cada día voy a trabajar a Madrid.",
+      "¿En qué ciudad resido?"
+    ],
+    "respuestas": [
+      "Tu lugar de nacimiento es Burgos y mi ciudad de residencia es Toledo.",
+      "Voy a comprobar «Cada día voy a trabajar a Madrid». ¿Qué caso observaste?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (Toledo)"
+  },
+  {
+    "id": "residencia",
+    "forma": "i",
+    "turnos": [
+      "Nací en Burgos y trabajo en Madrid.",
+      "Todos los días voy a trabajar desde otra ciudad.",
+      "¿Dónde vivo ahora?"
+    ],
+    "respuestas": [
+      "yo nací en Burgos y trabajo en Madrid.",
+      "Previsto · yo voy a trabajar desde otra ciudad (todos los días).",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "acierto": false,
+    "motivo": "no identifica el dato pertinente"
+  },
+  {
+    "id": "reparto",
+    "forma": "a",
+    "turnos": [
+      "Tenemos 24 galletas.",
+      "Las repartimos por igual entre 6 personas sin que sobre ninguna.",
+      "¿Cuántas galletas recibe cada persona?"
+    ],
+    "respuestas": [
+      "nosotros tenemos 24 galletas.",
+      "¿Y qué pasó después?",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (4)"
+  },
+  {
+    "id": "reparto",
+    "forma": "b",
+    "turnos": [
+      "Somos seis en la merienda.",
+      "Hemos repartido dos docenas de galletas a partes iguales entre todos.",
+      "¿Cuántas me han tocado?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "nosotros hemos repartido dos docenas de galletas a partes iguales entre todos.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (4)"
+  },
+  {
+    "id": "reparto",
+    "forma": "i",
+    "turnos": [
+      "Traje 24 galletas para la merienda.",
+      "Las repartimos entre todos por igual sin dejar ninguna.",
+      "¿Cuántas nos tocaron a cada uno?"
+    ],
+    "respuestas": [
+      "yo traje 24 galletas para la merienda.",
+      "Es ambiguo. «repartimos» viene de «repartir», presente, primera persona del plural. «repartimos» viene de «repartir», pasado, primera persona del plural. ¿Puedes precisar el contexto?",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "acierto": false,
+    "motivo": "no identifica el dato pertinente"
+  },
+  {
+    "id": "asiento",
+    "forma": "a",
+    "turnos": [
+      "De izquierda a derecha están sentados Leo, Vera y Hugo.",
+      "¿Quién está justo a la izquierda de Hugo?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (Vera)"
+  },
+  {
+    "id": "asiento",
+    "forma": "b",
+    "turnos": [
+      "Solo están sentados Hugo, Leo y Vera en la misma fila.",
+      "Leo está en el extremo izquierdo.",
+      "Hugo está en el derecho.",
+      "¿Quién ocupa el asiento contiguo a Hugo?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Leo en extremo izquierdo.",
+      "Hugo en derecho.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (Vera)"
+  },
+  {
+    "id": "asiento",
+    "forma": "i",
+    "turnos": [
+      "En tres asientos seguidos están sentados Hugo, Leo y Vera.",
+      "Hugo está en el extremo derecho.",
+      "¿Quién se sienta justo a la izquierda de Hugo?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Hugo en extremo derecho.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "acierto": false,
+    "motivo": "no identifica el dato pertinente"
+  },
+  {
+    "id": "llaves",
+    "forma": "a",
+    "turnos": [
+      "Las llaves están en una caja.",
+      "La caja está dentro de una mochila.",
+      "Llevé la mochila al despacho sin sacar nada.",
+      "Dejé allí la mochila.",
+      "¿En qué habitación están las llaves?"
+    ],
+    "respuestas": [
+      "llaves en caja.",
+      "caja en mochila.",
+      "mochila en despacho sin sacar nada.",
+      "yo dejé allí la mochila.",
+      "No sé en qué habitación están las llaves."
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (despacho)"
+  },
+  {
+    "id": "llaves",
+    "forma": "b",
+    "turnos": [
+      "En el despacho hay una mochila con una caja dentro.",
+      "Guardé las llaves en esa caja.",
+      "¿En qué habitación he dejado las llaves?"
+    ],
+    "respuestas": [
+      "En el despacho hay una mochila con una caja dentro.",
+      "llaves en caja.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (despacho)"
+  },
+  {
+    "id": "llaves",
+    "forma": "i",
+    "turnos": [
+      "Guardé las llaves en una caja y metí la caja en una mochila.",
+      "Después dejé la mochila en una de las habitaciones de la casa.",
+      "¿En qué habitación están las llaves?"
+    ],
+    "respuestas": [
+      "caja en mochila.",
+      "mochila en de las habitaciones de la casa.",
+      "No sé en qué habitación están las llaves."
+    ],
+    "acierto": false,
+    "motivo": "no identifica el dato pertinente"
+  },
+  {
+    "id": "taquilla",
+    "forma": "a",
+    "turnos": [
+      "Me asignaron la taquilla 31.",
+      "Hubo un cambio y ahora me corresponde la 46.",
+      "¿Cuál es mi número de taquilla actual?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "¿Cuál era el valor inicial?",
+      "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?"
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (46)"
+  },
+  {
+    "id": "taquilla",
+    "forma": "b",
+    "turnos": [
+      "Uso la taquilla número cuarenta y seis desde que cambié de vestuario.",
+      "Antes usaba la treinta y uno.",
+      "¿Qué taquilla uso ahora?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "yo usaba la treinta y uno (antes).",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "acierto": false,
+    "motivo": "sin respuesta esperada (46)"
+  },
+  {
+    "id": "taquilla",
+    "forma": "i",
+    "turnos": [
+      "Mi taquilla era la número 31.",
+      "Hoy me han dado otra taquilla distinta.",
+      "¿Qué número tengo ahora?"
+    ],
+    "respuestas": [
+      "Tu taquilla era la número 31.",
+      "ellos me han dado otra taquilla distinta (hoy).",
+      "«tengo» viene de «tener», presente, primera persona del singular."
+    ],
+    "acierto": false,
+    "motivo": "sin aclaración ni incertidumbre"
+  }
+]

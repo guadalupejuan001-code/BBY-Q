@@ -4,6 +4,8 @@ Edición experimental que amplía directamente el código de [FRANKY 71](../FRAN
 
 [Informe y fallos](RESULTADOS.md) · [Informe HTML sin conexión](Pruebas72/informe.html) · [Inventario por ID](Pruebas72/auditoria/habilidades.csv) · [Criterios del inventario](Pruebas72/auditoria/habilidades.md) · [Reservas](Pruebas72/inedita/) · [Registros](Pruebas72/)
 
+El quinto corte de Genesis parte de la entrega `b642d82`. Añade interpretación de eventos, referencias y cantidades en relatos, búsqueda de expresiones numéricas compuestas y transferencia entre escalas. Los ejemplos de esta guía son material de desarrollo. Consulta las [mediciones independientes](RESULTADOS.md) para conocer los errores, las abstenciones y el efecto de cambiar una premisa.
+
 ## Instalación y actualización
 
 Descarga [FRANKY-72.sh](../FRANKY-72.sh). Es autocontenido. En Termux usa Bash y Node LTS. El instalador admite Node 18 o posterior. Para reproducir los ensayos se utilizó Node 24.22.3 en Linux x86-64. Las herramientas históricas que ejecutan Python requieren Python 3.10 o posterior.
@@ -44,6 +46,19 @@ Aprende y guarda la regla driza: 0→4, 2→22, 3→31, 7→67
 ```
 
 La hipótesis se reconstruye desde los pares observados. Una salida incompatible suspende la generalización mientras se aclara. Un valor visto se etiqueta como conocido. Para recuperar datos antiguos también se consultan las leyes de la 14, el aprendizaje de la 59 y las reglas guardadas de la 71. Si dos nombres históricos coinciden, usa el comando de su edición.
+
+### Probar el lector de eventos
+
+```text
+/nuevo
+El selector va de yuna a rodi, de rodi a meco y de meco a yuna.
+Empiezo en meco.
+Avanzo cuatro pasos.
+¿En qué posición estoy?
+/evidencia72
+```
+
+El recorrido termina en `yuna`. Con tres pasos termina en `meco`. Las etiquetas y las transiciones vienen del propio relato. El lector trabaja con hasta doce intervenciones declarativas y veinticuatro frases recientes. Este contexto local se pierde al cerrar. El guardado explícito de una historia conserva las relaciones que haya reconocido el grafo. El lector puede equivocarse al identificar pronombres, cambios de propietario, omisiones y excepciones.
 
 ### Cómo aprende una relación
 
@@ -117,6 +132,8 @@ El perfil de la 72 admite 64 conceptos, 24 historias y 24 relaciones, con un má
 - [Inducción, incertidumbre y transferencia](Laboratorio72/INDUCCION.md)
 - [Lectura de relatos](Laboratorio72/LECTOR.md) y [argumentos y referentes](Laboratorio72/DISCURSO.md)
 - [Transferencias provisionales](Laboratorio72/TRANSFERENCIAS.md) y [regresión simbólica](Laboratorio72/ESTRUCTURAS.md)
+- [Relatos y límites de memoria](Laboratorio72/RELATO.md), [tiempo y posesión](Laboratorio72/COTIDIANO.md), [participantes](Laboratorio72/PARTICIPANTES.md), [conjuntos](Laboratorio72/CONJUNTOS.md) y [magnitudes](Laboratorio72/MAGNITUDES.md)
+- [Expresiones compuestas](Laboratorio72/CURVAS.md) y [cambios de coordenadas](Laboratorio72/TRASLADO.md)
 - [Selección de estrategias de investigación](Laboratorio72/ESTRATEGIA.md)
 - [Referencia de las ediciones anteriores](LEEME.md)
 

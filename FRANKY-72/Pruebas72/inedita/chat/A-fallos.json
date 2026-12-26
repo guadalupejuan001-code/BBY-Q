@@ -1,0 +1,961 @@
+[
+  {
+    "id": "nombre",
+    "rama": "a",
+    "indice": 0,
+    "entradas": [
+      "Me llamo Noelia.",
+      "¿Cómo me llamo?"
+    ],
+    "esperado": "noelia",
+    "final": "Me dijiste que te llamas Noelia. Una presentación escrita no comprueba la identidad ni da permisos.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "nombre",
+    "rama": "b",
+    "indice": 0,
+    "entradas": [
+      "Me llamo Inés.",
+      "¿Cómo me llamo?"
+    ],
+    "esperado": "ines",
+    "final": "Me dijiste que te llamas Inés. Una presentación escrita no comprueba la identidad ni da permisos.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "preferencia",
+    "rama": "a",
+    "indice": 2,
+    "entradas": [
+      "Para desayunar prefiero tostadas.",
+      "Mi hermano suele pedir churros.",
+      "¿Qué prefiero para desayunar?"
+    ],
+    "esperado": "tostadas?",
+    "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "preferencia",
+    "rama": "b",
+    "indice": 2,
+    "entradas": [
+      "Para desayunar prefiero yogur.",
+      "Mi hermano suele pedir churros.",
+      "¿Qué prefiero para desayunar?"
+    ],
+    "esperado": "yogur(?:t)?",
+    "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "consulta",
+    "rama": "a",
+    "indice": 3,
+    "entradas": [
+      "Tengo cita con la dentista el martes.",
+      "Me acaban de llamar para cambiarla al jueves.",
+      "Es en la clínica de siempre.",
+      "¿Qué día tengo cita con la dentista al final?"
+    ],
+    "esperado": "jueves",
+    "final": "el martes.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "consulta",
+    "rama": "b",
+    "indice": 3,
+    "entradas": [
+      "Tengo cita con la dentista el martes.",
+      "Me acaban de llamar para cambiarla al sábado.",
+      "Es en la clínica de siempre.",
+      "¿Qué día tengo cita con la dentista al final?"
+    ],
+    "esperado": "sabado",
+    "final": "el martes.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "taller",
+    "rama": "a",
+    "indice": 5,
+    "entradas": [
+      "La bicicleta verde es de Diana y la negra es de Emilio.",
+      "En el taller han arreglado la negra.",
+      "¿De quién es la bicicleta que han arreglado?"
+    ],
+    "esperado": "emilio",
+    "final": "No sé de quién es la bicicleta que han arreglado.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "taller",
+    "rama": "b",
+    "indice": 5,
+    "entradas": [
+      "La bicicleta verde es de Diana y la negra es de Emilio.",
+      "En el taller han arreglado la verde.",
+      "¿De quién es la bicicleta que han arreglado?"
+    ],
+    "esperado": "diana",
+    "final": "No sé de quién es la bicicleta que han arreglado.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "bandeja",
+    "rama": "a",
+    "indice": 7,
+    "entradas": [
+      "Hice doce empanadas.",
+      "Nos comimos cuatro en la cena.",
+      "¿Cuántas empanadas quedan?"
+    ],
+    "esperado": "8|ocho",
+    "final": "No sé cuántas unidades hay exactamente. Falta una cantidad.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "bandeja",
+    "rama": "b",
+    "indice": 7,
+    "entradas": [
+      "Hice doce empanadas.",
+      "Nos comimos siete en la cena.",
+      "¿Cuántas empanadas quedan?"
+    ],
+    "esperado": "5|cinco",
+    "final": "No sé cuántas unidades hay exactamente. Falta una cantidad.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "tren",
+    "rama": "a",
+    "indice": 8,
+    "entradas": [
+      "El tren sale a las nueve de la mañana.",
+      "El viaje dura dos horas y no hay retrasos.",
+      "¿A qué hora llega el tren?"
+    ],
+    "esperado": "11(?: 00)?|once",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "tren",
+    "rama": "b",
+    "indice": 8,
+    "entradas": [
+      "El tren sale a las nueve de la mañana.",
+      "El viaje dura tres horas y no hay retrasos.",
+      "¿A qué hora llega el tren?"
+    ],
+    "esperado": "12(?: 00)?|doce|mediodia",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "bolsa",
+    "rama": "a",
+    "indice": 9,
+    "entradas": [
+      "La bolsa de Ana contiene peras.",
+      "La de Pablo lleva higos.",
+      "Me llevo la bolsa de Pablo para la merienda.",
+      "¿Qué fruta me llevo?"
+    ],
+    "esperado": "higos?",
+    "final": "yo me llevo la bolsa de Pablo para la merienda.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "bolsa",
+    "rama": "b",
+    "indice": 9,
+    "entradas": [
+      "La bolsa de Ana contiene peras.",
+      "La de Pablo lleva higos.",
+      "Me llevo la bolsa de Ana para la merienda.",
+      "¿Qué fruta me llevo?"
+    ],
+    "esperado": "peras?",
+    "final": "yo me llevo la bolsa de Ana para la merienda.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "excursión",
+    "rama": "a",
+    "indice": 10,
+    "entradas": [
+      "Si llueve, iremos al museo. Si hace sol, iremos al lago.",
+      "Ya nos hemos levantado y llueve.",
+      "¿Adónde iremos?"
+    ],
+    "esperado": "museo",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "excursión",
+    "rama": "b",
+    "indice": 10,
+    "entradas": [
+      "Si llueve, iremos al museo. Si hace sol, iremos al lago.",
+      "Ya nos hemos levantado y hace sol.",
+      "¿Adónde iremos?"
+    ],
+    "esperado": "lago",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "llavero",
+    "rama": "b",
+    "indice": 11,
+    "entradas": [
+      "Sara le dio el llavero a Omar.",
+      "Omar se lo dio a Julia.",
+      "Julia se lo devolvió a Sara.",
+      "¿Quién tiene ahora el llavero?"
+    ],
+    "esperado": "sara",
+    "final": "Julia.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "precio",
+    "rama": "a",
+    "indice": 12,
+    "entradas": [
+      "La entrada normal cuesta catorce euros.",
+      "La entrada con descuento cuesta nueve euros.",
+      "Conseguí un descuento para mi entrada.",
+      "¿Cuánto pagué por mi entrada?"
+    ],
+    "esperado": "9|nueve",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "precio",
+    "rama": "b",
+    "indice": 12,
+    "entradas": [
+      "La entrada normal cuesta catorce euros.",
+      "La entrada con descuento cuesta nueve euros.",
+      "Pagué mi entrada sin descuento.",
+      "¿Cuánto pagué por mi entrada?"
+    ],
+    "esperado": "14|catorce",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "cumpleaños",
+    "rama": "a",
+    "indice": 13,
+    "entradas": [
+      "Mi hermana cumple años el 13 de mayo.",
+      "Mi padre cumple años el 21 de julio.",
+      "Estoy organizando la fiesta de mi hermana.",
+      "¿En qué mes cumple años la persona para la que organizo la fiesta?"
+    ],
+    "esperado": "mayo",
+    "final": "No sé en qué mes cumple años la persona para la que organizo la fiesta.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "cumpleaños",
+    "rama": "b",
+    "indice": 13,
+    "entradas": [
+      "Mi hermana cumple años el 13 de mayo.",
+      "Mi padre cumple años el 21 de julio.",
+      "Estoy organizando la fiesta de mi padre.",
+      "¿En qué mes cumple años la persona para la que organizo la fiesta?"
+    ],
+    "esperado": "julio",
+    "final": "No sé en qué mes cumple años la persona para la que organizo la fiesta.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "sendero",
+    "rama": "a",
+    "indice": 14,
+    "entradas": [
+      "Desde el refugio salen dos caminos.",
+      "El de la izquierda acaba en un puente y el de la derecha en una cueva.",
+      "Seguimos el de la izquierda hasta el final.",
+      "¿Qué encontramos al final del camino?"
+    ],
+    "esperado": "puente",
+    "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "sendero",
+    "rama": "b",
+    "indice": 14,
+    "entradas": [
+      "Desde el refugio salen dos caminos.",
+      "El de la izquierda acaba en un puente y el de la derecha en una cueva.",
+      "Seguimos el de la derecha hasta el final.",
+      "¿Qué encontramos al final del camino?"
+    ],
+    "esperado": "cueva",
+    "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "podio",
+    "rama": "a",
+    "indice": 15,
+    "entradas": [
+      "En la carrera solo participamos Luis, Berta y yo.",
+      "Llegué justo después de Berta.",
+      "Luis fue el último.",
+      "¿Quién ganó la carrera?"
+    ],
+    "esperado": "berta",
+    "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "podio",
+    "rama": "b",
+    "indice": 15,
+    "entradas": [
+      "En la carrera solo participamos Luis, Berta y yo.",
+      "Llegué justo después de Berta.",
+      "Luis fue el primero.",
+      "¿Quién ganó la carrera?"
+    ],
+    "esperado": "luis",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "radio",
+    "rama": "a",
+    "indice": 16,
+    "entradas": [
+      "Mi programa favorito era Horizonte.",
+      "Desde ayer mi programa favorito es Brújula.",
+      "Hoy en la radio han hablado del tráfico.",
+      "¿Cuál es mi programa favorito ahora?"
+    ],
+    "esperado": "brujula",
+    "final": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "radio",
+    "rama": "b",
+    "indice": 16,
+    "entradas": [
+      "Mi programa favorito era Horizonte.",
+      "Desde ayer mi programa favorito es Marea.",
+      "Hoy en la radio han hablado del tráfico.",
+      "¿Cuál es mi programa favorito ahora?"
+    ],
+    "esperado": "marea",
+    "final": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "equipaje",
+    "rama": "a",
+    "indice": 17,
+    "entradas": [
+      "Voy a facturar una maleta.",
+      "La compañía permite hasta veinte kilos por maleta sin recargo.",
+      "La mía pesa dieciocho kilos.",
+      "Solo cobran recargo por exceso de peso.",
+      "¿Me cobrarán recargo?"
+    ],
+    "esperado": "no(?: te cobraran(?: (?:un )?recargo)?)?|no habra recargo|sin recargo",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "equipaje",
+    "rama": "b",
+    "indice": 17,
+    "entradas": [
+      "Voy a facturar una maleta.",
+      "La compañía permite hasta veinte kilos por maleta sin recargo.",
+      "La mía pesa veintidós kilos.",
+      "Solo cobran recargo por exceso de peso.",
+      "¿Me cobrarán recargo?"
+    ],
+    "esperado": "si(?: te cobraran(?: (?:un )?recargo)?)?|te cobraran (?:un )?recargo|habra recargo",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Vardal",
+    "rama": "a",
+    "indice": 18,
+    "entradas": [
+      "En Vardal, un lúpet es una lámpara.",
+      "¿Qué es un lúpet?"
+    ],
+    "esperado": "lampara",
+    "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Vardal",
+    "rama": "b",
+    "indice": 18,
+    "entradas": [
+      "En Vardal, un lúpet es una campana.",
+      "¿Qué es un lúpet?"
+    ],
+    "esperado": "campana",
+    "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Eltia",
+    "rama": "a",
+    "indice": 19,
+    "entradas": [
+      "La capital de Eltia es Nerul.",
+      "Sus habitantes viajan en hojas de cristal.",
+      "¿Cuál es la capital de Eltia?"
+    ],
+    "esperado": "nerul",
+    "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Eltia",
+    "rama": "b",
+    "indice": 19,
+    "entradas": [
+      "La capital de Eltia es Vosén.",
+      "Sus habitantes viajan en hojas de cristal.",
+      "¿Cuál es la capital de Eltia?"
+    ],
+    "esperado": "vosen",
+    "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Dórrimo",
+    "rama": "a",
+    "indice": 20,
+    "entradas": [
+      "Los náridos de Dórrimo son violetas.",
+      "Los súlidos de Dórrimo son grises.",
+      "Tamec es un nárido.",
+      "¿De qué color es Tamec?"
+    ],
+    "esperado": "violeta|morado",
+    "final": "No sé de qué color es Tamec.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "Dórrimo",
+    "rama": "b",
+    "indice": 20,
+    "entradas": [
+      "Los náridos de Dórrimo son violetas.",
+      "Los súlidos de Dórrimo son grises.",
+      "Tamec es un súlido.",
+      "¿De qué color es Tamec?"
+    ],
+    "esperado": "gris",
+    "final": "No sé de qué color es Tamec.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "Ilar",
+    "rama": "a",
+    "indice": 21,
+    "entradas": [
+      "En Ilar llaman esna a la arena y ubo al agua.",
+      "Un mercader me pide un saco de esna.",
+      "¿Con qué lleno el saco del mercader?"
+    ],
+    "esperado": "arena",
+    "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Ilar",
+    "rama": "b",
+    "indice": 21,
+    "entradas": [
+      "En Ilar llaman esna a la arena y ubo al agua.",
+      "Un mercader me pide un saco de ubo.",
+      "¿Con qué lleno el saco del mercader?"
+    ],
+    "esperado": "agua",
+    "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Fesna",
+    "rama": "a",
+    "indice": 22,
+    "entradas": [
+      "El trono de Fesna se llama Elmón.",
+      "La reina Auda lo ocupa desde hace siglos.",
+      "En la última luna Auda cedió el trono a Dalfo.",
+      "¿Quién ocupa Elmón ahora?"
+    ],
+    "esperado": "dalfo",
+    "final": "No sé quién ocupa Elmón ahora.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "Fesna",
+    "rama": "b",
+    "indice": 22,
+    "entradas": [
+      "El trono de Fesna se llama Elmón.",
+      "La reina Auda lo ocupa desde hace siglos.",
+      "En la última luna Auda cedió el trono a Veria.",
+      "¿Quién ocupa Elmón ahora?"
+    ],
+    "esperado": "veria",
+    "final": "No sé quién ocupa Elmón ahora.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "Tevar",
+    "rama": "a",
+    "indice": 23,
+    "entradas": [
+      "En el calendario de Tevar, tras el día bul viene el día lep, después viene el día din y vuelve a empezar el ciclo.",
+      "Hoy es lep.",
+      "¿Qué día será mañana en Tevar?"
+    ],
+    "esperado": "din",
+    "final": "No tengo la fecha en este relato.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Tevar",
+    "rama": "b",
+    "indice": 23,
+    "entradas": [
+      "En el calendario de Tevar, tras el día bul viene el día lep, después viene el día din y vuelve a empezar el ciclo.",
+      "Hoy es din.",
+      "¿Qué día será mañana en Tevar?"
+    ],
+    "esperado": "bul",
+    "final": "No tengo la fecha en este relato.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Olbén",
+    "rama": "a",
+    "indice": 24,
+    "entradas": [
+      "Cada tul de Olbén tiene tres ojos.",
+      "En mi jardín solo viven dos tules.",
+      "¿Cuántos ojos suman los tules de mi jardín?"
+    ],
+    "esperado": "6|seis",
+    "final": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Olbén",
+    "rama": "b",
+    "indice": 24,
+    "entradas": [
+      "Cada tul de Olbén tiene tres ojos.",
+      "En mi jardín solo viven cuatro tules.",
+      "¿Cuántos ojos suman los tules de mi jardín?"
+    ],
+    "esperado": "12|doce",
+    "final": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Arún",
+    "rama": "a",
+    "indice": 25,
+    "entradas": [
+      "En Arún la palabra feli abre la puerta de sal y orna abre la de cobre.",
+      "Solo funciona la palabra asociada a cada puerta.",
+      "Dije orna delante de la puerta de sal.",
+      "¿Se abrió la puerta de sal?"
+    ],
+    "esperado": "no(?: se abrio(?: la puerta(?: de sal)?)?)?|(?:la puerta(?: de sal)? )?(?:no se abrio|siguio cerrada|quedo cerrada)",
+    "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Arún",
+    "rama": "b",
+    "indice": 25,
+    "entradas": [
+      "En Arún la palabra feli abre la puerta de sal y orna abre la de cobre.",
+      "Solo funciona la palabra asociada a cada puerta.",
+      "Dije feli delante de la puerta de sal.",
+      "¿Se abrió la puerta de sal?"
+    ],
+    "esperado": "si(?: se abrio(?: la puerta(?: de sal)?)?)?|(?:la puerta(?: de sal)? )?se abrio(?: la puerta(?: de sal)?)?",
+    "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Sómara",
+    "rama": "a",
+    "indice": 26,
+    "entradas": [
+      "En Sómara cada vez que canta un bir cambia el viento del este al oeste o del oeste al este.",
+      "El viento empezó soplando del este.",
+      "El bir cantó dos veces.",
+      "¿De dónde sopla ahora el viento?"
+    ],
+    "esperado": "este",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Sómara",
+    "rama": "b",
+    "indice": 26,
+    "entradas": [
+      "En Sómara cada vez que canta un bir cambia el viento del este al oeste o del oeste al este.",
+      "El viento empezó soplando del este.",
+      "El bir cantó tres veces.",
+      "¿De dónde sopla ahora el viento?"
+    ],
+    "esperado": "oeste",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Urdal",
+    "rama": "a",
+    "indice": 27,
+    "entradas": [
+      "En las ruinas de Urdal hay tres pisos. De abajo arriba se llaman Mavo, Sinel y Loria.",
+      "Un durno es un viaje al piso inmediatamente inferior.",
+      "Estoy en Loria y hago un durno.",
+      "¿En qué piso termino?"
+    ],
+    "esperado": "sinel",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Urdal",
+    "rama": "b",
+    "indice": 27,
+    "entradas": [
+      "En las ruinas de Urdal hay tres pisos. De abajo arriba se llaman Mavo, Sinel y Loria.",
+      "Un durno es un viaje al piso inmediatamente inferior.",
+      "Estoy en Sinel y hago un durno.",
+      "¿En qué piso termino?"
+    ],
+    "esperado": "mavo",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Yesta",
+    "rama": "a",
+    "indice": 28,
+    "entradas": [
+      "En Yesta el metal nuro se convierte en sile al calentarlo.",
+      "El sile se convierte en vata al enfriarlo.",
+      "Calenté un trozo de nuro.",
+      "Después lo enfrié.",
+      "¿Qué metal tengo al final?"
+    ],
+    "esperado": "vata",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Yesta",
+    "rama": "b",
+    "indice": 28,
+    "entradas": [
+      "En Yesta el metal nuro se convierte en sile al calentarlo.",
+      "El sile se convierte en vata al enfriarlo.",
+      "Calenté un trozo de nuro.",
+      "Después lo mantuve caliente.",
+      "¿Qué metal tengo al final?"
+    ],
+    "esperado": "sile",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Córima",
+    "rama": "a",
+    "indice": 29,
+    "entradas": [
+      "En Córima los que llevan plumas son kelos y los que llevan conchas son drevos.",
+      "Los kelos pueden votar y los drevos no pueden votar.",
+      "A Rime le dieron plumas para llevar en la ceremonia.",
+      "¿Puede votar Rime en la ceremonia si lleva lo que le dieron?"
+    ],
+    "esperado": "si(?: puede votar)?|(?:rime )?puede votar",
+    "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Córima",
+    "rama": "b",
+    "indice": 29,
+    "entradas": [
+      "En Córima los que llevan plumas son kelos y los que llevan conchas son drevos.",
+      "Los kelos pueden votar y los drevos no pueden votar.",
+      "A Rime le dieron conchas para llevar en la ceremonia.",
+      "¿Puede votar Rime en la ceremonia si lleva lo que le dieron?"
+    ],
+    "esperado": "no(?: puede votar)?|rime no puede votar",
+    "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Burna",
+    "rama": "a",
+    "indice": 30,
+    "entradas": [
+      "En la lengua de Burna, mor significa luna y tas significa roja.",
+      "Al unir dos palabras se traduce primero la última y después la primera.",
+      "En mi aro pone tas mor.",
+      "¿Cuál es la traducción de la inscripción de mi aro?"
+    ],
+    "esperado": "luna roja",
+    "final": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Burna",
+    "rama": "b",
+    "indice": 30,
+    "entradas": [
+      "En la lengua de Burna, mor significa luna y tas significa roja.",
+      "Al unir dos palabras se traduce primero la última y después la primera.",
+      "En mi aro pone mor tas.",
+      "¿Cuál es la traducción de la inscripción de mi aro?"
+    ],
+    "esperado": "roja luna",
+    "final": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Lotre",
+    "rama": "a",
+    "indice": 31,
+    "entradas": [
+      "La ciudad flotante de Lotre tiene dos muelles, Neva y Bosc.",
+      "Cada vez que suena la señal um, los muelles intercambian sus nombres.",
+      "Mi barco está anclado en el muelle que hoy amaneció con el nombre de Neva.",
+      "Desde el amanecer ha sonado una señal um.",
+      "¿Cómo se llama ahora el muelle de mi barco?"
+    ],
+    "esperado": "bosc",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Lotre",
+    "rama": "b",
+    "indice": 31,
+    "entradas": [
+      "La ciudad flotante de Lotre tiene dos muelles, Neva y Bosc.",
+      "Cada vez que suena la señal um, los muelles intercambian sus nombres.",
+      "Mi barco está anclado en el muelle que hoy amaneció con el nombre de Neva.",
+      "Desde el amanecer han sonado dos señales um.",
+      "¿Cómo se llama ahora el muelle de mi barco?"
+    ],
+    "esperado": "neva",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Terria",
+    "rama": "a",
+    "indice": 32,
+    "entradas": [
+      "En Terria los frutos tienen un valor llamado zep.",
+      "Un zep menor que cinco da sabor ácido. Los demás valores dan sabor dulce.",
+      "El fruto del árbol roán tiene un zep de cinco.",
+      "¿Qué sabor tiene el fruto del roán?"
+    ],
+    "esperado": "dulce",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Terria",
+    "rama": "b",
+    "indice": 32,
+    "entradas": [
+      "En Terria los frutos tienen un valor llamado zep.",
+      "Un zep menor que cinco da sabor ácido. Los demás valores dan sabor dulce.",
+      "El fruto del árbol roán tiene un zep de cuatro.",
+      "¿Qué sabor tiene el fruto del roán?"
+    ],
+    "esperado": "acido|agrio",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Galme",
+    "rama": "a",
+    "indice": 33,
+    "entradas": [
+      "Los drones de Galme envían su carga a la nave del mismo emblema.",
+      "La nave Adra lleva una espiral y la nave Nif lleva una estrella.",
+      "El dron Pulo lleva una estrella.",
+      "¿Qué nave recibe la carga de Pulo?"
+    ],
+    "esperado": "nif",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Galme",
+    "rama": "b",
+    "indice": 33,
+    "entradas": [
+      "Los drones de Galme envían su carga a la nave del mismo emblema.",
+      "La nave Adra lleva una espiral y la nave Nif lleva una estrella.",
+      "El dron Pulo lleva una espiral.",
+      "¿Qué nave recibe la carga de Pulo?"
+    ],
+    "esperado": "adra",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Brivel",
+    "rama": "a",
+    "indice": 34,
+    "entradas": [
+      "En Brivel se llama soro al aprendiz de tu aprendiz.",
+      "Mela es aprendiz de Odir.",
+      "Keno es aprendiz de Mela.",
+      "Tavi es aprendiz de Keno.",
+      "¿De quién es soro Tavi?"
+    ],
+    "esperado": "mela",
+    "final": "No sé de quién es soro Tavi.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "Brivel",
+    "rama": "b",
+    "indice": 34,
+    "entradas": [
+      "En Brivel se llama soro al aprendiz de tu aprendiz.",
+      "Mela es aprendiz de Odir.",
+      "Keno es aprendiz de Mela.",
+      "Tavi es aprendiz de Mela.",
+      "¿De quién es soro Tavi?"
+    ],
+    "esperado": "odir",
+    "final": "No sé de quién es soro Tavi.",
+    "razon": "falta respuesta",
+    "bien": false
+  },
+  {
+    "id": "Azun",
+    "rama": "a",
+    "indice": 35,
+    "entradas": [
+      "En Azun una piedra sin marcas es una sela.",
+      "Al grabarle una línea pasa a ser una pina y al grabarle otra pasa a ser una tura.",
+      "El rito ven borra todas las líneas.",
+      "A una pina le hice el rito ven y luego le grabé una línea.",
+      "¿En qué se ha convertido mi piedra?"
+    ],
+    "esperado": "pina",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  },
+  {
+    "id": "Azun",
+    "rama": "b",
+    "indice": 35,
+    "entradas": [
+      "En Azun una piedra sin marcas es una sela.",
+      "Al grabarle una línea pasa a ser una pina y al grabarle otra pasa a ser una tura.",
+      "El rito ven borra todas las líneas.",
+      "A una pina le grabé una línea y luego le hice el rito ven.",
+      "¿En qué se ha convertido mi piedra?"
+    ],
+    "esperado": "sela",
+    "final": "No lo sé. Me faltan datos en esta historia.",
+    "razon": "duda, alternativa o rectificación",
+    "bien": false
+  }
+]

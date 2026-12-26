@@ -51,18 +51,35 @@ node Laboratorio72/fuzz.mjs "$trabajo/solo" 1000000 93570821 generalizacion
 node Laboratorio72/fuzz.mjs "$trabajo/solo" 1000000 93570821 generalizacion 147
 ```
 
-Los tres primeros millones pertenecen a sus revisiones de desarrollo. Se conservan en Git en `58edd66`, `2bd7ee6` y `a332e25`. Para reproducir el cuarto con el código distribuido usa la semilla `91103611` y un directorio vacío. La versión del generador, la deduplicación y la interpretación del mundo cerrado deben mantenerse junto con sus resultados originales. El generador actual especifica que las fuentes exógenas pueden ser desconocidas aunque se conozcan todas las causas de cada efecto. Para cerrar también las fuentes, usa `cerrado: true` en la API sin pasar `fuentesCompletas: false`.
+Los tres primeros millones pertenecen a sus revisiones de desarrollo. Se conservan en Git en `58edd66`, `2bd7ee6` y `a332e25`. El cuarto usó la semilla `91103611` con la entrega `b642d82`. El quinto se ejecutó con `31078769` y el cuarto corte de código. El sexto corresponde a `74051693` y al código distribuido. Para repetirlo, usa esa semilla y un directorio vacío. Verifica la lista de módulos en `Pruebas72/desarrollo/sexto/ejecucion.sha256` desde la carpeta FRANKY-72. Para repetir el quinto, restaura el cuarto corte como se indica al final y copia la carpeta `Laboratorio72` al directorio temporal de esa versión antes de ejecutar sus herramientas. La versión del generador, la deduplicación y la interpretación del mundo cerrado deben mantenerse junto con sus resultados originales. El generador actual especifica que las fuentes exógenas pueden ser desconocidas aunque se conozcan todas las causas de cada efecto. Para cerrar también las fuentes, usa `cerrado: true` en la API sin pasar `fuentesCompletas: false`.
 
 ## Separación de las evaluaciones
 
 1. El entrenamiento se limita a observaciones declaradas, conversaciones guardadas, práctica y controles del perfil. Un control revelado pertenece al historial desde ese momento.
-2. Los fallos publicados de la 71, los lotes de desarrollo y el primer corte abierto de la 72 sirven para investigar y modificar el sistema.
+2. Los fallos publicados de la 71, los lotes de desarrollo y los cuatro cortes abiertos de la 72 sirven para investigar y modificar el sistema.
 3. Las pruebas de contratos, validación de límites, migración, negativos, controles y repetición de campañas se ejecutan con perfiles propios.
 4. Antes de otra evaluación externa, congela todo `codigo37` y anota la revisión. Los evaluadores deben preparar problemas, reglas de puntuación, controles y sus huellas sin consultar la implementación, sus registros ni las respuestas.
 5. Separa un conjunto de familias construidas con estructuras diferentes. Ejecuta una sola vez por versión y conserva resultados desfavorables, reservas y errores del oráculo.
 
 Para verificar de nuevo el primer corte sin sobrescribir sus resultados, usa `node Laboratorio72/repetir-corte.mjs --original`. Extrae en una copia temporal únicamente las diferencias de código del primer corte, restaura su sello y comprueba la igualdad de las salidas, salvo la duración de la medición. Con `node Laboratorio72/repetir-corte.mjs` compara el motor actual sobre ese material de desarrollo. Las instrucciones dentro de `Pruebas72/corte1` conservan las rutas vigentes cuando se sellaron. El guion recrea esas rutas.
 
-Para el segundo corte usa `node Laboratorio72/repetir-corte.mjs --segundo --original`. Omite `--original` si quieres ejecutar los mismos casos con el motor actual. En ambos cortes la ruta temporal impresa al final conserva las salidas para inspección. Se puede eliminar después. Las rutas de los informes originales se refieren al momento de cada sello.
+Para el segundo corte usa `node Laboratorio72/repetir-corte.mjs --segundo --original`. Omite `--original` si quieres ejecutar los mismos casos con el motor actual. En los cuatro cortes la ruta temporal impresa al final conserva las salidas para inspección. Se puede eliminar después. Las rutas de los informes originales se refieren al momento de cada sello.
+
+Para el tercer y cuarto corte usa `--tercero` o `--cuarto`. Los dos comandos siguientes prueban el chat y los modelos numéricos sobre el cuarto panel. La primera ejecución reconstruye el motor anterior y verifica la igualdad de sus resultados. La segunda usa la revisión actual. El dato A en los archivos originales identifica siempre la versión `b642d82`.
+
+```bash
+node Laboratorio72/repetir-corte.mjs --cuarto --original
+node Laboratorio72/repetir-corte.mjs --cuarto
+node Laboratorio72/aportes.mjs
+```
+
+El último guion mide cuánto cambian los resultados del **tercer examen retirado** al desconectar en copias temporales la interpretación de relatos, la composición numérica y la búsqueda de correspondencias entre coordenadas del cuarto motor. Consulta [las medidas y cambios por caso](../Pruebas72/regresion/aportes.json).
+
+Para recuperar solo el código del punto de partida o del cuarto corte, usa `--restaurar`. El último argumento imprime la ruta de una copia verificada, sin ejecutar los exámenes. No se necesita Git.
+
+```bash
+inicio=$(node Laboratorio72/repetir-corte.mjs --tercero --original --restaurar)
+intermedio=$(node Laboratorio72/repetir-corte.mjs --cuarto --original --restaurar)
+```
 
 La última reserva y sus instrucciones se encuentran en [Pruebas72/inedita](../Pruebas72/inedita/). Trabaja en una copia para reproducir las salidas. Una reserva que se abre para desarrollar mejoras queda retirada. No vuelvas a presentar su puntuación como inédita.

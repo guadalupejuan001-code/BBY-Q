@@ -1,0 +1,21 @@
+import {correr} from '../../../Laboratorio60/lotes.mjs';
+import {historias,calificar} from './evaluar.mjs';
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
+import fs from 'node:fs';
+const [, ,nombre='B',ruta] = process.argv;
+if (!/^[A-Za-z0-9_-]+$/.test(nombre)) throw Error('Nombre inválido');
+const reverse = ruta?resolve(ruta):fileURLToPath(new URL('../../../codigo37/app/reverse.mjs',import.meta.url));
+const matriz=await correr(reverse,historias.map(h=>h.entradas),{lote:40,paralelo:1});
+const guardar=(s,x)=>fs.writeFileSync(new URL(nombre+s,import.meta.url),JSON.stringify(x,null,2)+'\n');
+guardar('.json',matriz);
+if(matriz.length!==72) throw Error('Matriz incompleta');
+const notas=historias.map((h,i)=>{
+ const r=matriz[i];
+ if(r.length!==h.entradas.length||typeof r.at(-1)!=='string') throw Error('Formato en '+i);
+ const razon=calificar(h,r.at(-1));
+ return {...h,final:r.at(-1),razon,bien:razon==='acierto'};
+});
+guardar('-notas.json',notas);
+guardar('-fallos.json',notas.filter(h=>!h.bien));
+console.log(nombre,notas.filter(h=>h.bien).length,notas.filter((h,i)=>i%2&&h.bien&&notas[i-1].bien).length);
