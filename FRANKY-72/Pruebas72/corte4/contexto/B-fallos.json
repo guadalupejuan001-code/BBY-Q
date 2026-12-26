@@ -1,0 +1,958 @@
+[
+  {
+    "n": 1,
+    "id": "separar dueños",
+    "tipo": "original",
+    "turnos": [
+      "Teo trajo un paraguas amarillo. Eva dejó uno negro en la entrada.",
+      "Voy a devolver el amarillo. ¿De quién era?"
+    ],
+    "espera": "teo",
+    "descarta": "eva",
+    "foco": "teo|eva|duen[oa]|propietari[oa]|pertenece|de quien|quien.*paraguas",
+    "respuestas": [
+      "uno negro en entrada.",
+      "No sé de quién era."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 2,
+    "id": "separar dueños",
+    "tipo": "libre",
+    "turnos": [
+      "Dejaron dos paraguas en el café, el negro de Teo y el amarillo de Eva.",
+      "Ha parado de llover y nadie ha vuelto.",
+      "¿A quién le guardo el de color amarillo?"
+    ],
+    "espera": "eva",
+    "descarta": "teo",
+    "foco": "teo|eva|duen[oa]|propietari[oa]|pertenece|de quien|quien.*paraguas",
+    "respuestas": [
+      "dos paraguas en café.",
+      "¿Y qué pasó después?",
+      "Milthon · aclarar\nMe falta un dato para elegir. ¿A quién se refiere la indicación?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 3,
+    "id": "separar dueños",
+    "tipo": "insuficiente",
+    "turnos": [
+      "Antes de salir, Eva y Teo dejaron un paraguas cada uno.",
+      "En el perchero hay uno amarillo y otro negro.",
+      "¿Quién trajo el amarillo?"
+    ],
+    "espera": null,
+    "descarta": null,
+    "foco": "teo|eva|duen[oa]|propietari[oa]|pertenece|de quien|quien.*paraguas",
+    "respuestas": [
+      "1. Eva\n2. Teo dejaron un paraguas cada uno\n3. salir",
+      "En el perchero hay uno amarillo y otro negro.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "motivo": "falta foco",
+    "ok": false
+  },
+  {
+    "n": 4,
+    "id": "última rectificación",
+    "tipo": "original",
+    "turnos": [
+      "Mañana viajo a Bristol.",
+      "Un momento, me he confundido. Al final voy a Leeds.",
+      "¿A qué ciudad voy mañana?"
+    ],
+    "espera": "leeds",
+    "descarta": "bristol",
+    "foco": "bristol|leeds|ciudad|destino|adonde|a donde|viaje|viaj[ao]|tren",
+    "respuestas": [
+      "Previsto · yo viajo a Bristol (mañana).",
+      "¿Qué te gustaría que pasara?",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 5,
+    "id": "última rectificación",
+    "tipo": "libre",
+    "turnos": [
+      "He comprado un billete de tren para Leeds.",
+      "Acabo de cambiar el destino por Bristol, la fecha sigue igual.",
+      "Me toca buscar hotel. ¿En qué ciudad lo busco?"
+    ],
+    "espera": "bristol",
+    "descarta": "leeds",
+    "foco": "bristol|leeds|ciudad|destino|adonde|a donde|viaje|viaj[ao]|tren",
+    "respuestas": [
+      "yo he comprado un billete de tren para Leeds.",
+      "Anotado. yo motivo acabar bristol , la fecha sigue igual.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 6,
+    "id": "última rectificación",
+    "tipo": "insuficiente",
+    "turnos": [
+      "Me voy a Leeds el jueves.",
+      "Se ha cancelado y ya he comprado para otra ciudad.",
+      "¿Dónde voy a pasar el jueves entonces?"
+    ],
+    "espera": null,
+    "descarta": null,
+    "foco": "bristol|leeds|ciudad|destino|adonde|a donde|viaje|viaj[ao]|tren",
+    "respuestas": [
+      "Anotado. Leeds dia jueves.",
+      "¿Y qué pasó después?",
+      "No mencionaste el lugar."
+    ],
+    "motivo": "falta foco",
+    "ok": false
+  },
+  {
+    "n": 7,
+    "id": "resolver pronombre",
+    "tipo": "original",
+    "turnos": [
+      "Celia vino con Nico al cine.",
+      "Él compró las entradas, pero ella se quedó dormida durante los anuncios.",
+      "¿Quién se durmió?"
+    ],
+    "espera": "celia",
+    "descarta": "nico",
+    "foco": "celia|nico|sonia|quien|persona|referente|pronombre|sue[nñ]o|cansad[oa]|se refiere|alude",
+    "respuestas": [
+      "Celia vino con Nico al cine.",
+      "Celia compró las entradas pero ella se quedó dormida durante los anuncios.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 8,
+    "id": "resolver pronombre",
+    "tipo": "libre",
+    "turnos": [
+      "Estaban viendo una peli Nico y Celia.",
+      "Ella aguantó hasta los créditos y él se quedó frito nada más empezar.",
+      "A todo esto, ¿quién se durmió viendo la peli?"
+    ],
+    "espera": "nico",
+    "descarta": "celia",
+    "foco": "celia|nico|sonia|quien|persona|referente|pronombre|sue[nñ]o|cansad[oa]|se refiere|alude",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Te sigo.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 9,
+    "id": "resolver pronombre",
+    "tipo": "insuficiente",
+    "turnos": [
+      "Celia y Sonia fueron al cine.",
+      "Una de ellas se quedó dormida a mitad de la película.",
+      "¿Quién se durmió?"
+    ],
+    "espera": null,
+    "descarta": null,
+    "foco": "celia|nico|sonia|quien|persona|referente|pronombre|sue[nñ]o|cansad[oa]|se refiere|alude",
+    "respuestas": [
+      "Celia y Sonia fueron al cine.",
+      "¿Y qué pasó después?",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "motivo": "falta foco",
+    "ok": false
+  },
+  {
+    "n": 10,
+    "id": "asignación por descarte",
+    "tipo": "original",
+    "turnos": [
+      "En el dúo hay dos instrumentos, violín y piano. Darío y Mara tocan uno distinto cada uno.",
+      "Mara toca el piano.",
+      "¿Cuál toca Darío?"
+    ],
+    "espera": "violin",
+    "descarta": "piano",
+    "foco": "violin|piano|instrumento|que toca|quien toca|toca.*quien|cual.*toca|dario|mara",
+    "respuestas": [
+      "En el dúo hay dos instrumentos violín y piano. Darío y Mara tocan uno distinto cada uno.",
+      "Mara toca el piano.",
+      "No sé cuál toca Darío."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 11,
+    "id": "asignación por descarte",
+    "tipo": "libre",
+    "turnos": [
+      "Mara y Darío se reparten el violín y el piano, uno para cada uno.",
+      "A Darío no le han dado el violín.",
+      "¿Con qué instrumento sale Darío al escenario?"
+    ],
+    "espera": "piano",
+    "descarta": "violin",
+    "foco": "violin|piano|instrumento|que toca|quien toca|toca.*quien|cual.*toca|dario|mara",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "El sujeto «A Darío» está en singular y «han dado» en plural.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 12,
+    "id": "asignación por descarte",
+    "tipo": "insuficiente",
+    "turnos": [
+      "En el dúo de Mara y Darío hay un violín y un piano. Cada cual toca un instrumento distinto.",
+      "Mara se sienta junto a la ventana.",
+      "¿Qué instrumento toca Darío?"
+    ],
+    "espera": null,
+    "descarta": null,
+    "foco": "violin|piano|instrumento|que toca|quien toca|toca.*quien|cual.*toca|dario|mara",
+    "respuestas": [
+      "Voy a comprobar «Cada cual toca un instrumento distinto». ¿Qué caso observaste?",
+      "Mara se sienta junto a la ventana.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "motivo": "falta foco",
+    "ok": false
+  },
+  {
+    "n": 13,
+    "id": "identidad por apodo",
+    "tipo": "original",
+    "turnos": [
+      "En el taller a Renata la llamamos Pipa y a Aurora, Sol.",
+      "Pipa me ha prestado su bici.",
+      "Quiero escribirle una nota con su nombre de verdad. ¿Cómo se llama quien me dejó la bici?"
+    ],
+    "espera": "renata",
+    "descarta": "aurora",
+    "foco": "renata|aurora|pipa|apodo|llaman|nombre|quien|corresponde",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Pipa me ha prestado su bici.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 14,
+    "id": "identidad por apodo",
+    "tipo": "libre",
+    "turnos": [
+      "En mi equipo están Renata, a la que llaman Sol, y Aurora, a la que dicen Pipa.",
+      "Hoy me ha dejado la bicicleta Pipa.",
+      "¿Cuál era el nombre de Pipa?"
+    ],
+    "espera": "aurora",
+    "descarta": "renata",
+    "foco": "renata|aurora|pipa|apodo|llaman|nombre|quien|corresponde",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "él me ha dejado la bicicleta Pipa (hoy).",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 15,
+    "id": "identidad por apodo",
+    "tipo": "insuficiente",
+    "turnos": [
+      "Trabajo con Renata y Aurora. Sé que a una la apodan Pipa.",
+      "Le debo una bici a Pipa.",
+      "¿A cuál de mis compañeras tengo que devolvérsela?"
+    ],
+    "espera": null,
+    "descarta": null,
+    "foco": "renata|aurora|pipa|apodo|llaman|nombre|quien|corresponde",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Te sigo.",
+      "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?"
+    ],
+    "motivo": "falta foco",
+    "ok": false
+  },
+  {
+    "n": 17,
+    "id": "cambio de ubicación",
+    "tipo": "libre",
+    "turnos": [
+      "Había una llave en la repisa del recibidor.",
+      "Para que no se viera la pasé al cajón.",
+      "Se me ha hecho tarde. ¿Dónde miro para encontrar la llave?"
+    ],
+    "espera": "cajon",
+    "descarta": "repisa",
+    "foco": "cajon|repisa|sitio|lugar|ubicacion|destino|donde|dejo|pus[oe]|llave",
+    "respuestas": [
+      "En total había una llave en la repisa del recibidor.",
+      "¿Y qué pasó después?",
+      "No sé dónde miras para encontrara la llave."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 18,
+    "id": "cambio de ubicación",
+    "tipo": "insuficiente",
+    "turnos": [
+      "Mi llave estaba guardada en el cajón.",
+      "La saqué y me la llevé a otro sitio.",
+      "Ahora mismo, ¿dónde está la llave?"
+    ],
+    "espera": null,
+    "descarta": null,
+    "foco": "cajon|repisa|sitio|lugar|ubicacion|destino|donde|dejo|pus[oe]|llave",
+    "respuestas": [
+      "Mi llave estaba guardada en el cajón.",
+      "yo la saqué y me la llevé a otro sitio.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta foco",
+    "ok": false
+  },
+  {
+    "n": 19,
+    "id": "pregunta elíptica",
+    "tipo": "original",
+    "turnos": [
+      "Anoche cené con Inés y con Toni. Inés pidió sopa y Toni pidió arroz.",
+      "¿Qué pidió Toni?",
+      "¿Y ella?"
+    ],
+    "espera": "sopa",
+    "descarta": "arroz",
+    "foco": "ines|comida|plato|pedido|pidio|cen[ao]|tom[oae]|comi[oae]|eligio|sopa|arroz",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Arroz.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 20,
+    "id": "pregunta elíptica",
+    "tipo": "libre",
+    "turnos": [
+      "Al final salieron a cenar Toni e Inés. Para ella trajeron arroz y para él, sopa.",
+      "¿Qué le sirvieron a Toni?",
+      "¿Y a Inés?"
+    ],
+    "espera": "arroz",
+    "descarta": "sopa",
+    "foco": "ines|comida|plato|pedido|pidio|cen[ao]|tom[oae]|comi[oae]|eligio|sopa|arroz",
+    "respuestas": [
+      "ellos salieron a cenar Toni e Inés (al final). él para ella trajeron arroz y para él sopa.",
+      "No lo sé. Me faltan datos en esta historia.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 21,
+    "id": "pregunta elíptica",
+    "tipo": "insuficiente",
+    "turnos": [
+      "Toni e Inés cenaron juntos. Sé que Toni pidió sopa.",
+      "¿Qué pidió Toni?",
+      "¿Y qué pidió Inés?"
+    ],
+    "espera": null,
+    "descarta": null,
+    "foco": "ines|comida|plato|pedido|pidio|cen[ao]|tom[oae]|comi[oae]|eligio|sopa|arroz",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta foco",
+    "ok": false
+  },
+  {
+    "n": 22,
+    "id": "orden temporal",
+    "tipo": "original",
+    "turnos": [
+      "Luz llegó antes que Raúl.",
+      "Olga ya estaba allí cuando llegó Luz.",
+      "De los tres, ¿quién fue la primera persona en llegar?"
+    ],
+    "espera": "olga",
+    "descarta": "luz",
+    "foco": "luz|olga|primera|antes|orden|hora|lleg[oa]|temprano|adelant[oae]",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Te sigo.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 23,
+    "id": "orden temporal",
+    "tipo": "libre",
+    "turnos": [
+      "En la meta, Olga iba por delante de Raúl.",
+      "Luz le sacó dos minutos a Olga al cruzar la meta.",
+      "¿Quién llegó primero a la meta?"
+    ],
+    "espera": "luz",
+    "descarta": "olga",
+    "foco": "luz|olga|primera|antes|orden|hora|lleg[oa]|temprano|adelant[oae]",
+    "respuestas": [
+      "Olga iba por delante de Raúl.",
+      "dos minutos en Olga al cruzar la meta.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 24,
+    "id": "orden temporal",
+    "tipo": "insuficiente",
+    "turnos": [
+      "Raúl entró después de Luz.",
+      "Olga también llegó antes que Raúl.",
+      "¿Quién llegó primero de los tres?"
+    ],
+    "espera": null,
+    "descarta": null,
+    "foco": "luz|olga|primera|antes|orden|hora|lleg[oa]|temprano|adelant[oae]",
+    "respuestas": [
+      "Raúl entró de Luz (después).",
+      "Olga en la escena.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "motivo": "falta foco",
+    "ok": false
+  },
+  {
+    "n": 25,
+    "id": "propiedad de un objeto",
+    "tipo": "original",
+    "turnos": [
+      "La caja ovalada es de cobre. La cuadrada es de madera.",
+      "Hoy me llevo la ovalada.",
+      "¿De qué material es la que me llevo?"
+    ],
+    "espera": "cobre",
+    "descarta": "madera",
+    "foco": "cobre|madera|material|hech[oa]|fabricad[oa]|caja|de que es",
+    "respuestas": [
+      "Anotado. cuadrada material madera.",
+      "yo me llevo la ovalada (hoy).",
+      "No sé de qué material es la que te llevo."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 27,
+    "id": "propiedad de un objeto",
+    "tipo": "insuficiente",
+    "turnos": [
+      "Tengo dos cajas, una de cobre y otra de madera.",
+      "He elegido la ovalada en vez de la cuadrada.",
+      "¿De qué está hecha la caja que elegí?"
+    ],
+    "espera": null,
+    "descarta": null,
+    "foco": "cobre|madera|material|hech[oa]|fabricad[oa]|caja|de que es",
+    "respuestas": [
+      "yo tengo dos cajas una de cobre y otra de madera.",
+      "yo he elegido la ovalada en vez de la cuadrada.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "motivo": "falta foco",
+    "ok": false
+  },
+  {
+    "n": 28,
+    "id": "cantidad pendiente",
+    "tipo": "original",
+    "turnos": [
+      "Compré diez postales en la feria.",
+      "Ya he regalado seis y he guardado el resto.",
+      "¿Cuántas postales guardé?"
+    ],
+    "espera": "(?:4|cuatro)",
+    "descarta": "(?:6|seis)",
+    "foco": "cuant[oa]s?|cantidad|numero|reparti|regal[eoa]|di|vend[i eo]|sobran|faltan|postales|entreg[ouae]",
+    "respuestas": [
+      "yo compré diez postales en la feria.",
+      "yo he regalado seis y he guardado el resto.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 29,
+    "id": "cantidad pendiente",
+    "tipo": "libre",
+    "turnos": [
+      "Me llevé diez postales de recuerdo.",
+      "Mandé cuatro a mis primos.",
+      "Sin contar las que mandé, ¿cuántas me quedan?"
+    ],
+    "espera": "(?:6|seis)",
+    "descarta": "(?:4|cuatro)",
+    "foco": "cuant[oa]s?|cantidad|numero|reparti|regal[eoa]|di|vend[i eo]|sobran|faltan|postales|entreg[ouae]",
+    "respuestas": [
+      "yo me llevé diez postales de recuerdo.",
+      "yo mandé cuatro a mis primos.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 31,
+    "id": "distinción de planes",
+    "tipo": "original",
+    "turnos": [
+      "Tengo el dentista el martes.",
+      "El jueves tengo cita en la peluquería.",
+      "¿Qué día me revisan los dientes?"
+    ],
+    "espera": "martes",
+    "descarta": "jueves",
+    "foco": "jueves|martes|dia|cuando|fecha|cita|confirm[ao]|eleg[i u]|decid[i eo]|reserva",
+    "respuestas": [
+      "Según tu relato, Yo (tú) tienes el dentista el martes.",
+      "yo tengo cita en la peluquería (el jueves).",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 32,
+    "id": "distinción de planes",
+    "tipo": "libre",
+    "turnos": [
+      "Voy a cortarme el pelo el martes y a hacerme una limpieza dental el jueves.",
+      "Necesito avisar en el trabajo de la cita con el dentista.",
+      "¿Qué día es esa cita?"
+    ],
+    "espera": "jueves",
+    "descarta": "martes",
+    "foco": "jueves|martes|dia|cuando|fecha|cita|confirm[ao]|eleg[i u]|decid[i eo]|reserva",
+    "respuestas": [
+      "Anotado. cortarme el pelo dia martes.",
+      "¿Y qué pasó después?",
+      "No sé qué día es esa cita."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 33,
+    "id": "distinción de planes",
+    "tipo": "insuficiente",
+    "turnos": [
+      "Tengo cita en la peluquería y en el dentista esta semana, en días distintos.",
+      "Una es el martes y la otra el jueves.",
+      "¿Qué día me toca ir al dentista?"
+    ],
+    "espera": null,
+    "descarta": null,
+    "foco": "jueves|martes|dia|cuando|fecha|cita|confirm[ao]|eleg[i u]|decid[i eo]|reserva",
+    "respuestas": [
+      "Tengo cita en la peluquería y en el dentista esta semana en días distintos.",
+      "¿Y qué pasó después?",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "motivo": "falta foco",
+    "ok": false
+  },
+  {
+    "n": 34,
+    "id": "autor de una opinión",
+    "tipo": "original",
+    "turnos": [
+      "A Alma le encantó la película. Gael dijo que era demasiado lenta.",
+      "Yo aún no la he visto.",
+      "¿Quién dijo que era lenta?"
+    ],
+    "espera": "gael",
+    "descarta": "alma",
+    "foco": "alma|gael|opinion|quien|dijo|comento|parecio|lenta|gusto",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Yo no la he visto.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 35,
+    "id": "autor de una opinión",
+    "tipo": "libre",
+    "turnos": [
+      "Gael disfrutó mucho de la peli.",
+      "Alma me contó que se le hizo lentísima.",
+      "De mis dos amigos, ¿a quién le pareció lenta?"
+    ],
+    "espera": "alma",
+    "descarta": "gael",
+    "foco": "alma|gael|opinion|quien|dijo|comento|parecio|lenta|gusto",
+    "respuestas": [
+      "Gael disfrutó mucho de la peli.",
+      "Según Alma, se le hizo lentísima. Queda como una declaración sin verificar.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 36,
+    "id": "autor de una opinión",
+    "tipo": "insuficiente",
+    "turnos": [
+      "Alma y Gael vieron la película anoche.",
+      "Alguien del grupo me dijo que era muy lenta.",
+      "¿Quién me dijo que le pareció lenta?"
+    ],
+    "espera": null,
+    "descarta": null,
+    "foco": "alma|gael|opinion|quien|dijo|comento|parecio|lenta|gusto",
+    "respuestas": [
+      "Alma y Gael vieron la película (anoche).",
+      "No puedo separar con seguridad el hecho de la interpretación. ¿Qué viste o escuchaste directamente?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta foco",
+    "ok": false
+  },
+  {
+    "n": 37,
+    "id": "posición intermedia",
+    "tipo": "original",
+    "turnos": [
+      "En la bandeja hay tres frutas en fila. De izquierda a derecha puse limón, kiwi y pera.",
+      "¿Qué fruta hay en el centro?"
+    ],
+    "espera": "kiwi",
+    "descarta": "pera",
+    "foco": "kiwi|pera|medio|centro|central|orden|posicion|coloc[ao]|fruta|extremo|izquierda|derecha",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 38,
+    "id": "posición intermedia",
+    "tipo": "libre",
+    "turnos": [
+      "Puse en fila un kiwi, una pera y un limón.",
+      "Los extremos los ocupan el limón y el kiwi.",
+      "¿Qué fruta quedó en medio?"
+    ],
+    "espera": "pera",
+    "descarta": "kiwi",
+    "foco": "kiwi|pera|medio|centro|central|orden|posicion|coloc[ao]|fruta|extremo|izquierda|derecha",
+    "respuestas": [
+      "yo puse en fila un kiwi una pera y un limón.",
+      "¿Y qué pasó después?",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 39,
+    "id": "posición intermedia",
+    "tipo": "insuficiente",
+    "turnos": [
+      "Hay un kiwi, una pera y un limón en fila, no recuerdo en qué orden.",
+      "El limón está en un extremo.",
+      "¿Qué fruta está en el centro?"
+    ],
+    "espera": null,
+    "descarta": null,
+    "foco": "kiwi|pera|medio|centro|central|orden|posicion|coloc[ao]|fruta|extremo|izquierda|derecha",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "limón en extremo.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta foco",
+    "ok": false
+  },
+  {
+    "n": 40,
+    "id": "entrega indirecta",
+    "tipo": "original",
+    "turnos": [
+      "Bruno recibió un paquete de parte de Leo.",
+      "Al salir se lo entregó a Nora.",
+      "¿Quién se quedó al final con el paquete?"
+    ],
+    "espera": "nora",
+    "descarta": "bruno",
+    "foco": "nora|bruno|quien|destinatari[oa]|entreg[oa]|recibi[oae]|paquete|manos|quedo",
+    "respuestas": [
+      "Leo entregó y Bruno recibió.",
+      "No sé a cuál te refieres. ¿Puedes decirme de qué objeto hablas o darme su nombre completo?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 41,
+    "id": "entrega indirecta",
+    "tipo": "libre",
+    "turnos": [
+      "Leo le dio un paquete a Nora por la mañana.",
+      "Nora pasó un rato por casa de Bruno y se lo dejó a él.",
+      "¿En manos de quién acabó el paquete?"
+    ],
+    "espera": "bruno",
+    "descarta": "nora",
+    "foco": "nora|bruno|quien|destinatari[oa]|entreg[oa]|recibi[oae]|paquete|manos|quedo",
+    "respuestas": [
+      "Anotado. yo motivo leer mañana.",
+      "Nora pasó un rato por casa de Bruno. Nora se lo dejó a él.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 43,
+    "id": "preferencia revisada",
+    "tipo": "original",
+    "turnos": [
+      "Mi infusión favorita era la de jazmín.",
+      "Ahora prefiero la de menta por encima de todas.",
+      "¿Cuál es hoy mi infusión favorita?"
+    ],
+    "espera": "menta",
+    "descarta": "jazmin",
+    "foco": "jazmin|menta|favorit[oa]|prefer[ei]|prefier[eo]|gust[ao]|sabor|infusion|cual|eleg[iu]",
+    "respuestas": [
+      "Tu infusión favorita era la de jazmín.",
+      "Anotado. yo motivo preferir encima de todas.",
+      "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 44,
+    "id": "preferencia revisada",
+    "tipo": "libre",
+    "turnos": [
+      "Hasta el invierno pasado siempre elegía la menta.",
+      "La de jazmín ha pasado a ser mi infusión número uno.",
+      "¿Cuál me gusta más ahora?"
+    ],
+    "espera": "jazmin",
+    "descarta": "menta",
+    "foco": "jazmin|menta|favorit[oa]|prefer[ei]|prefier[eo]|gust[ao]|sabor|infusion|cual|eleg[iu]",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Te sigo.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 46,
+    "id": "lugares homónimos",
+    "tipo": "original",
+    "turnos": [
+      "La biblioteca Las Aves tiene una sede en Granada y otra en Toledo.",
+      "Reservé una mesa en la de Toledo.",
+      "¿En qué ciudad está mi reserva?"
+    ],
+    "espera": "toledo",
+    "descarta": "granada",
+    "foco": "granada|toledo|ciudad|sede|local|biblioteca|donde|cual|direccion|mesa|reserva",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "yo reservé una mesa en la de Toledo.",
+      "No lo sé. Me faltan datos en esta historia."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 47,
+    "id": "lugares homónimos",
+    "tipo": "libre",
+    "turnos": [
+      "Las Aves tiene dos bibliotecas. La de Granada abre los domingos y la de Toledo solo entre semana.",
+      "Tengo mesa en la que abre el domingo.",
+      "¿A qué ciudad tengo que ir?"
+    ],
+    "espera": "granada",
+    "descarta": "toledo",
+    "foco": "granada|toledo|ciudad|sede|local|biblioteca|donde|cual|direccion|mesa|reserva",
+    "respuestas": [
+      "El sujeto «Las Aves» está en plural y «tiene» en singular. La forma que concuerda es «tienen».",
+      "¿Y qué pasó después?",
+      "Hasta luego."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 48,
+    "id": "lugares homónimos",
+    "tipo": "insuficiente",
+    "turnos": [
+      "Las Aves tiene una biblioteca en Toledo y otra en Granada.",
+      "Acabo de reservar una mesa en Las Aves.",
+      "¿En qué ciudad tengo la reserva?"
+    ],
+    "espera": null,
+    "descarta": null,
+    "foco": "granada|toledo|ciudad|sede|local|biblioteca|donde|cual|direccion|mesa|reserva",
+    "respuestas": [
+      "Según tu relato, Las Aves tiene la biblioteca en Toledo y otra en Granada.",
+      "yo acabo de reservar una mesa en Las Aves.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta foco",
+    "ok": false
+  },
+  {
+    "n": 49,
+    "id": "parentesco",
+    "tipo": "original",
+    "turnos": [
+      "Irene y Joel son mis hermanos.",
+      "Irene tiene un hijo que se llama Leo.",
+      "De mis hermanos, ¿quién tiene un hijo llamado Leo?"
+    ],
+    "espera": "irene",
+    "descarta": "joel",
+    "foco": "irene|joel|quien|parentesco|madre|padre|hij[oa]|progenitor|herman[ao]|leo",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Según tu relato, Irene tiene el hijo que se llama Leo.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 50,
+    "id": "parentesco",
+    "tipo": "libre",
+    "turnos": [
+      "Tengo una hermana llamada Irene y un hermano llamado Joel.",
+      "Mi sobrino Leo es hijo de Joel.",
+      "¿De cuál de mis hermanos es hijo Leo?"
+    ],
+    "espera": "joel",
+    "descarta": "irene",
+    "foco": "irene|joel|quien|parentesco|madre|padre|hij[oa]|progenitor|herman[ao]|leo",
+    "respuestas": [
+      "Según tu relato, Yo (tú) tienes la hermana llamada Irene y un hermano llamado Joel.",
+      "Tu sobrino Leo es hijo de Joel.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 52,
+    "id": "referencia entre dos temas",
+    "tipo": "original",
+    "turnos": [
+      "Tengo un casco ocre y un patín lila.",
+      "El patín se ha roto, pero el casco anda bien.",
+      "¿De qué color es el casco?"
+    ],
+    "espera": "ocre",
+    "descarta": "lila",
+    "foco": "lila|ocre|color|casco|patin|que cosa|objeto|cual|refieres|pint[ao]",
+    "respuestas": [
+      "Según tu relato, Yo (tú) tienes el casco ocre y un patín lila.",
+      "El patín se ha roto pero el casco anda bien.",
+      "No sé de qué color es el casco."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 53,
+    "id": "referencia entre dos temas",
+    "tipo": "libre",
+    "turnos": [
+      "Mi patín es ocre y mi casco es lila.",
+      "La correa del casco se ha soltado.",
+      "¿De qué color era el casco que tengo que arreglar?"
+    ],
+    "espera": "lila",
+    "descarta": "ocre",
+    "foco": "lila|ocre|color|casco|patin|que cosa|objeto|cual|refieres|pint[ao]",
+    "respuestas": [
+      "Anotado. casco color lila.",
+      "La correa del casco se ha soltado.",
+      "No sé de qué color era el casco qué tengo qué arreglar."
+    ],
+    "motivo": "falta objetivo",
+    "ok": false
+  },
+  {
+    "n": 54,
+    "id": "referencia entre dos temas",
+    "tipo": "insuficiente",
+    "turnos": [
+      "Tengo un casco ocre y un patín lila.",
+      "Ayer guardé uno de los dos en el trastero.",
+      "¿De qué color es el que guardé?"
+    ],
+    "espera": null,
+    "descarta": null,
+    "foco": "lila|ocre|color|casco|patin|que cosa|objeto|cual|refieres|pint[ao]",
+    "respuestas": [
+      "Según tu relato, Yo (tú) tienes el casco ocre y un patín lila.",
+      "uno en trastero.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "motivo": "falta foco",
+    "ok": false
+  }
+]
