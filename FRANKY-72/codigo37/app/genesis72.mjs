@@ -1,3 +1,4 @@
+import {crearRelato72} from './relato72.mjs'
 import {crearSonda72,validarSonda72} from './sondas72.mjs'
 import {balance72} from './critica72.mjs'
 import {verificarEjemplos72,relacion72} from './relaciones72.mjs'
@@ -136,9 +137,9 @@ function especializado(q,grafo){
  return false
 }
 export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
- const grafo=crearSemantica72()
+ const grafo=crearSemantica72(),relato=crearRelato72()
  let foco=null,ultimo=null
- function borrar(){grafo.borrar();foco=ultimo=null}
+ function borrar(){grafo.borrar();relato.borrar();foco=ultimo=null}
  function escribir(d){
   comprobar(!detener(),'Sesión detenida.')
   validarPerfil72({...p,genesis72:d})
@@ -221,6 +222,11 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
     }
     const r=derivar?null:grafo.turno(q)
     ultimo=r===null?null:grafo.detalle()
+    const local=relato.turno(q)
+    if(local&&(!ultimo||ultimo.estado==='desconocido')){
+     ultimo=local
+     return local.texto
+    }
     return r
    }
   }
@@ -257,7 +263,7 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
   if(op==='/usar72'){
    const h=antes.historias.find(v=>v.nombre===k)
    comprobar(h,'Historia desconocida.')
-   grafo.cargar(h.grafo);foco=ultimo=null
+   grafo.cargar(h.grafo);relato.borrar();foco=ultimo=null
    return 'Recuperé '+k+'.'
   }
   const d=structuredClone(antes)

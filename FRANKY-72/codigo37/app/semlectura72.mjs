@@ -11,6 +11,10 @@ import {registrarEscena,preguntarEscena} from './semescena72.mjs'
 import {registrarGrupo,consultarOrden} from './semgrupo72.mjs'
 import {registrarRoles,registrarAccion,preguntarRoles} from './semroles72.mjs'
 import {registrarDiscurso,preguntarDiscurso} from './semdiscurso72.mjs'
+import {registrarObjetos,preguntarObjetos} from './semobjetos72.mjs'
+import {registrarVinculos,preguntarVinculos} from './semvinculos72.mjs'
+import {registrarRumbo,preguntarDireccion} from './semrumbo72.mjs'
+import {registrarTiempo,preguntarTiempo} from './semtiempo72.mjs'
 import {binario,falta} from './semrespuesta72.mjs'
 
 const consultar=grupo('donde cuando quien quienes cual cuales cuanto cuantos cuantas como')
@@ -82,12 +86,13 @@ function registrar(c){
  if(xs[0]==='si')return registroRegla(c)
  c.corregir=c.rectificar||esCorreccion(xs)
  if(c.corregir&&xs[0]==='me')xs=xs.slice(2)
+ c.original=xs
  c.tiempo=tiempo(xs,c.hechos)
  xs=sinInicio(xs,quitarInicio)
  if(xs[0]==='en'&&xs[1]==='realidad')xs=sinInicio(xs.slice(2),grupo(','))
  if(!xs.length||xs.includes('quien')||xs.includes('nadie'))return null
  c.xs=xs;c.vista=null
- const discurso=registrarDiscurso(c)
+ const discurso=registrarTiempo(c)??registrarRumbo(c)??registrarVinculos(c)??registrarObjetos(c)??registrarDiscurso(c)
  if(discurso)return discurso
  if(xs.includes('compre'))return null
  const escena=registrarGrupo(c)??registrarRoles(c)??registrarEscena(c)
@@ -147,7 +152,8 @@ function preguntarRelacion(c){
 }
 function preguntar(c){
  c.xs=sinInicio(c.xs,grupo('y entonces pero'))
- return contradicciones(c)??consultarOrden(c)??preguntarDiscurso(c)??preguntarEscena(c)??preguntaRegla(c)??preguntarRoles(c)??preguntarRelacion(c)
+ return contradicciones(c)??consultarOrden(c)??preguntarTiempo(c)??preguntarDireccion(c)??preguntarVinculos(c)??preguntarObjetos(c)??
+  preguntarDiscurso(c)??preguntarEscena(c)??preguntaRegla(c)??preguntarRoles(c)??preguntarRelacion(c)
 }
 function esPregunta(xs,texto){
  if(texto.includes('?')||texto.includes('¿')||consultar.has(xs[0])&&xs[0]!=='quien')return true

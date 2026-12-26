@@ -238,7 +238,7 @@ export function preguntarDiscurso(c){
   if(m&&['donde','adonde'].includes(xs[0])){r=m.relacion||'lugar '+v.lema;s=nombre(c,a)}
   if(xs[0]==='como'&&xs[1]==='se'&&v.lema==='llamar'){r='nombre';s=nombre(c,a)}
   if(xs[0]==='cuanto'&&medidas.has(v.lema)){r=accion(v.lema);s=nombre(c,a)}
-  if(xs[0]==='a'&&xs[1]==='quien'&&v.persona===1&&beneficiarios.has(v.lema)){r='destinatario '+v.lema;s=nombre(c,a)}
+  if(xs[0]==='a'&&xs[1]==='quien'&&v.persona===1&&beneficiarios.has(v.lema)){r='destinatario '+v.lema;s=nombre(c,a)||(hay(xs,directo)?c.h.objeto:'')}
   if(xs[0]==='en'&&xs[1]==='que'&&v.i>1&&['ir','estar','quedar'].includes(v.lema)){
    s=nombre(c,a)
    if(!cabe(s)||!c.filas(s,'en').length)return

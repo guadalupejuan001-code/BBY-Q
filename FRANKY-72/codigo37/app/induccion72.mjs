@@ -2,6 +2,7 @@
 // y parámetros JSON. Nunca se interpreta como código el texto de una fórmula.
 import {inferir59, predecir59} from './induccion59.mjs'
 import {buscarEstructuras72,evaluarEstructura72} from './estructuras72.mjs'
+import {buscarCurvas72,evaluarCurva72,faseCurva72} from './curvas72.mjs'
 
 const MAX_X = 1_000_000, MAX_Y = 1_000_000_000_000, MAX_PARES = 256
 const entrada = n => Number.isSafeInteger(n) && Math.abs(n) <= MAX_X
@@ -96,6 +97,10 @@ function extenderCubica(d,lista){
   if(r)lista.push(r)
 }
 function aplicar(r,x){
+  if(r.curva){
+    const y=evaluarCurva72(r,x)
+    return salida(y)?y:null
+  }
   if(r.terminos){
     const y=evaluarEstructura72(r,x)
     return salida(y)?y:null
@@ -111,7 +116,9 @@ function aplicar(r,x){
     return salida(y)?y:null
   }
   if(r.base){
-    const z=aplicar(r.base,x)
+    const u=r.entrada?polinomio(r.entrada,x):x
+    if(!entrada(u))return null
+    const z=aplicar(r.base,u)
     if(z===null)return null
     if(!r.diferencia)return polinomio(r.p,z)
     const delta=aplicar(r.diferencia,x)
@@ -311,7 +318,8 @@ function buscar(d){
   }
   // Búsqueda de último recurso. Conservar la vía rápida para tendencias,
   // familias exactas y anomalías que ya tienen una explicación.
-  if(!lista.length&&n>=7)lista.push(...buscarEstructuras72(d,verificar,mcd))
+  if(!lista.length&&n>=6)lista.push(...buscarEstructuras72(d,verificar,mcd))
+  if(!lista.length&&n>=10)lista.push(...buscarCurvas72(d,verificar,mcd))
   if(!lista.length)return provisionales(d)
   return lista.sort((a,b)=>a.coste-b.coste || a.errores.length-b.errores.length ||
     (a.formula<b.formula?-1:a.formula>b.formula?1:0))
@@ -402,7 +410,11 @@ function respaldado(origen,reglas){
   return !origen.anomalias.length&&reglas.every(r=>!r.errores.length&&r.soporte-r.parametros>=2)
 }
 function fasePendiente(r,x){
-  if(r.base)return fasePendiente(r.base,x)||(r.diferencia&&fasePendiente(r.diferencia,x))
+  if(r.base){
+    const u=r.entrada?polinomio(r.entrada,x):x
+    return !entrada(u)||fasePendiente(r.base,u)||(r.diferencia&&fasePendiente(r.diferencia,x))
+  }
+  if(r.curva)return faseCurva72(r,x)
   if(r.terminos)return r.terminos.some(t=>t.m&&!t.presentes.includes(fase(x,t.m)))
   return r.periodo&&!r.presentes.includes(fase(x,r.periodo))
 }
@@ -410,8 +422,9 @@ function fasePendiente(r,x){
 // exploratoria ni de una identidad inferida de dos tablas parciales.
 function limiteEstructura(r){
   if(r.supuesto==='identidad conjunta')return 0.3
+  if(r.curva)return 0.45
   if(r.terminos)return 0.55
-  return r.base?Math.min(limiteEstructura(r.base),r.diferencia?limiteEstructura(r.diferencia):1):1
+  return r.base?Math.min(r.entrada?0.35:1,limiteEstructura(r.base),r.diferencia?limiteEstructura(r.diferencia):1):1
 }
 function cubierto(m,r,x){
   return (m.paso<=1||(x-m.referencia)%m.paso===0)&&!fasePendiente(r,x)
@@ -455,7 +468,7 @@ function diferencias(origen,reglas,d){
     const ajustes=buscar(interiores)
     for(const diferencia of ajustes){
       if(diferencia.provisional||diferencia.errores.length||diferencia.coste!==ajustes[0].coste)continue
-      if(!['lineal','ciclo','residuos','tramos','valor absoluto','combinación'].includes(diferencia.tipo))continue
+      if(!['lineal','ciclo','residuos','tramos','valor absoluto','combinación','curva'].includes(diferencia.tipo))continue
       const r=verificar({tipo:'transferida',base,diferencia,parametros:diferencia.parametros+1,
         formula:'('+base.formula+') + ('+diferencia.formula+')'},d,0)
       if(r)lista.push(r)
@@ -489,6 +502,123 @@ function conjunta(origen,tabla){
     if(r)propuestas.push(r)
   }
   return propuestas.length?construir(tabla,propuestas,'validada',origen,controles):null
+}
+
+// Si f(x+m)−f(x) es constante basta ensayar un desplazamiento por fase.
+// Una tabla de rectas de pendientes distintas no tiene esta propiedad.
+function periodoAfin(r){
+  if(r.periodoAfin)return r.periodoAfin
+  if(r.periodo)return r.periodo
+  if(r.ramas){
+    const [,a,,b]=r.ramas[0]
+    if(r.ramas.every(([c,u,,v])=>!c&&BigInt(a)*BigInt(v)===BigInt(b)*BigInt(u)))
+      return r.ramas.length
+  }
+  if(r.terminos&&r.terminos.every(t=>['fase','faseCuadrada','distancia'].includes(t.op))){
+    return r.terminos.reduce((m,t)=>m*t.m/Number(mcd(BigInt(m),BigInt(t.m))),1)
+  }
+  return 0
+}
+
+function desplazamientos(m,delta){
+  if(m&&m<=128)return Array.from({length:m},(_,i)=>i-Math.floor(m/2))
+  // La primera ventana cubre desplazamientos pequeños. La segunda
+  // también admite tablas alejadas cuyos centros se corresponden.
+  const centros=new Set()
+  for(let i=-64;i<=64;i++)centros.add(i)
+  for(let i=delta-16;i<=delta+16;i++)centros.add(i)
+  return centros
+}
+
+// Probar la proporcionalidad sin reducir una fracción por cada intento.
+function productosIguales(a,b,c,d){
+  const u=a*b,v=c*d
+  return Number.isSafeInteger(u)&&Number.isSafeInteger(v)?u===v:
+    BigInt(a)*BigInt(b)===BigInt(c)*BigInt(d)
+}
+
+// Recalibrar ambas coordenadas. La escala y el desplazamiento de salida
+// se fijan con dos etiquetas interiores. El resto del interior filtra
+// los cambios de entrada. Los dos extremos sólo refutan propuestas.
+function alinear(origen,reglas,d,directas){
+  if(d.length<5||!respaldado(origen,reglas))return []
+  const ajuste=d.slice(1,-1)
+  const [x,y]=ajuste[0],otra=ajuste.find(([,v])=>v!==y)
+  if(!otra)return []
+  const [t,v]=otra
+  const centro=(x+ajuste.at(-1)[0])/2
+  const medio=(origen.rango[0]+origen.rango[1])/2
+  const lista=[]
+  const cache=new Map()
+  for(const base of reglas){
+    const valores=new Map()
+    cache.set(base,u=>{
+      if(!entrada(u))return null
+      if(!valores.has(u))valores.set(u,aplicar(base,u))
+      return valores.get(u)
+    })
+  }
+  // Cambiar la magnitud de la unidad consume otro parámetro. Sólo es
+  // posible dividir por q si el interior ocupa una misma clase módulo q.
+  const escalas=[[1,1]]
+  if(!directas.length&&d.length>=6){
+    for(let q=1;q<=4;q++){
+      if(!ajuste.every(([u])=>(u-x)%q===0))continue
+      for(let a=1;a<=4;a++)if(a!==q&&mcd(BigInt(a),BigInt(q))===1n)escalas.push([a,q])
+    }
+  }
+  for(const [a,q] of escalas){
+    if(a!==q&&lista.some(r=>r.parametros===3))break
+    for(const base of reglas){
+      if(base.tipo==='lineal'||base.tipo==='constante')continue
+      const evaluar=cache.get(base)
+      const m=periodoAfin(base)
+      // Aun si la identidad pasó, las fases ausentes pueden ocultar un
+      // corrimiento. Contrastar también los orígenes periódicos en ese caso.
+      if(directas.length&&(!m||new Set(ajuste.map(([u])=>fase(u,m))).size===m))continue
+      const firmas=new Set()
+      function distinta(r){
+        if(!m||m>128)return true
+        // Un período y la primera fase repetida fijan también la deriva.
+        const serie=Array.from({length:m+1},(_,i)=>aplicar(r,fase(x,q)+i*q))
+        if(serie.includes(null))return true
+        const clave=serie.join(',')
+        if(firmas.has(clave))return false
+        firmas.add(clave)
+        return true
+      }
+      for(const r of directas)if(r.base===base)distinta(r)
+      for(const signo of [1,-1]){
+        const k=signo*a
+        for(const j of desplazamientos(m,Math.round(medio-k*centro/q))){
+          const h=q*j+fase(-k*x,q)
+          if(k===1&&q===1&&!h)continue
+          const z=evaluar((k*x+h)/q),s=evaluar((k*t+h)/q)
+          if(z===null||s===null||z===s)continue
+          if(!ajuste.every(([u,b])=>{
+            const w=evaluar((k*u+h)/q)
+            return w!==null&&productosIguales(w-z,v-y,b-y,s-z)
+          }))continue
+          const p=recta([z,y],[s,v]),cambio=[0,k,h,q]
+          const candidato={tipo:'transferida',base,p,entrada:cambio,
+            supuesto:'cambio de coordenadas',parametros:a===q?3:4}
+          const r=verificar(candidato,d,0)
+          if(!r||!distinta(r))continue
+          r.formula=texto(p,'f('+texto(cambio)+')')+' con f(x) = '+base.formula
+          lista.push(r)
+          // Exceso de ambigüedad. Nunca desempatar por orden de generación.
+          if(lista.length>32)return null
+        }
+      }
+    }
+  }
+  // Si hay desfases rivales, volver a calcular la identidad con el
+  // mismo interior y la misma penalización que las otras fases.
+  if(lista.length)for(const r of directas){
+    const p=recta([aplicar(r.base,x),y],[aplicar(r.base,t),v])
+    lista.unshift({...r,p,coste:3})
+  }
+  return lista
 }
 
 // Para validar la calibración afín se ajustan dos anclas con salidas de
@@ -533,6 +663,12 @@ export function transferir72(modelo,anclas){
   }
   const alternativas=buscar(tabla.limpios)
   const rivales=alternativas.filter(r=>!r.provisional&&!r.errores.length&&r.coste===alternativas[0].coste)
+  const alineadas=alinear(origen,reglas,tabla.limpios,aceptadas)
+  if(!alineadas)return construir(tabla,alternativas,'insuficiente',origen)
+  if(alineadas.length){
+    const extremos=[tabla.limpios[0],tabla.limpios.at(-1)]
+    return construir(tabla,alineadas,'validada',origen,extremos,rivales)
+  }
   if(aceptadas.length)return construir(tabla,aceptadas,'validada',origen,controles,rivales)
   if(!incompleta&&!alternativas.some(r=>!r.provisional&&!r.errores.length)){
     const ajustes=diferencias(origen,reglas,tabla.limpios)
@@ -570,6 +706,12 @@ function vecindad(m,x){
     if(m.anomalias.includes(u)){incluir(u-2);incluir(u+2)}
   }
   for(let i=1;i<xs.length;i++)incluir(Math.floor((xs[i-1]+xs[i])/2))
+  for(const r of m.reglas)if(r.seleccionada&&r.entrada){
+    const [,k,h,q]=r.entrada
+    for(const [u] of m.origen.datos)incluir((q*u-h)/k)
+    if(q>1)for(const u of xs){incluir(u-q);incluir(u+q)}
+    break
+  }
   if(m.transferencia==='insuficiente')for(const [u] of m.origen.datos)incluir(u)
   if(!xs.length){incluir(0);incluir(1);incluir(-1)}
   return [...unicos]
@@ -648,7 +790,8 @@ export function predecir72(modelo,x){
   }
   if(m.transferencia==='insuficiente'&&elegidas.every(r=>r.tipo==='constante'))return desconocer('ambiguo',
     'Falta un control que distinga la regla del origen de una salida constante.',preguntar(m,x))
-  const evidencia=elegidas.map(r=>({formula:r.formula,soporte:r.soporte,errores:r.errores,x,pronostico:aplicar(r,x)}))
+  const evidencia=elegidas.map(r=>({formula:r.formula,soporte:r.soporte,errores:r.errores,x,
+    ...(r.entrada?{entradaOrigen:polinomio(r.entrada,x),supuesto:r.supuesto}:{}),pronostico:aplicar(r,x)}))
   if(bordeInestable(m,x))return desconocer('ambiguo',
     'La discrepancia del extremo podría iniciar un nuevo régimen.',preguntar(m,x),evidencia)
   if(m.transferencia==='validada'&&(m.origen.anomalias.includes(x)||bordeInestable(m.origen,x)))
@@ -689,8 +832,15 @@ export function predecir72(modelo,x){
   const prudencia=libres/(libres+1.96**2)*Math.sqrt((1+densidad)/2)
   const limite=Math.min(...elegidas.map(limiteEstructura))
   const conjunta=elegidas.some(r=>r.supuesto==='identidad conjunta')
+  const cambio=elegidas.some(r=>r.entrada)
+  let extension=exceso
+  if(cambio){
+    const [u,v]=m.origen.rango
+    for(const {entradaOrigen:t=x} of evidencia)
+      extension=Math.max(extension,(u-t)/Math.max(1,v-u),(t-v)/Math.max(1,v-u))
+  }
   const confianza=+Math.max(0.1,Math.min(prudencia,limite,disenso?0.3:1,lejos?0.74:0.94,faseNueva?0.55:1,
-    m.anomalias.length?0.66:1,m.origen?0.77:1)/(1+exceso/2)).toFixed(3)
+    m.anomalias.length?0.66:1,m.origen?0.77:1)/(1+extension/2)).toFixed(3)
   let pregunta=null
   if(disenso||faseNueva||limite<1)pregunta=preguntar(m,x)
   else if(lejos){
@@ -702,6 +852,7 @@ export function predecir72(modelo,x){
   return {estado:'hipotesis',valor,confianza,evidencia,pregunta,
     motivo:disenso?'Sólo una parte de los ajustes locales respalda la transferencia. Hay que distinguirlos.':
       conjunta?'Ambas tablas juntas sugieren una regla común. Conviene verificar la identidad en destino.':
+      cambio?'La hipótesis cambia las coordenadas de entrada y salida. Conviene comprobarlas en otra medición.':
       faseNueva?'La muestra no cubre todas las clases de entradas. Hay que probar otra fase.':
       lejos?'Extrapolación fuera del intervalo medido. Puede haber cambios aún sin observar.':
       'Predicción de una regla compatible dentro del intervalo observado.'}
@@ -716,6 +867,7 @@ export function sugerir72(modelo,candidatos){
   if(!Array.isArray(candidatos)||candidatos.length>2048)throw new RangeError('Hasta 2048 entradas por búsqueda.')
   const vistos=new Set(m.datos.map(([u])=>u))
   const opciones=[...m.reglas.filter(r=>r.seleccionada||r.provisional),...(m.rivales??[])]
+  const cambios=opciones.filter(r=>r.entrada)
   const origen=m.transferencia==='insuficiente'?m.origen.reglas.find(r=>r.seleccionada):null
   const z=origen?new Set(m.datos.map(([u])=>aplicar(origen,u))):null
   let mejor=null,max=-Infinity,hayControl=false
@@ -736,7 +888,11 @@ export function sugerir72(modelo,candidatos){
     if(bordeInestable(m,x))interes=3+1/distancia
     else if(m.anomalias.some(u=>Math.abs(x-u)===1))interes=2
     else if(opciones.some(r=>r.tipo==='tramos'&&r.corte[0]<x&&x<r.corte[1]))interes=1
-    let control=false
+    let control=cambios.length>0&&cambios.every(r=>aplicar(r,x)!==null)
+    if(control&&cambios.every(r=>{
+      const u=polinomio(r.entrada,x)
+      return u>=m.origen.rango[0]&&u<=m.origen.rango[1]
+    }))interes++
     if(origen){
       const v=aplicar(origen,x)
       control=v!==null&&cubierto(m.origen,origen,x)&&opciones.every(r=>!r.base||aplicar(r,x)!==null)

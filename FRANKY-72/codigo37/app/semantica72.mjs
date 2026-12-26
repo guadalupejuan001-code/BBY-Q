@@ -4,7 +4,7 @@ import {resultado,falta,conflicto,ambiguo,binario} from './semrespuesta72.mjs'
 import {leer} from './semlectura72.mjs'
 
 const LIMITE=2048
-const exclusivas=new Set(['en','color','estado','titular','hora','duracion','cantidad','modo','estado circuito'])
+const exclusivas=new Set(['en','color','estado','titular','hora','hora fin','dia','semana','orientacion','duracion','cantidad','modo','estado circuito'])
 const transitivas=new Set(['antes','mayor','parte','es','causa','implica'])
 const estrictas=new Set(['antes','mayor','parte'])
 const clave=s=>s.toLowerCase().replace(/[áéíóúü]/gu,c=>c.normalize('NFD')[0])

@@ -64,7 +64,7 @@ function formula(coeficientes,terminos){
 // puntos interiores. La diferencia resultante tiene la misma escala
 // entera en todas las columnas. No se utiliza ninguna salida extrema.
 export function buscarEstructuras72(datos,verificar,mcd){
-  if(datos.length<7)return []
+  if(datos.length<6)return []
   const interior=datos.slice(1,-1)
   const xs=interior.map(([x])=>x)
   const saltos=xs.map(x=>BigInt(x-xs[0])),h=saltos[1]
@@ -119,7 +119,8 @@ export function buscarEstructuras72(datos,verificar,mcd){
     const r=verificar({tipo:'combinación',terminos,coeficientes:reducidos.map(String),
       formula:formula(reducidos,terminos),parametros:2+2*cols.length,
       controles:[datos[0],datos.at(-1)]},datos,0)
-    if(r)lista.push(r)
+    // Con cuatro filas interiores sólo orientar la próxima medición.
+    if(r)lista.push(datos.length<7?{...r,provisional:true}:r)
   }
   for(const a of columnas)probar(a)
   if(!lista.length&&datos.length>=8){

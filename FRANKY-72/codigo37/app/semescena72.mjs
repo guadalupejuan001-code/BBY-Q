@@ -264,20 +264,30 @@ function preguntarPropiedad(c){
  if(i>0&&xs[i-1]==='de'&&copula.has(xs[i+1])){
   const o=referente(xs.slice(i+2),c)
   if(!o||!c.hechos.length)return null
-  return expresar(c,ultimas(c,o,'titular','',hay(xs,anterior)))
+  const r=ultimas(c,o,'titular','',hay(xs,anterior))
+  return expresar(c,r,r.valor==='yo'?'te pertenece':r.valor)
  }
  const j=pos(xs,grupo('nombre titular dueño dueña propietario propietaria tiene tenia conserva posee pertenece recibio entrego dio envio regalo'))
  if(j<0||j>i+3||j>i&&['en','ese','este'].includes(xs[j-1]))return null
  const entrega=intercambio.has(xs[j])&&xs[j]!=='recibio'
  let v=j<i?xs.slice(i+1):xs.slice(j+1)
- v=sinInicio(v,new Set([...copula,'del','de','a','le','ahora']))
+ v=sinInicio(v,new Set([...copula,'del','de','a','le','ahora','antes']))
  const o=referente(v,c)
  if(!o)return falta('¿De qué objeto buscas al titular?')
- if(['tiene','tenia','conserva','posee'].includes(xs[j])&&!hay(xs,anterior)){
-  const a=aristas('',Infinity,'tiene').filter(f=>f.positivo&&igual(f.objeto,o))
+ if(['tiene','tenia','conserva','posee'].includes(xs[j])){
+  let tiempo=Infinity
+  if(hay(xs,anterior)){
+   const ts=new Set(c.hechos.filter(f=>!f.perspectiva&&f.relacion==='tiene'&&igual(f.objeto,o)).map(f=>f.tiempo))
+   if(ts.size>=2)tiempo=[...ts].sort((a,b)=>b-a)[1]
+   else if(ts.size)return sinDato(c)
+  }
+  const a=aristas('',tiempo,'tiene').filter(f=>f.positivo&&igual(f.objeto,o))
   const dudosa=c.filas(o,'transferencia incierta').at(-1)
   if(dudosa&&a.every(f=>f.id<dudosa.id))return sinDato(c,[...a,dudosa],'ambiguo')
-  if(a.length===1)return expresar(c,resultado('conocido',a[0].sujeto.toLowerCase(),'',a,.85))
+  if(a.length===1){
+   const sujeto=a[0].sujeto.toLowerCase()
+   return expresar(c,resultado('conocido',sujeto,'',a,.85),sujeto==='yo'?'tú':sujeto)
+  }
   if(a.length>1)return ambiguo(a,'¿A qué poseedor te refieres?')
  }
  const r=ultimas(c,o,entrega?'entrega':'titular','',hay(xs,anterior))

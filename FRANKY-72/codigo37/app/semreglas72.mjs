@@ -4,63 +4,21 @@ import {grupo,pos,hay,igual,numero,articulo,sinInicio,ordinales,causa,negacion,p
 import {resultado,falta,binario,ambiguo} from './semrespuesta72.mjs'
 
 const salir=grupo('sale saldra salio parte partira arranca despega cierra empieza inicia comienza vence llega abre')
-const demora=grupo('tarda tardo tardara demora dura durara necesita requiere')
-const unidad=grupo('minutos minuto min horas hora h')
 const llegar=grupo('alcanzo alcanzara alcanza alcanzaremos llego llegara llegamos llegaria llegariamos llegare llegaran tiempo tarde puntual perderia pierdo')
 const necesario=grupo('requiere exige necesita exigen requieren necesitan necesito obligatorio indispensable necesario necesaria requisito')
 const suficiente=grupo('basta bastan suficiente alcanza')
 const acceso=grupo('puede pueden podria podra permitido permite')
-const valorHora=x=>x==='media'?30:x==='cuarto'?15:numero([x])[0]
-function reloj(xs){
- const [hora,i]=numero(xs)
- if(hora===null||hora>23)return null
- if(![':', 'y','menos'].includes(xs[i]))return hora*60
- const min=valorHora(xs[i+1])
- if(min===null||min>=60)return null
- return (hora*60+(xs[i]==='menos'?-min:min)+1440)%1440
-}
-function minutos(xs){
- const [n,j]=numero(xs)
- if(n===null||n>100000||!unidad.has(xs[j]))return null
- if(xs[j][0]!=='h')return n
- return n*60+(xs[j+1]==='y'?valorHora(xs[j+2])??0:0)
-}
-function temporal(c){
- const {xs,h,frase,escribir}=c
- if(hay(xs,negacion))return null
- const a=xs.findIndex((x,i)=>['la','las'].includes(x)&&['a','es','son','desde','hasta'].includes(xs[i-1]))
- if(a>0){
-  const n=reloj(xs.slice(a+1))
-  if(n==null)return null
-  const i=pos(xs,salir)
-  if(i>0&&i<a){
-   const evento=frase(xs.slice(0,i))
-   if(!evento)return null
-   h.meta=evento
-   return escribir(evento,'hora',String(n))
-  }
-  if(a===1||a===2&&xs[0]==='ahora')return escribir('ahora','hora',String(n))
- }
- const i=pos(xs,demora)
- if(i>0&&i<=4&&!hay(xs,grupo('y del para recorrido camino trayecto'))){
-  const n=minutos(xs.slice(i+1)),evento=frase(xs.slice(0,i))
-  if(n!==null&&evento){
-   h.reloj=evento
-   return escribir(evento,'duracion',String(n))
-  }
- }
- return null
-}
 function plazo(c){
  const {xs,h,consulta,aristas}=c
  if(!hay(xs,llegar)||!hay(xs,salir)&&!h.meta&&!h.reloj)return null
  const elegir=(r,ultimo)=>{
-  const datos=aristas('' ,Infinity,r).filter(f=>f.sujeto!=='ahora')
+  const datos=aristas('',Infinity,r).filter(f=>f.sujeto!=='ahora')
+  if(r==='hora')datos.push(...aristas('',Infinity,'hora fin'))
   const mencionados=datos.filter(x=>xs.includes(x.sujeto.toLowerCase()))
   const opciones=mencionados.length?mencionados:datos
   if(opciones.length>1)return ambiguo(opciones,'¿A cuál de los eventos te refieres?')
   const nombre=opciones[0]?.sujeto||ultimo
-  return nombre?consulta(nombre,r):null
+  return nombre?consulta(nombre,opciones[0]?.relacion??r):null
  }
  const datos=[consulta('ahora','hora'),elegir('hora',h.meta),elegir('duracion',h.reloj)]
  const pendientes=['¿Qué hora es ahora?','¿Cuál es la hora límite?','¿Cuánto dura el trayecto?']
@@ -202,7 +160,7 @@ function prediccion(c){
  return predecir(meta,op)
 }
 export function registroRegla(c){
- return temporal(c)??puerta(c)??condicion(c)??enlace(c)??recurso(c)
+ return puerta(c)??condicion(c)??enlace(c)??recurso(c)
 }
 export function preguntaRegla(c){
  return plazo(c)??evaluarPuerta(c)??cumple(c)??prediccion(c)

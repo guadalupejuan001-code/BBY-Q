@@ -72,7 +72,8 @@ export function tokens(texto){
   const n=base[i],previo=base[i-1],siguiente=base[i+1]
   // Un nombre en posición nominal puede coincidir con un verbo o parecerse
   // a él. Se conserva incluso si también admite una corrección ortográfica.
-  const pro=clitico.has(previo)&&(movimiento.has(n)||intercambio.has(n))&&(i===1||pronombres.has(base[i-2])||ahora.has(base[i-2])||anterior.has(base[i-2])||base[i-2]==='y'||base[i-2]===',')
+  const pro=clitico.has(previo)&&posesion.has(n)&&preguntas.has(base[i-2])||
+   clitico.has(previo)&&(movimiento.has(n)||intercambio.has(n))&&(i===1||pronombres.has(base[i-2])||ahora.has(base[i-2])||anterior.has(base[i-2])||base[i-2]==='y'||base[i-2]===',')
   const sustantivo=!pro&&determinantes.has(previo)&&voces[i-1]?.toLowerCase()!=='él'&&!articulo.has(n)&&!ordinales.includes(n)||
    i===0&&(movimiento.has(siguiente)||causa.has(siguiente))&&!pronombres.has(n)&&!preguntas.has(n)&&!ahora.has(n)&&!anterior.has(n)
   if(sustantivo&&reservadas.has(n)){

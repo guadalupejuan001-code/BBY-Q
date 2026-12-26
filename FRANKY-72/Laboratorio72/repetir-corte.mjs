@@ -10,7 +10,8 @@ const src=fileURLToPath(new URL('../',import.meta.url))
 const dir=mkdtempSync(join(tmpdir(),'franky-corte-'))
 const vieja=process.argv.includes('--original')
 const segundo=process.argv.includes('--segundo')
-const origen=segundo?'Pruebas72/corte2':'Pruebas72/corte1'
+const tercero=process.argv.includes('--tercero')
+const origen=tercero?'Pruebas72/corte3':segundo?'Pruebas72/corte2':'Pruebas72/corte1'
 const clonar=(a,b=a)=>cpSync(join(src,a),join(dir,b),{recursive:true})
 clonar('codigo37');clonar('Laboratorio60');clonar(origen,'Pruebas72/inedita')
 if(vieja){
@@ -22,10 +23,32 @@ if(vieja){
   else writeFileSync(dest,body)
  }
 }
-const ejecutar=(cwd,programa,args)=>execFileSync(programa,args,{cwd,stdio:['ignore','pipe','inherit'],timeout:120000})
+const ejecutar=(cwd,programa,args)=>execFileSync(programa,args,{cwd,stdio:['ignore','pipe','inherit'],timeout:300000,maxBuffer:8000000})
 ejecutar(dir,'sha256sum',['-c','--quiet',vieja?'Pruebas72/inedita/sello72.sha256':join(src,'Pruebas72/sello72.sha256')])
 const resultados={}
-if(segundo){
+if(tercero){
+ for(const k of ['chat','transferencia','logica']){
+  const d=join(dir,'Pruebas72/inedita',k)
+  const json=p=>JSON.parse(readFileSync(join(d,p)))
+  ejecutar(d,'sha256sum',['-c','--quiet','SELLO.sha256'])
+  ejecutar(d,process.execPath,k==='chat'?['evaluar.mjs','nueva']:['evaluar.mjs'])
+  if(k==='chat'){
+   const {inicio,ms,...resumen}=json('nueva/72-medicion.json')
+   resultados.chat=resumen
+   if(vieja)for(const tipo of ['salidas','fallos','evaluacion']){
+    const archivo='72-'+tipo+'.json'
+    if(!readFileSync(join(d,'resultados',archivo)).equals(readFileSync(join(d,'nueva',archivo))))throw Error('Diferencia en '+archivo)
+   }
+  }else{
+   if(vieja)ejecutar(d,'sha256sum',['-c','--quiet','RESULTADOS.sha256'])
+   if(k==='logica')resultados.logica=json('metricas.json').global
+   else{
+    const r=json('resultados.json')
+    resultados.transferencia={...r,paneles:Object.fromEntries(Object.entries(r.paneles).filter(([x])=>!x.startsWith('familia=')))}
+   }
+  }
+ }
+}else if(segundo){
  for(const [k,script,control] of [
   ['dialogo','ejecutar.mjs','repeticion72.sha256'],
   ['series','evaluar.mjs','RESULTADOS.sha256'],
