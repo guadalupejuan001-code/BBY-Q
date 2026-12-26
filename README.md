@@ -1,5 +1,13 @@
 # BBY Q — inteligencia artificial progresiva en tecnología propia
 
+## FRANKY IA 72 · Genesis
+
+[Guía de instalación y aprendizaje](FRANKY-72/README.md) · [Instalador autocontenido](FRANKY-72.sh) · [Fuentes y evaluaciones](FRANKY-72.zip) · [Informe experimental](FRANKY-72/RESULTADOS.md) · [Sumas SHA-256](FRANKY-72.sha256) · [Prueba de migración](FRANKY-72-instalacion.json)
+
+La edición 72 parte de [FRANKY 71](FRANKY-71/) en esta rama. El código original y sus paquetes se conservan en sus rutas anteriores.
+
+## BBY Q
+
 **Acceso integrado a los agentes ya entrenados:** `node bbyq.mjs quantum v3`
 restaura VQC3/QRL3 con 10.000 episodios por agente, permite inferir y continuar
 el aprendizaje en el núcleo XI/Ether sin MPS y conserva cada checkpoint.

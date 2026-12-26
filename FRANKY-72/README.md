@@ -2,7 +2,7 @@
 
 Edición experimental que amplía directamente el código de [FRANKY 71](../FRANKY-71/) del commit `7a4e7c4516211caddbcf887c3dcb3ff615e9c6c4`. El chat local sigue en `codigo37/app/reverse.mjs`. Los números de carpetas y muchas órdenes históricas identifican módulos que siguen en uso. El razonamiento nuevo funciona en el equipo con Node, sin API de otro modelo.
 
-[Informe y fallos](RESULTADOS.md) · [Inventario por ID](Pruebas72/auditoria/habilidades.csv) · [Criterios del inventario](Pruebas72/auditoria/habilidades.md) · [Reservas](Pruebas72/inedita/) · [Registros](Pruebas72/)
+[Informe y fallos](RESULTADOS.md) · [Informe HTML sin conexión](Pruebas72/informe.html) · [Inventario por ID](Pruebas72/auditoria/habilidades.csv) · [Criterios del inventario](Pruebas72/auditoria/habilidades.md) · [Reservas](Pruebas72/inedita/) · [Registros](Pruebas72/)
 
 ## Instalación y actualización
 

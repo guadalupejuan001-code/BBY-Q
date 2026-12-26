@@ -215,4 +215,3 @@ El perfil reserva hasta 64 conceptos, 24 historias y 24 relaciones aprendidas. E
 4. Preservar los tres cortes actuales. Antes de corregir con el último, moverlo al archivo de desarrollo. Crear una nueva reserva independiente tras congelar de nuevo. Mantener separados los fallos, las omisiones, los rechazos justificados y las consultas con información insuficiente.
 
 [Instalación y ejemplos de uso](README.md) · [Reproducción y continuación de campañas](Laboratorio72/LEEME.md) · [Registros originales](Pruebas72/base71/) · [Validación](Pruebas72/validacion/) · [Fallos y resultados sellados](Pruebas72/inedita/)
-

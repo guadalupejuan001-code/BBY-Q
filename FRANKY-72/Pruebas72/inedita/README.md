@@ -27,4 +27,3 @@ done
 ```
 
 Para otra ronda de desarrollo retira esta carpeta de la reserva, conserva el motor sellado y crea problemas nuevos con otros evaluadores una vez terminados los cambios. El [informe comparativo](../../RESULTADOS.md) distingue los tres cortes.
-
