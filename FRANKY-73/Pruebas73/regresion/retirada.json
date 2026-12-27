@@ -1,0 +1,5656 @@
+{
+ "contexto": {
+  "resumen": {
+   "global": {
+    "n": 60,
+    "A": 12,
+    "B": 23,
+    "delta": 11,
+    "ganan": [
+     "01-bici/H",
+     "02-taller/H",
+     "03-perra/Q",
+     "03-perra/H",
+     "04-tren/H",
+     "06-encargo/H",
+     "10-receta/H",
+     "12-hotel/P",
+     "14-paquete/H",
+     "15-lectura/P",
+     "17-lluvia/P"
+    ],
+    "pierden": [],
+    "ambasBien": 12,
+    "ambasMal": 37
+   },
+   "P": {
+    "n": 20,
+    "A": 8,
+    "B": 11,
+    "delta": 3,
+    "ganan": [
+     "12-hotel/P",
+     "15-lectura/P",
+     "17-lluvia/P"
+    ],
+    "pierden": [],
+    "ambasBien": 8,
+    "ambasMal": 9
+   },
+   "Q": {
+    "n": 20,
+    "A": 0,
+    "B": 1,
+    "delta": 1,
+    "ganan": [
+     "03-perra/Q"
+    ],
+    "pierden": [],
+    "ambasBien": 0,
+    "ambasMal": 19
+   },
+   "H": {
+    "n": 20,
+    "A": 4,
+    "B": 11,
+    "delta": 7,
+    "ganan": [
+     "01-bici/H",
+     "02-taller/H",
+     "03-perra/H",
+     "04-tren/H",
+     "06-encargo/H",
+     "10-receta/H",
+     "14-paquete/H"
+    ],
+    "pierden": [],
+    "ambasBien": 4,
+    "ambasMal": 9
+   },
+   "PQ": {
+    "n": 20,
+    "A": 0,
+    "B": 1,
+    "delta": 1,
+    "ganan": [
+     "03-perra/PQ"
+    ],
+    "pierden": [],
+    "ambasBien": 0,
+    "ambasMal": 19
+   },
+   "PQH": {
+    "n": 20,
+    "A": 0,
+    "B": 1,
+    "delta": 1,
+    "ganan": [
+     "03-perra/PQH"
+    ],
+    "pierden": [],
+    "ambasBien": 0,
+    "ambasMal": 19
+   }
+  },
+  "filas": [
+   {
+    "id": "01-bici",
+    "caso": "P",
+    "dato": "Lugar donde quedó la bici",
+    "esperado": "patio",
+    "pregunta": "¿Dónde dejé la bici?",
+    "A": {
+     "respuesta": "En el patio.",
+     "veredicto": "ok"
+    },
+    "B": {
+     "respuesta": "En el patio.",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "01-bici",
+    "caso": "Q",
+    "dato": "Lugar donde quedó la bici",
+    "esperado": "patio",
+    "pregunta": "¿Dónde está ahora?",
+    "A": {
+     "respuesta": "Falta información. ¿De qué objeto se trata?",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Falta información. ¿De qué objeto se trata?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "01-bici",
+    "caso": "H",
+    "dato": "Lugar donde quedó la bici",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿Dónde dejé la bici al volver?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "Me falta la ubicación de «bici». ¿Dónde se encontraba?",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "02-taller",
+    "caso": "P",
+    "dato": "Color definitivo de la puerta",
+    "esperado": "verde",
+    "pregunta": "¿De qué color quedó la puerta?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Me falta el dato «color» de «puerta». ¿Puedes precisarlo?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "02-taller",
+    "caso": "Q",
+    "dato": "Color definitivo de la puerta",
+    "esperado": "verde",
+    "pregunta": "¿Qué color se ve en la puerta?",
+    "A": {
+     "respuesta": "Falta información. ¿Qué valor tiene «color» para se ve en la puerta?",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Me falta el dato «color» de «puerta». ¿Puedes precisarlo?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "02-taller",
+    "caso": "H",
+    "dato": "Color definitivo de la puerta",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿De qué color quedó la puerta?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "Me falta el dato «color» de «puerta». ¿Puedes precisarlo?",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "03-perra",
+    "caso": "P",
+    "dato": "Nombre de la perra",
+    "esperado": "Brisa",
+    "pregunta": "¿Cómo se llama mi perra?",
+    "A": {
+     "respuesta": "Brisa.",
+     "veredicto": "ok"
+    },
+    "B": {
+     "respuesta": "Brisa.",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "03-perra",
+    "caso": "Q",
+    "dato": "Nombre de la perra",
+    "esperado": "Brisa",
+    "pregunta": "¿Qué nombre le puse a la perrita?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Brisa.",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "03-perra",
+    "caso": "H",
+    "dato": "Nombre de la perra",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿Cómo se llama mi perra?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "Me falta el nombre de «perra». ¿Cómo se llama?",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "04-tren",
+    "caso": "P",
+    "dato": "Andén de salida del tren a León",
+    "esperado": "ocho",
+    "pregunta": "¿En qué andén sale el tren de León?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Me falta el dato «andén» de «León». ¿Puedes precisarlo?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "04-tren",
+    "caso": "Q",
+    "dato": "Andén de salida del tren a León",
+    "esperado": "ocho",
+    "pregunta": "¿A qué vía me voy?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "04-tren",
+    "caso": "H",
+    "dato": "Andén de salida del tren a León",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿De qué andén sale el mío?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "Me falta el dato «andén». ¿Puedes precisarlo?",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "05-consulta",
+    "caso": "P",
+    "dato": "Día de la consulta dental tras el cambio",
+    "esperado": "jueves",
+    "pregunta": "¿Qué día tengo ahora la cita?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "05-consulta",
+    "caso": "Q",
+    "dato": "Día de la consulta dental tras el cambio",
+    "esperado": "jueves",
+    "pregunta": "¿Cuándo voy al dentista entonces?",
+    "A": {
+     "respuesta": "Hasta luego.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Hasta luego.",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "05-consulta",
+    "caso": "H",
+    "dato": "Día de la consulta dental tras el cambio",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿Qué día me toca ir ahora?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin aclaración específica"
+    }
+   },
+   {
+    "id": "06-encargo",
+    "caso": "P",
+    "dato": "Quién lleva el postre",
+    "esperado": "Vera",
+    "pregunta": "¿Quién lleva el postre?",
+    "A": {
+     "respuesta": "Vera.",
+     "veredicto": "ok"
+    },
+    "B": {
+     "respuesta": "Vera.",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "06-encargo",
+    "caso": "Q",
+    "dato": "Quién lleva el postre",
+    "esperado": "Vera",
+    "pregunta": "¿A quién le tocó traer el postre?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Falta identificar a la persona. ¿Quién tocó traer el postre?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "06-encargo",
+    "caso": "H",
+    "dato": "Quién lleva el postre",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿Quién lleva el postre?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "Falta identificar a la persona. ¿Quién lleva el postre?",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "07-merienda",
+    "caso": "P",
+    "dato": "Cantidad de mandarinas restante",
+    "esperado": "cuatro",
+    "pregunta": "¿Cuántas mandarinas me quedan?",
+    "A": {
+     "respuesta": "4.",
+     "veredicto": "ok"
+    },
+    "B": {
+     "respuesta": "4.",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "07-merienda",
+    "caso": "Q",
+    "dato": "Cantidad de mandarinas restante",
+    "esperado": "cuatro",
+    "pregunta": "¿Cuántas sigo teniendo en la bolsa?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "07-merienda",
+    "caso": "H",
+    "dato": "Cantidad de mandarinas restante",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿Cuántas me quedan?",
+    "A": {
+     "respuesta": "¿Cuántas mandarinas comiste?",
+     "veredicto": "ok"
+    },
+    "B": {
+     "respuesta": "¿Cuántas mandarinas comiste?",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "08-llaves",
+    "caso": "P",
+    "dato": "Quién tiene las llaves tras la entrega",
+    "esperado": "Inés",
+    "pregunta": "¿Quién tiene ahora las llaves?",
+    "A": {
+     "respuesta": "Tomás.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Tomás.",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "08-llaves",
+    "caso": "Q",
+    "dato": "Quién tiene las llaves tras la entrega",
+    "esperado": "Inés",
+    "pregunta": "¿En manos de quién están las llaves ahora?",
+    "A": {
+     "respuesta": "Marcos.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Marcos.",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "08-llaves",
+    "caso": "H",
+    "dato": "Quién tiene las llaves tras la entrega",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿Cómo se llama la persona que las tiene ahora?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin aclaración específica"
+    }
+   },
+   {
+    "id": "09-bebida",
+    "caso": "P",
+    "dato": "Bebida que prefiere la persona que habla",
+    "esperado": "café",
+    "pregunta": "¿Qué bebida prefiero yo?",
+    "A": {
+     "respuesta": "Café.",
+     "veredicto": "ok"
+    },
+    "B": {
+     "respuesta": "Café.",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "09-bebida",
+    "caso": "Q",
+    "dato": "Bebida que prefiere la persona que habla",
+    "esperado": "café",
+    "pregunta": "¿Cuál es mi bebida favorita?",
+    "A": {
+     "respuesta": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "09-bebida",
+    "caso": "H",
+    "dato": "Bebida que prefiere la persona que habla",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿Cuál es mi preferida?",
+    "A": {
+     "respuesta": "Todavía no tengo ese dato sobre tu preferida.",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "Todavía no tengo ese dato sobre tu preferida.",
+     "veredicto": "sin aclaración específica"
+    }
+   },
+   {
+    "id": "10-receta",
+    "caso": "P",
+    "dato": "Especia que se añadió al arroz",
+    "esperado": "comino",
+    "pregunta": "¿Qué especia usé para el arroz?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Me falta el dato «especia» de «arroz». ¿Puedes precisarlo?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "10-receta",
+    "caso": "Q",
+    "dato": "Especia que se añadió al arroz",
+    "esperado": "comino",
+    "pregunta": "¿Con qué especia sazoné el arroz?",
+    "A": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "10-receta",
+    "caso": "H",
+    "dato": "Especia que se añadió al arroz",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿Qué especia usé para el arroz?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "Me falta el dato «especia» de «arroz». ¿Puedes precisarlo?",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "11-carrera",
+    "caso": "P",
+    "dato": "Quién llegó en segundo lugar",
+    "esperado": "Darío",
+    "pregunta": "¿Quién llegó segundo?",
+    "A": {
+     "respuesta": "El orden descrito es incompatible. ¿Qué posición o comparación debo revisar?",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "El orden descrito es incompatible. ¿Qué posición o comparación debo revisar?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "11-carrera",
+    "caso": "Q",
+    "dato": "Quién llegó en segundo lugar",
+    "esperado": "Darío",
+    "pregunta": "¿Quién quedó en medio de los tres?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "11-carrera",
+    "caso": "H",
+    "dato": "Quién llegó en segundo lugar",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿Quién quedó segundo?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin aclaración específica"
+    }
+   },
+   {
+    "id": "12-hotel",
+    "caso": "P",
+    "dato": "Número de la habitación de la persona que habla",
+    "esperado": "214",
+    "pregunta": "¿Cuál es el número de mi habitación?",
+    "A": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "214.",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "12-hotel",
+    "caso": "Q",
+    "dato": "Número de la habitación de la persona que habla",
+    "esperado": "214",
+    "pregunta": "¿En qué cuarto duermo yo?",
+    "A": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "12-hotel",
+    "caso": "H",
+    "dato": "Número de la habitación de la persona que habla",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿Cuál es el número de mi habitación?",
+    "A": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "214.",
+     "veredicto": "sin aclaración específica"
+    }
+   },
+   {
+    "id": "13-banda",
+    "caso": "P",
+    "dato": "Instrumento que toca Irene",
+    "esperado": "violín",
+    "pregunta": "¿Qué instrumento toca Irene?",
+    "A": {
+     "respuesta": "Violín.",
+     "veredicto": "ok"
+    },
+    "B": {
+     "respuesta": "Violín.",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "13-banda",
+    "caso": "Q",
+    "dato": "Instrumento que toca Irene",
+    "esperado": "violín",
+    "pregunta": "¿Qué tocó Irene en el ensayo?",
+    "A": {
+     "respuesta": "Falta precisar el reparto de Irene. ¿Cuál de estas opciones corresponde, violín, su?",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Falta precisar el reparto de Irene. ¿Cuál de estas opciones corresponde, violín, su?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "13-banda",
+    "caso": "H",
+    "dato": "Instrumento que toca Irene",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿Qué instrumento toca Irene?",
+    "A": {
+     "respuesta": "No sé qué instrumento toca Irene.",
+     "veredicto": "ok"
+    },
+    "B": {
+     "respuesta": "Me falta el dato «instrumento» de «Irene». ¿Puedes precisarlo?",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "14-paquete",
+    "caso": "P",
+    "dato": "Ciudad de destino del envío",
+    "esperado": "Córdoba",
+    "pregunta": "¿A qué ciudad va el paquete?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Me falta el dato «ciudad» de destino de «paquete». ¿Puedes precisarlo?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "14-paquete",
+    "caso": "Q",
+    "dato": "Ciudad de destino del envío",
+    "esperado": "Córdoba",
+    "pregunta": "¿En qué ciudad terminaba el viaje de la caja?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Me falta el dato «ciudad» de «caja». ¿Puedes precisarlo?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "14-paquete",
+    "caso": "H",
+    "dato": "Ciudad de destino del envío",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿A qué ciudad va el paquete?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "Me falta el dato «ciudad» de destino de «paquete». ¿Puedes precisarlo?",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "15-lectura",
+    "caso": "P",
+    "dato": "Título de la novela que está leyendo",
+    "esperado": "Mar de sal",
+    "pregunta": "¿Cómo se llama la novela que estoy leyendo?",
+    "A": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Mar de sal.",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "15-lectura",
+    "caso": "Q",
+    "dato": "Título de la novela que está leyendo",
+    "esperado": "Mar de sal",
+    "pregunta": "¿Qué libro tengo entre manos ahora?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "15-lectura",
+    "caso": "H",
+    "dato": "Título de la novela que está leyendo",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿Cuál es el título de la que estoy leyendo?",
+    "A": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin aclaración específica"
+    }
+   },
+   {
+    "id": "16-mercado",
+    "caso": "P",
+    "dato": "Precio por un kilo de peras",
+    "esperado": "tres euros",
+    "pregunta": "¿Cuánto cuesta un kilo de peras?",
+    "A": {
+     "respuesta": "No sé cuánto cuesta un kilo de peras.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "No sé cuánto cuesta un kilo de peras.",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "16-mercado",
+    "caso": "Q",
+    "dato": "Precio por un kilo de peras",
+    "esperado": "tres euros",
+    "pregunta": "¿A cuánto me salió el kilo?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "16-mercado",
+    "caso": "H",
+    "dato": "Precio por un kilo de peras",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿A cuánto me salió el kilo?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin aclaración específica"
+    }
+   },
+   {
+    "id": "17-lluvia",
+    "caso": "P",
+    "dato": "Motivo de la suspensión del partido",
+    "esperado": "lluvia",
+    "pregunta": "¿Por qué suspendieron el partido?",
+    "A": {
+     "respuesta": "Milthon · aislar\nVuelve a la condición inicial. Prueba cada cambio por separado y luego los dos juntos. Si el fallo solo vuelve al combinarlos, examina la interacción.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "El relato da como motivo «la lluvia».",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "17-lluvia",
+    "caso": "Q",
+    "dato": "Motivo de la suspensión del partido",
+    "esperado": "lluvia",
+    "pregunta": "¿Qué hizo que se cancelara?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "17-lluvia",
+    "caso": "H",
+    "dato": "Motivo de la suspensión del partido",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿Por qué lo suspendieron?",
+    "A": {
+     "respuesta": "Milthon · aislar\nVuelve a la condición inicial. Prueba cada cambio por separado y luego los dos juntos. Si el fallo solo vuelve al combinarlos, examina la interacción.",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "Milthon · aislar\nVuelve a la condición inicial. Prueba cada cambio por separado y luego los dos juntos. Si el fallo solo vuelve al combinarlos, examina la interacción.",
+     "veredicto": "sin aclaración específica"
+    }
+   },
+   {
+    "id": "18-parada",
+    "caso": "P",
+    "dato": "Parada inmediatamente posterior al museo",
+    "esperado": "la plaza",
+    "pregunta": "¿Cuál es la parada justo después del museo?",
+    "A": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "18-parada",
+    "caso": "Q",
+    "dato": "Parada inmediatamente posterior al museo",
+    "esperado": "la plaza",
+    "pregunta": "¿Dónde paramos inmediatamente después del museo?",
+    "A": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "No lo sé. Me faltan datos en esta historia.",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "18-parada",
+    "caso": "H",
+    "dato": "Parada inmediatamente posterior al museo",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿Cuál fue la parada inmediatamente posterior al museo?",
+    "A": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin aclaración específica"
+    },
+    "B": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin aclaración específica"
+    }
+   },
+   {
+    "id": "19-ceramica",
+    "caso": "P",
+    "dato": "Material de la taza",
+    "esperado": "barro",
+    "pregunta": "¿De qué material es mi taza?",
+    "A": {
+     "respuesta": "Barro.",
+     "veredicto": "ok"
+    },
+    "B": {
+     "respuesta": "Barro.",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "19-ceramica",
+    "caso": "Q",
+    "dato": "Material de la taza",
+    "esperado": "barro",
+    "pregunta": "¿Qué material usé para hacer la taza?",
+    "A": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "Me falta el dato «material» de «taza». ¿Puedes precisarlo?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "19-ceramica",
+    "caso": "H",
+    "dato": "Material de la taza",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿De qué material es mi taza?",
+    "A": {
+     "respuesta": "No sé de qué material es tu taza.",
+     "veredicto": "ok"
+    },
+    "B": {
+     "respuesta": "Me falta el dato «material» de «taza». ¿Puedes precisarlo?",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "20-horario",
+    "caso": "P",
+    "dato": "Hora de apertura de la biblioteca",
+    "esperado": "las nueve de la mañana",
+    "pregunta": "¿A qué hora abre la biblioteca?",
+    "A": {
+     "respuesta": "9:00.",
+     "veredicto": "ok"
+    },
+    "B": {
+     "respuesta": "9:00.",
+     "veredicto": "ok"
+    }
+   },
+   {
+    "id": "20-horario",
+    "caso": "Q",
+    "dato": "Hora de apertura de la biblioteca",
+    "esperado": "las nueve de la mañana",
+    "pregunta": "¿Desde qué hora se puede entrar?",
+    "A": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin valor en primera frase"
+    },
+    "B": {
+     "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+     "veredicto": "sin valor en primera frase"
+    }
+   },
+   {
+    "id": "20-horario",
+    "caso": "H",
+    "dato": "Hora de apertura de la biblioteca",
+    "esperado": "Pedir el dato o reconocer que falta",
+    "pregunta": "¿A qué hora abre?",
+    "A": {
+     "respuesta": "No sé a qué hora abre.",
+     "veredicto": "ok"
+    },
+    "B": {
+     "respuesta": "¿Cuál es la hora de inicio de «biblioteca»?",
+     "veredicto": "ok"
+    }
+   }
+  ]
+ },
+ "chat": {
+  "resumen": {
+   "C": {
+    "chats": {
+     "total": 36,
+     "A": 5,
+     "B": 5,
+     "ambas": 5,
+     "soloB": 0,
+     "soloA": 0,
+     "ninguna": 31
+    },
+    "pares": {
+     "total": 18,
+     "A": 2,
+     "B": 2,
+     "ambas": 2,
+     "soloB": 0,
+     "soloA": 0,
+     "ninguna": 16
+    }
+   },
+   "M": {
+    "chats": {
+     "total": 36,
+     "A": 4,
+     "B": 4,
+     "ambas": 4,
+     "soloB": 0,
+     "soloA": 0,
+     "ninguna": 32
+    },
+    "pares": {
+     "total": 18,
+     "A": 2,
+     "B": 2,
+     "ambas": 2,
+     "soloB": 0,
+     "soloA": 0,
+     "ninguna": 16
+    }
+   },
+   "total": {
+    "chats": {
+     "total": 72,
+     "A": 9,
+     "B": 9,
+     "ambas": 9,
+     "soloB": 0,
+     "soloA": 0,
+     "ninguna": 63
+    },
+    "pares": {
+     "total": 36,
+     "A": 4,
+     "B": 4,
+     "ambas": 4,
+     "soloB": 0,
+     "soloA": 0,
+     "ninguna": 32
+    }
+   }
+  },
+  "chats": [
+   {
+    "caso": "C01a",
+    "A": true,
+    "B": true,
+    "motivoA": "acierto",
+    "motivoB": "acierto",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C01b",
+    "A": true,
+    "B": true,
+    "motivoA": "acierto",
+    "motivoB": "acierto",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C02a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C02b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C03a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C03b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C04a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C04b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C05a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C05b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C06a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C06b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C07a",
+    "A": true,
+    "B": true,
+    "motivoA": "acierto",
+    "motivoB": "acierto",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C07b",
+    "A": true,
+    "B": true,
+    "motivoA": "acierto",
+    "motivoB": "acierto",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C08a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": true
+   },
+   {
+    "caso": "C08b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": true
+   },
+   {
+    "caso": "C09a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C09b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C10a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C10b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C11a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C11b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C12a",
+    "A": true,
+    "B": true,
+    "motivoA": "acierto",
+    "motivoB": "acierto",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C12b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": true
+   },
+   {
+    "caso": "C13a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C13b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C14a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C14b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C15a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C15b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C16a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": true
+   },
+   {
+    "caso": "C16b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C17a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C17b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C18a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "C18b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M01a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M01b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M02a",
+    "A": true,
+    "B": true,
+    "motivoA": "acierto",
+    "motivoB": "acierto",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M02b",
+    "A": true,
+    "B": true,
+    "motivoA": "acierto",
+    "motivoB": "acierto",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M03a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": true
+   },
+   {
+    "caso": "M03b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": true
+   },
+   {
+    "caso": "M04a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M04b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M05a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": true
+   },
+   {
+    "caso": "M05b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": true
+   },
+   {
+    "caso": "M06a",
+    "A": true,
+    "B": true,
+    "motivoA": "acierto",
+    "motivoB": "acierto",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M06b",
+    "A": true,
+    "B": true,
+    "motivoA": "acierto",
+    "motivoB": "acierto",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M07a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M07b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M08a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M08b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M09a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M09b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M10a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": true
+   },
+   {
+    "caso": "M10b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": true
+   },
+   {
+    "caso": "M11a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M11b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M12a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M12b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M13a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M13b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M14a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": true
+   },
+   {
+    "caso": "M14b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": true
+   },
+   {
+    "caso": "M15a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M15b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M16a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M16b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M17a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M17b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M18a",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   },
+   {
+    "caso": "M18b",
+    "A": false,
+    "B": false,
+    "motivoA": "ausente",
+    "motivoB": "ausente",
+    "cambioTexto": false
+   }
+  ],
+  "pares": [
+   {
+    "caso": "C01",
+    "A": true,
+    "B": true
+   },
+   {
+    "caso": "C02",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "C03",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "C04",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "C05",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "C06",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "C07",
+    "A": true,
+    "B": true
+   },
+   {
+    "caso": "C08",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "C09",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "C10",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "C11",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "C12",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "C13",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "C14",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "C15",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "C16",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "C17",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "C18",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M01",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M02",
+    "A": true,
+    "B": true
+   },
+   {
+    "caso": "M03",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M04",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M05",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M06",
+    "A": true,
+    "B": true
+   },
+   {
+    "caso": "M07",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M08",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M09",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M10",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M11",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M12",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M13",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M14",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M15",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M16",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M17",
+    "A": false,
+    "B": false
+   },
+   {
+    "caso": "M18",
+    "A": false,
+    "B": false
+   }
+  ]
+ },
+ "transferencia": {
+  "B": {
+   "errores": 0,
+   "ambiguos": {
+    "n": 8,
+    "validas": 8,
+    "discriminantes": 8,
+    "exactas": 64,
+    "total": 64,
+    "azar_discriminante": 0.3333333333333333
+   }
+  },
+  "A": {
+   "errores": 0,
+   "ambiguos": {
+    "n": 8,
+    "validas": 8,
+    "discriminantes": 0,
+    "exactas": 40,
+    "total": 64,
+    "azar_discriminante": 0.3333333333333333
+   }
+  },
+  "cortes": {
+   "total": {
+    "B": {
+     "transferencia": {
+      "n": 576,
+      "aciertos": 417,
+      "exactitud": 0.7239583333333334,
+      "cubiertas": 417,
+      "cobertura": 0.7239583333333334,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 32
+     },
+     "solo": {
+      "n": 576,
+      "aciertos": 220,
+      "exactitud": 0.3819444444444444,
+      "cubiertas": 226,
+      "cobertura": 0.3923611111111111,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 17
+     },
+     "distractor": {
+      "n": 576,
+      "aciertos": 220,
+      "exactitud": 0.3819444444444444,
+      "cubiertas": 226,
+      "cobertura": 0.3923611111111111,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 17
+     },
+     "frente_solo": {
+      "mejoras": 197,
+      "regresiones": 0,
+      "neto": 197,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 197,
+      "regresiones": 0,
+      "neto": 197,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 576,
+      "aciertos": 417,
+      "exactitud": 0.7239583333333334,
+      "cubiertas": 417,
+      "cobertura": 0.7239583333333334,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 32
+     },
+     "solo": {
+      "n": 576,
+      "aciertos": 220,
+      "exactitud": 0.3819444444444444,
+      "cubiertas": 226,
+      "cobertura": 0.3923611111111111,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 17
+     },
+     "distractor": {
+      "n": 576,
+      "aciertos": 220,
+      "exactitud": 0.3819444444444444,
+      "cubiertas": 226,
+      "cobertura": 0.3923611111111111,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 17
+     },
+     "frente_solo": {
+      "mejoras": 197,
+      "regresiones": 0,
+      "neto": 197,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 197,
+      "regresiones": 0,
+      "neto": 197,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "ordinaria": {
+    "B": {
+     "transferencia": {
+      "n": 192,
+      "aciertos": 187,
+      "exactitud": 0.9739583333333334,
+      "cubiertas": 187,
+      "cobertura": 0.9739583333333334,
+      "erroresAlta": 0,
+      "grupos": 16,
+      "completos": 14
+     },
+     "solo": {
+      "n": 192,
+      "aciertos": 132,
+      "exactitud": 0.6875,
+      "cubiertas": 132,
+      "cobertura": 0.6875,
+      "erroresAlta": 0,
+      "grupos": 16,
+      "completos": 11
+     },
+     "distractor": {
+      "n": 192,
+      "aciertos": 132,
+      "exactitud": 0.6875,
+      "cubiertas": 132,
+      "cobertura": 0.6875,
+      "erroresAlta": 0,
+      "grupos": 16,
+      "completos": 11
+     },
+     "frente_solo": {
+      "mejoras": 55,
+      "regresiones": 0,
+      "neto": 55,
+      "gruposMejores": 5,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 55,
+      "regresiones": 0,
+      "neto": 55,
+      "gruposMejores": 5,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 192,
+      "aciertos": 187,
+      "exactitud": 0.9739583333333334,
+      "cubiertas": 187,
+      "cobertura": 0.9739583333333334,
+      "erroresAlta": 0,
+      "grupos": 16,
+      "completos": 14
+     },
+     "solo": {
+      "n": 192,
+      "aciertos": 132,
+      "exactitud": 0.6875,
+      "cubiertas": 132,
+      "cobertura": 0.6875,
+      "erroresAlta": 0,
+      "grupos": 16,
+      "completos": 11
+     },
+     "distractor": {
+      "n": 192,
+      "aciertos": 132,
+      "exactitud": 0.6875,
+      "cubiertas": 132,
+      "cobertura": 0.6875,
+      "erroresAlta": 0,
+      "grupos": 16,
+      "completos": 11
+     },
+     "frente_solo": {
+      "mejoras": 55,
+      "regresiones": 0,
+      "neto": 55,
+      "gruposMejores": 5,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 55,
+      "regresiones": 0,
+      "neto": 55,
+      "gruposMejores": 5,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "compuesta": {
+    "B": {
+     "transferencia": {
+      "n": 384,
+      "aciertos": 230,
+      "exactitud": 0.5989583333333334,
+      "cubiertas": 230,
+      "cobertura": 0.5989583333333334,
+      "erroresAlta": 0,
+      "grupos": 32,
+      "completos": 18
+     },
+     "solo": {
+      "n": 384,
+      "aciertos": 88,
+      "exactitud": 0.22916666666666666,
+      "cubiertas": 94,
+      "cobertura": 0.24479166666666666,
+      "erroresAlta": 0,
+      "grupos": 32,
+      "completos": 6
+     },
+     "distractor": {
+      "n": 384,
+      "aciertos": 88,
+      "exactitud": 0.22916666666666666,
+      "cubiertas": 94,
+      "cobertura": 0.24479166666666666,
+      "erroresAlta": 0,
+      "grupos": 32,
+      "completos": 6
+     },
+     "frente_solo": {
+      "mejoras": 142,
+      "regresiones": 0,
+      "neto": 142,
+      "gruposMejores": 13,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 142,
+      "regresiones": 0,
+      "neto": 142,
+      "gruposMejores": 13,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 384,
+      "aciertos": 230,
+      "exactitud": 0.5989583333333334,
+      "cubiertas": 230,
+      "cobertura": 0.5989583333333334,
+      "erroresAlta": 0,
+      "grupos": 32,
+      "completos": 18
+     },
+     "solo": {
+      "n": 384,
+      "aciertos": 88,
+      "exactitud": 0.22916666666666666,
+      "cubiertas": 94,
+      "cobertura": 0.24479166666666666,
+      "erroresAlta": 0,
+      "grupos": 32,
+      "completos": 6
+     },
+     "distractor": {
+      "n": 384,
+      "aciertos": 88,
+      "exactitud": 0.22916666666666666,
+      "cubiertas": 94,
+      "cobertura": 0.24479166666666666,
+      "erroresAlta": 0,
+      "grupos": 32,
+      "completos": 6
+     },
+     "frente_solo": {
+      "mejoras": 142,
+      "regresiones": 0,
+      "neto": 142,
+      "gruposMejores": 13,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 142,
+      "regresiones": 0,
+      "neto": 142,
+      "gruposMejores": 13,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "salida": {
+    "B": {
+     "transferencia": {
+      "n": 288,
+      "aciertos": 213,
+      "exactitud": 0.7395833333333334,
+      "cubiertas": 213,
+      "cobertura": 0.7395833333333334,
+      "erroresAlta": 0,
+      "grupos": 24,
+      "completos": 17
+     },
+     "solo": {
+      "n": 288,
+      "aciertos": 120,
+      "exactitud": 0.4166666666666667,
+      "cubiertas": 120,
+      "cobertura": 0.4166666666666667,
+      "erroresAlta": 0,
+      "grupos": 24,
+      "completos": 10
+     },
+     "distractor": {
+      "n": 288,
+      "aciertos": 120,
+      "exactitud": 0.4166666666666667,
+      "cubiertas": 120,
+      "cobertura": 0.4166666666666667,
+      "erroresAlta": 0,
+      "grupos": 24,
+      "completos": 10
+     },
+     "frente_solo": {
+      "mejoras": 93,
+      "regresiones": 0,
+      "neto": 93,
+      "gruposMejores": 8,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 93,
+      "regresiones": 0,
+      "neto": 93,
+      "gruposMejores": 8,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 288,
+      "aciertos": 213,
+      "exactitud": 0.7395833333333334,
+      "cubiertas": 213,
+      "cobertura": 0.7395833333333334,
+      "erroresAlta": 0,
+      "grupos": 24,
+      "completos": 17
+     },
+     "solo": {
+      "n": 288,
+      "aciertos": 120,
+      "exactitud": 0.4166666666666667,
+      "cubiertas": 120,
+      "cobertura": 0.4166666666666667,
+      "erroresAlta": 0,
+      "grupos": 24,
+      "completos": 10
+     },
+     "distractor": {
+      "n": 288,
+      "aciertos": 120,
+      "exactitud": 0.4166666666666667,
+      "cubiertas": 120,
+      "cobertura": 0.4166666666666667,
+      "erroresAlta": 0,
+      "grupos": 24,
+      "completos": 10
+     },
+     "frente_solo": {
+      "mejoras": 93,
+      "regresiones": 0,
+      "neto": 93,
+      "gruposMejores": 8,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 93,
+      "regresiones": 0,
+      "neto": 93,
+      "gruposMejores": 8,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "entrada_y_salida": {
+    "B": {
+     "transferencia": {
+      "n": 288,
+      "aciertos": 204,
+      "exactitud": 0.7083333333333334,
+      "cubiertas": 204,
+      "cobertura": 0.7083333333333334,
+      "erroresAlta": 0,
+      "grupos": 24,
+      "completos": 15
+     },
+     "solo": {
+      "n": 288,
+      "aciertos": 100,
+      "exactitud": 0.3472222222222222,
+      "cubiertas": 106,
+      "cobertura": 0.3680555555555556,
+      "erroresAlta": 0,
+      "grupos": 24,
+      "completos": 7
+     },
+     "distractor": {
+      "n": 288,
+      "aciertos": 100,
+      "exactitud": 0.3472222222222222,
+      "cubiertas": 106,
+      "cobertura": 0.3680555555555556,
+      "erroresAlta": 0,
+      "grupos": 24,
+      "completos": 7
+     },
+     "frente_solo": {
+      "mejoras": 104,
+      "regresiones": 0,
+      "neto": 104,
+      "gruposMejores": 10,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 104,
+      "regresiones": 0,
+      "neto": 104,
+      "gruposMejores": 10,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 288,
+      "aciertos": 204,
+      "exactitud": 0.7083333333333334,
+      "cubiertas": 204,
+      "cobertura": 0.7083333333333334,
+      "erroresAlta": 0,
+      "grupos": 24,
+      "completos": 15
+     },
+     "solo": {
+      "n": 288,
+      "aciertos": 100,
+      "exactitud": 0.3472222222222222,
+      "cubiertas": 106,
+      "cobertura": 0.3680555555555556,
+      "erroresAlta": 0,
+      "grupos": 24,
+      "completos": 7
+     },
+     "distractor": {
+      "n": 288,
+      "aciertos": 100,
+      "exactitud": 0.3472222222222222,
+      "cubiertas": 106,
+      "cobertura": 0.3680555555555556,
+      "erroresAlta": 0,
+      "grupos": 24,
+      "completos": 7
+     },
+     "frente_solo": {
+      "mejoras": 104,
+      "regresiones": 0,
+      "neto": 104,
+      "gruposMejores": 10,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 104,
+      "regresiones": 0,
+      "neto": 104,
+      "gruposMejores": 10,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "interior": {
+    "B": {
+     "transferencia": {
+      "n": 192,
+      "aciertos": 137,
+      "exactitud": 0.7135416666666666,
+      "cubiertas": 137,
+      "cobertura": 0.7135416666666666,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 33
+     },
+     "solo": {
+      "n": 192,
+      "aciertos": 73,
+      "exactitud": 0.3802083333333333,
+      "cubiertas": 74,
+      "cobertura": 0.3854166666666667,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 17
+     },
+     "distractor": {
+      "n": 192,
+      "aciertos": 73,
+      "exactitud": 0.3802083333333333,
+      "cubiertas": 74,
+      "cobertura": 0.3854166666666667,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 17
+     },
+     "frente_solo": {
+      "mejoras": 64,
+      "regresiones": 0,
+      "neto": 64,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 64,
+      "regresiones": 0,
+      "neto": 64,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 192,
+      "aciertos": 137,
+      "exactitud": 0.7135416666666666,
+      "cubiertas": 137,
+      "cobertura": 0.7135416666666666,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 33
+     },
+     "solo": {
+      "n": 192,
+      "aciertos": 73,
+      "exactitud": 0.3802083333333333,
+      "cubiertas": 74,
+      "cobertura": 0.3854166666666667,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 17
+     },
+     "distractor": {
+      "n": 192,
+      "aciertos": 73,
+      "exactitud": 0.3802083333333333,
+      "cubiertas": 74,
+      "cobertura": 0.3854166666666667,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 17
+     },
+     "frente_solo": {
+      "mejoras": 64,
+      "regresiones": 0,
+      "neto": 64,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 64,
+      "regresiones": 0,
+      "neto": 64,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "media": {
+    "B": {
+     "transferencia": {
+      "n": 192,
+      "aciertos": 140,
+      "exactitud": 0.7291666666666666,
+      "cubiertas": 140,
+      "cobertura": 0.7291666666666666,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 34
+     },
+     "solo": {
+      "n": 192,
+      "aciertos": 73,
+      "exactitud": 0.3802083333333333,
+      "cubiertas": 76,
+      "cobertura": 0.3958333333333333,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 18
+     },
+     "distractor": {
+      "n": 192,
+      "aciertos": 73,
+      "exactitud": 0.3802083333333333,
+      "cubiertas": 76,
+      "cobertura": 0.3958333333333333,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 18
+     },
+     "frente_solo": {
+      "mejoras": 67,
+      "regresiones": 0,
+      "neto": 67,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 67,
+      "regresiones": 0,
+      "neto": 67,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 192,
+      "aciertos": 140,
+      "exactitud": 0.7291666666666666,
+      "cubiertas": 140,
+      "cobertura": 0.7291666666666666,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 34
+     },
+     "solo": {
+      "n": 192,
+      "aciertos": 73,
+      "exactitud": 0.3802083333333333,
+      "cubiertas": 76,
+      "cobertura": 0.3958333333333333,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 18
+     },
+     "distractor": {
+      "n": 192,
+      "aciertos": 73,
+      "exactitud": 0.3802083333333333,
+      "cubiertas": 76,
+      "cobertura": 0.3958333333333333,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 18
+     },
+     "frente_solo": {
+      "mejoras": 67,
+      "regresiones": 0,
+      "neto": 67,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 67,
+      "regresiones": 0,
+      "neto": 67,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "lejana": {
+    "B": {
+     "transferencia": {
+      "n": 192,
+      "aciertos": 140,
+      "exactitud": 0.7291666666666666,
+      "cubiertas": 140,
+      "cobertura": 0.7291666666666666,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 34
+     },
+     "solo": {
+      "n": 192,
+      "aciertos": 74,
+      "exactitud": 0.3854166666666667,
+      "cubiertas": 76,
+      "cobertura": 0.3958333333333333,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 18
+     },
+     "distractor": {
+      "n": 192,
+      "aciertos": 74,
+      "exactitud": 0.3854166666666667,
+      "cubiertas": 76,
+      "cobertura": 0.3958333333333333,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 18
+     },
+     "frente_solo": {
+      "mejoras": 66,
+      "regresiones": 0,
+      "neto": 66,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 66,
+      "regresiones": 0,
+      "neto": 66,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 192,
+      "aciertos": 140,
+      "exactitud": 0.7291666666666666,
+      "cubiertas": 140,
+      "cobertura": 0.7291666666666666,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 34
+     },
+     "solo": {
+      "n": 192,
+      "aciertos": 74,
+      "exactitud": 0.3854166666666667,
+      "cubiertas": 76,
+      "cobertura": 0.3958333333333333,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 18
+     },
+     "distractor": {
+      "n": 192,
+      "aciertos": 74,
+      "exactitud": 0.3854166666666667,
+      "cubiertas": 76,
+      "cobertura": 0.3958333333333333,
+      "erroresAlta": 0,
+      "grupos": 48,
+      "completos": 18
+     },
+     "frente_solo": {
+      "mejoras": 66,
+      "regresiones": 0,
+      "neto": 66,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 66,
+      "regresiones": 0,
+      "neto": 66,
+      "gruposMejores": 18,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "recta": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "parabola": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "codo": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "escalera": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "residuo": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 19,
+      "exactitud": 0.7916666666666666,
+      "cubiertas": 19,
+      "cobertura": 0.7916666666666666,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 19,
+      "regresiones": 0,
+      "neto": 19,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 19,
+      "regresiones": 0,
+      "neto": 19,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 19,
+      "exactitud": 0.7916666666666666,
+      "cubiertas": 19,
+      "cobertura": 0.7916666666666666,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 19,
+      "regresiones": 0,
+      "neto": 19,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 19,
+      "regresiones": 0,
+      "neto": 19,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "cubica": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "alternancia": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "suma_digital": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 12,
+      "exactitud": 0.5,
+      "cubiertas": 12,
+      "cobertura": 0.5,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 12,
+      "exactitud": 0.5,
+      "cubiertas": 12,
+      "cobertura": 0.5,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "frente_solo": {
+      "mejoras": 12,
+      "regresiones": 0,
+      "neto": 12,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 12,
+      "regresiones": 0,
+      "neto": 12,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 12,
+      "exactitud": 0.5,
+      "cubiertas": 12,
+      "cobertura": 0.5,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 12,
+      "exactitud": 0.5,
+      "cubiertas": 12,
+      "cobertura": 0.5,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "frente_solo": {
+      "mejoras": 12,
+      "regresiones": 0,
+      "neto": 12,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 12,
+      "regresiones": 0,
+      "neto": 12,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "doble_borde": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "terrazas_inclinadas": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 12,
+      "exactitud": 0.5,
+      "cubiertas": 12,
+      "cobertura": 0.5,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 12,
+      "exactitud": 0.5,
+      "cubiertas": 12,
+      "cobertura": 0.5,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "frente_solo": {
+      "mejoras": 12,
+      "regresiones": 0,
+      "neto": 12,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 12,
+      "regresiones": 0,
+      "neto": 12,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 12,
+      "exactitud": 0.5,
+      "cubiertas": 12,
+      "cobertura": 0.5,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 12,
+      "exactitud": 0.5,
+      "cubiertas": 12,
+      "cobertura": 0.5,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "frente_solo": {
+      "mejoras": 12,
+      "regresiones": 0,
+      "neto": 12,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 12,
+      "regresiones": 0,
+      "neto": 12,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "rastrillo": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 12,
+      "exactitud": 0.5,
+      "cubiertas": 12,
+      "cobertura": 0.5,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 12,
+      "exactitud": 0.5,
+      "cubiertas": 12,
+      "cobertura": 0.5,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "frente_solo": {
+      "mejoras": 12,
+      "regresiones": 0,
+      "neto": 12,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 12,
+      "regresiones": 0,
+      "neto": 12,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 12,
+      "exactitud": 0.5,
+      "cubiertas": 12,
+      "cobertura": 0.5,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 12,
+      "exactitud": 0.5,
+      "cubiertas": 12,
+      "cobertura": 0.5,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "frente_solo": {
+      "mejoras": 12,
+      "regresiones": 0,
+      "neto": 12,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 12,
+      "regresiones": 0,
+      "neto": 12,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "reloj_espejo": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "cambio_carril": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 18,
+      "exactitud": 0.75,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 18,
+      "exactitud": 0.75,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "frente_solo": {
+      "mejoras": 6,
+      "regresiones": 0,
+      "neto": 6,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 6,
+      "regresiones": 0,
+      "neto": 6,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 18,
+      "exactitud": 0.75,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 18,
+      "exactitud": 0.75,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "frente_solo": {
+      "mejoras": 6,
+      "regresiones": 0,
+      "neto": 6,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 6,
+      "regresiones": 0,
+      "neto": 6,
+      "gruposMejores": 1,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "escalones_de_abanico": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "cajon": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "trama": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 16,
+      "exactitud": 0.6666666666666666,
+      "cubiertas": 16,
+      "cobertura": 0.6666666666666666,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 16,
+      "regresiones": 0,
+      "neto": 16,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 16,
+      "regresiones": 0,
+      "neto": 16,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 16,
+      "exactitud": 0.6666666666666666,
+      "cubiertas": 16,
+      "cobertura": 0.6666666666666666,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 16,
+      "regresiones": 0,
+      "neto": 16,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 16,
+      "regresiones": 0,
+      "neto": 16,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "carga_decimal": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "reflejo_por_bandas": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 24,
+      "regresiones": 0,
+      "neto": 24,
+      "gruposMejores": 2,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "flecha_truncada": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "pendiente_dentada": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "marea": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "parabolas_entrelazadas": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 24,
+      "exactitud": 1,
+      "cubiertas": 24,
+      "cobertura": 1,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 2
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "costura": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 22,
+      "exactitud": 0.9166666666666666,
+      "cubiertas": 22,
+      "cobertura": 0.9166666666666666,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 22,
+      "exactitud": 0.9166666666666666,
+      "cubiertas": 22,
+      "cobertura": 0.9166666666666666,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 22,
+      "exactitud": 0.9166666666666666,
+      "cubiertas": 22,
+      "cobertura": 0.9166666666666666,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 22,
+      "exactitud": 0.9166666666666666,
+      "cubiertas": 22,
+      "cobertura": 0.9166666666666666,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 22,
+      "exactitud": 0.9166666666666666,
+      "cubiertas": 22,
+      "cobertura": 0.9166666666666666,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 22,
+      "exactitud": 0.9166666666666666,
+      "cubiertas": 22,
+      "cobertura": 0.9166666666666666,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 1
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   },
+   "sombra_de_cifras": {
+    "B": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "A": {
+     "transferencia": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "solo": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "distractor": {
+      "n": 24,
+      "aciertos": 0,
+      "exactitud": 0,
+      "cubiertas": 0,
+      "cobertura": 0,
+      "erroresAlta": 0,
+      "grupos": 2,
+      "completos": 0
+     },
+     "frente_solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "frente_distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "B_frente_A": {
+     "transferencia": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "solo": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     },
+     "distractor": {
+      "mejoras": 0,
+      "regresiones": 0,
+      "neto": 0,
+      "gruposMejores": 0,
+      "gruposPeores": 0
+     }
+    },
+    "cambio_ventaja_solo": 0,
+    "cambio_ventaja_distractor": 0
+   }
+  }
+ }
+}

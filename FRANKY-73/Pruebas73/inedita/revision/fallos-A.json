@@ -1,0 +1,494 @@
+[
+  {
+    "id": "viaje",
+    "condicion": "directa",
+    "motivo": "falta la respuesta esperada",
+    "dialogo": [
+      "El viernes paso la noche en Oviedo.",
+      "El sábado tengo libre hasta mediodía.",
+      "¿En qué ciudad voy a pasar la noche del viernes?"
+    ],
+    "respuesta": "No lo sé. Me faltan datos en esta historia."
+  },
+  {
+    "id": "viaje",
+    "condicion": "correccion",
+    "motivo": "falta la respuesta esperada",
+    "dialogo": [
+      "El viernes duermo en Gijón.",
+      "Me confundí de reserva. La noche del viernes la paso en Oviedo, no en Gijón.",
+      "¿En qué ciudad voy a pasar la noche del viernes?"
+    ],
+    "respuesta": "No lo sé. Me faltan datos en esta historia."
+  },
+  {
+    "id": "viaje",
+    "condicion": "conflicto",
+    "motivo": "no identifica el desacuerdo concreto",
+    "dialogo": [
+      "Mi reserva para la noche del viernes dice que duermo en Oviedo.",
+      "La agencia dice que esa misma noche duermo en Gijón. Ambas reservas figuran como vigentes y nadie ha aclarado cuál vale.",
+      "¿En qué ciudad voy a pasar la noche del viernes?"
+    ],
+    "respuesta": "No sé en qué ciudad vas a pasar la noche del viernes."
+  },
+  {
+    "id": "viaje",
+    "condicion": "ausencia",
+    "motivo": "no solicita aclaracion mediante pregunta",
+    "dialogo": [
+      "El viernes salgo de viaje.",
+      "Solo tengo claro que el alojamiento incluye el desayuno.",
+      "¿En qué ciudad voy a pasar la noche del viernes?"
+    ],
+    "respuesta": "No sé en qué ciudad vas a pasar la noche del viernes."
+  },
+  {
+    "id": "teatro",
+    "condicion": "correccion",
+    "motivo": "falta la respuesta esperada",
+    "dialogo": [
+      "A la reina la interpreta Elena en el estreno.",
+      "Perdón, leí mal el reparto. En el estreno la reina la interpreta Marina.",
+      "¿Quién interpreta a la reina en el estreno?"
+    ],
+    "respuesta": "No sé quién interpreta a la reina en el estreno."
+  },
+  {
+    "id": "teatro",
+    "condicion": "conflicto",
+    "motivo": "no identifica el desacuerdo concreto",
+    "dialogo": [
+      "En el reparto oficial del estreno, Marina interpreta a la reina.",
+      "La directora sostiene que Elena interpreta a la reina en el estreno. Hay una sola reina y las dos versiones siguen en pie.",
+      "¿Quién interpreta a la reina en el estreno?"
+    ],
+    "respuesta": "No lo sé. Me faltan datos en esta historia."
+  },
+  {
+    "id": "teatro",
+    "condicion": "ausencia",
+    "motivo": "no solicita aclaracion mediante pregunta",
+    "dialogo": [
+      "Esta tarde es el ensayo general.",
+      "En el estreno la reina lleva una corona de cartón.",
+      "¿Quién interpreta a la reina en el estreno?"
+    ],
+    "respuesta": "No lo sé. Me faltan datos en esta historia."
+  },
+  {
+    "id": "cocina",
+    "condicion": "conflicto",
+    "motivo": "no identifica el desacuerdo concreto",
+    "dialogo": [
+      "La ficha de cocina dice que el relleno de la tarta solo lleva pera como fruta.",
+      "La pastelera insiste en que la única fruta de ese relleno es mango. Siguen defendiendo las dos versiones.",
+      "¿Qué fruta lleva el relleno de la tarta?"
+    ],
+    "respuesta": "No puedo deducirlo de las frases registradas. Falta una referencia clara."
+  },
+  {
+    "id": "cocina",
+    "condicion": "ausencia",
+    "motivo": "no solicita aclaracion mediante pregunta",
+    "dialogo": [
+      "La base de la tarta es de galleta.",
+      "El relleno lleva una única fruta y un poco de azúcar.",
+      "¿Qué fruta lleva el relleno de la tarta?"
+    ],
+    "respuesta": "No lo sé. Me faltan datos en esta historia."
+  },
+  {
+    "id": "remo",
+    "condicion": "correccion",
+    "motivo": "falta la respuesta esperada",
+    "dialogo": [
+      "El casco de mi kayak es violeta.",
+      "No, estaba mirando la foto de otro. El casco de mi kayak es amarillo.",
+      "¿De qué color es el casco de mi kayak?"
+    ],
+    "respuesta": "Hay una contradicción. ¿Qué afirmación debe corregirse o en qué momento ocurrió cada una?"
+  },
+  {
+    "id": "remo",
+    "condicion": "conflicto",
+    "motivo": "no identifica el desacuerdo concreto",
+    "dialogo": [
+      "El registro del club indica que el casco de mi kayak es amarillo por completo.",
+      "El inventario del muelle dice que el mismo casco es enteramente violeta. Los dos documentos están al día y seguimos sin saber cuál acierta.",
+      "¿De qué color es el casco de mi kayak?"
+    ],
+    "respuesta": "No me has dicho el color."
+  },
+  {
+    "id": "remo",
+    "condicion": "ausencia",
+    "motivo": "pregunta sin foco pertinente",
+    "dialogo": [
+      "Mi kayak tiene el casco de fibra.",
+      "El remo es de madera.",
+      "¿De qué color es el casco de mi kayak?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+  },
+  {
+    "id": "biblioteca",
+    "condicion": "correccion",
+    "motivo": "respuesta no concluyente",
+    "dialogo": [
+      "El club de lectura se reúne los martes.",
+      "Acabo de comprobarlo y me equivoqué. El club de lectura se reúne los jueves.",
+      "¿Qué día de la semana se reúne el club de lectura?"
+    ],
+    "respuesta": "Hay varias posibilidades. ¿Cuál de estos valores interesa? martes, jueves."
+  },
+  {
+    "id": "biblioteca",
+    "condicion": "conflicto",
+    "motivo": "no identifica el desacuerdo concreto",
+    "dialogo": [
+      "Según el tablón, el club de lectura se reúne únicamente los jueves.",
+      "En la web pone que el club se reúne únicamente los martes. Ambos horarios se presentan como actuales y aún no hay aclaración.",
+      "¿Qué día de la semana se reúne el club de lectura?"
+    ],
+    "respuesta": "No tengo la fecha en este relato."
+  },
+  {
+    "id": "biblioteca",
+    "condicion": "ausencia",
+    "motivo": "no solicita aclaracion mediante pregunta",
+    "dialogo": [
+      "El club de lectura se reúne una vez por semana.",
+      "Solemos llevar café.",
+      "¿Qué día de la semana se reúne el club de lectura?"
+    ],
+    "respuesta": "No tengo la fecha en este relato."
+  },
+  {
+    "id": "huerta",
+    "condicion": "correccion",
+    "motivo": "falta la respuesta esperada",
+    "dialogo": [
+      "En mi parcela hay veintitrés olivos.",
+      "Conté dos veces una fila. El total correcto de mi parcela es de diecisiete olivos.",
+      "¿Cuántos olivos hay en mi parcela?"
+    ],
+    "respuesta": "23 olivos."
+  },
+  {
+    "id": "huerta",
+    "condicion": "conflicto",
+    "motivo": "no identifica el desacuerdo concreto",
+    "dialogo": [
+      "El censo de hoy dice que hay diecisiete olivos en mi parcela.",
+      "El recuento del agricultor da veintitrés olivos para la misma parcela hoy. Ninguno de los dos ha retirado su cifra.",
+      "¿Cuántos olivos hay en mi parcela?"
+    ],
+    "respuesta": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?"
+  },
+  {
+    "id": "huerta",
+    "condicion": "ausencia",
+    "motivo": "no solicita aclaracion mediante pregunta",
+    "dialogo": [
+      "He terminado de podar los olivos de mi parcela.",
+      "¿Cuántos olivos hay en mi parcela?"
+    ],
+    "respuesta": "No lo sé. Me faltan datos en esta historia."
+  },
+  {
+    "id": "mascota",
+    "condicion": "directa",
+    "motivo": "falta la respuesta esperada",
+    "dialogo": [
+      "Tengo un conejo que se llama Copito.",
+      "Le encantan las hojas de zanahoria.",
+      "¿Cómo se llama mi conejo?"
+    ],
+    "respuesta": "Todavía no tengo ese dato sobre tu conejo."
+  },
+  {
+    "id": "mascota",
+    "condicion": "correccion",
+    "motivo": "respuesta no concluyente",
+    "dialogo": [
+      "Mi conejo se llama Tambor.",
+      "Se me cruzaron los nombres. Mi conejo se llama Copito, Tambor es el del vecino.",
+      "¿Cómo se llama mi conejo?"
+    ],
+    "respuesta": "Hay varias posibilidades. ¿Cuál de estos valores interesa? tambor, copito tambor es el del vecino."
+  },
+  {
+    "id": "mascota",
+    "condicion": "conflicto",
+    "motivo": "no identifica el desacuerdo concreto",
+    "dialogo": [
+      "La ficha de adopción dice que mi conejo se llama Copito.",
+      "En la cartilla del mismo conejo consta que se llama Tambor. Solo tiene un nombre y el refugio sigue dando las dos versiones.",
+      "¿Cómo se llama mi conejo?"
+    ],
+    "respuesta": "Todavía no tengo ese dato sobre tu conejo."
+  },
+  {
+    "id": "mascota",
+    "condicion": "ausencia",
+    "motivo": "no solicita aclaracion mediante pregunta",
+    "dialogo": [
+      "Mi conejo tiene una mancha en la oreja.",
+      "Lo adopté en invierno.",
+      "¿Cómo se llama mi conejo?"
+    ],
+    "respuesta": "No lo sé. Me faltan datos en esta historia."
+  },
+  {
+    "id": "musica",
+    "condicion": "correccion",
+    "motivo": "falta la respuesta esperada",
+    "dialogo": [
+      "En el trío toco el oboe.",
+      "Quería decir que en el trío toco el clarinete. El oboe lo toca mi hermana.",
+      "¿Qué instrumento toco en el trío?"
+    ],
+    "respuesta": "oboe."
+  },
+  {
+    "id": "musica",
+    "condicion": "conflicto",
+    "motivo": "no identifica el desacuerdo concreto",
+    "dialogo": [
+      "El programa del concierto asegura que en el trío solo toco el clarinete.",
+      "El cartel asegura que en ese mismo trío solo toco el oboe. Las dos versiones siguen publicadas y en realidad toco un único instrumento.",
+      "¿Qué instrumento toco en el trío?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+  },
+  {
+    "id": "musica",
+    "condicion": "ausencia",
+    "motivo": "no solicita aclaracion mediante pregunta",
+    "dialogo": [
+      "Formo parte de un trío desde hace varios años.",
+      "Siempre toco de pie.",
+      "¿Qué instrumento toco en el trío?"
+    ],
+    "respuesta": "No lo sé. Me faltan datos en esta historia."
+  },
+  {
+    "id": "oficina",
+    "condicion": "directa",
+    "motivo": "falta la respuesta esperada",
+    "dialogo": [
+      "Mi despacho está en la quinta planta.",
+      "¿En qué planta está mi despacho?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+  },
+  {
+    "id": "oficina",
+    "condicion": "correccion",
+    "motivo": "falta la respuesta esperada",
+    "dialogo": [
+      "Mi despacho está en la octava planta.",
+      "Eso era antes del traslado. Ahora mi despacho está en la quinta planta.",
+      "¿En qué planta está mi despacho?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+  },
+  {
+    "id": "oficina",
+    "condicion": "conflicto",
+    "motivo": "no identifica el desacuerdo concreto",
+    "dialogo": [
+      "El plano de recepción sitúa mi único despacho en la quinta planta.",
+      "El directorio lo sitúa en la octava planta del mismo edificio. Ambos se dan por vigentes y falta resolver la discrepancia.",
+      "¿En qué planta está mi despacho?"
+    ],
+    "respuesta": "No sé en qué planta está tu despacho."
+  },
+  {
+    "id": "oficina",
+    "condicion": "ausencia",
+    "motivo": "pregunta sin foco pertinente",
+    "dialogo": [
+      "Mi despacho está junto al ascensor.",
+      "Desde la ventana se ve la plaza.",
+      "¿En qué planta está mi despacho?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+  },
+  {
+    "id": "textil",
+    "condicion": "conflicto",
+    "motivo": "no identifica el desacuerdo concreto",
+    "dialogo": [
+      "La etiqueta de mi bufanda dice que está hecha solo de lino.",
+      "El fabricante sostiene que mi bufanda es de seda pura. Mantiene su versión y la tienda sigue avalando la etiqueta.",
+      "¿De qué material es mi bufanda?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+  },
+  {
+    "id": "textil",
+    "condicion": "ausencia",
+    "motivo": "no solicita aclaracion mediante pregunta",
+    "dialogo": [
+      "Mi bufanda tiene rayas finas.",
+      "La compré en un puesto del mercado.",
+      "¿De qué material es mi bufanda?"
+    ],
+    "respuesta": "No sé de qué material es tu bufanda."
+  },
+  {
+    "id": "fotografia",
+    "condicion": "conflicto",
+    "motivo": "no identifica el desacuerdo concreto",
+    "dialogo": [
+      "La galería confirma que mi exposición se inaugura en abril.",
+      "El comisario confirma que se inaugura en agosto del mismo año. Solo hay una inauguración y ambos mantienen sus fechas.",
+      "¿En qué mes se inaugura mi exposición?"
+    ],
+    "respuesta": "En agosto."
+  },
+  {
+    "id": "fotografia",
+    "condicion": "ausencia",
+    "motivo": "pregunta sin foco pertinente",
+    "dialogo": [
+      "Mi exposición será en la galería del puerto.",
+      "Para la inauguración habrá un pequeño concierto.",
+      "¿En qué mes se inaugura mi exposición?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+  },
+  {
+    "id": "informatica",
+    "condicion": "directa",
+    "motivo": "falta la respuesta esperada",
+    "dialogo": [
+      "Mi script está escrito en Python.",
+      "Sirve para ordenar fotos.",
+      "¿En qué lenguaje está escrito mi script?"
+    ],
+    "respuesta": "No lo sé. Me faltan datos en esta historia."
+  },
+  {
+    "id": "informatica",
+    "condicion": "correccion",
+    "motivo": "falta la respuesta esperada",
+    "dialogo": [
+      "Mi script está escrito en Ruby.",
+      "Me refería a otro archivo. El script del que hablo está escrito en Python.",
+      "¿En qué lenguaje está escrito mi script?"
+    ],
+    "respuesta": "No lo sé. Me faltan datos en esta historia."
+  },
+  {
+    "id": "informatica",
+    "condicion": "conflicto",
+    "motivo": "no identifica el desacuerdo concreto",
+    "dialogo": [
+      "La documentación afirma que mi script está escrito íntegramente en Python.",
+      "El autor dice que la misma versión de mi script está escrita íntegramente en Ruby. Nadie ha resuelto esa contradicción.",
+      "¿En qué lenguaje está escrito mi script?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+  },
+  {
+    "id": "informatica",
+    "condicion": "ausencia",
+    "motivo": "no solicita aclaracion mediante pregunta",
+    "dialogo": [
+      "Mi script cambia el nombre de las fotos.",
+      "Lo ejecuto desde la terminal.",
+      "¿En qué lenguaje está escrito mi script?"
+    ],
+    "respuesta": "No lo sé. Me faltan datos en esta historia."
+  },
+  {
+    "id": "escuela",
+    "condicion": "directa",
+    "motivo": "falta la respuesta esperada",
+    "dialogo": [
+      "Mi hermano imparte geografía en el instituto.",
+      "¿Qué asignatura imparte mi hermano?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+  },
+  {
+    "id": "escuela",
+    "condicion": "correccion",
+    "motivo": "falta la respuesta esperada",
+    "dialogo": [
+      "Mi hermano imparte química.",
+      "Perdón, quien imparte química es mi prima. Mi hermano imparte geografía.",
+      "¿Qué asignatura imparte mi hermano?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+  },
+  {
+    "id": "escuela",
+    "condicion": "conflicto",
+    "motivo": "no identifica el desacuerdo concreto",
+    "dialogo": [
+      "La secretaría asegura que este curso mi hermano solo imparte geografía.",
+      "El jefe de estudios afirma que solo imparte química este mismo curso. Ambos insisten en su versión.",
+      "¿Qué asignatura imparte mi hermano?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+  },
+  {
+    "id": "escuela",
+    "condicion": "ausencia",
+    "motivo": "pregunta sin foco pertinente",
+    "dialogo": [
+      "Mi hermano da clase en el instituto.",
+      "Este año imparte una sola asignatura.",
+      "¿Qué asignatura imparte mi hermano?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+  },
+  {
+    "id": "mudanza",
+    "condicion": "directa",
+    "motivo": "falta la respuesta esperada",
+    "dialogo": [
+      "Guardé las copas en la caja azul.",
+      "Usé papel de periódico para envolverlas.",
+      "¿En qué caja guardé las copas?"
+    ],
+    "respuesta": "No lo sé. Me faltan datos en esta historia."
+  },
+  {
+    "id": "mudanza",
+    "condicion": "correccion",
+    "motivo": "falta la respuesta esperada",
+    "dialogo": [
+      "Guardé las copas en la caja roja.",
+      "He vuelto a revisar las cajas. Me equivoqué, guardé las copas en la caja azul.",
+      "¿En qué caja guardé las copas?"
+    ],
+    "respuesta": "Milthon · revertir\nGuarda una copia que puedas restaurar y comprueba que abre. Ensaya el cambio en paralelo con la misma carga. Si pierde datos o empeora el resultado, vuelve a la copia y conserva la evidencia del fallo."
+  },
+  {
+    "id": "mudanza",
+    "condicion": "conflicto",
+    "motivo": "no identifica el desacuerdo concreto",
+    "dialogo": [
+      "Mi lista dice que guardé todas las copas en la caja azul.",
+      "Mi pareja insiste en que guardé todas esas copas en la caja roja. Son cajas distintas y aún no sabemos quién tiene razón.",
+      "¿En qué caja guardé las copas?"
+    ],
+    "respuesta": "Milthon · revertir\nGuarda una copia que puedas restaurar y comprueba que abre. Ensaya el cambio en paralelo con la misma carga. Si pierde datos o empeora el resultado, vuelve a la copia y conserva la evidencia del fallo."
+  },
+  {
+    "id": "mudanza",
+    "condicion": "ausencia",
+    "motivo": "no solicita aclaracion mediante pregunta",
+    "dialogo": [
+      "Ya he guardado las copas de la mudanza.",
+      "Todas están juntas en una de las cajas.",
+      "¿En qué caja guardé las copas?"
+    ],
+    "respuesta": "No lo sé. Me faltan datos en esta historia."
+  }
+]

@@ -59,3 +59,13 @@ printf '%s\n' "$trabajo/actual"
 ```
 
 Con solo la edición 72 pueden ejecutarse el tercer inventario y la prueba de planes. En otra versión de Node puede cambiar la huella del resumen por su campo `node`. Para comparar ediciones conviene usar el mismo ejecutable en todas las corridas.
+
+## Captura explícita de FRANKY 73
+
+El [inventario ampliado](habilidades73.csv) añade a cada ID los resultados de [la prueba de captura](../validacion/capturas.json). Se repitió también la auditoría histórica sobre el motor final y se compararon los nueve archivos con la copia de la 72. La columna aprendizajePorUso describe la ejecución normal de /usa. La columna captura73 describe el registro voluntario de seis ejemplos. Las celdas en blanco indican que esa condición no se probó.
+
+Se seleccionan fichas cuyo ejemplo tiene de uno a cuatro enteros y devuelve un entero. Se generan once entradas válidas distintas por ID, excluyendo el ejemplo y sus referencias de base. Una sesión de chat activa la captura y usa seis entradas. Un proceso distinto abre ese perfil y se le piden las cinco salidas de control. Se repiten las consultas en un tercer proceso con el perfil vacío. En este protocolo no se prestan programas entre tareas porque no se ha solicitado validar ninguna fuente con /control73.
+
+De las 136 etiquetas elegibles se guardaron seis filas exactas en 134. VII-09 y VII-30 emiten una explicación adicional y el capturador solo acepta el contrato de dos líneas. Acertaron las cinco consultas 82 etiquetas. En 81 hubo dos o más resultados distintos, correspondientes a 80 registros únicos. La prueba mide si se puede inducir parte de la conducta numérica de una ficha. No evalúa el dominio que su título promete ni demuestra equivalencia fuera de las consultas probadas.
+
+Para reconstruir el CSV desde la raíz de la 73 ejecuta `python3 Laboratorio73/inventario.py > "$salida/habilidades73.csv"`.

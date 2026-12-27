@@ -1,5 +1,11 @@
 # BBY Q — inteligencia artificial progresiva en tecnología propia
 
+## FRANKY IA 73 · Genesis
+
+[Instalación y ejemplos](FRANKY-73/README.md) · [Instalador para Termux y Linux](FRANKY-73.sh) · [Fuentes completas y pruebas](FRANKY-73.zip) · [Informe comparativo](FRANKY-73/RESULTADOS.md) · [Inventario ampliado](FRANKY-73/Pruebas73/auditoria/habilidades73.csv) · [Sumas SHA-256](FRANKY-73.sha256) · [Verificación de la instalación](FRANKY-73-instalacion.json)
+
+La 73 conserva la 72 en su propia carpeta. Añade captura voluntaria de ejemplos, contraste de hipótesis, memoria de programas reutilizables e investigación local. La [campaña de diez millones de comprobaciones](FRANKY-73/Laboratorio73/LEEME.md) se registra por separado de los [cinco exámenes independientes](FRANKY-73/Pruebas73/inedita/).
+
 ## FRANKY IA 72 · Genesis
 
 [Guía de instalación y aprendizaje](FRANKY-72/README.md) · [Instalador autocontenido](FRANKY-72.sh) · [Fuentes y evaluaciones](FRANKY-72.zip) · [Informe experimental](FRANKY-72/RESULTADOS.md) · [Sumas SHA-256](FRANKY-72.sha256) · [Prueba de migración](FRANKY-72-instalacion.json)
