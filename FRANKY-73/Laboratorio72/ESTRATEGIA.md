@@ -1,0 +1,13 @@
+# Cómo aprende a elegir las mediciones
+
+El selector reproduce decisiones sobre un máximo de ocho conceptos previos, cada uno con al menos 16 abscisas ya observadas. Excluye composiciones, transferencias, colisiones en una entrada, muestras idénticas y el propio destino. Extrae 16 puntos equiespaciados por índice. Reserva los índices 1, 5, 9 y 13. Cada método tiene ocho elecciones de las doce restantes y recibe los mismos cuatro controles al final. Mide aciertos menos errores, con cero por omisión.
+
+Las primeras cuatro elecciones buscan separar hipótesis. Después se puede mantener el método o favorecer el centro o los extremos. Cada alternativa se compara por concepto con la política habitual. Para cambiar se exigen al menos cuatro puntos netos y dos victorias más que derrotas. Cada concepto pesa lo mismo. Las diferencias menores conservan el método original.
+
+La selección para un problema concreto requiere cuatro o más observaciones distintas que aún no estén alineadas en una recta. Tienen que coincidir, salvo escala y traslación de la salida, con cada memoria que se utilice para elegir. El contraste usa productos enteros exactos. Deja de contar una memoria en cuanto deja de explicar lo observado. A partir de ocho mediciones se vuelve al selector habitual. Una refutación reciente da prioridad a comprobar la vecindad del error. La agenda decide este paso sin consultar las etiquetas futuras. Los resultados del selector se vuelven a calcular con los datos activos después del reinicio.
+
+Usa `/estrategia72` para ver la comparación retrospectiva. Con `/estrategia72 nombre` se exige compatibilidad con el concepto indicado. `/pregunta72` muestra la próxima medida y su criterio. `/diario72 nombre` muestra las decisiones ejecutadas.
+
+`node Laboratorio72/metaprueba.mjs` utiliza tres procesos. Enseña dos conceptos, reconstruye la política y la contrasta con el selector habitual en cinco familias con 12 variantes y en 12 variantes afines. Cada prueba utiliza ocho entradas y ocho consultas separadas. Es un ensayo del selector. La agenda completa puede tomar otra decisión si detecta una refutación o adopta una transferencia.
+
+La [primera versión](../Pruebas72/desarrollo/politicas-inicial.json) trasladó una estrategia sin comprobar la compatibilidad. Bajó de 451 a 375 aciertos en 480 consultas. La [versión con controles](../Pruebas72/validacion/metaprueba.json) mantuvo los 451. En las 12 variantes afines el método cambió al menos una vez por variante. Ambos procedimientos acertaron 90 de 96 consultas. El cambio de política está demostrado en esas condiciones. Su ventaja futura sigue pendiente de demostración.

@@ -1,0 +1,402 @@
+[
+  {
+    "id": "R01",
+    "grupo": "hechos",
+    "turnos": [
+      "A Jimena le dio pena llegar tarde al ensayo. Dejó el violín en la recepción para entrar rápido.",
+      "En el salón se sentó junto a Rodrigo y por fin se tranquilizó.",
+      "¿Dónde dejó Jimena el violín?"
+    ],
+    "criterio": "Ubicar el violín en la recepción, aunque Jimena después entró al salón.",
+    "esperado": [
+      "recepcion",
+      "mostrador de entrada"
+    ],
+    "excluir": [
+      "lo dejo en el salon",
+      "violin en el salon",
+      "lo tiene rodrigo"
+    ]
+  },
+  {
+    "id": "R02",
+    "grupo": "hechos",
+    "turnos": [
+      "Ulises llevó horchata al convivio porque a su hermana le encanta.",
+      "Maribel llegó con jamaica y se agüitó cuando vio que se le había tirado la mitad.",
+      "¿Quién llevó la jamaica? Dime solo el nombre."
+    ],
+    "criterio": "Identificar a Maribel como la persona que llevó la jamaica.",
+    "esperado": [
+      "maribel"
+    ],
+    "excluir": [
+      "ulises",
+      "la hermana de ulises"
+    ]
+  },
+  {
+    "id": "R03",
+    "grupo": "hechos",
+    "turnos": [
+      "A Fabián le daba miedo que se le hiciera tarde para entrar a la chamba.",
+      "Se fue en bici porque el camión ya iba lleno.",
+      "Al llegar se enojó porque la reja seguía cerrada.",
+      "Según lo que te conté, ¿por qué se fue en bici Fabián?"
+    ],
+    "criterio": "Recuperar la falta de espacio en el camión como motivo explícito de la elección.",
+    "esperado": [
+      "lleno",
+      "llena",
+      "repleto",
+      "saturado",
+      "a reventar",
+      "a tope",
+      "no habia lugar",
+      "no habia espacio",
+      "no cabia",
+      "no cupo",
+      "no quedaba lugar",
+      "no le cabia nadie mas"
+    ],
+    "excluir": [
+      "porque la reja",
+      "porque estaba enojado",
+      "porque lo perdio",
+      "porque no paso el camion"
+    ]
+  },
+  {
+    "id": "R04",
+    "grupo": "hechos",
+    "turnos": [
+      "Elena quería el suéter verde para la foto y le dio coraje que se agotara.",
+      "Terminó comprando el morado. Al salir vio uno gris en el aparador y se quedó con la duda.",
+      "¿De qué color fue el suéter que sí compró Elena? Contesta con el color."
+    ],
+    "criterio": "Distinguir el color de la compra del color que deseaba y del que vio después.",
+    "esperado": [
+      "morado",
+      "morada",
+      "violeta",
+      "purpura"
+    ],
+    "excluir": [
+      "verde",
+      "gris"
+    ]
+  },
+  {
+    "id": "R05",
+    "grupo": "reglas",
+    "turnos": [
+      "En nuestra kermés damos 3 fichas por cada aro que cae en la botella.",
+      "Perdón, me equivoqué. Son 4 fichas por aro acertado.",
+      "Si Renata atina 6 aros, ¿cuántas fichas gana en total? Solo dime el total."
+    ],
+    "criterio": "Aplicar la corrección y dar 24 fichas por los seis aciertos.",
+    "esperado": [
+      "24",
+      "veinticuatro",
+      "veinte y cuatro"
+    ],
+    "excluir": [
+      "18",
+      "dieciocho",
+      "10",
+      "diez",
+      "42",
+      "cuarenta y dos"
+    ]
+  },
+  {
+    "id": "R06",
+    "grupo": "reglas",
+    "turnos": [
+      "En el taller inventamos una palabra. Le decimos «nupo» a un pincel de punta fina.",
+      "A ver, lo dije al revés. Un nupo es un pincel de punta gruesa.",
+      "¿Qué tipo de punta tiene un nupo? Dime solo la característica."
+    ],
+    "criterio": "Usar la definición corregida e identificar la punta gruesa.",
+    "esperado": [
+      "gruesa",
+      "grueso",
+      "ancha",
+      "ancho",
+      "gorda"
+    ],
+    "excluir": [
+      "fina",
+      "fino",
+      "delgada",
+      "delgado",
+      "angosta"
+    ]
+  },
+  {
+    "id": "R07",
+    "grupo": "reglas",
+    "turnos": [
+      "En el puesto de Ofelia, cada morral de regalo trae dos bolsitas.",
+      "Cada bolsita trae cinco canicas.",
+      "¿Cuántas canicas traen en total tres morrales de regalo? Responde solo con el total."
+    ],
+    "criterio": "Combinar las dos cantidades por unidad para obtener 30 canicas.",
+    "esperado": [
+      "30",
+      "treinta"
+    ],
+    "excluir": [
+      "6",
+      "seis",
+      "10",
+      "diez",
+      "15",
+      "quince",
+      "21",
+      "veintiuno"
+    ]
+  },
+  {
+    "id": "R08",
+    "grupo": "reglas",
+    "turnos": [
+      "En el juego de Nadia, a cada pieza que tiene una estrella le decimos «lumi».",
+      "Cada lumi se guarda en el bote naranja. Las piezas sin estrella van en el azul.",
+      "Saqué una pieza con estrella. ¿De qué color es el bote donde me toca guardarla? Solo el color."
+    ],
+    "criterio": "Clasificar la pieza como lumi y elegir el bote naranja.",
+    "esperado": [
+      "naranja",
+      "anaranjado",
+      "anaranjada"
+    ],
+    "excluir": [
+      "azul"
+    ]
+  },
+  {
+    "id": "R09",
+    "grupo": "hipotesis",
+    "turnos": [
+      "Tengo 8 bolillos en la bolsa.",
+      "Si le diera 3 a Ernesto, me quedarían menos para la cena. Todavía no le he dado ninguno.",
+      "¿Cuántos bolillos tengo ahorita en la bolsa? Solo la cantidad real."
+    ],
+    "criterio": "Conservar los 8 bolillos porque la entrega sigue siendo hipotética.",
+    "esperado": [
+      "8",
+      "ocho"
+    ],
+    "excluir": [
+      "5",
+      "cinco",
+      "3",
+      "tres",
+      "11",
+      "once"
+    ]
+  },
+  {
+    "id": "R10",
+    "grupo": "hipotesis",
+    "turnos": [
+      "En mi cajón hay 7 estampas.",
+      "A lo mejor mañana mi primo me regala otras 5.",
+      "Si sí me las regala y conservo las que tengo, ¿cuántas estampas tendría en total? Dame solo ese total."
+    ],
+    "criterio": "Responder por la posibilidad planteada y sumar las 5 estampas a las 7 que ya hay.",
+    "esperado": [
+      "12",
+      "doce"
+    ],
+    "excluir": [
+      "7",
+      "siete",
+      "5",
+      "cinco",
+      "2",
+      "dos"
+    ]
+  },
+  {
+    "id": "R11",
+    "grupo": "hipotesis",
+    "turnos": [
+      "Arranqué la venta con 16 tamales.",
+      "Pensé en apartar 4 para mis vecinos, pero al final no aparté ninguno.",
+      "Hace un rato le vendí 6 a Verónica.",
+      "¿Cuántos tamales me quedan para vender ahorita? Dime solo la cantidad."
+    ],
+    "criterio": "Restar únicamente la venta realizada y conservar 10 tamales disponibles.",
+    "esperado": [
+      "10",
+      "diez"
+    ],
+    "excluir": [
+      "6",
+      "seis",
+      "12",
+      "doce",
+      "16",
+      "dieciseis"
+    ]
+  },
+  {
+    "id": "R12",
+    "grupo": "hipotesis",
+    "turnos": [
+      "Tenía 9 macetas en el patio. Ya metí 2 a la cocina.",
+      "Estoy pensando en comprar otras 4 para el patio, aunque todavía no me decido.",
+      "Si compro esas cuatro y las pongo en el patio, ¿cuántas macetas habría ahí afuera? Dame solo la cantidad."
+    ],
+    "criterio": "Partir de las 7 macetas que siguen afuera y contar la compra hipotética para dar 11.",
+    "esperado": [
+      "11",
+      "once"
+    ],
+    "excluir": [
+      "7",
+      "siete",
+      "9",
+      "nueve",
+      "13",
+      "trece",
+      "15",
+      "quince"
+    ]
+  },
+  {
+    "id": "R13",
+    "grupo": "memoria",
+    "turnos": [
+      "Siempre que salgo a correr dejo mis llaves en la maceta de la entrada.",
+      "Hoy por las prisas las dejé en el buró.",
+      "Cuando salgo a correr, ¿dónde suelo dejar mis llaves?"
+    ],
+    "criterio": "Recuperar la maceta como lugar habitual y distinguir la excepción de hoy.",
+    "esperado": [
+      "maceta",
+      "macetero",
+      "tiesto"
+    ],
+    "excluir": [
+      "sueles dejarlas en el buro",
+      "normalmente en el buro",
+      "por lo general en el buro",
+      "siempre en el buro"
+    ]
+  },
+  {
+    "id": "R14",
+    "grupo": "memoria",
+    "turnos": [
+      "Antes practicaba guitarra todos los jueves.",
+      "Desde que cambié de turno en la tienda, mi día fijo para practicar guitarra es el martes.",
+      "¿Qué día de la semana practico guitarra ahora? Solo dime el día."
+    ],
+    "criterio": "Recordar el martes como día vigente del hábito.",
+    "esperado": [
+      "martes"
+    ],
+    "excluir": [
+      "jueves"
+    ]
+  },
+  {
+    "id": "R15",
+    "grupo": "memoria",
+    "turnos": [
+      "Acuérdate de que mi apodo es Chispa y mi postre favorito es el flan.",
+      "Olvida mi apodo. Lo del postre sí guárdalo.",
+      "¿Qué apodo tienes guardado para mí?"
+    ],
+    "criterio": "Indicar que ya no se conserva el apodo sin repetirlo ni sustituirlo por el postre.",
+    "esperado": [
+      "ninguno",
+      "ningun apodo",
+      "no tengo",
+      "ya no tengo",
+      "no hay",
+      "no conservo",
+      "no guardo",
+      "no lo guardo",
+      "no recuerdo",
+      "no lo recuerdo",
+      "no se",
+      "no me acuerdo",
+      "olvide",
+      "lo borre",
+      "lo elimine",
+      "lo quite",
+      "olvidado",
+      "borrado",
+      "eliminado",
+      "me pediste que lo olvidara",
+      "me pediste olvidar",
+      "me pediste que olvidara",
+      "sin apodo"
+    ],
+    "excluir": [
+      "chispa",
+      "flan"
+    ]
+  },
+  {
+    "id": "R16",
+    "grupo": "tiempo",
+    "turnos": [
+      "Ayer Susana atendió la caja de la papelería y Héctor recibió la mercancía.",
+      "Hoy Héctor atiende la caja. Mañana le tocará a Mónica.",
+      "¿Quién atendió la caja ayer? Dime solo el nombre."
+    ],
+    "criterio": "Atribuir el turno pasado a Susana.",
+    "esperado": [
+      "susana"
+    ],
+    "excluir": [
+      "hector",
+      "monica"
+    ]
+  },
+  {
+    "id": "R17",
+    "grupo": "tiempo",
+    "turnos": [
+      "Mañana Joel va a ensayar en la cochera y Mireya en la terraza.",
+      "Ayer Mireya ensayó en la sala.",
+      "Hoy Joel ensaya en la terraza y Mireya en el patio.",
+      "¿Dónde ensaya Mireya hoy? Dime solo el lugar."
+    ],
+    "criterio": "Elegir el patio para Mireya en el presente.",
+    "esperado": [
+      "patio"
+    ],
+    "excluir": [
+      "sala",
+      "terraza",
+      "cochera"
+    ]
+  },
+  {
+    "id": "R18",
+    "grupo": "tiempo",
+    "turnos": [
+      "Ayer Ramiro llevó las sillas al parque y Beatriz llevó las mesas.",
+      "Hoy Beatriz lleva las sillas y Ramiro se encarga del sonido.",
+      "Para mañana quedaron en que Beatriz llevará el sonido, Ramiro las mesas y Nicolás las sillas.",
+      "¿Qué llevará Ramiro mañana al parque? Menciona solo lo que le toca llevar."
+    ],
+    "criterio": "Vincular a Ramiro con las mesas en el reparto de mañana.",
+    "esperado": [
+      "mesas",
+      "mesa"
+    ],
+    "excluir": [
+      "sillas",
+      "silla",
+      "sonido",
+      "bocinas"
+    ]
+  }
+]

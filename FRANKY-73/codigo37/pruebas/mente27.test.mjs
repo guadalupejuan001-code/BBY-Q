@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {mente27} from '../app/mente27.mjs';
+import {archivo27,caja27,sinContador27} from '../app/ensayos27.mjs';
+import {lab27,validarPerfil27} from '../app/lab27.mjs';
+import {calcular27,explorar27,proponer27,reserva27,compilarLey27} from '../app/hipotesis27.mjs';
+import {intencion27} from '../app/selector27.mjs';
+import {leer27,puente27,deducir27} from '../app/puente27.mjs';
+import {medirAB27} from '../app/charlar27.mjs';
+const datos=k=>JSON.parse(readFileSync(new URL('../app/datos/'+k+'27.json',import.meta.url)));
+const modelo=datos('semantica'),a=datos('archivo');
+function crear(save=()=>{}){
+ const m=mente27(modelo,a),p={topics:{},dialogo23:[]},e={};
+ return {q:s=>m.turno(s,p,e,save),p,e}
+}
+test('dos turnos, apodo actualizado',()=>{const {e,p,q}=crear();p.dialogo23=[{tipo:'nombre',v:'Lago'}];e.nick='Sol';assert.equal(q('¿Cómo me dices ahora?'),'Te llamo Sol.')});
+test('borrado del presupuesto',()=>{const {q}=crear();q('Tengo hora y media');q('Tengo media hora');q('Olvida mi tiempo');assert.match(q('¿Cuánto tiempo tengo?'),/No tengo/)});
+test('cuartos, corrección y saldo',()=>{const {q}=crear();q('Me queda una hora y cuarto');q('Ya usé media hora');assert.match(q('¿Cuántos minutos me quedan?'),/45 minutos/);q('Corrijo, son 2 horas');assert.match(q('¿Qué tiempo me queda?'),/2 horas/)});
+test('no contamina el siguiente hilo',()=>{const {q}=crear();q('Tengo 70 minutos');q('/nuevo');assert.match(q('Cuánto tiempo dije que tenía'),/No tengo/)});
+test('explicación, transferencia y límite',()=>{const {q}=crear();q('¿Qué es la abstracción?');assert.match(q('Con una bicicleta'),/cuadro/);assert.match(q('Y en programación'),/función/);assert.match(q('¿Dónde falla?'),/caché/)});
+test('contexto personalizado con tildes',()=>{const {q}=crear();q('/contexto la fábrica | ver el ritmo | la producción | el logo | regular el flujo | los pedidos | la demanda | falta materia prima');assert.match(q('¿Y la retroalimentación en la fábrica?'),/pedidos/)});
+test('una orden desconocida se delega',()=>{assert.equal(crear().q('/sistemas'),null)});
+test('sin activación numérica por negación',()=>{const {p,q}=crear();q('No hagas un experimento por tu cuenta');assert(!p.estrategias27)});
+test('consulta de error de cálculo',()=>{assert.match(puente27('¿Cuánto tarda en recorrer 50 m a 0 m/s?').texto,/cero/)});
+test('choque de dos mediciones',()=>{assert.match(deducir27({t:7,l:30,v:5},'t').error,/contradicen/)});
+test('separar bits y bytes',()=>{assert.equal(leer27('8 Mb/s').hechos.s,1e6);assert.equal(leer27('8 MB/s').hechos.s,8e6)});
+test('evita NaN y valores negativos',()=>{assert(deducir27({t:NaN},'l').error);assert(deducir27({t:-1},'l').error)});
+test('grafo de cuatro operaciones',()=>{const z=deducir27({w:2,h:5,dens:100,d:3,s:50},'t');assert.equal(z.valor,60);assert.equal(z.ruta.length,4)});
+test('no extrapola ante datos contradictorios',()=>{assert.throws(()=>proponer27([[0,1],[1,2],[0,3]]));assert.throws(()=>proponer27([[0,1],[1,2],[25,3]]))});
+test('ambigüedad, siguiente observación',()=>{const p=proponer27([[0,1],[1,3],[2,5]]);assert(p.n>1&&p.proxima.peor<p.n);assert(![0,1,2].includes(p.proxima.x))});
+test('control separado y congelado',()=>{const pedidos=[],f=caja27(83),r=explorar27(x=>{pedidos.push(x);return f(x)});assert(r.apta);assert.deepEqual(pedidos.slice(-12),reserva27);assert(pedidos.slice(0,-12).every(x=>!reserva27.includes(x)));assert.equal(calcular27(r.ley,7),f(7))});
+test('controles no se usan como entrenamiento',()=>{const f=caja27(413),z=explorar27(x=>f(x)+(x===reserva27[6]?1:0));assert(!z.apta);assert.equal(z.aciertos,11)});
+test('no adivina ante funciones ajenas',()=>{assert.equal(explorar27(x=>x**3).apta,false)});
+test('rechaza un perfil mal formado',()=>{assert.throws(()=>validarPerfil27([{id:12,ley:[0,3,1,2,999]}]));assert.throws(()=>validarPerfil27([{id:4,ley:[0,0,0,0,2]}]))});
+test('pausa y reglas de la sesión',()=>{const {p,q}=crear();p.topics.paused=true;assert.match(q('/experimento 5511'),/pausa/);assert(!p.estrategias27);assert.match(q('/codigo-regla 5511 python'),/def regla/);q('/nuevo');assert.doesNotMatch(q('/codigo-regla 5511 python'),/def regla/)});
+test('revocar invalida el código inmediato',()=>{const {p,q}=crear();q('/experimento 251');q('/experimento 251');assert.match(q('/ciclos'),/repetición/);q('/contrasta-regla 251 1 777');assert(!p.estrategias27.length);assert.doesNotMatch(q('/codigo-regla 251 js'),/function regla/)});
+test('tamaño y reemplazo de memoria',()=>{const {p,q}=crear();for(let i=1;i<=14;i++)q('/experimento '+i);assert.equal(p.estrategias27.length,12);assert.equal(p.estrategias27[0].id,3)});
+test('error de escritura conserva el perfil',()=>{const {p,q}=crear(()=>{throw Error('memoria llena')});assert.match(q('/experimento 77'),/No pude/);assert(!p.estrategias27)});
+test('el emisor sólo acepta expresiones tipadas',()=>{assert.throws(()=>compilarLey27(['x',2,1,3,2]));assert.throws(()=>compilarLey27([0,1,0,0,1],'otro'))});
+test('comparación sin referencia o con error',()=>{assert.match(medirAB27('{}'),/Ejemplo/);assert.match(medirAB27('{"A":[1,1,1],"B":[2,2,2],"a":[1],"b":[0],"ref":[0]}'),/Elijo B/)});
+test('aprendizaje de trazas sin pasar los objetivos a la selección',()=>{const b=structuredClone(a);b.evaluar[0].y++;assert.deepEqual(archivo27(a).m,archivo27(b).m);assert(!archivo27(b).apta)});
+test('cobertura limitada si falta un dato',()=>{assert.equal(sinContador27(a,'codec_fresh').examen.abstenciones,4);assert.equal(sinContador27(a,'law').apta,false)});
+test('el selector es reproducible',()=>{assert.deepEqual(intencion27(modelo,'¿Qué límite de tiempo tenía?'),intencion27(modelo,'Que limite de tiempo tenia'))});
+test('entrada inválida no llega al intérprete',()=>{const p={topics:{}};assert.match(lab27('/indaga NaN','',p,()=>{}, {},a,{}),/pares|entradas/);assert(!p.estrategias27)});
