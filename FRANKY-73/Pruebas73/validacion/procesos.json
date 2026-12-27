@@ -1,0 +1,88 @@
+{
+ "procesos": 7,
+ "camposHeredados": 85,
+ "copiaExacta": true,
+ "instalacion": null,
+ "registro": [
+  {
+   "version": 72,
+   "perfil": "principal",
+   "turnos": [
+    "/aprende72 rumbo [[2,9],[3,12],[4,15],[6,21],[10,33]]",
+    "/hecho72 [\"lino\",\"en\",\"cofre\"]",
+    "/guardar72 puerto"
+   ],
+   "respuestas": "rumbo · 5 observaciones · candidata · 3·x+3\nAnotado. lino en cofre.\nGuardé puerto con 1 hechos."
+  },
+  {
+   "version": 73,
+   "perfil": "principal",
+   "turnos": [
+    "/captura73 motor VI-08",
+    "/usa VI-08 [1,4,7]",
+    "/usa VI-08 [2,5,3]",
+    "/usa VI-08 [3,4,5]",
+    "/usa VI-08 [5,-2,3]",
+    "/usa VI-08 [-2,6,1]",
+    "/fin73"
+   ],
+   "respuestas": "Registraré las entradas y salidas enteras de /usa VI-08 hasta /fin73 o /nuevo.\nunit:VI-08 · Interpretación de lenguajes\nResultado · 11\nunit:VI-08 · Interpretación de lenguajes\nResultado · 13\nunit:VI-08 · Interpretación de lenguajes\nResultado · 17\nunit:VI-08 · Interpretación de lenguajes\nResultado · -7\nunit:VI-08 · Interpretación de lenguajes\nResultado · -11\nCaptura detenida."
+  },
+  {
+   "version": 73,
+   "perfil": "principal",
+   "turnos": [
+    "/control73 motor [[1,2,3,5],[10,2,5,25],[2,4,-8,0]]",
+    "/ejemplos73 nuevo [[2,5,1,4,44],[3,-5,2,6,-78],[8,4,3,9,315],[-2,-5,-3,7,49],[5,7,2,3,111]]",
+    "/esquema73 trazo [[\"¿Cuál une lima con pan?\",\"pan precede lima\"],[\"¿Cuál une azul con rojo?\",\"rojo precede azul\"]]",
+    "/ejemplos73 cifra [[2,2,4],[7,7,14]]",
+    "/investiga73 cifra [[1,6,7],[10,1,11],[-2,3,1],[3,6,9]]"
+   ],
+   "respuestas": "{\"nombre\":\"motor\",\"estado\":\"contrastada\",\"entradas\":3,\"alternativas\":1,\"programa\":[\"suma\",[\"producto\",0,1],2],\"aciertos\":3,\"controles\":3}\n{\"nombre\":\"nuevo\",\"estado\":\"hipotesis\",\"entradas\":4,\"alternativas\":2,\"programa\":[\"producto\",[\"suma\",[\"producto\",0,1],2],3],\"aciertos\":0,\"controles\":0,\"origenes\":[\"motor\"]}\n{\"n\":7,\"fijas\":[[0,\"¿\"],[1,\"cuál\"],[2,\"une\"],[4,\"con\"],[6,\"?\"]],\"iguales\":[],\"salida\":[5,\"precede\",3]}\n{\"nombre\":\"cifra\",\"estado\":\"hipotesis\",\"entradas\":2,\"alternativas\":3,\"programa\":[\"doble\",0],\"aciertos\":0,\"controles\":0}\n{\"nombre\":\"cifra\",\"tipo\":\"investiga\",\"limite\":3,\"afinidad\":false,\"inestable\":false,\"historial\":[{\"x\":[10,1],\"y\":11,\"antes\":null,\"resultado\":\"abstencion\",\"metodo\":\"separar\",\"previas\":3,\"restantes\":1},{\"x\":[1,6],\"y\":7,\"antes\":7,\"resultado\":\"confirmacion\",\"metodo\":\"separar\",\"previas\":1,\"restantes\":1},{\"x\":[-2,3],\"y\":1,\"antes\":1,\"resultado\":\"confirmacion\",\"metodo\":\"separar\",\"previas\":1,\"restantes\":1}],\"estado\":\"hipotesis\",\"validada\":false}"
+  },
+  {
+   "version": 73,
+   "perfil": "principal",
+   "turnos": [
+    "/predice72 rumbo 40",
+    "/usar72 puerto",
+    "/consulta72 [\"lino\",\"en\"]",
+    "/deduce73 nuevo [50,8,11,5]",
+    "¿Cuál une sol con brisa?",
+    "/deduce73 cifra [21,67]",
+    "/control73 motor [[3,4,6,19]]"
+   ],
+   "respuestas": "hipotesis · rumbo(40) = 123 Extrapolación fuera del intervalo medido. Puede haber cambios aún sin observar. Confianza orientativa 14 %. ¿Qué salida observas para x = 25?\nRecuperé puerto.\nlino · en · cofre.\n{\"estado\":\"hipotesis\",\"valor\":2055,\"confianza\":0.3125,\"evidencia\":{\"alternativas\":2,\"programas\":[[\"producto\",[\"suma\",[\"producto\",0,1],2],3],[\"producto\",[\"suma\",[\"producto\",1,0],2],3]],\"origenes\":[\"motor\"],\"observaciones\":5,\"aciertos\":0,\"controles\":0,\"validada\":false}}\nbrisa precede sol\n{\"estado\":\"hipotesis\",\"valor\":88,\"confianza\":0.3125,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",0,1]],\"origenes\":[],\"observaciones\":5,\"aciertos\":0,\"controles\":0,\"validada\":false}}\n{\"nombre\":\"motor\",\"estado\":\"refutada\",\"entradas\":3,\"alternativas\":1,\"programa\":[\"suma\",[\"producto\",0,1],2],\"aciertos\":3,\"controles\":4}"
+  },
+  {
+   "version": 73,
+   "perfil": "principal",
+   "turnos": [
+    "/deduce73 nuevo [50,8,11,5]",
+    "/rectifica73 motor [[3,4,6,18]]",
+    "/pausa",
+    "/ejemplos73 prohibida [[1,3],[2,6]]",
+    "/reanuda"
+   ],
+   "respuestas": "{\"estado\":\"sin ajuste\",\"valor\":null,\"confianza\":0,\"candidatos\":[],\"evidencia\":{\"alternativas\":0,\"programas\":[],\"origenes\":[],\"observaciones\":5,\"aciertos\":0,\"controles\":0,\"validada\":false}}\n{\"nombre\":\"motor\",\"estado\":\"contrastada\",\"entradas\":3,\"alternativas\":1,\"programa\":[\"suma\",[\"producto\",0,1],2],\"aciertos\":3,\"controles\":3}\nPausé el repaso y las nuevas conexiones. Las anteriores siguen disponibles.\nAprendizaje en pausa.\nRetomé el aprendizaje local."
+  },
+  {
+   "version": 73,
+   "perfil": "principal",
+   "turnos": [
+    "/deduce73 nuevo [-8,6,9,3]",
+    "/plan72 {\"datos\":{\"a\":4,\"b\":4,\"c\":3,\"d\":2},\"meta\":\"total\",\"pasos\":[{\"id\":\"@nuevo\",\"usa\":[\"a\",\"b\",\"c\",\"d\"],\"da\":\"total\"}]}"
+   ],
+   "respuestas": "{\"estado\":\"hipotesis\",\"valor\":-117,\"confianza\":0.3125,\"evidencia\":{\"alternativas\":2,\"programas\":[[\"producto\",[\"suma\",[\"producto\",0,1],2],3],[\"producto\",[\"suma\",[\"producto\",1,0],2],3]],\"origenes\":[\"motor\"],\"observaciones\":5,\"aciertos\":0,\"controles\":0,\"validada\":false}}\n{\"estado\":\"resuelto\",\"valor\":38,\"confianza\":0.3125,\"prueba\":[{\"id\":\"@nuevo\",\"usa\":[\"a\",\"b\",\"c\",\"d\"],\"da\":\"total\",\"valor\":38,\"evidencia\":{\"alternativas\":2,\"programas\":[[\"producto\",[\"suma\",[\"producto\",0,1],2],3],[\"producto\",[\"suma\",[\"producto\",1,0],2],3]],\"origenes\":[\"motor\"],\"observaciones\":5,\"aciertos\":0,\"controles\":0,\"validada\":false}}],\"fallos\":[]}"
+  },
+  {
+   "version": 73,
+   "perfil": "vacío",
+   "turnos": [
+    "/ejemplos73 nuevo [[2,5,1,4,44],[3,-5,2,6,-78],[8,4,3,9,315],[-2,-5,-3,7,49],[5,7,2,3,111]]",
+    "/deduce73 nuevo [50,8,11,5]"
+   ],
+   "respuestas": "{\"nombre\":\"nuevo\",\"estado\":\"sin ajuste\",\"entradas\":4,\"alternativas\":0,\"aciertos\":0,\"controles\":0,\"origenes\":[]}\n{\"estado\":\"sin ajuste\",\"valor\":null,\"confianza\":0,\"candidatos\":[],\"evidencia\":{\"alternativas\":0,\"programas\":[],\"origenes\":[],\"observaciones\":5,\"aciertos\":0,\"controles\":0,\"validada\":false}}"
+  }
+ ]
+}
