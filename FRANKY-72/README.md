@@ -2,7 +2,7 @@
 
 Edición experimental que amplía directamente el código de [FRANKY 71](../FRANKY-71/) del commit `7a4e7c4516211caddbcf887c3dcb3ff615e9c6c4`. El chat local sigue en `codigo37/app/reverse.mjs`. Los números de carpetas y muchas órdenes históricas identifican módulos que siguen en uso. El razonamiento nuevo funciona en el equipo con Node, sin API de otro modelo.
 
-[Informe y fallos](RESULTADOS.md) · [Informe HTML sin conexión](Pruebas72/informe.html) · [Inventario por ID](Pruebas72/auditoria/habilidades.csv) · [Criterios del inventario](Pruebas72/auditoria/habilidades.md) · [Reservas](Pruebas72/inedita/) · [Registros](Pruebas72/)
+[Informe y fallos](RESULTADOS.md) · [Informe HTML sin conexión](Pruebas72/informe.html) · [Inventario por ID](Pruebas72/auditoria/habilidades.csv) · [Criterios del inventario](Pruebas72/auditoria/habilidades.md) · [Reservas](Pruebas72/inedita/) · [Registros](Pruebas72/) · [Integridad de los paquetes](Pruebas72/VERIFICACION.md)
 
 El sexto corte de Genesis parte de `509ac04`. Añade [razonamiento sobre referentes, condiciones y órdenes posibles](Laboratorio72/CONTEXTO.md), [inducción de señales discretas](Laboratorio72/DISCRETAS.md) y [tablas de índices transformados](Laboratorio72/INDICES.md). Los ejemplos de esta guía son material de desarrollo. Consulta las [mediciones independientes](RESULTADOS.md) para conocer los errores, las abstenciones y el efecto de cambiar una premisa.
 
