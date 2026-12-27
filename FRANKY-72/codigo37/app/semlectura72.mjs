@@ -26,6 +26,7 @@ const esCorreccion=xs=>correccion.has(xs[0])||xs[0]==='me'&&xs[1]==='equivoque'
 const restriccion=grupo('contradiccion contradicciones contradictorio contradictoria contradicen contradice contradigo compatibles incompatible incompatibles coherente incoherente')
 function tiempo(xs,hechos){
  const ultimo=hechos.reduce((t,f)=>Math.max(t,f.tiempo),0)
+ if(xs[0]==='desde'&&anterior.has(xs[1]))return ultimo+1
  if(hay(xs,anterior)&&!hay(xs.slice(1),orden))return xs.includes('ayer')?-1:-2
  if(hay(xs,ahora)||xs[0]==='al'&&xs[1]==='final')return ultimo+1
  return ultimo
@@ -88,6 +89,7 @@ function registrar(c){
  if(c.corregir&&xs[0]==='me')xs=xs.slice(2)
  c.original=xs
  c.tiempo=tiempo(xs,c.hechos)
+ if(xs[0]==='desde'&&anterior.has(xs[1]))xs=xs.slice(2)
  xs=sinInicio(xs,quitarInicio)
  if(xs[0]==='en'&&xs[1]==='realidad')xs=sinInicio(xs.slice(2),grupo(','))
  if(!xs.length||xs.includes('quien')||xs.includes('nadie'))return null

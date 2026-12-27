@@ -223,7 +223,16 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
     const r=derivar?null:grafo.turno(q)
     ultimo=r===null?null:grafo.detalle()
     const local=relato.turno(q)
-    if(local&&(!ultimo||ultimo.estado==='desconocido')){
+    // No sobrescribir contradicciones ni desacuerdos explícitos del grafo.
+    // Una extracción o un traslado más reciente puede cancelar un destino
+    // anterior incluso si el nuevo lugar no se conoce.
+    const actualizar=local?.contextual&&ultimo?.estado==='conocido'&&
+      local.evidencia.some(e=>e.metodo?.startsWith('ubicación')||
+       e.metodo==='referente sin determinar'&&normal59(q).split(' ').includes('donde'))&&
+      local.evidencia.some(e=>e.turno>1)&&
+      !normal59(q).split(' ').some(x=>['segun','cree','piensa','antes','vio'].includes(x))&&
+      (local.valor===null||normal59(String(local.valor))!==normal59(String(ultimo.valor)))
+    if(local&&(!ultimo||ultimo.estado==='desconocido'||actualizar)){
      ultimo=local
      return local.texto
     }

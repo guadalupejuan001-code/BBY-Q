@@ -6,6 +6,8 @@ import {cantidad56} from './numero56.mjs'
 import {propiedad62,color62} from './regla62.mjs'
 
 export const grupo=x=>new Set(x.split(' '))
+const colores=grupo('ocre crema indigo marfil esmeralda ambar coral salmon carmesi fucsia')
+export const esColor=x=>x&&(colores.has(x.raiz)||color62(propiedad62(x.k)))
 export const igual=(a,b)=>normal59(a)===normal59(b)
 export const pos=(xs,set,desde=0)=>xs.findIndex((x,i)=>i>=desde&&set.has(x))
 export const hay=(xs,set)=>pos(xs,set)!==-1

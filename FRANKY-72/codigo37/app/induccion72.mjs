@@ -1,5 +1,7 @@
 // Inducción escalar abierta a nuevos parámetros. Los perfiles conservan datos
 // y parámetros JSON. Nunca se interpreta como código el texto de una fórmula.
+import {indices72,evaluarIndice72,unirIndices72} from './indices72.mjs'
+import {discretas72,evaluarDiscreta72} from './discretas72.mjs'
 import {inferir59, predecir59} from './induccion59.mjs'
 import {buscarEstructuras72,evaluarEstructura72} from './estructuras72.mjs'
 import {buscarCurvas72,evaluarCurva72,faseCurva72} from './curvas72.mjs'
@@ -97,6 +99,14 @@ function extenderCubica(d,lista){
   if(r)lista.push(r)
 }
 function aplicar(r,x){
+  if(r.indice){
+    const y=evaluarIndice72(r,x)
+    return salida(y)?y:null
+  }
+  if(r.discreta){
+    const y=evaluarDiscreta72(r,x)
+    return salida(y)?y:null
+  }
   if(r.curva){
     const y=evaluarCurva72(r,x)
     return salida(y)?y:null
@@ -320,6 +330,14 @@ function buscar(d){
   // familias exactas y anomalías que ya tienen una explicación.
   if(!lista.length&&n>=6)lista.push(...buscarEstructuras72(d,verificar,mcd))
   if(!lista.length&&n>=10)lista.push(...buscarCurvas72(d,verificar,mcd))
+  if(!lista.length&&n>=24)for(const propuesta of discretas72(d)){
+    const r=verificar(propuesta,d,0)
+    if(r)lista.push(r)
+  }
+  if(!lista.length&&n>=24)for(const propuesta of indices72(d)){
+    const r=verificar(propuesta,d,0)
+    if(r)lista.push(r)
+  }
   if(!lista.length)return provisionales(d)
   return lista.sort((a,b)=>a.coste-b.coste || a.errores.length-b.errores.length ||
     (a.formula<b.formula?-1:a.formula>b.formula?1:0))
@@ -422,6 +440,7 @@ function fasePendiente(r,x){
 // exploratoria ni de una identidad inferida de dos tablas parciales.
 function limiteEstructura(r){
   if(r.supuesto==='identidad conjunta')return 0.3
+  if(r.discreta||r.indice)return 0.35
   if(r.curva)return 0.45
   if(r.terminos)return 0.55
   return r.base?Math.min(r.entrada?0.35:1,limiteEstructura(r.base),r.diferencia?limiteEstructura(r.diferencia):1):1
@@ -483,6 +502,11 @@ function diferencias(origen,reglas,d){
 function conjunta(origen,tabla){
   const d=tabla.limpios
   if(origen.origen||origen.datos.length<4||d.length<4)return null
+  if(origen.datos.length>=24&&d.length>=8){
+    const indices=unirIndices72(origen.datos,d)
+      .map(t=>verificar({...t,supuesto:'bloques compartidos'},d,0)).filter(Boolean)
+    if(indices.length)return construir(tabla,indices,'validada',origen,indices[0].controles)
+  }
   const comunes=new Map(origen.datos),nuevas=[]
   for(const par of d){
     const [x,y]=par
@@ -521,7 +545,7 @@ function periodoAfin(r){
 }
 
 function desplazamientos(m,delta){
-  if(m&&m<=128)return Array.from({length:m},(_,i)=>i-Math.floor(m/2))
+  if(m&&m<=256)return Array.from({length:m},(_,i)=>i-Math.floor(m/2))
   // La primera ventana cubre desplazamientos pequeños. La segunda
   // también admite tablas alejadas cuyos centros se corresponden.
   const centros=new Set()
@@ -578,7 +602,7 @@ function alinear(origen,reglas,d,directas){
       if(directas.length&&(!m||new Set(ajuste.map(([u])=>fase(u,m))).size===m))continue
       const firmas=new Set()
       function distinta(r){
-        if(!m||m>128)return true
+        if(!m||m>256)return true
         // Un período y la primera fase repetida fijan también la deriva.
         const serie=Array.from({length:m+1},(_,i)=>aplicar(r,fase(x,q)+i*q))
         if(serie.includes(null))return true

@@ -1,4 +1,4 @@
-// Reproduce los cuatro exámenes retirados con la instantánea original, o como
+// Reproduce los cinco exámenes retirados con la instantánea original, o como
 // regresión con el motor actual. Nunca sobrescribe el material sellado.
 import {cpSync,mkdirSync,readFileSync,writeFileSync,mkdtempSync,existsSync,unlinkSync} from 'node:fs'
 import {join,resolve} from 'node:path'
@@ -12,7 +12,8 @@ const vieja=process.argv.includes('--original')
 const segundo=process.argv.includes('--segundo')
 const tercero=process.argv.includes('--tercero')
 const cuarto=process.argv.includes('--cuarto')
-const origen=cuarto?'Pruebas72/corte4':tercero?'Pruebas72/corte3':segundo?'Pruebas72/corte2':'Pruebas72/corte1'
+const quinto=process.argv.includes('--quinto')
+const origen=quinto?'Pruebas72/corte5':cuarto?'Pruebas72/corte4':tercero?'Pruebas72/corte3':segundo?'Pruebas72/corte2':'Pruebas72/corte1'
 const clonar=(a,b=a)=>cpSync(join(src,a),join(dir,b),{recursive:true})
 clonar('codigo37');clonar('Laboratorio60');clonar(origen,'Pruebas72/inedita')
 if(vieja){
@@ -31,7 +32,25 @@ if(process.argv.includes('--restaurar')){
  process.exit(0)
 }
 const resultados={}
-if(cuarto){
+if(quinto){
+ for(const k of ['chat','contexto','transferencia']){
+  const d=join(dir,'Pruebas72/inedita',k)
+  const json=p=>JSON.parse(readFileSync(join(d,p)))
+  const revisar=()=>{for(const h of ['SELLO.sha256','RESULTADOS.sha256'])ejecutar(d,'sha256sum',['--quiet','-c',h])}
+  revisar()
+  const numerica=k==='transferencia'
+  const ejecucion=numerica?['evaluar.mjs','B']:k==='chat'?['ejecutar.mjs','B']:['ejecutar.mjs']
+  ejecutar(d,process.execPath,ejecucion)
+  ejecutar(d,process.execPath,['comparar.mjs'])
+  if(numerica)resultados[k]=json('B/resumen.json')
+  else if(k==='chat'){
+   const casos=json('B-notas.json')
+   resultados[k]={n:casos.length,aciertos:casos.filter(x=>x.bien).length,
+    pares:casos.filter((c,i)=>i%2&&casos[i-1].bien&&c.bien).length,casos}
+  }else resultados[k]={resumen:readFileSync(join(d,'resumen.tsv'),'utf8'),casos:json('salidas-B.json')}
+  if(vieja)revisar()
+ }
+}else if(cuarto){
  for(const k of ['chat','contexto','transferencia']){
   const d=join(dir,'Pruebas72/inedita',k)
   const json=p=>JSON.parse(readFileSync(join(d,p)))

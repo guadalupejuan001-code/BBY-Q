@@ -1,3 +1,7 @@
+import {categorias72} from './categorias72.mjs'
+import {restricciones72} from './restricciones72.mjs'
+import {referentes72} from './referentes72.mjs'
+import {medidas72} from './medidas72.mjs'
 import {participantes72} from './participantes72.mjs'
 // Memoria de trabajo. El contenido de los turnos no se vuelca al perfil.
 // El analizador conserva la grafía de cada valor y las posiciones de sus
@@ -337,6 +341,20 @@ export function crearRelato72(){
   if(q===literal)anterior=q
   const partes=oraciones(filas)
   if(partes.length>64)return null
+  // Las asociaciones de vocabulario tienen su propio diario reversible.
+  if(q.some(x=>x.v==='significar'||x.k==='significa'||x.k==='significan'))return null
+  let marco=restricciones72(filas,q,recursosRelato72)??
+   categorias72(filas,q,recursosRelato72)??
+   medidas72(filas,q,recursosRelato72)??
+   referentes72(filas,q,recursosRelato72)
+  if(marco?.evidencia[0]?.metodo==='ubicación vigente'){
+   const otra=participantes72(filas,q,recursosRelato72)
+   const turno=r=>Math.max(...r.evidencia.map(e=>e.turno))
+   if(otra?.evidencia.length&&otra.evidencia[0].metodo==='ubicación del objeto'&&
+      (turno(otra)>turno(marco)||turno(otra)===turno(marco)&&
+       normal59(String(marco.valor)).startsWith(normal59(String(otra.valor))+' ')))marco=otra
+  }
+  if(marco?.evidencia.length)return Object.freeze({...marco,contextual:true})
   const accion=acciones72(filas,q,recursosRelato72)
   if(accion)return accion
   // Las equivalencias cuantificadas son propiedad del inventario 57.

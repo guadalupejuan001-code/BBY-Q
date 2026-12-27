@@ -1,8 +1,7 @@
 // Una lectura local reconstruye los participantes y su evidencia en cada consulta.
 // Los sustantivos, nombres propios y valores proceden de las intervenciones.
 import {ambiguo} from './semrespuesta72.mjs'
-import {articulo,grupo,ahora,anterior,correccion} from './semlexico72.mjs'
-import {color62,propiedad62} from './regla62.mjs'
+import {esColor,articulo,grupo,ahora,anterior,correccion} from './semlexico72.mjs'
 
 const alguno=(xs,g)=>xs.some(x=>g.has(x.k))
 const hay=(xs,k)=>xs.some(x=>x.k===k)
@@ -26,9 +25,7 @@ const elige=grupo('elegir escoger seleccionar comprar llevar quedar')
 const rumbo=grupo('viajar ir volver regresar mudarse partir desplazarse')
 const rel=grupo('madre padre hijo hija hermano hermana tio tia abuela abuelo nieto nieta sobrina sobrino prima primo')
 const adjetivos=grupo('oval ovalada ovalado ovalo circular circulo redondo redonda cuadrado cuadrada rectangular rectangulo triangular triangulo')
-const colores=grupo('ocre crema indigo marfil esmeralda ambar coral salmon carmesi fucsia')
 const favorito=grupo('preferido preferida favorito favorita predilecta predilecto')
-const esColor=x=>x&&(colores.has(x.raiz)||color62(propiedad62(x.k)))
 const propio=x=>x&&/^\p{Lu}/u.test(x.t)&&!funcional.has(x.k)
 const pron=x=>x?.k==='ella'||x?.t.toLowerCase()==='él'
 const femenino=grupo('ella la una otra esta esa madre hermana hija abuela tia prima sobrina')
@@ -186,6 +183,8 @@ function leerParte(ctx,xs,f,ant){
   const lado=v==='preferir'||alguno(iz,favorito)?der:iz
   const final=lado.findIndex(x=>['por','sobre','entre'].includes(x.k))
   const valor=rasgos(lado.slice(0,final<0?lado.length:final)).at(-1)
+  // Una persona mencionada sin identificar no equivale al hablante.
+  if(sujeto&&!agente){ctx.preferencia=null;return hechos}
   if(valor)ctx.preferencia={valor,f,agente,tema:rasgos(lado===der?iz:der).filter(x=>!favorito.has(x.k))}
   return hechos
  }
@@ -228,7 +227,7 @@ function leerParte(ctx,xs,f,ant){
  if(estado&&loc<0)describir(o,der)
  if(agente&&(adquiere.has(v)||tenencia.has(v))){
   o.titular=agente.x
-  if(!o.origen)o.origen=agente.x
+  if(!o.origen&&!xs.some(x=>['prestad','alquilad'].some(t=>x.k.startsWith(t))))o.origen=agente.x
  }
  if(elige.has(v)||plan)ctx.elegido=o
  if(['sacar','retirar','quitar'].includes(v))o.lugar=null
@@ -303,6 +302,8 @@ function consultar(ctx,q,prueba){
  let o=uno(opciones)
  if(!claves.length&&hay(q,'reserva'))o=ctx.reserva
  if(!claves.length&&(verbos(q,elige)||propietario)&&!q.some(x=>!funcional.has(x.k)&&!x.v&&!['material','forma','color','hecha','hecho'].includes(x.k)))o=ctx.elegido
+ if(!o&&!claves.length)return null
+ if(!o&&opciones.length>1&&localizar&&opciones.every(x=>!x.lugar))return null
  if(!o&&opciones.length>1)return duda(opciones.flatMap(x=>x.filas),'¿Qué objeto te interesa entre los que comparten el rasgo «'+claves[0].t+'»?')
  if(!o)return null
  if(receptor&&o.titular===null)return duda(o.filas,'¿Quién recibió el objeto?')

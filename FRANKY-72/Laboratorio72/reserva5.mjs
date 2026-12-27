@@ -1,23 +1,21 @@
 // Repite ambos motores con los evaluadores independientes del quinto corte.
 // Verifica los resultados contra las salidas archivadas, sin sobrescribirlas.
 import {execFileSync} from 'node:child_process'
-import {cpSync,mkdtempSync,rmSync,readFileSync} from 'node:fs'
-import {tmpdir} from 'node:os'
+import {rmSync,readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 const src=fileURLToPath(new URL('../',import.meta.url))
-const base=mkdtempSync(join(tmpdir(),'genesis-5-'))
+let base
 const ejecutar=(cwd,cmd,...args)=>execFileSync(cmd,args,{cwd,encoding:'utf8',stdio:['ignore','pipe','inherit'],timeout:300000,maxBuffer:16000000})
 const verificar=(cwd,lista)=>ejecutar(cwd,'sha256sum','--quiet','-c',lista)
 const js=(dir,...args)=>ejecutar(dir,process.execPath,...args)
 const ver=p=>JSON.parse(readFileSync(p))
 let inicial
 try{
- verificar(src,'Pruebas72/sello72.sha256')
+ base=js(src,'Laboratorio72/repetir-corte.mjs','--quinto','--original','--restaurar').trim()
  inicial=js(src,'Laboratorio72/repetir-corte.mjs','--tercero','--original','--restaurar').trim()
- for(const d of ['codigo37','Laboratorio60','Pruebas72/inedita'])cpSync(join(src,d),join(base,d),{recursive:true})
- verificar(base,join(src,'Pruebas72/sello72.sha256'))
+ verificar(base,'Pruebas72/inedita/sello72.sha256')
  for(const panel of ['chat','contexto','transferencia']){
   const cwd=join(base,'Pruebas72/inedita',panel)
   const revisar=()=>{for(const n of ['SELLO.sha256','RESULTADOS.sha256'])verificar(cwd,n)}
@@ -51,6 +49,6 @@ try{
   console.log(panel+' · A '+puntos[0]+' · B '+puntos[1]+' · sellos verificados')
  }
 }finally{
- rmSync(base,{recursive:true,force:true})
+ if(base)rmSync(base,{recursive:true,force:true})
  if(inicial)rmSync(inicial,{recursive:true,force:true})
 }
