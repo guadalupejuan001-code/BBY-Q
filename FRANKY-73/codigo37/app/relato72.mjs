@@ -1,3 +1,6 @@
+import {denominaciones73} from './denominaciones73.mjs'
+import {proyeccion73} from './proyeccion73.mjs'
+import {motivo73,laguna73} from './lagunas73.mjs'
 import {cantidades73} from './cantidades73.mjs'
 import {creencias73} from './creencias73.mjs'
 import {mundos73} from './mundos73.mjs'
@@ -363,6 +366,8 @@ export function crearRelato72(){
        normal59(String(marco.valor)).startsWith(normal59(String(otra.valor))+' ')))marco=otra
   }
   if(marco?.evidencia.length)return Object.freeze({...marco,contextual:true})
+  const causa=motivo73(filas,q,recursosRelato72)
+  if(causa)return causa
   const accion=acciones72(filas,q,recursosRelato72)
   if(accion)return accion
   // Las equivalencias cuantificadas son propiedad del inventario 57.
@@ -376,7 +381,10 @@ export function crearRelato72(){
       magnitudes72(filas,q,recursosRelato72)??
       conjuntos72(filas,q,recursosRelato72)??
       implicaciones(filas,q)??consultarTablas(partes,q)??
-      participantes72(filas,q,recursosRelato72)
+      participantes72(filas,q,recursosRelato72)??
+      denominaciones73(filas,q,recursosRelato72)??
+      proyeccion73(filas,q,recursosRelato72)??
+      laguna73(filas,q,recursosRelato72)
  }
  return {turno,borrar}
 }

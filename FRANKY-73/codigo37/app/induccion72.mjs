@@ -201,7 +201,7 @@ function tramos(d,lista,original=d){
   while(fin<n&&polinomio(p,d[fin][0])===d[fin][1]) fin++
   while(inicio>0&&polinomio(q,d[inicio-1][0])===d[inicio-1][1]) inicio--
   for(let k=Math.max(2,inicio);k<=Math.min(n-2,fin);k++){
-    const a=d[k-1][0], b=d[k][0], corte=[a,b]
+    const a=d[k-1][0], b=d[k][0]
     let esV=false
     const u=BigInt(p[1])*BigInt(q[3]), v=BigInt(q[1])*BigInt(p[3])
     if(u && u===-v){
@@ -210,10 +210,16 @@ function tramos(d,lista,original=d){
     }
     const izq=p[1]?2:1, der=q[1]?2:1
     if(!esV && (k<=izq || n-k<=der)) continue
+    // Una meseta y una recta que se tocan en una medición fijan el
+    // cambio sin otro parámetro. Exigir dos valores en la meseta, tres
+    // en la recta y ninguna exclusión. Un salto conserva su intervalo.
+    const contacto=original===d&&izq!==der?
+      [a,b].find(x=>polinomio(p,x)===polinomio(q,x)):undefined
+    const corte=contacto===undefined?[a,b]:[contacto,contacto]
     const formula=esV?(p[1]>0?'min':'max')+'('+texto(p)+', '+texto(q)+')':
-      texto(p)+' si x ≤ '+a+', '+texto(q)+' si x ≥ '+b
+      texto(p)+' si x ≤ '+corte[0]+', '+texto(q)+' si x ≥ '+corte[1]
     const r=verificar({tipo:esV?'valor absoluto':'tramos',p,q,corte,
-      parametros:esV?3:izq+der+1-Number(u!==0n&&u===v),formula},original,original.length-n)
+      parametros:esV||contacto!==undefined?3:izq+der+1-Number(u!==0n&&u===v),formula},original,original.length-n)
     if(r && !lista.some(t=>t.formula===formula)) lista.push(r)
     if(esV) return
   }
@@ -956,6 +962,37 @@ export function predecir72(modelo,x){
       'Predicción de una regla compatible dentro del intervalo observado.'}
 }
 
+// Alternativas sólo para elegir un experimento. Todas coinciden con lo
+// medido por construcción. No participan en el ajuste ni la confianza.
+function explorarLimites(m,opciones){
+  if(m.origen||m.estado!=='candidata'||!opciones.length||opciones.some(r=>r.provisional||r.errores.length||r.corte))return null
+  const [a,b]=m.rango, ys=m.datos.map(([,y])=>y)
+  const lo=Math.min(...ys), hi=Math.max(...ys)
+  if(lo===hi)return null
+  return (x,hist)=>{
+    if(hist.size>1)return 0
+    const y=hist.size?hist.keys().next().value:aplicar(opciones[0],x)
+    if(y===null)return 0
+    // Comparar con f(±|x|) y con conservar el signo de las salidas por
+    // recorte o reflejo. Sólo se ensaya el signo observado en toda la tabla.
+    const valores=new Set([y])
+    if(a>=0&&x<0||b<=0&&x>0){
+      const espejo=aplicar(opciones[0],-x)
+      if(espejo!==null&&opciones.every((r,i)=>!i||aplicar(r,-x)===espejo))valores.add(espejo)
+    }
+    if(lo>=0&&y<0||hi<=0&&y>0)valores.add(0).add(-y)
+    const signo=1-1/valores.size
+    // Un tope empírico cuesta un parámetro. Su peso es menor que el de
+    // explorar una fase. No contar dos veces una misma respuesta posible.
+    if(y<lo||y>hi){
+      const tope=y<lo?lo:hi, reflejo=2*tope-y
+      valores.add(tope)
+      if(salida(reflejo))valores.add(reflejo)
+    }
+    return 2*signo+0.5*(1-1/valores.size)
+  }
+}
+
 // Puntuación determinista. Primero separar modelos que divergen, después
 // comprobar bordes sospechosos y cubrir intervalos sin observaciones.
 export function sugerir72(modelo,candidatos){
@@ -965,6 +1002,7 @@ export function sugerir72(modelo,candidatos){
   if(!Array.isArray(candidatos)||candidatos.length>2048)throw new RangeError('Hasta 2048 entradas por búsqueda.')
   const vistos=new Set(m.datos.map(([u])=>u))
   const opciones=[...m.reglas.filter(r=>r.seleccionada||r.provisional),...(m.rivales??[])]
+  const limites=explorarLimites(m,opciones)
   const cambios=opciones.filter(r=>r.entrada)
   const origen=m.transferencia==='insuficiente'?m.origen.reglas.find(r=>r.seleccionada):null
   const z=origen?new Set(m.datos.map(([u])=>aplicar(origen,u))):null
@@ -999,7 +1037,7 @@ export function sugerir72(modelo,candidatos){
     const alcance=vistos.size?Math.log1p(distancia):-Math.log1p(Math.abs(x))
     const explorar=(m.paso>1 && mcd(BigInt(x-m.referencia),BigInt(m.paso))===1n)||
       opciones.some(r=>fasePendiente(r,x))?0.5:0
-    const prioridad=100*disenso+interes+explorar+alcance/32
+    const prioridad=100*disenso+interes+(limites?.(x,hist)??0)+explorar+alcance/32
     if(control&&!hayControl||control===hayControl&&prioridad>max){
       max=prioridad;mejor=x;hayControl=control
     }

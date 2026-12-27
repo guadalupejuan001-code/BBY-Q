@@ -353,15 +353,36 @@ function horario(es,q){
  }
  if(anclas.length!==1||lapsos.length>1||ajustes.length>1)return null
  const [a]=anclas,[b]=lapsos
+ // Una hora explícita es una observación del evento que la enuncia.
+ // No convertirla en la del evento inverso por mera proximidad textual.
+ const sujeto=xs=>xs.find((t,i)=>nominal(t)&&['la','el','mi'].includes(xs[i-1]?.k)&&!['mañana','tarde','noche'].includes(t.k))
+ const sa=sujeto(a.e.xs),sq=sujeto(q)
+ if(sa&&sq&&sq.raiz!==sa.raiz&&(!b||sujeto(b.e.xs)?.raiz!==sq.raiz))return null
+ if(!b&&!ajustes.length&&!tiene(q,grupo('antes despues debo deber quedar'))&&
+    tiene(q,inicio)!==tiene(q,fin)&&a.inicio===tiene(q,inicio)){
+  const verbo=a.e.xs.find(t=>t.forma&&tiene([t],a.inicio?inicio:fin))
+  if(!verbo||!q.some(t=>t.v===verbo.v)||!sa||!q.some(t=>t.raiz===sa.raiz))return null
+  const xs=a.e.xs
+  const j=xs.findIndex((x,i)=>x.n!==null&&(['la','las'].includes(xs[i-1]?.k)||xs[i+1]?.k==='h'&&xs[i+2]?.n!=null))
+  const largo=['h','y','menos'].includes(xs[j+1]?.k)?3:1
+  if(xs[j+largo]&&!['de','por'].includes(xs[j+largo].k))return null
+  if(xs[j+largo]&&(!['mañana','tarde','noche','madrugada'].includes(xs.at(-1).k)||xs.length!==j+largo+3))return null
+  if(a.n<0||a.n>=1440)return null
+  const h=Math.floor(a.n/60)+':'+String(a.n%60).padStart(2,'0')
+  return emitir('conocido',h,h+'.',[a.e],'hora declarada del mismo evento')
+ }
  const viaje=salida&&b&&tiene(b.e.xs,trayecto)
  if(!viaje&&(a.inicio?!tiene(q,fin):!tiene(q,inicio)))return null
  if(ajustes.length&&!viaje)return null
  const datos=[a.e,...lapsos.map(x=>x.e),...ajustes.map(x=>x.e)]
+ if(!b?.n&&!a.inicio&&!salida){
+  const p='¿Cuál es la hora de inicio'+(sa?' de «'+sa.t+'»':'')+'?'
+  return pedir(datos,p)
+ }
  if(!b?.n)return pedir(datos,salida?'¿Cuánto tiempo dura el trayecto?':'¿Cuánto tiempo dura la actividad?')
  if(!viaje){
   if(!tiene(b.e.xs,grupo('durar tardar duracion durante ser')))return null
-  const sujeto=xs=>xs.find((t,i)=>nominal(t)&&['la','el','mi'].includes(xs[i-1]?.k)&&!['mañana','tarde','noche'].includes(t.k))
-  const sa=sujeto(a.e.xs),sb=sujeto(b.e.xs),sq=sujeto(q)
+  const sb=sujeto(b.e.xs)
   if(sa&&sb&&sa.raiz!==sb.raiz&&!trayecto.has(sb.raiz))return null
   if(sa&&sq&&sq.raiz!==sa.raiz&&sq.raiz!==sb?.raiz)return null
  }
