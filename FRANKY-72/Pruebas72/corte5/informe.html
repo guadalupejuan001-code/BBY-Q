@@ -1,0 +1,450 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRANKY IA 72 · Informe experimental</title><style>
+:root{--ink:#142e39;--teal:#066e61;--rule:#d4e0df;--muted:#48646a;--navy:#0d2c39;--foam:#eef6f4}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f6;color:var(--ink);font:17px/1.65 system-ui,-apple-system,sans-serif}header{background:var(--navy);color:#fff;padding:54px 0 36px}
+.wrap,main,nav{max-width:1080px;margin:auto;padding:0 34px}h1{font-size:clamp(36px,7.5vw,74px);letter-spacing:-.058em;line-height:1.05;margin:14px 0 18px;font-weight:760}h1 span{font-weight:370;color:#a7e6da}
+.label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:720;color:#a7e6da}
+.meta{max-width:830px;font-size:15px;color:#d9eae7}nav,.grid{display:flex;flex-wrap:wrap;gap:16px}nav{padding-block:21px;gap:9px 22px}nav a{font-size:14px;text-decoration:none;font-weight:650}.grid{margin-top:32px}.grid div{flex:1 1 218px;background:#163f4c;border-radius:8px;padding:15px 20px 19px}.grid b,.grid small{display:block}.grid b{font-size:36px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.35}.grid small{color:#cae2e0;font-size:14px}.grid i{display:block;height:7px;border-radius:4px;background:#365760;margin:13px 0 10px}.grid i:before{content:"";display:block;height:100%;width:var(--v);background:var(--bar);border-radius:4px}.grid strong{font-size:15px;font-weight:620}
+section{background:white;padding:34px 42px;border:1px solid var(--rule);margin-bottom:23px;border-radius:10px;scroll-margin-top:18px}h2,h3{line-height:1.22;letter-spacing:-.032em;break-after:avoid}h2{font-size:clamp(25px,3.5vw,33px);margin:0 0 24px}h2 span{display:block;color:var(--teal);font-size:14px;letter-spacing:.15em;margin:0 0 10px}h3{font-size:23px;margin:38px 0 12px;color:var(--teal)}
+p,li{max-width:82ch;overflow-wrap:anywhere}a{color:#00665b;text-underline-offset:3px;text-decoration-thickness:1px}a:hover,a:focus{text-decoration-thickness:2px}li{margin-bottom:9px}ul,ol{padding-left:24px}code{font-size:.9em;overflow-wrap:anywhere;background:var(--foam);padding:2px 4px;border-radius:4px}
+.tabla{overflow-x:auto;border:1px solid var(--rule);border-radius:7px;margin:22px 0}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;line-height:1.43}td,th{padding:12px 13px;text-align:left;vertical-align:top}td{border-top:1px solid var(--rule)}td[align=right],th[align=right]{text-align:right}th{color:var(--ink);background:#dceeea;font-size:14px}tbody tr:nth-child(even){background:#f5f9f8}
+footer{padding:22px 0 48px;font-size:14px;color:var(--muted)}
+@media(max-width:690px){body{font-size:16px}.wrap,main,nav{padding-inline:15px}section{padding:24px 16px}header{padding:32px 0 22px}table{font-size:13px}td,th{padding:8px}.grid{gap:9px}.grid div{padding:14px 15px}.grid b{font-size:30px}}
+@media print{@page{margin:18mm 15mm}body{font-size:10pt;background:white}header{padding:5px 0 15px}header,.grid div{background:white;color:#122d38}h1 span,.meta,.label,.grid small{color:#315d59}.grid{margin-top:10px}.grid div{flex:1;border:1px solid #a6bcb8;padding:6px}.grid b{font-size:20pt}nav,.grid i{display:none}section{border:0;padding:8px 0;margin:0 0 16px}.wrap,main{padding:0}h1{font-size:33pt}h2{font-size:20pt}h3{font-size:15pt;margin-top:18px}.tabla{overflow:visible}tr{break-inside:avoid}p,li{max-width:none;orphans:3;widows:3}td,th{padding:5px;font-size:9pt}}
+</style></head>
+<body><header><div class="wrap"><div class="label">Informe experimental &nbsp; / &nbsp; Quinto corte</div>
+<h1>FRANKY IA 72 <span>Genesis</span></h1>
+<div class="meta">Inicio b642d82 · Código 3bf5e67 · Sello a94a42c · Node 24.22.3 en Linux</div>
+<div class="grid">
+<div><strong>Conversación libre</strong><b>23,61 %</b><i style="--v:23.61%;--bar:#ffbd85"></i><small>17 de 72 historias · Antes 7</small></div>
+<div><strong>Transferencia inventada</strong><b>22,78 %</b><i style="--v:22.78%;--bar:#ffbd85"></i><small>82 de 360 consultas · Antes 34</small></div>
+<div><strong>Transferencia total</strong><b>49,65 %</b><i style="--v:49.65%;--bar:#67dcc6"></i><small>286 de 576 consultas · Antes 180</small></div>
+</div></div></header><nav aria-label="Índice"><a href="#s1">Evaluación final</a><a href="#s2">Diagnóstico</a><a href="#s3">Cuarto corte</a><a href="#s4">Aprendizaje</a><a href="#s5">Inventario</a><a href="#s6">Campañas</a><a href="#s7">Continuación</a></nav>
+<main><section id="s1"><h2><span>01</span>Resultados inéditos tras la última congelación</h2>
+
+<p><strong>FRANKY acertó 17 de 72 conversaciones y 82 de 360 consultas numéricas en familias inventadas.</strong> Con los mismos problemas, el punto de partida acertó 7 y 34, respectivamente. Se observan mejoras en ambos paneles. Las metas de superar el 90 % quedan lejos. La dificultad principal sigue siendo aplicar relaciones nuevas cuando cambia la forma de expresarlas o la estructura de la regla.</p>
+
+<p>Se desarrollaron dos revisiones desde <code>b642d82</code>, manteniendo intacta la edición 71 en <code>7a4e7c4</code>. La última quedó fijada en <code>3bf5e67</code> y el <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/sello72.sha256">sello de 741 archivos</a> en <code>a94a42c</code>. Después se encargó cada panel a un agente independiente sin acceso a las soluciones, el código o los exámenes anteriores. La revisión final usa Node 24.22.3 en Linux. Las tres pruebas comparan la entrega inicial A y la final B, con B ejecutada primero.</p>
+
+<h3>Conversación libre</h3>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Medida en el chat real</th>
+  <th style="text-align:right;">A inicial</th>
+  <th style="text-align:right;">B final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Historias aceptadas</td>
+  <td style="text-align:right;">7/72 · 9,72 %</td>
+  <td style="text-align:right;">17/72 · 23,61 %</td>
+</tr>
+<tr>
+  <td>Situaciones cotidianas</td>
+  <td style="text-align:right;">7/36</td>
+  <td style="text-align:right;">15/36</td>
+</tr>
+<tr>
+  <td>Situaciones inventadas</td>
+  <td style="text-align:right;">0/36</td>
+  <td style="text-align:right;">2/36</td>
+</tr>
+<tr>
+  <td>Pares con las dos respuestas correctas</td>
+  <td style="text-align:right;">3/36</td>
+  <td style="text-align:right;">8/36</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>En cada pareja cambió una premisa y se mantuvo la pregunta. Se evaluó la última respuesta de 268 turnos por versión. B ganó diez historias sin perder aciertos. Solo completó un par inventado, centrado en la capital de un país ficticio. Esa respuesta se puede explicar mediante la recuperación de un atributo. Sigue faltando evidencia de comprensión general de reglas narradas.</p>
+
+<p>El evaluador revisó los 144 finales e identificó dos falsos negativos por versión. El nombre era correcto, pero una advertencia de identidad incluía una negación que activó el filtro. En otro par sobre una radio, B contestó con información obsoleta en dos fallos en los que A había pedido aclaración. Conservar todos los aciertos anteriores no garantiza que los fallos sean igual de prudentes. Se mantienen las notas selladas.</p>
+
+<p><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/inedita/chat/README.md">Casos y revisión</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/inedita/chat/comparacion.md">Comparación por pares</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/inedita/chat/B.json">Respuestas de B</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/inedita/chat/B-fallos.json">Fallos de B</a></p>
+
+<h3>Paráfrasis y datos ausentes</h3>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Segunda prueba de lenguaje</th>
+  <th style="text-align:right;">A inicial</th>
+  <th style="text-align:right;">B final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Todas las historias</td>
+  <td style="text-align:right;">7/54</td>
+  <td style="text-align:right;">10/54</td>
+</tr>
+<tr>
+  <td>Con respuesta determinada</td>
+  <td style="text-align:right;">6/36</td>
+  <td style="text-align:right;">9/36</td>
+</tr>
+<tr>
+  <td>Aclaración pertinente o ambigüedad detectada</td>
+  <td style="text-align:right;">1/18</td>
+  <td style="text-align:right;">1/18</td>
+</tr>
+<tr>
+  <td>Dos formulaciones correctas</td>
+  <td style="text-align:right;">0/18</td>
+  <td style="text-align:right;">1/18</td>
+</tr>
+<tr>
+  <td>Ambas formulaciones y variante incierta</td>
+  <td style="text-align:right;">0/18</td>
+  <td style="text-align:right;">1/18</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>En 165 turnos por versión solo mejoraron tres historias. B acertó 8/18 con la primera formulación y 1/18 con la alternativa. El único trío completo trataba de comparar estaturas. En la variante indeterminada de un problema de identidad, la pregunta por el nombre preferido pudo ser una aclaración imperfecta penalizada en ambas versiones. Una abstención genérica puede evitar un dato falso y seguir sin identificar la observación que falta.</p>
+
+<p><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/inedita/contexto/README.md">Contexto y revisión</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/inedita/contexto/trios.tsv">Comparación de los 18 tríos</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/inedita/contexto/fallos-B.json">Fallos completos</a></p>
+
+<h3>Transferencia numérica sin revelar las operaciones</h3>
+
+<p>El modelo recibió 40 pares de origen y ocho del destino. Cada grupo reservó doce entradas, seis en la banda de destino y seis en una banda desplazada en 5.000. Se puntuó el entero exacto. El denominador incluye abstenciones. Los dos controles usaron solo los pares de destino o añadieron un origen de otra familia.</p>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Medida</th>
+  <th style="text-align:right;">A inicial</th>
+  <th style="text-align:right;">B final</th>
+  <th style="text-align:right;">Cada control de B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Todas las consultas</td>
+  <td style="text-align:right;">180/576 · 31,25 %</td>
+  <td style="text-align:right;">286/576 · 49,65 %</td>
+  <td style="text-align:right;">120/576</td>
+</tr>
+<tr>
+  <td>Seis familias ordinarias</td>
+  <td style="text-align:right;">146/216</td>
+  <td style="text-align:right;">204/216</td>
+  <td style="text-align:right;">110/216</td>
+</tr>
+<tr>
+  <td>Diez familias inventadas</td>
+  <td style="text-align:right;">34/360 · 9,44 %</td>
+  <td style="text-align:right;">82/360 · 22,78 %</td>
+  <td style="text-align:right;">10/360</td>
+</tr>
+<tr>
+  <td>Grupos completos</td>
+  <td style="text-align:right;">12/48</td>
+  <td style="text-align:right;">21/48</td>
+  <td style="text-align:right;">7/48</td>
+</tr>
+<tr>
+  <td>Grupos inventados completos</td>
+  <td style="text-align:right;">2/30</td>
+  <td style="text-align:right;">6/30</td>
+  <td style="text-align:right;">0/30</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>B ganó 106 aciertos sin perder ninguno frente a A. Con el origen correcto se abstuvo 290 veces y todos sus 286 valores emitidos fueron exactos. Cada control emitió 123 valores, tres de ellos erróneos. La confianza máxima del brazo principal fue 0,472. Aquí no se puso a prueba la precisión de las respuestas con confianza de 0,8 o más.</p>
+
+<p>La ventaja sobre A en las familias inventadas se limita a dos estructuras. En <em>Islas inclinadas</em> y <em>Eco de peldaños</em>, B alcanzó 36/36 en cada una y A obtuvo 12/36. Otras siete se quedaron en cero. En la restante ambas acertaron 10/36. La ganancia se explica mejor por el cambio de coordenadas que por una capacidad general de descubrir funciones. La traslación exclusiva de la salida empató a 104/192. Con desfase de entrada se pasó de 38 a 93 y con reflexión y escala de 38 a 89, en ambos casos sobre 192.</p>
+
+<p>En doce casos separados, ambas versiones seleccionaron la observación que separaba dos reglas compatibles. Después de ver el dato correcto en cada rama, ambas acertaron 48/96 consultas, todas de la rama afín. Ninguna resolvió las dos ramas completas en un mismo caso. Elegir bien la pregunta y asimilar su respuesta siguen siendo capacidades distintas.</p>
+
+<p><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/inedita/transferencia/README.md">Informe de transferencia</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/inedita/transferencia/CRITERIOS.md">Criterios previos</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/inedita/transferencia/B/salidas.json">Predicciones</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/inedita/transferencia/B/preguntas.json">Preguntas y ramas</a></p>
+
+<p>Los examinadores pertenecen a la misma plataforma. La independencia es de diseño y acceso a información. Los problemas de cada familia están correlacionados y las reglas creadas después del sello pueden compartir operaciones con el motor. Se evita sumar estos paneles o atribuir sus porcentajes a una población universal.</p>
+
+</section><section id="s2"><h2><span>02</span>Por qué fallaba el examen anterior</h2>
+
+<p>Los valores <strong>19,44 %</strong> y <strong>0 %</strong> procedían del <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/corte3/README.md">tercer corte</a>. Antes de modificar el motor se restauraron sus entradas y sus salidas originales. Una vez abierto para diagnóstico, se retiró como examen inédito. Las comparaciones de esta sección usan deliberadamente los mismos problemas que el desarrollo.</p>
+
+<h3>Qué cambió al entender el relato</h3>
+
+<p>La primera versión confundía hora de salida, duración y plazo, confundía titularidad con posesión y no siempre vinculaba una preferencia a la persona correcta. El orden de los módulos podía convertir una hora en destino, separar una cantidad de su unidad o desviar una pregunta al inventario equivocado. Las reglas con palabras inventadas a menudo solo existían en las frases originales. Faltaba una representación para aplicar las correspondencias en otra cláusula.</p>
+
+<p>El cuarto corte separó esas relaciones en el grafo y añadió una memoria de trabajo que reconstruye tablas, implicaciones con premisas firmadas y secuencias de estados. Las nuevas etiquetas proceden del diálogo. El <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/regresion/aportes.json">ensayo de desconexión</a> repitió el examen sobre copias temporales y midió el efecto de omitir la lectura local.</p>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Tercer examen abierto</th>
+  <th style="text-align:right;">Inicial</th>
+  <th style="text-align:right;">Cuarto sin lector local</th>
+  <th style="text-align:right;">Cuarto completo</th>
+  <th style="text-align:right;">Quinto completo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Cotidianas</td>
+  <td style="text-align:right;">12/36</td>
+  <td style="text-align:right;">30/36</td>
+  <td style="text-align:right;">34/36</td>
+  <td style="text-align:right;">34/36</td>
+</tr>
+<tr>
+  <td>Inventadas</td>
+  <td style="text-align:right;">2/36</td>
+  <td style="text-align:right;">2/36</td>
+  <td style="text-align:right;">13/36</td>
+  <td style="text-align:right;">13/36</td>
+</tr>
+<tr>
+  <td>Total</td>
+  <td style="text-align:right;">14/72</td>
+  <td style="text-align:right;">32/72</td>
+  <td style="text-align:right;">47/72</td>
+  <td style="text-align:right;">47/72</td>
+</tr>
+<tr>
+  <td>Pares correctos</td>
+  <td style="text-align:right;">7/36</td>
+  <td style="text-align:right;">16/36</td>
+  <td style="text-align:right;">23/36</td>
+  <td style="text-align:right;">23/36</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>Al conservar los 14 aciertos iniciales y ganar otros 33, el total llegó al <strong>65,28 %</strong>. Persisten 25 fallos. Entre ellos hay reglas de mayoría, interpretación de sufijos, excepciones y condiciones que cambian qué operación debe aplicarse. Un caso del laboratorio muestra por qué importa la ruta completa. El lector aislado consigue encadenar dos relaciones de metales y reflejos, pero el chat pregunta qué reflejo usar al encontrar dos candidatos en el grafo.</p>
+
+<h3>Qué cambió al transferir una regla</h3>
+
+<p>Si el ajuste no identifica la estructura en origen, recalibrar el resultado en destino ayuda poco. Además, la representación anterior tenía dificultades para reconocer la misma regla cuando cambiaba el cero o el sentido del eje de entrada. Se probó separadamente la aportación de cada mecanismo.</p>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Alternativa en copias del cuarto corte</th>
+  <th style="text-align:right;">Ordinarias</th>
+  <th style="text-align:right;">Inventadas</th>
+  <th style="text-align:right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Ambos mecanismos desactivados</td>
+  <td style="text-align:right;">170/192</td>
+  <td style="text-align:right;">0/192</td>
+  <td style="text-align:right;">170/384</td>
+</tr>
+<tr>
+  <td>Solo cambio de coordenadas</td>
+  <td style="text-align:right;">182/192</td>
+  <td style="text-align:right;">0/192</td>
+  <td style="text-align:right;">182/384</td>
+</tr>
+<tr>
+  <td>Solo expresiones compuestas</td>
+  <td style="text-align:right;">182/192</td>
+  <td style="text-align:right;">93/192</td>
+  <td style="text-align:right;">275/384</td>
+</tr>
+<tr>
+  <td>Ambos activos</td>
+  <td style="text-align:right;">182/192</td>
+  <td style="text-align:right;">171/192</td>
+  <td style="text-align:right;">353/384</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>En el quinto corte, sobre esos mismos problemas, el resultado fue idéntico. En las familias inventadas el nuevo motor llegó al <strong>89,06 %</strong>, frente a 8/192 con solo el destino y 8/192 con un origen ajeno. En conjunto hubo 353 valores correctos, 31 abstenciones y 38/48 grupos completos. Cuatro aciertos iniciales en escalones o residuos pasaron a abstención. También se abstuvo en los seis errores anteriores. Los índices exactos están en <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/regresion/aportes.json">aportes</a>. Las observaciones extremas usadas como controles internos participan en la selección del modelo. Solo las consultas externas permiten medir la extrapolación.</p>
+
+<p><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/regresion/corte3.json">Repetición del tercer examen</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Laboratorio72/aportes.mjs">Cómo repetir la desconexión</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/b642d82ad74fa71f5bd1c6d13c8a28040a55d4f4/FRANKY-72/RESULTADOS.md">Informe del punto de partida</a></p>
+
+</section><section id="s3"><h2><span>03</span>Qué reveló el cuarto corte</h2>
+
+<p>La mejora en problemas conocidos dejó de ser representativa al cambiar de examinadores. Después del sello <code>3a706ca</code> tres agentes diseñaron nuevos problemas sin leer la implementación. El primer panel exigía una respuesta ajustada a variantes literales. Aceptaba pocas explicaciones adicionales. El revisor encontró tres posibles falsos negativos en la versión inicial y uno en la intermedia. Se mantuvo el criterio registrado.</p>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Cuarto examen</th>
+  <th style="text-align:right;">Inicial <code>b642d82</code></th>
+  <th style="text-align:right;">Intermedia <code>89eba02</code></th>
+  <th style="text-align:right;">Final como regresión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Chat completo</td>
+  <td style="text-align:right;">0/72</td>
+  <td style="text-align:right;">4/72</td>
+  <td style="text-align:right;">39/72</td>
+</tr>
+<tr>
+  <td>Pares de chat</td>
+  <td style="text-align:right;">0/36</td>
+  <td style="text-align:right;">1/36</td>
+  <td style="text-align:right;">18/36</td>
+</tr>
+<tr>
+  <td>Contexto</td>
+  <td style="text-align:right;">6/54</td>
+  <td style="text-align:right;">6/54</td>
+  <td style="text-align:right;">38/54</td>
+</tr>
+<tr>
+  <td>Tríos válidos</td>
+  <td style="text-align:right;">0/18</td>
+  <td style="text-align:right;">0/18</td>
+  <td style="text-align:right;">9/18</td>
+</tr>
+<tr>
+  <td>Transferencia general</td>
+  <td style="text-align:right;">372/672</td>
+  <td style="text-align:right;">565/672</td>
+  <td style="text-align:right;">565/672</td>
+</tr>
+<tr>
+  <td>Transferencia inventada</td>
+  <td style="text-align:right;">172/384</td>
+  <td style="text-align:right;">330/384</td>
+  <td style="text-align:right;">330/384</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>La transferencia en las ocho familias inventadas llegó al <strong>85,94 %</strong>. El suelo experimental con el destino solo o con una fuente distractora fue 16/384 en ambos casos. En la prueba entera, con 36 observaciones de origen y ocho de destino, el motor intermedio completó 44/56 grupos, se abstuvo 107 veces y no propuso valores erróneos. Al cambiar ambos ejes pasó de 45 a 142 aciertos sobre 168. En cambio, solo dos de ocho preguntas distinguieron las hipótesis rivales, igual a la expectativa de una elección uniforme. Ninguna predicción superó el umbral de confianza alta. El ajuste numérico quedó sin cambios en el quinto corte.</p>
+
+<p>El resultado de chat motivó una segunda ronda. La diferencia entre comprender una lista y deducir de ella una elección, por ejemplo, exige saber si se agotaron todas las posibilidades. El quinto motor reconstruye conjuntos finitos y comprueba las restricciones antes de dar un elemento. También usa participantes y acciones para distinguir titular, origen y último receptor, intenta recuperar una relación en una pregunta elíptica y calcula el estado que resulta de una serie de cambios en orden. La evidencia se puede inspeccionar con <code>/evidencia72</code>.</p>
+
+<p>Después de trabajar con esos datos, el chat ganó 35 respuestas y el panel de contexto ganó 32, sin perder aciertos en esos dos paneles. El chat llegó a 30/36 en las cotidianas y 9/36 en las inventadas. En contexto resolvió 28/36 consultas contestables y 10/18 indeterminadas. Son mejoras de desarrollo. Solo el quinto examen permaneció cerrado hasta la última congelación.</p>
+
+<p><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/corte4/README.md">Entradas y criterios del cuarto corte</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/regresion/cambios-4-a-5.json">Cambios de respuesta</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/regresion/corte4-chat.json">Chat repetido</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/regresion/corte4-contexto.json">Contexto repetido</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/regresion/corte4.json">Totales</a></p>
+
+</section><section id="s4"><h2><span>04</span>Alcance del aprendizaje</h2>
+
+<ul>
+<li><strong>Lenguaje.</strong> Los analizadores del <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Laboratorio72/COTIDIANO.md">grafo</a> y el <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Laboratorio72/RELATO.md">lector local</a> comparten el chat y la salida de evidencia. La ventana de trabajo conserva hasta doce intervenciones declarativas y veinticuatro frases. Las preguntas no añaden hechos por sí mismas. Las reglas locales reconstruidas desde esas frases se pierden al salir. Solo las relaciones registradas en el grafo se pueden guardar como historia.</li>
+<li><strong>Inferencia numérica.</strong> El <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Laboratorio72/CURVAS.md">generador de expresiones</a> combina tendencias, potencias, distancias, divisiones enteras, residuos y productos. El <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Laboratorio72/TRASLADO.md">cambio de coordenadas</a> prueba entradas de la forma <code>(k·x + h)/q</code> y salidas afines. Si dos explicaciones de igual coste divergen en la consulta, puede pedir otra medición. La gramática, los desplazamientos, la escala y los recursos de búsqueda son finitos. La confianza en los cambios de entrada tiene un máximo de 0,35 y es heurística.</li>
+<li><strong>Persistencia.</strong> La <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/validacion/procesos.json">prueba de cinco procesos</a> creó un perfil de la 71, lo migró, reanudó una investigación, corrigió una contradicción y reabrió el perfil. Conservó los 85 campos anteriores y la copia original. Un programa de dos operaciones elegido con tres ejemplos y dos controles produjo 7.225 para la entrada 9 en otro proceso. Las cuatro <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/validacion/cruces.json">composiciones de especialidades</a> incluyen sus pasos y el cambio de una premisa.</li>
+<li><strong>Autonomía.</strong> En <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/validacion/sondas.json">64 sondas locales</a> se repitieron las mismas 1.472 consultas reservadas después de seis, doce y dieciocho mediciones. Hubo 914, 1.129 y 1.102 aciertos, con 2, 21 y 2 errores emitidos. Los demás fueron abstenciones. El rendimiento puede bajar con más observaciones. En la <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/validacion/metaprueba.json">prueba de selección de estrategias</a> la política aprendida empató con la de partida. Estos experimentos no demuestran una mejora general de la capacidad de aprender.</li>
+</ul>
+
+<p>La ejecución usa Node local. Se conservan el planificador, el perfil, la agenda de investigación y las órdenes anteriores. El razonamiento lingüístico todavía depende de vocabulario funcional, reglas gramaticales y expresiones regulares. El género de un nombre, las referencias implícitas y la prioridad entre módulos pueden producir asociaciones erróneas. <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Laboratorio72/PARTICIPANTES.md">Participantes</a>, <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Laboratorio72/MAGNITUDES.md">magnitudes</a> y <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Laboratorio72/CONJUNTOS.md">conjuntos</a> documentan sus límites.</p>
+
+</section><section id="s5"><h2><span>05</span>Compatibilidad e inventario</h2>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Control abierto</th>
+  <th style="text-align:right;">FRANKY 71</th>
+  <th style="text-align:right;">Inicio de esta sesión</th>
+  <th style="text-align:right;">Quinto corte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Conversaciones publicadas de la 71</td>
+  <td style="text-align:right;">19/30</td>
+  <td style="text-align:right;">28/30</td>
+  <td style="text-align:right;">30/30</td>
+</tr>
+<tr>
+  <td>Subconjunto de lenguaje libre</td>
+  <td style="text-align:right;">4/15</td>
+  <td style="text-align:right;">13/15</td>
+  <td style="text-align:right;">15/15</td>
+</tr>
+<tr>
+  <td>Grupos de tres completos</td>
+  <td style="text-align:right;">5/10</td>
+  <td style="text-align:right;">9/10</td>
+  <td style="text-align:right;">10/10</td>
+</tr>
+<tr>
+  <td>Segunda batería de chat de la 71</td>
+  <td style="text-align:right;">22/27</td>
+  <td style="text-align:right;">23/27</td>
+  <td style="text-align:right;">23/27</td>
+</tr>
+<tr>
+  <td>Primer examen de la 72, ahora abierto</td>
+  <td style="text-align:right;">—</td>
+  <td style="text-align:right;">53/72</td>
+  <td style="text-align:right;">53/72</td>
+</tr>
+<tr>
+  <td>Segundo examen de la 72, ahora abierto</td>
+  <td style="text-align:right;">—</td>
+  <td style="text-align:right;">16/64</td>
+  <td style="text-align:right;">26/64</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>La revisión intermedia obtuvo 56/72 en el primer examen. Al integrar el lector de participantes, tres respuestas sobre datos ausentes dejaron de superar el criterio. En <code>05D</code> preguntó por el objeto en lugar de reconocer que faltaba su ubicación. En <code>07D</code> y <code>09D</code> atribuyó una preferencia y una propiedad sin suficiente fundamento. Estos casos figuran en el <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/regresion/cambios-4-a-5.json">registro de regresiones</a>. Los totales ocultan cambios de comportamiento.</p>
+
+<p>Los módulos históricos volvieron a dar los resultados originales en <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/base71/masiva.json">120.000 patrones y 40.000 composiciones</a>. En la prueba de anomalía, los 1.380 resultados favorables de la 71 eran abstenciones. La 72 devuelve los 1.380 valores ya vistos y sigue fallando en las otras 8.620 consultas. El salto oculto sigue en 0/10.000 sin información adicional. La 72 solicita otra medición en los 10.000 casos. Tras ampliar los datos, el ensayo llega a 10.000/10.000 sobre solo 133 configuraciones distintas. El <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/validacion/contraste.json">contraste</a> separa ambas condiciones. El <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/regresion/corte3.json">panel retirado de lógica</a> conserva 624/624 consultas de grafos ya estructurados. No se ha medido de nuevo la detección general de contradicciones en conversación libre.</p>
+
+<p>Se volvió a ejecutar el inventario y las nueve salidas de auditoría coincidieron byte por byte. Hay <strong>1.065 identificadores ejecutables</strong>, 1.050 registros tras resolver alias y 1.045 descriptores distintos. En 1.027 se observaron dos resultados diferentes fuera del ejemplo. En 981 se midió un efecto al combinar capacidades. El uso rutinario de <code>/usa</code> no mostró aprendizaje persistente en ninguno. De 109 retos numéricos con enseñanza explícita, 101 pasaron las dos consultas reservadas en otro proceso y 15 aislaron un único candidato con salidas distintas. No se puede extrapolar el aprendizaje de esos 109 al resto.</p>
+
+<p><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/auditoria/habilidades.csv">Inventario CSV</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/auditoria/habilidades.md">Cómo se verificó</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/auditoria/estatico.json">Auditoría de la base</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/regresion/dialogos.json">Diálogos</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/regresion/ciegas.json">Segunda batería</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/regresion/corte1.json">Primer corte</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/regresion/corte2.json">Segundo corte</a></p>
+
+</section><section id="s6"><h2><span>06</span>Dos millones de comprobaciones adicionales</h2>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Lote y semilla</th>
+  <th style="text-align:right;">Aciertos de 1.000.000</th>
+  <th style="text-align:right;">Fallos</th>
+  <th style="text-align:right;">Errores con confianza ≥ 0,8</th>
+  <th style="text-align:right;">Repeticiones excluidas</th>
+  <th style="text-align:right;">Fallos numéricos resueltos con más datos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/desarrollo/quinto/resumen.json">Quinto · 31078769</a></td>
+  <td style="text-align:right;">999.171</td>
+  <td style="text-align:right;">829</td>
+  <td style="text-align:right;">4</td>
+  <td style="text-align:right;">18</td>
+  <td style="text-align:right;">823/825</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/desarrollo/sexto/resumen.json">Sexto · 74051693</a></td>
+  <td style="text-align:right;">999.117</td>
+  <td style="text-align:right;">883</td>
+  <td style="text-align:right;">0</td>
+  <td style="text-align:right;">20</td>
+  <td style="text-align:right;">880/881</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>Cada campaña recorre trece familias de desarrollo. No se registraron excepciones. Las entradas exactas duplicadas se descartan dentro de cada familia, pero muchas variantes comparten la misma plantilla. El generador conversacional de estos lotes mide sobre todo movimientos de objetos y distractores. Por eso su tasa de éxito no estima el rendimiento del chat libre. Tampoco es una comparación controlada entre versiones, ya que cambió la semilla.</p>
+
+<p>Los cuatro errores con confianza alta del quinto millón ocurrieron cuando el generador utilizó la palabra «como» como nombre. El analizador tomó la frase por una pregunta y dio por vigente la ubicación anterior. Se añadió un control para traslados con un posible interrogativo átono en posición de sujeto. En el <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/regresion/revision-quinto.json">reensayo</a>, las cuatro predicciones equivocadas pasaron a abstenciones. Siguen sin aportar la ubicación correcta.</p>
+
+<p>En el sexto millón hubo 796 abstenciones y 87 errores con valor. El revisor volvió a generar cada fallo numérico y solicitó hasta cuatro lecturas adicionales evitando la coordenada objetivo. Tras 3.524 mediciones se resolvieron 526 de 526 fallos matemáticos y 354 de 355 de generalización. Quedaron dos abstenciones conversacionales y un fallo de generalización. Los aciertos posteriores se mantienen separados de la nota inicial. Este proceso usa oráculos del simulador y no escribe el perfil personal.</p>
+
+<p><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/desarrollo/revision-quinto.json">Análisis del quinto lote</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/desarrollo/revision-sexto.json">Análisis del sexto</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Laboratorio72/LEEME.md">Instrucciones y recuperación</a></p>
+
+</section><section id="s7"><h2><span>07</span>Verificación y continuación</h2>
+
+<ul>
+<li>Pasaron <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/validacion/laboratorio.log">138 pruebas del laboratorio</a> y <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/validacion/observa.log">71 de base y observación</a>. En la <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/regresion/node.log">batería histórica</a> pasaron 2.048 de 2.050. Un control exige el archivo heredado ausente <code>Pruebas67/regreso.json</code>. El otro se omitió porque Chromium aislado no arrancó. No se fabricaron datos de sustitución.</li>
+<li>El paquete incluye la reconstrucción del código inicial y de los cuatro motores retirados. El <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Laboratorio72/reserva5.mjs">guion de reproducción</a> verifica las huellas, crea perfiles temporales, elimina las salidas de las copias y repite ambos motores sobre las tres reservas. La <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/validacion/reserva5.log">repetición</a> reprodujo los resultados sellados. Las pruebas se hicieron en Linux. La opción Termux se comprueba sobre Linux y queda pendiente la verificación en un teléfono Android.</li>
+<li>El siguiente desarrollo debería distinguir entre dato aportado, preferencia y procedencia, y pedir la variable concreta ausente. Para transferencia, conviene estudiar las siete estructuras sin un solo acierto y separar si falla la inducción de origen, la transformación o la elección entre hipótesis. Hay que medir por separado las dos ramas después de cada pregunta y conservar controles negativos.</li>
+<li>Toda reserva que se use para corregir el motor debe pasar a desarrollo. Antes de medir la siguiente revisión hay que registrar un sello nuevo y encargar problemas y oráculos nuevos, sin dar al evaluador el código ni a FRANKY la operación. No quedaron tareas diferidas en marcha.</li>
+</ul>
+
+<p><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/README.md">Guía de uso y respaldo</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Pruebas72/inedita/README.md">Repetir el quinto corte</a> · <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/8029074e8ac4f42815cce04976cfd767a05ad230/FRANKY-72/Laboratorio72/LEEME.md">Campañas reproducibles</a></p>
+</section><footer>FRANKY IA 72 · Genesis &nbsp; / &nbsp; Los enlaces remiten al código y los datos archivados en GitHub. La lectura de este informe funciona sin conexión.</footer></main></body></html>

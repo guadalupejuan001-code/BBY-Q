@@ -1,0 +1,766 @@
+[
+  {
+    "nombre": "Física, español, conteo ecológico, aritmética y trayectoria en cuatro dimensiones",
+    "plan": {
+      "datos": {
+        "frase": "Un coche viaja a 6 m/s durante 5 segundos. ¿Qué distancia recorre?",
+        "relato": "Si había 20 conejos, nacen 6 y mueren 3, ¿cuántos quedan?",
+        "z": 0,
+        "pos": [
+          0,
+          3,
+          -7,
+          2
+        ],
+        "vel": [
+          1,
+          -2,
+          0,
+          5
+        ]
+      },
+      "meta": "fin",
+      "pasos": [
+        {
+          "id": "trayectoria",
+          "da": "fin",
+          "usa": [
+            "pos",
+            "vel",
+            "t"
+          ]
+        },
+        {
+          "id": "I-07",
+          "da": "t",
+          "usa": [
+            "d",
+            "n",
+            "z",
+            "z"
+          ]
+        },
+        {
+          "id": "ciencia",
+          "da": "n",
+          "usa": [
+            "relato"
+          ]
+        },
+        {
+          "id": "ciencia",
+          "da": "d",
+          "usa": [
+            "frase"
+          ]
+        }
+      ]
+    },
+    "cambio": {
+      "relato": "Si había 20 conejos, nacen 6 y mueren 8, ¿cuántos quedan?"
+    },
+    "antes": {
+      "estado": "resuelto",
+      "valor": [
+        53,
+        -103,
+        -7,
+        267
+      ],
+      "confianza": 1,
+      "prueba": [
+        {
+          "id": "ciencia",
+          "da": "d",
+          "usa": [
+            "frase"
+          ],
+          "valor": 30,
+          "evidencia": {
+            "metodo": "d = v · t",
+            "unidad": "m",
+            "fuente": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/3-resumen"
+          }
+        },
+        {
+          "id": "ciencia",
+          "da": "n",
+          "usa": [
+            "relato"
+          ],
+          "valor": 23,
+          "evidencia": {
+            "metodo": "censo de un único grupo de animales",
+            "unidad": "conejos",
+            "fuente": "https://openstax.org/books/biology-2e/pages/45-chapter-summary"
+          }
+        },
+        {
+          "id": "I-07",
+          "da": "t",
+          "usa": [
+            "d",
+            "n",
+            "z",
+            "z"
+          ],
+          "valor": 53,
+          "evidencia": "i2:sum"
+        },
+        {
+          "id": "trayectoria",
+          "da": "fin",
+          "usa": [
+            "pos",
+            "vel",
+            "t"
+          ],
+          "valor": [
+            53,
+            -103,
+            -7,
+            267
+          ],
+          "evidencia": "Movimiento uniforme en 4 dimensiones"
+        }
+      ],
+      "fallos": []
+    },
+    "despues": {
+      "estado": "resuelto",
+      "valor": [
+        48,
+        -93,
+        -7,
+        242
+      ],
+      "confianza": 1,
+      "prueba": [
+        {
+          "id": "ciencia",
+          "da": "d",
+          "usa": [
+            "frase"
+          ],
+          "valor": 30,
+          "evidencia": {
+            "metodo": "d = v · t",
+            "unidad": "m",
+            "fuente": "https://openstax.org/books/f%C3%ADsica-universitaria-volumen-1/pages/3-resumen"
+          }
+        },
+        {
+          "id": "ciencia",
+          "da": "n",
+          "usa": [
+            "relato"
+          ],
+          "valor": 18,
+          "evidencia": {
+            "metodo": "censo de un único grupo de animales",
+            "unidad": "conejos",
+            "fuente": "https://openstax.org/books/biology-2e/pages/45-chapter-summary"
+          }
+        },
+        {
+          "id": "I-07",
+          "da": "t",
+          "usa": [
+            "d",
+            "n",
+            "z",
+            "z"
+          ],
+          "valor": 48,
+          "evidencia": "i2:sum"
+        },
+        {
+          "id": "trayectoria",
+          "da": "fin",
+          "usa": [
+            "pos",
+            "vel",
+            "t"
+          ],
+          "valor": [
+            48,
+            -93,
+            -7,
+            242
+          ],
+          "evidencia": "Movimiento uniforme en 4 dimensiones"
+        }
+      ],
+      "fallos": []
+    }
+  },
+  {
+    "nombre": "Abstracción relacional, tabla periódica e invención de un programa corto",
+    "plan": {
+      "datos": {
+        "inicio": "sol"
+      },
+      "meta": "fin",
+      "pasos": [
+        {
+          "id": "^conecta",
+          "da": "elemento",
+          "usa": [
+            "inicio"
+          ]
+        },
+        {
+          "id": "elemento",
+          "da": "z",
+          "usa": [
+            "elemento"
+          ],
+          "campo": "z"
+        },
+        {
+          "id": "~programa",
+          "da": "fin",
+          "usa": [
+            "z"
+          ]
+        }
+      ]
+    },
+    "cambio": {
+      "inicio": "abril"
+    },
+    "antes": {
+      "estado": "resuelto",
+      "valor": 289,
+      "confianza": 0.228,
+      "prueba": [
+        {
+          "id": "^conecta",
+          "da": "elemento",
+          "usa": [
+            "inicio"
+          ],
+          "valor": "oxígeno",
+          "evidencia": [
+            {
+              "via": [
+                [
+                  "envia",
+                  1
+                ],
+                [
+                  "designa",
+                  1
+                ]
+              ],
+              "valor": "oxígeno",
+              "ids": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "id": "elemento",
+          "da": "z",
+          "usa": [
+            "elemento"
+          ],
+          "campo": "z",
+          "valor": 8,
+          "evidencia": "Tabla periódica de FRANKY 60"
+        },
+        {
+          "id": "~programa",
+          "da": "fin",
+          "usa": [
+            "z"
+          ],
+          "valor": 289,
+          "evidencia": [
+            {
+              "nombre": "uno",
+              "entrada": 8,
+              "estado": "hipotesis",
+              "valor": 17,
+              "confianza": 0.228,
+              "motivo": "Extrapolación fuera del intervalo medido. Puede haber cambios aún sin observar.",
+              "evidencia": [
+                {
+                  "formula": "2·x+1",
+                  "soporte": 4,
+                  "errores": [],
+                  "x": 8,
+                  "pronostico": 17
+                }
+              ]
+            },
+            {
+              "nombre": "dos",
+              "entrada": 17,
+              "estado": "hipotesis",
+              "valor": 289,
+              "confianza": 0.25,
+              "motivo": "Extrapolación fuera del intervalo medido. Puede haber cambios aún sin observar.",
+              "evidencia": [
+                {
+                  "formula": "x²",
+                  "soporte": 6,
+                  "errores": [],
+                  "x": 17,
+                  "pronostico": 289
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "fallos": []
+    },
+    "despues": {
+      "estado": "resuelto",
+      "valor": 169,
+      "confianza": 0.26,
+      "prueba": [
+        {
+          "id": "^conecta",
+          "da": "elemento",
+          "usa": [
+            "inicio"
+          ],
+          "valor": "carbono",
+          "evidencia": [
+            {
+              "via": [
+                [
+                  "envia",
+                  1
+                ],
+                [
+                  "designa",
+                  1
+                ]
+              ],
+              "valor": "carbono",
+              "ids": [
+                3,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "elemento",
+          "da": "z",
+          "usa": [
+            "elemento"
+          ],
+          "campo": "z",
+          "valor": 6,
+          "evidencia": "Tabla periódica de FRANKY 60"
+        },
+        {
+          "id": "~programa",
+          "da": "fin",
+          "usa": [
+            "z"
+          ],
+          "valor": 169,
+          "evidencia": [
+            {
+              "nombre": "uno",
+              "entrada": 6,
+              "estado": "hipotesis",
+              "valor": 13,
+              "confianza": 0.26,
+              "motivo": "Extrapolación fuera del intervalo medido. Puede haber cambios aún sin observar.",
+              "evidencia": [
+                {
+                  "formula": "2·x+1",
+                  "soporte": 4,
+                  "errores": [],
+                  "x": 6,
+                  "pronostico": 13
+                }
+              ]
+            },
+            {
+              "nombre": "dos",
+              "entrada": 13,
+              "estado": "hipotesis",
+              "valor": 169,
+              "confianza": 0.281,
+              "motivo": "Extrapolación fuera del intervalo medido. Puede haber cambios aún sin observar.",
+              "evidencia": [
+                {
+                  "formula": "x²",
+                  "soporte": 6,
+                  "errores": [],
+                  "x": 13,
+                  "pronostico": 169
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "fallos": []
+    }
+  },
+  {
+    "nombre": "Recuerdo de un experimento, recuento metacognitivo y programa del banco",
+    "plan": {
+      "datos": {
+        "tabla": "aforo",
+        "indice": 1,
+        "z": 0
+      },
+      "meta": "fin",
+      "pasos": [
+        {
+          "id": "experiencia",
+          "da": "dato",
+          "usa": [
+            "tabla",
+            "indice"
+          ]
+        },
+        {
+          "id": "balance",
+          "da": "n",
+          "usa": [
+            "tabla"
+          ],
+          "campo": "ventana"
+        },
+        {
+          "id": "I-07",
+          "da": "fin",
+          "usa": [
+            "dato",
+            "n",
+            "z",
+            "z"
+          ]
+        }
+      ]
+    },
+    "cambio": {
+      "indice": 2
+    },
+    "antes": {
+      "estado": "resuelto",
+      "valor": 14,
+      "confianza": 1,
+      "prueba": [
+        {
+          "id": "experiencia",
+          "da": "dato",
+          "usa": [
+            "tabla",
+            "indice"
+          ],
+          "valor": 6,
+          "evidencia": {
+            "tipo": "prueba",
+            "nombre": "aforo",
+            "fuente": "32af04930d16e0b04292730ec1766e9c87cc4b5a437125a7dbd38e04aa1d2034",
+            "x": 1,
+            "y": 6,
+            "antes": 6,
+            "confianza": 0.297,
+            "resultado": "confirmacion",
+            "criterio": {
+              "utilidad": 1,
+              "debilidad": 0.75,
+              "incertidumbre": 0.7030000000000001,
+              "curiosidad": 0.4472135954999579,
+              "avance": 0.25
+            },
+            "estrategia": "separar hipótesis",
+            "alternativas": [
+              "4·x+2"
+            ],
+            "analogias": [
+              {
+                "origen": "uno",
+                "valor": 6,
+                "confianza": 0.297
+              }
+            ],
+            "adoptada": null,
+            "despues": [
+              "4·x+2"
+            ],
+            "motivo": "Predicción de una regla compatible dentro del intervalo observado.",
+            "recompensa": ""
+          }
+        },
+        {
+          "id": "balance",
+          "da": "n",
+          "usa": [
+            "tabla"
+          ],
+          "campo": "ventana",
+          "valor": 8,
+          "evidencia": "Experimentos del diario activo"
+        },
+        {
+          "id": "I-07",
+          "da": "fin",
+          "usa": [
+            "dato",
+            "n",
+            "z",
+            "z"
+          ],
+          "valor": 14,
+          "evidencia": "i2:sum"
+        }
+      ],
+      "fallos": []
+    },
+    "despues": {
+      "estado": "resuelto",
+      "valor": 18,
+      "confianza": 1,
+      "prueba": [
+        {
+          "id": "experiencia",
+          "da": "dato",
+          "usa": [
+            "tabla",
+            "indice"
+          ],
+          "valor": 10,
+          "evidencia": {
+            "tipo": "prueba",
+            "nombre": "aforo",
+            "fuente": "32af04930d16e0b04292730ec1766e9c87cc4b5a437125a7dbd38e04aa1d2034",
+            "x": 2,
+            "y": 10,
+            "antes": 10,
+            "confianza": 0.395,
+            "resultado": "confirmacion",
+            "criterio": {
+              "utilidad": 1,
+              "debilidad": 0.6,
+              "incertidumbre": 0.605,
+              "curiosidad": 0.4082482904638631,
+              "avance": 0.5
+            },
+            "estrategia": "separar hipótesis",
+            "alternativas": [
+              "4·x+2"
+            ],
+            "analogias": [
+              {
+                "origen": "uno",
+                "valor": 10,
+                "confianza": 0.395
+              }
+            ],
+            "adoptada": null,
+            "despues": [
+              "4·x+2"
+            ],
+            "motivo": "Predicción de una regla compatible dentro del intervalo observado.",
+            "recompensa": ""
+          }
+        },
+        {
+          "id": "balance",
+          "da": "n",
+          "usa": [
+            "tabla"
+          ],
+          "campo": "ventana",
+          "valor": 8,
+          "evidencia": "Experimentos del diario activo"
+        },
+        {
+          "id": "I-07",
+          "da": "fin",
+          "usa": [
+            "dato",
+            "n",
+            "z",
+            "z"
+          ],
+          "valor": 18,
+          "evidencia": "i2:sum"
+        }
+      ],
+      "fallos": []
+    }
+  },
+  {
+    "nombre": "Representación de una tesis, objeciones y lógica de argumentación",
+    "plan": {
+      "datos": {
+        "s": "foro",
+        "r": "tema",
+        "tesis": [
+          "publicar",
+          "objeción",
+          "consentimiento"
+        ],
+        "objeciones": [
+          [
+            "objeción",
+            "publicar"
+          ],
+          [
+            "consentimiento",
+            "objeción"
+          ]
+        ]
+      },
+      "meta": "fin",
+      "pasos": [
+        {
+          "id": "consulta",
+          "da": "debate",
+          "usa": [
+            "s",
+            "r"
+          ]
+        },
+        {
+          "id": "argumentos",
+          "da": "fin",
+          "usa": [
+            "tesis",
+            "objeciones",
+            "debate"
+          ]
+        }
+      ]
+    },
+    "cambio": {
+      "s": "asamblea"
+    },
+    "antes": {
+      "estado": "resuelto",
+      "valor": "admisible",
+      "confianza": 0.9,
+      "prueba": [
+        {
+          "id": "consulta",
+          "da": "debate",
+          "usa": [
+            "s",
+            "r"
+          ],
+          "valor": "publicar",
+          "evidencia": [
+            {
+              "id": 5,
+              "sujeto": "foro",
+              "relacion": "tema",
+              "objeto": "publicar",
+              "positivo": true,
+              "tiempo": 0,
+              "perspectiva": "",
+              "corregir": false,
+              "fuente": ""
+            }
+          ]
+        },
+        {
+          "id": "argumentos",
+          "da": "fin",
+          "usa": [
+            "tesis",
+            "objeciones",
+            "debate"
+          ],
+          "valor": "admisible",
+          "evidencia": {
+            "tema": "publicar",
+            "traza": [
+              {
+                "admitido": "consentimiento",
+                "defendidoDe": []
+              },
+              {
+                "rechazado": "objeción",
+                "por": "consentimiento"
+              },
+              {
+                "admitido": "publicar",
+                "defendidoDe": [
+                  "objeción"
+                ]
+              }
+            ],
+            "pendientes": []
+          }
+        }
+      ],
+      "fallos": []
+    },
+    "despues": {
+      "estado": "resuelto",
+      "valor": "refutada",
+      "confianza": 0.9,
+      "prueba": [
+        {
+          "id": "consulta",
+          "da": "debate",
+          "usa": [
+            "s",
+            "r"
+          ],
+          "valor": "objeción",
+          "evidencia": [
+            {
+              "id": 6,
+              "sujeto": "asamblea",
+              "relacion": "tema",
+              "objeto": "objeción",
+              "positivo": true,
+              "tiempo": 0,
+              "perspectiva": "",
+              "corregir": false,
+              "fuente": ""
+            }
+          ]
+        },
+        {
+          "id": "argumentos",
+          "da": "fin",
+          "usa": [
+            "tesis",
+            "objeciones",
+            "debate"
+          ],
+          "valor": "refutada",
+          "evidencia": {
+            "tema": "objeción",
+            "traza": [
+              {
+                "admitido": "consentimiento",
+                "defendidoDe": []
+              },
+              {
+                "rechazado": "objeción",
+                "por": "consentimiento"
+              },
+              {
+                "admitido": "publicar",
+                "defendidoDe": [
+                  "objeción"
+                ]
+              }
+            ],
+            "pendientes": []
+          }
+        }
+      ],
+      "fallos": []
+    }
+  }
+]
