@@ -136,7 +136,7 @@ function especializado(q,grafo){
  }
  return false
 }
-export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
+export function crearGenesis72(p,guardar,{detener=()=>false,leer,previo=()=>null}={}){
  const grafo=crearSemantica72(),relato=crearRelato72()
  let foco=null,ultimo=null
  function borrar(){grafo.borrar();relato.borrar();foco=ultimo=null}
@@ -233,6 +233,13 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer}={}){
       !normal59(q).split(' ').some(x=>['segun','cree','piensa','antes','vio'].includes(x))&&
       (local.valor===null||normal59(String(local.valor))!==normal59(String(ultimo.valor)))
     if(local&&(!ultimo||ultimo.estado==='desconocido'||actualizar||local.decisivo===true)){
+     // Una pregunta sugerida por coincidencia parcial debe ceder ante
+     // una respuesta del hilo que ya conoce la relación. Cada lector
+     // recibe el turno una sola vez, incluso si se abstiene.
+     if(local.secundaria){
+      const alternativa=previo(q,pausa)
+      if(alternativa!=null){ultimo=null;return alternativa}
+     }
      ultimo=local
      return local.texto
     }

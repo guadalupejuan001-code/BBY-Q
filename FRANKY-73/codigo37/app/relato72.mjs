@@ -377,14 +377,16 @@ export function crearRelato72(){
     q.some(x=>x.n!==null||x.k==='cada')||
     partes.some(({xs})=>xs.some(x=>x.k==='cada')&&xs.some(x=>x.n!==null))))return magnitudes72(filas,q,recursosRelato72)
   if(partes.some(p=>p.xs.some(x=>x.k==='excepto'||x.k==='salvo')))return excepciones(filas,q)
-  return razonarSerie72(filas,q,recursosRelato72)??
+  const resuelta=razonarSerie72(filas,q,recursosRelato72)??
       magnitudes72(filas,q,recursosRelato72)??
       conjuntos72(filas,q,recursosRelato72)??
       implicaciones(filas,q)??consultarTablas(partes,q)??
       participantes72(filas,q,recursosRelato72)??
       denominaciones73(filas,q,recursosRelato72)??
-      proyeccion73(filas,q,recursosRelato72)??
-      laguna73(filas,q,recursosRelato72)
+      proyeccion73(filas,q,recursosRelato72)
+  if(resuelta)return resuelta
+  const parcial=laguna73(filas,q,recursosRelato72)
+  return parcial?Object.freeze({...parcial,secundaria:true}):null
  }
  return {turno,borrar}
 }

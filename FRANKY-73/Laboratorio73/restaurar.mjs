@@ -8,13 +8,13 @@ import {gunzipSync} from 'node:zlib'
 export const raiz=fileURLToPath(new URL('../',import.meta.url))
 export const correr=(cwd,cmd,...args)=>execFileSync(cmd,args,{cwd,encoding:'utf8',timeout:600000,maxBuffer:16000000,stdio:['ignore','pipe','inherit']})
 export const revisar=(cwd,lista)=>correr(cwd,'sha256sum','--quiet','-c',lista)
-export function restaurar73(primera=false){
+export function restaurar73(corte='final'){
  const dir=mkdtempSync(join(tmpdir(),'comparar73-'))
  const original=join(dir,'A'),actual=join(dir,'B')
  try{
   for(const ruta of [original,actual])for(const sub of ['codigo37','Laboratorio60'])cpSync(join(raiz,sub),join(ruta,sub),{recursive:true})
   const antes=join(raiz,'Pruebas73/base72')
-  const sello=join(raiz,'Pruebas73',primera?'primera':'')
+  const sello=join(raiz,'Pruebas73',['primera','segunda'].includes(corte)?corte:'')
   function deshacer(base,destino){
    const piezas=JSON.parse(gunzipSync(readFileSync(join(base,'restaurar.json.gz'))))
    for(const [k,b] of Object.entries(piezas)){
@@ -25,7 +25,7 @@ export function restaurar73(primera=false){
    }
   }
   deshacer(antes,original)
-  if(primera)deshacer(sello,actual)
+  if(corte!=='final')deshacer(sello,actual)
   function verificar(){
    revisar(original,join(antes,'sello72.sha256'))
    revisar(actual,join(sello,'sello73.sha256'))

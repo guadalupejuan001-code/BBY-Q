@@ -24,6 +24,10 @@ const menciona=(a,xs)=>xs.some(b=>a.k===b.k||a.raiz===b.raiz)
 // Los conectores anafóricos sólo pueden tomar una frase inmediatamente previa.
 export function motivo73(filas,q,{leer,igual}){
  if(q.length<3||q.length>32||excluida(q)||q[0].k!=='por'||q[1].k!=='que')return null
+ // En un relato personal el módulo de memoria afectiva mantiene
+ // separado el motivo de la reacción y administra su borrado.
+ const personal=grupo('yo mi mis nosotros nosotras nuestro nuestra me nos')
+ if(filas.some(f=>leer(f.s).some(x=>personal.has(x.k))))return null
  const rasgos=q.slice(2).filter(contenido)
  if(!rasgos.length)return null
  const demandas=rasgos.filter(sustantivo)
@@ -65,11 +69,17 @@ export function laguna73(filas,q,{leer,igual}){
  if(!filas.length||q.length<3||q.length>25||excluida(q)||q.some(x=>x.n!==null||['o','y','antes','despues','pasaria','segun','podria','significa','cada'].includes(x.k)))return null
  const j=q.findIndex(t=>['que','quien','cuando','donde','adonde','como','cual'].includes(t.k))
  if(j<0||j>1||j===1&&q[0].k==='por')return null
+ // Una pregunta dirigida al agente requiere consultar sus datos de
+ // identidad. No se presupone una incógnita dentro de la narración.
+ if(q.some(t=>['te','tu','tus','ti','usted','ustedes'].includes(t.k)))return null
  const modo=q[j].k,post=q.slice(j+1)
  const verbo=post.find(x=>x.forma&&!funcion.has(x.k)&&!debil.has(x.v))
  const esNombre=modo==='como'&&verbo?.v==='llamar'
  let propiedad=modo==='que'&&sustantivo(post[0])?post[0]:null
  if(modo==='cual'&&post[0]?.v==='ser'&&post.length>2)propiedad=post.slice(1).find(sustantivo)
+ // Una única palabra entre interrogativo y sujeto podría ser un
+ // predicado nuevo. Exigir una marca de relación para tratarla como campo.
+ if(propiedad&&!post.some(t=>t.forma||['de','del','para','en','con','a'].includes(t.k)))return null
  if(!propiedad&&!['donde','adonde','quien','cuando'].includes(modo)&&!esNombre)return null
  const temas=post.filter(x=>x!==propiedad&&sustantivo(x))
  const pistas=post.filter(x=>sustantivo(x)||x===verbo)
@@ -99,7 +109,7 @@ export function laguna73(filas,q,{leer,igual}){
   if(j===1&&destinos.has(q[0].k)&&!temporal.has(propiedad.k))campo+=' de destino'
   if(j===1&&q[0].k==='desde')campo+=' de origen'
  }
- if(!campo||!nombre&&!verbo)return null
+ if(!campo||!nombre&&(!verbo||modo==='quien'))return null
  const asunto=nombre?' de «'+nombre+'»':''
  if(modo==='quien'&&verbo&&nombre){
   const objeto=post.indexOf(verbo)

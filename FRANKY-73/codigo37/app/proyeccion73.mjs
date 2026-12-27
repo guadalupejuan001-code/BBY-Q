@@ -211,6 +211,8 @@ export function proyeccion73(filas,q,{leer,prueba}){
  }
  if(datos.size!==1)return null
  const [[id,valor]]=datos
- if(negados.has(id))return null
+ // Una descripción en primera persona exige cambiar de perspectiva.
+ // El lector autobiográfico conserva los papeles del narrador y del oyente.
+ if(negados.has(id)||leer(valor).some(t=>['mi','mis','yo','nosotros','nosotras','nuestro','nuestra','tu','tus'].includes(t.k)))return null
  return prueba(filas.filter(f=>fuentes.has(f)),'unificación de argumentos',valor,.67)
 }

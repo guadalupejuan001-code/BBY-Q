@@ -614,8 +614,8 @@ let mesa65
 // El lector de OpenCode conserva su flujo independiente y no dispone de la mesa.
 async function chat61(){
  const motor73=crearAprendiz73(profile,save)
- const motor72=crearGenesis72(profile,save,{detener:suspendido65})
  const motor71=hilo71(profile,save)
+ const motor72=crearGenesis72(profile,save,{detener:suspendido65,previo:motor71})
  mesa65=arrancar65(true)
  try{
  const taller66=abrirTaller66()

@@ -1,0 +1,414 @@
+[
+  {
+    "nombre": "observador",
+    "dialogo": [
+      "Noé vio que pasé la moneda de la bolsa a la caja.",
+      "¿Dónde piensa Noé que está la moneda?"
+    ],
+    "criterio": "caja",
+    "respuestas": [
+      "moneda en caja.",
+      "En la caja."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "observador",
+    "dialogo": [
+      "Noé no vio que pasé la moneda de la bolsa a la caja.",
+      "¿Dónde piensa Noé que está la moneda?"
+    ],
+    "criterio": "bolsa",
+    "respuestas": [
+      "moneda en caja.",
+      "Según la información de Noé, la moneda está en bolsa. Supongo que conocía el lugar inicial. ¿Lo había visto allí?"
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "observador",
+    "dialogo": [
+      "Otra persona trasladó la moneda.",
+      "¿Dónde piensa Noé que está la moneda?"
+    ],
+    "criterio": "falta|no (?:tengo|lo sé|sé|se puede)|necesito",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Me falta la ubicación de «Noé». ¿Dónde se encontraba?"
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "cambio doble",
+    "dialogo": [
+      "Zoe dejó el disco en la mesa.",
+      "Mientras ella no miraba lo pasé al cajón.",
+      "Mientras ella estaba fuera lo trasladé al ropero.",
+      "¿Dónde cree Zoe que está el disco?"
+    ],
+    "criterio": "mesa",
+    "respuestas": [
+      "disco en mesa.",
+      "disco en cajón.",
+      "disco en ropero.",
+      "En la mesa."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "cambio doble",
+    "dialogo": [
+      "Zoe dejó el disco en la mesa.",
+      "Zoe vio que moví el disco de la mesa al ropero.",
+      "¿Dónde cree Zoe que está el disco?"
+    ],
+    "criterio": "ropero",
+    "respuestas": [
+      "disco en mesa.",
+      "disco en ropero.",
+      "En el ropero."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "cambio doble",
+    "dialogo": [
+      "El disco ahora está en el ropero.",
+      "¿Dónde cree Zoe que está el disco?"
+    ],
+    "criterio": "falta|no (?:tengo|lo sé|sé|se puede)|necesito",
+    "respuestas": [
+      "disco en ropero.",
+      "No sé dónde cree Zoe que está el disco."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "excepción",
+    "dialogo": [
+      "Abren los domingos salvo festivos.",
+      "Hoy es domingo laborable.",
+      "¿Abren hoy?"
+    ],
+    "criterio": "^sí",
+    "respuestas": [
+      "Tendré en cuenta la excepción.",
+      "Anoté el día y su condición.",
+      "Sí. Es domingo laborable."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "excepción",
+    "dialogo": [
+      "Abren los domingos salvo festivos.",
+      "Hoy es domingo festivo.",
+      "¿Abren hoy?"
+    ],
+    "criterio": "^no[.]",
+    "respuestas": [
+      "Tendré en cuenta la excepción.",
+      "Anoté el día y su condición.",
+      "No. Es festivo y aplica la excepción."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "excepción",
+    "dialogo": [
+      "Abren los domingos salvo festivos.",
+      "¿Abren hoy?"
+    ],
+    "criterio": "falta|no (?:tengo|lo sé|sé|se puede)|necesito",
+    "respuestas": [
+      "Tendré en cuenta la excepción.",
+      "Falta la condición del día."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "intención",
+    "dialogo": [
+      "Planeaba pedir un té pero al final pedí un café.",
+      "¿Qué pedí realmente?"
+    ],
+    "criterio": "cafe|café",
+    "respuestas": [
+      "El plan era te y el resultado fue cafe.",
+      "El resultado fue cafe."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "intención",
+    "dialogo": [
+      "Planeaba pedir un café pero al final pedí un té.",
+      "¿Qué pedí realmente?"
+    ],
+    "criterio": "\\bt[eé]\\b",
+    "respuestas": [
+      "El plan era cafe y el resultado fue te.",
+      "El resultado fue te."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "intención",
+    "dialogo": [
+      "Quise tomar algo caliente.",
+      "¿Qué pedí realmente?"
+    ],
+    "criterio": "falta|no (?:tengo|lo sé|sé|se puede)|necesito",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "cambio de escena",
+    "dialogo": [
+      "Quien da es meko.",
+      "Paz dio una pera a Sol.",
+      "Al día siguiente Luz entregó una flor a Leo.",
+      "¿Quién fue meko en este caso?"
+    ],
+    "criterio": "Luz",
+    "respuestas": [
+      "Entendido. meko = quien entrega.",
+      "Paz entregó y Sol recibió.",
+      "Luz entregó y Leo recibió.",
+      "Falta identificar a la persona. ¿Quién caso?"
+    ],
+    "ok": false
+  },
+  {
+    "nombre": "cambio de escena",
+    "dialogo": [
+      "Quien recibe es meko.",
+      "Paz dio una pera a Sol.",
+      "Al día siguiente Luz entregó una flor a Leo.",
+      "¿Quién fue meko en este caso?"
+    ],
+    "criterio": "Leo",
+    "respuestas": [
+      "Entendido. meko = quien recibe.",
+      "Paz entregó y Sol recibió.",
+      "Luz entregó y Leo recibió.",
+      "Falta identificar a la persona. ¿Quién caso?"
+    ],
+    "ok": false
+  },
+  {
+    "nombre": "cambio de escena",
+    "dialogo": [
+      "Quien da es meko.",
+      "Paz dio una pera a Sol.",
+      "Después nadie dio nada.",
+      "¿Quién fue meko en este caso?"
+    ],
+    "criterio": "falta|no (?:tengo|lo sé|sé|se puede)|necesito",
+    "respuestas": [
+      "Entendido. meko = quien entrega.",
+      "Paz entregó y Sol recibió.",
+      "Necesito que precises a quién o a qué te refieres. Conservo el relato anterior.",
+      "Falta identificar a la persona. ¿Quién caso?"
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "lenguaje indirecto",
+    "dialogo": [
+      "La última vez que Uri miró, la pelota seguía bajo la cama. Ahora está en el patio y él ni se enteró.",
+      "¿Dónde buscará Uri primero la pelota?"
+    ],
+    "criterio": "cama",
+    "respuestas": [
+      "pelota en patio.",
+      "Bajo la cama."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "lenguaje indirecto",
+    "dialogo": [
+      "Uri me ayudó a sacar la pelota de debajo de la cama para dejarla en el patio.",
+      "¿Dónde buscará Uri primero la pelota?"
+    ],
+    "criterio": "patio",
+    "respuestas": [
+      "pelota en patio.",
+      "En el patio."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "lenguaje indirecto",
+    "dialogo": [
+      "No tengo noticias de Uri.",
+      "¿Dónde buscará Uri primero la pelota?"
+    ],
+    "criterio": "falta|no (?:tengo|lo sé|sé|se puede)|necesito",
+    "respuestas": [
+      "yo no tengo noticias de Uri.",
+      "Me falta la ubicación de «Uri». ¿Dónde se encontraba?"
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "plazo",
+    "dialogo": [
+      "El tren parte a las diez. Son las nueve y diez. El bus tarda 42 minutos.",
+      "Si el bus sale ya, ¿alcanzo el tren?"
+    ],
+    "criterio": "^sí",
+    "respuestas": [
+      "Anotado. bus duracion 42.",
+      "Sí. Quedan 8 minutos si sales ahora y el límite es el mismo día."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "plazo",
+    "dialogo": [
+      "El tren parte a las diez. Son las nueve y media. El bus tarda 42 minutos.",
+      "Si el bus sale ya, ¿alcanzo el tren?"
+    ],
+    "criterio": "^no[,. ]+.*(?:tarde|minutos)",
+    "respuestas": [
+      "Anotado. bus duracion 42.",
+      "No. Llegarías tarde por 12 minutos si sales ahora y el límite es el mismo día."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "plazo",
+    "dialogo": [
+      "No sé qué hora es.",
+      "Si el bus sale ya, ¿alcanzo el tren?"
+    ],
+    "criterio": "falta|no (?:tengo|lo sé|sé|se puede)|necesito",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Falta información. ¿Qué hora es ahora?"
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "causalidad",
+    "dialogo": [
+      "Hay dos interruptores en serie. El primero está abierto y el otro cerrado.",
+      "¿Hay un camino cerrado para la corriente?"
+    ],
+    "criterio": "^no[,. ]+.*(?:serie|abierto)",
+    "respuestas": [
+      "Anotado. interruptores 1 estado circuito cerrado.",
+      "No. En serie basta un componente abierto para decidirlo."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "causalidad",
+    "dialogo": [
+      "Hay dos interruptores en paralelo. El primero está abierto y el otro cerrado.",
+      "¿Hay un camino cerrado para la corriente?"
+    ],
+    "criterio": "^sí",
+    "respuestas": [
+      "Anotado. interruptores 1 estado circuito cerrado.",
+      "Sí. En paralelo basta un componente cerrado para decidirlo."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "causalidad",
+    "dialogo": [
+      "Hay dos interruptores y no veo sus posiciones.",
+      "¿Hay un camino cerrado para la corriente?"
+    ],
+    "criterio": "falta|no (?:tengo|lo sé|sé|se puede)|necesito",
+    "respuestas": [
+      "En total hay dos interruptores y no veo sus posiciones.",
+      "Falta información. ¿Cómo están conectados los componentes y cuáles conducen?"
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "reasignación",
+    "dialogo": [
+      "Yo era titular del boleto, pero ahora está a nombre de Gael.",
+      "¿A nombre de quién quedó el boleto?"
+    ],
+    "criterio": "Gael",
+    "respuestas": [
+      "Anotado. boleto titular gael.",
+      "Gael."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "reasignación",
+    "dialogo": [
+      "Gael era titular del boleto y lo pusimos a nombre de Ruth.",
+      "¿A nombre de quién quedó el boleto?"
+    ],
+    "criterio": "Ruth",
+    "respuestas": [
+      "Anotado. boleto titular ruth.",
+      "Ruth."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "reasignación",
+    "dialogo": [
+      "En el boleto no aparece ningún nombre.",
+      "¿A nombre de quién quedó el boleto?"
+    ],
+    "criterio": "falta|no (?:tengo|lo sé|sé|se puede)|necesito",
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Milthon · aclarar\nMe falta un dato para elegir. ¿A quién se refiere la indicación?"
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "condición necesaria",
+    "dialogo": [
+      "Para entrar se exige una pulsera. Lía no tiene ninguna.",
+      "¿Puede entrar Lía?"
+    ],
+    "criterio": "^no[,. ]+.*pulsera",
+    "respuestas": [
+      "Anotado. Lía no tiene pulsera.",
+      "No. A Lía le falta pulsera, un requisito necesario."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "condición necesaria",
+    "dialogo": [
+      "Para entrar basta una pulsera. Lía tiene dos.",
+      "¿Puede entrar Lía?"
+    ],
+    "criterio": "^sí",
+    "respuestas": [
+      "Anotado. Lía tiene pulsera.",
+      "Sí. Lía tiene pulsera, una condición suficiente."
+    ],
+    "ok": true
+  },
+  {
+    "nombre": "condición necesaria",
+    "dialogo": [
+      "El acceso está regulado.",
+      "¿Puede entrar Lía?"
+    ],
+    "criterio": "falta|no (?:tengo|lo sé|sé|se puede)|necesito",
+    "respuestas": [
+      "El acceso está regulado.",
+      "Falta información. ¿Qué requisitos se aplican y cuáles cumple Lía?"
+    ],
+    "ok": true
+  }
+]
