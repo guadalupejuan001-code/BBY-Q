@@ -1,167 +1,227 @@
 # FRANKY IA 72 · Genesis
 
-[Instalación y uso](README.md) · [Inventario](Pruebas72/auditoria/habilidades.csv) · [Reproducción de la evaluación final](Pruebas72/inedita/README.md) · [Registro de pruebas](Pruebas72/)
+[Instalación](README.md) · [Inventario](Pruebas72/auditoria/habilidades.csv) · [Reproducir las evaluaciones](Pruebas72/inedita/README.md) · [Registros](Pruebas72/)
 
-## Resultados inéditos tras la última congelación
+## Resultados inéditos del sexto corte
 
-**FRANKY acertó 17 de 72 conversaciones y 82 de 360 consultas numéricas en familias inventadas.** Con los mismos problemas, el punto de partida acertó 7 y 34, respectivamente. Se observan mejoras en ambos paneles. Las metas de superar el 90 % quedan lejos. La dificultad principal sigue siendo aplicar relaciones nuevas cuando cambia la forma de expresarlas o la estructura de la regla.
+**En contexto, FRANKY pasó de 7 a 10 aciertos sobre 60 historias nuevas. La transferencia a familias inventadas empató en 421/720 en la prueba principal.** Una segunda prueba encontró una ventaja con 64 observaciones de origen, concentrada en una de las 16 leyes. La conversación libre quedó en 9/72 en ambas versiones. Los resultados siguen lejos de los objetivos.
 
-Se desarrollaron dos revisiones desde `b642d82`, manteniendo intacta la edición 71 en `7a4e7c4`. La última quedó fijada en `3bf5e67` y el [sello de 741 archivos](Pruebas72/sello72.sha256) en `a94a42c`. Después se encargó cada panel a un agente independiente sin acceso a las soluciones, el código o los exámenes anteriores. La revisión final usa Node 24.22.3 en Linux. Las tres pruebas comparan la entrega inicial A y la final B, con B ejecutada primero.
+Se partió de [`509ac04`](https://github.com/guadalupejuan001-code/BBY-Q/tree/509ac04d87d8075fb0d310f96b8b6ff863d86813/FRANKY-72) (A). El [motor `9295a51`](https://github.com/guadalupejuan001-code/BBY-Q/commit/9295a517e7088097ba709634b571c1bcd8e3818a) (B) quedó congelado antes de encargar las pruebas. El [sello de 747 archivos](Pruebas72/sello72.sha256) se publicó en `3ab3e98`. Después se añadieron evaluadores, resultados, controles, documentación y paquetes. `codigo37` sigue intacto desde la congelación.
 
-### Conversación libre
-
-| Medida en el chat real | A inicial | B final |
+| Medida principal | A · inicio | B · sexto corte |
 |---|---:|---:|
-| Historias aceptadas | 7/72 · 9,72 % | 17/72 · 23,61 % |
-| Situaciones cotidianas | 7/36 | 15/36 |
-| Situaciones inventadas | 0/36 | 2/36 |
-| Pares con las dos respuestas correctas | 3/36 | 8/36 |
+| Contexto y ambigüedad | 7/60 · 11,67 % | 10/60 · 16,67 % |
+| Historias de conversación libre | 9/72 · 12,50 % | 9/72 · 12,50 % |
+| Transferencia en familias inventadas | 421/720 · 58,47 % | 421/720 · 58,47 % |
+| Transferencia total, incluidas las clásicas | 716/1.080 · 66,30 % | 716/1.080 · 66,30 % |
 
-En cada pareja cambió una premisa y se mantuvo la pregunta. Se evaluó la última respuesta de 268 turnos por versión. B ganó diez historias sin perder aciertos. Solo completó un par inventado, centrado en la capital de un país ficticio. Esa respuesta se puede explicar mediante la recuperación de un atributo. Sigue faltando evidencia de comprensión general de reglas narradas.
+Los cinco agentes de evaluación trabajaron por separado, sin recibir el código ni los exámenes anteriores. Cada uno registró sus materiales antes de ejecutar B y A sobre las mismas entradas. Tres paneles eran principales. Tras los primeros resultados se encargaron dos comprobaciones complementarias. Son agentes de una misma plataforma y las observaciones dentro de cada familia están relacionadas. El diseño de las familias se hizo después del sello, sin garantías de que cada operador fuera desconocido. Se publican también resultados negativos y objeciones al criterio automático.
 
-El evaluador revisó los 144 finales e identificó dos falsos negativos por versión. El nombre era correcto, pero una advertencia de identidad incluía una negación que activó el filtro. En otro par sobre una radio, B contestó con información obsoleta en dos fallos en los que A había pedido aclaración. Conservar todos los aciertos anteriores no garantiza que los fallos sean igual de prudentes. Se mantienen las notas selladas.
+El **18,52 %** previo corresponde a 10 de 54 en otro examen. Su comparación válida aquí es 10/54 frente a 54/54 en desarrollo. Para las nuevas historias se compara 7/60 con 10/60. Los cambios entre exámenes de distinta dificultad no miden el avance.
 
-[Casos y revisión](Pruebas72/inedita/chat/README.md) · [Comparación por pares](Pruebas72/inedita/chat/comparacion.md) · [Respuestas de B](Pruebas72/inedita/chat/B.json) · [Fallos de B](Pruebas72/inedita/chat/B-fallos.json)
+[Protocolo y huellas previas](Pruebas72/inedita/README.md) · [Reproducción completa](Pruebas72/validacion/reserva6.log) · [Informe de la entrega anterior](https://github.com/guadalupejuan001-code/BBY-Q/blob/509ac04d87d8075fb0d310f96b8b6ff863d86813/FRANKY-72/RESULTADOS.md)
 
-### Paráfrasis y datos ausentes
+## Contexto, paráfrasis y correcciones
 
-| Segunda prueba de lenguaje | A inicial | B final |
+Cada trío incluye dos formulaciones de un problema y una tercera versión que omite un dato. Se puntuó la respuesta final de cada historia, con 184 turnos por motor. Hubo cuatro mejoras y un retroceso. En 49 historias fallaron ambas versiones.
+
+| Veinte situaciones nuevas | A | B |
 |---|---:|---:|
-| Todas las historias | 7/54 | 10/54 |
-| Con respuesta determinada | 6/36 | 9/36 |
-| Aclaración pertinente o ambigüedad detectada | 1/18 | 1/18 |
-| Dos formulaciones correctas | 0/18 | 1/18 |
-| Ambas formulaciones y variante incierta | 0/18 | 1/18 |
+| Pregunta directa | 4/20 | 6/20 |
+| Reformulación | 1/20 | 1/20 |
+| Identificación del dato ausente | 2/20 | 3/20 |
+| Ambas formulaciones correctas | 0/20 | 0/20 |
+| Trío completo | 0/20 | 0/20 |
 
-En 165 turnos por versión solo mejoraron tres historias. B acertó 8/18 con la primera formulación y 1/18 con la alternativa. El único trío completo trataba de comparar estaturas. En la variante indeterminada de un problema de identidad, la pregunta por el nombre preferido pudo ser una aclaración imperfecta penalizada en ambas versiones. Una abstención genérica puede evitar un dato falso y seguir sin identificar la observación que falta.
+B distinguió la ciudad abandonada de la residencia actual. Cuando el relato no indicaba el destino, preguntó «¿En qué ciudad resides ahora?». También recuperó una cantidad de dinero y una hora de finalización. En el caso de la biblioteca, A especificó «la balda de arriba» y B perdió el modificador y respondió «balda». Dos aciertos comunes en las historias incompletas solo expresan que el dato concreto se desconoce. El criterio los admite. **La estabilidad ante la paráfrasis sigue sin demostrarse.**
 
-[Contexto y revisión](Pruebas72/inedita/contexto/README.md) · [Comparación de los 18 tríos](Pruebas72/inedita/contexto/trios.tsv) · [Fallos completos](Pruebas72/inedita/contexto/fallos-B.json)
+[Tríos y revisión](Pruebas72/inedita/contexto/README.md) · [Comparación individual](Pruebas72/inedita/contexto/comparacion.json) · [Fallos](Pruebas72/inedita/contexto/fallos-B.json)
 
-### Transferencia numérica sin revelar las operaciones
+### Conversaciones con una premisa distinta
 
-El modelo recibió 40 pares de origen y ocho del destino. Cada grupo reservó doce entradas, seis en la banda de destino y seis en una banda desplazada en 5.000. Se puntuó el entero exacto. El denominador incluye abstenciones. Los dos controles usaron solo los pares de destino o añadieron un origen de otra familia.
+Los 258 turnos produjeron respuestas idénticas en A y B. En 28 de 36 pares la respuesta final tampoco cambió al sustituir la premisa determinante. Esto hace que un acierto aislado pueda deberse a una preferencia por una alternativa. En un par sobre fruta respondió «Pera» a las dos variantes y solo una era correcta.
 
-| Medida | A inicial | B final | Cada control de B |
+| Historias | A | B |
+|---|---:|---:|
+| Cotidianas | 6/36 | 6/36 |
+| Reglas y dominios inventados | 3/36 | 3/36 |
+| Pares completos | 3/36 | 3/36 |
+
+La revisión encontró 51 fallos por falta de respuesta o petición de datos, seis respuestas concretas erróneas y seis ajenas o incompletas por versión. Entre los errores figura confundir la hora de salida solicitada con la de llegada.
+
+[Conversaciones y revisión](Pruebas72/inedita/chat/README.md) · [Pares](Pruebas72/inedita/chat/comparacion.json) · [Respuestas completas](Pruebas72/inedita/chat/B.json)
+
+### Prueba complementaria de revisión de creencias
+
+| Condición | A | B |
+|---|---:|---:|
+| Información suficiente | 4/14 | 5/14 |
+| Corrección explícita | 3/14 | 3/14 |
+| Conflicto sin resolver | 0/14 | 0/14 |
+| Dato ausente | 0/14 | 1/14 |
+| Total automático | 7/56 | 9/56 |
+| Cuatro respuestas correctas | 0/14 | 0/14 |
+
+Uno de los dos nuevos aciertos es un **falso positivo**. La pregunta de B se refería al color de «sola», sin identificar la carpeta. La puntuación sellada se conserva. Al excluir ese acierto quedarían 8/56. Los dos motores resolvieron conjuntamente el caso claro y el corregido en dos situaciones. Que el grafo detecte conflictos entre hechos estructurados no implica que el diálogo los convierta en esos hechos.
+
+[Revisión del evaluador](Pruebas72/inedita/revision/README.md) · [Notas originales](Pruebas72/inedita/revision/notas.json) · [Intercambios de B](Pruebas72/inedita/revision/respuestas-B.json)
+
+## Transferencia a dominios nuevos
+
+El examen principal contiene seis familias clásicas y doce compuestas. Cada grupo dispone de 48 pares de origen, diez de destino y veinte consultas. Las operaciones y parámetros quedan fuera de la entrada. Se ocultó una clase de residuos en los ejemplos de destino. El evaluador contrastó la transferencia con el destino solo y con un origen ajeno.
+
+| Medida | A | B | Cada control de B |
 |---|---:|---:|---:|
-| Todas las consultas | 180/576 · 31,25 % | 286/576 · 49,65 % | 120/576 |
-| Seis familias ordinarias | 146/216 | 204/216 | 110/216 |
-| Diez familias inventadas | 34/360 · 9,44 % | 82/360 · 22,78 % | 10/360 |
-| Grupos completos | 12/48 | 21/48 | 7/48 |
-| Grupos inventados completos | 2/30 | 6/30 | 0/30 |
+| Clásicas | 295/360 | 295/360 | 230/360 |
+| Compuestas inventadas | 421/720 | 421/720 | 190/720 |
+| Total exactas | 716/1.080 | 716/1.080 | 420/1.080 |
+| Valores emitidos | 735 | 735 | 480 |
+| Valores erróneos | 19 | 19 | 60 |
+| Grupos completos | 28/54 | 28/54 | 13/54 |
+| Errores con confianza ≥ 0,8 | 0 | 0 | 0 |
 
-B ganó 106 aciertos sin perder ninguno frente a A. Con el origen correcto se abstuvo 290 veces y todos sus 286 valores emitidos fueron exactos. Cada control emitió 123 valores, tres de ellos erróneos. La confianza máxima del brazo principal fue 0,472. Aquí no se puso a prueba la precisión de las respuestas con confianza de 0,8 o más.
+Las predicciones de A y B son idénticas. La fuente correcta aporta 297 aciertos y pierde uno frente a cada control, una ventaja neta de 296 que **ya existía en A**. Entre las compuestas B completó 14/36 grupos, con 215 aciertos cercanos y 206 lejanos. Tres familias inventadas quedaron en 0/60 cada una (`F13`, `F17` y `F18`). También quedó a cero la clásica `F04`. Los 19 errores numéricos se concentran en `F10` (13) y `F11` (6). Hubo 345 abstenciones.
 
-La ventaja sobre A en las familias inventadas se limita a dos estructuras. En *Islas inclinadas* y *Eco de peldaños*, B alcanzó 36/36 en cada una y A obtuvo 12/36. Otras siete se quedaron en cero. En la restante ambas acertaron 10/36. La ganancia se explica mejor por el cambio de coordenadas que por una capacidad general de descubrir funciones. La traslación exclusiva de la salida empató a 104/192. Con desfase de entrada se pasó de 38 a 93 y con reflexión y escala de 38 a 89, en ambos casos sobre 192.
+En cuatro problemas ambiguos independientes, los dos motores eligieron cuatro preguntas que separaban las dos posibilidades propuestas. Después de revelar el dato en ambas ramas se mantuvieron en 24/64, igual que antes. Elegir una buena medición y aprovecharla son problemas distintos.
 
-En doce casos separados, ambas versiones seleccionaron la observación que separaba dos reglas compatibles. Después de ver el dato correcto en cada rama, ambas acertaron 48/96 consultas, todas de la rama afín. Ninguna resolvió las dos ramas completas en un mismo caso. Elegir bien la pregunta y asimilar su respuesta siguen siendo capacidades distintas.
+[Diseño y límites](Pruebas72/inedita/transferencia/README.md) · [Resultados por grupo](Pruebas72/inedita/transferencia/resultados.json) · [Errores y abstenciones](Pruebas72/inedita/transferencia/fallos.jsonl)
 
-[Informe de transferencia](Pruebas72/inedita/transferencia/README.md) · [Criterios previos](Pruebas72/inedita/transferencia/CRITERIOS.md) · [Predicciones](Pruebas72/inedita/transferencia/B/salidas.json) · [Preguntas y ramas](Pruebas72/inedita/transferencia/B/preguntas.json)
+### Réplica con dos tamaños de muestra
 
-Los examinadores pertenecen a la misma plataforma. La independencia es de diseño y acceso a información. Los problemas de cada familia están correlacionados y las reglas creadas después del sello pueden compartir operaciones con el motor. Se evita sumar estos paneles o atribuir sus porcentajes a una población universal.
+Otro agente independiente preparó 16 leyes, tres codificaciones por ley, cinco ejemplos de destino y 26 consultas por grupo. La versión con 64 pares de origen incluye los 24 centrales de la primera y cubre un intervalo más amplio. Se consultan los mismos puntos en ambas condiciones. No se suman los denominadores.
 
-## Por qué fallaba el examen anterior
-
-Los valores **19,44 %** y **0 %** procedían del [tercer corte](Pruebas72/corte3/README.md). Antes de modificar el motor se restauraron sus entradas y sus salidas originales. Una vez abierto para diagnóstico, se retiró como examen inédito. Las comparaciones de esta sección usan deliberadamente los mismos problemas que el desarrollo.
-
-### Qué cambió al entender el relato
-
-La primera versión confundía hora de salida, duración y plazo, confundía titularidad con posesión y no siempre vinculaba una preferencia a la persona correcta. El orden de los módulos podía convertir una hora en destino, separar una cantidad de su unidad o desviar una pregunta al inventario equivocado. Las reglas con palabras inventadas a menudo solo existían en las frases originales. Faltaba una representación para aplicar las correspondencias en otra cláusula.
-
-El cuarto corte separó esas relaciones en el grafo y añadió una memoria de trabajo que reconstruye tablas, implicaciones con premisas firmadas y secuencias de estados. Las nuevas etiquetas proceden del diálogo. El [ensayo de desconexión](Pruebas72/regresion/aportes.json) repitió el examen sobre copias temporales y midió el efecto de omitir la lectura local.
-
-| Tercer examen abierto | Inicial | Cuarto sin lector local | Cuarto completo | Quinto completo |
+| Pares de origen | A | B | Cada control de B | Grupos completos A → B |
 |---|---:|---:|---:|---:|
-| Cotidianas | 12/36 | 30/36 | 34/36 | 34/36 |
-| Inventadas | 2/36 | 2/36 | 13/36 | 13/36 |
-| Total | 14/72 | 32/72 | 47/72 | 47/72 |
-| Pares correctos | 7/36 | 16/36 | 23/36 | 23/36 |
+| 24 | 963/1.248 · 77,16 % | 963/1.248 · 77,16 % | 360/1.248 | 32 → 32 de 48 |
+| 64 | 944/1.248 · 75,64 % | 990/1.248 · 79,33 % | 360/1.248 | 32 → 33 de 48 |
 
-Al conservar los 14 aciertos iniciales y ganar otros 33, el total llegó al **65,28 %**. Persisten 25 fallos. Entre ellos hay reglas de mayoría, interpretación de sufijos, excepciones y condiciones que cambian qué operación debe aplicarse. Un caso del laboratorio muestra por qué importa la ruta completa. El lector aislado consigue encadenar dos relaciones de metales y reflejos, pero el chat pregunta qué reflejo usar al encontrar dos candidatos en el grafo.
+La ganancia de 46 aciertos en la segunda condición se concentra en **Doble torno**, que combina dos señales periódicas. Con 24 pares ambos obtuvieron 19/78. Con 64, A bajó a 0/78 y B alcanzó 46/78. En *Umbral de esclusa* y *Dientes del ancla* los dos quedaron a cero. En toda la réplica las predicciones numéricas con origen correcto fueron exactas y los fallos fueron abstenciones. Con 64 pares B recuperó 658 casos frente a cada control y dejó de acertar 28 que el control resolvía. Por tanto, transferir puede perjudicar una consulta concreta.
 
-### Qué cambió al transferir una regla
+[Protocolo de la réplica](Pruebas72/inedita/replica/CRITERIOS.md) · [Resultados por tamaño](Pruebas72/inedita/replica/resultado.json) · [Fallos](Pruebas72/inedita/replica/fallos.json)
 
-Si el ajuste no identifica la estructura en origen, recalibrar el resultado en destino ayuda poco. Además, la representación anterior tenía dificultades para reconocer la misma regla cuando cambiaba el cero o el sentido del eje de entrada. Se probó separadamente la aportación de cada mecanismo.
+## Causas y resultados sobre el quinto examen retirado
 
-| Alternativa en copias del cuarto corte | Ordinarias | Inventadas | Total |
+El [quinto examen](Pruebas72/corte5/README.md) se reprodujo y archivó antes de desarrollar. Se usaron sus errores para investigar el motor. **Estos aciertos se miden en problemas conocidos.** El punto de partida es la columna B de aquel examen.
+
+### Siete familias sin regla de origen
+
+En los 21 grupos de esas siete familias, A no seleccionaba ninguna fórmula para el origen. La transformación entre dominios quedaba sin una regla a la que aplicarse. Se amplió la inducción para combinar señales, contrastar ramas alternativas y estimar tablas cuyas celdas se visitan en un orden transformado.
+
+| Familia del quinto examen | A | B |
+|---|---:|---:|
+| Costura de dos ondas | 0/36 | 36/36 |
+| Retorno del índice | 0/36 | 36/36 |
+| Giro en la tercera vía | 0/36 | 36/36 |
+| Distancia al pliegue | 0/36 | 36/36 |
+| Dos agujas y un tope | 0/36 | 36/36 |
+| Baldosas desfasadas | 0/36 | 36/36 |
+| Rebote con arrastre | 0/36 | 36/36 |
+| **Total de las siete** | **0/252** | **252/252** |
+
+B encontró candidatos en 20 de los 21 orígenes. En `T44` hizo falta unir bloques de ambos dominios y contrastar el resultado sobre dos bloques de destino que se excluyeron del ajuste. Las tres familias restantes del grupo inventado permanecieron en 36/36, 36/36 y 10/36. En el conjunto inventado el cambio fue de 82/360 a 334/360. El total pasó de 286/576 a 538/576, con 38 abstenciones en B. Los controles de B acertaron 120/576 cada uno.
+
+[Diagnóstico A](Pruebas72/regresion/origen-A.json) · [Diagnóstico B](Pruebas72/regresion/origen-B.json) · [Método y límites](Laboratorio72/DISCRETAS.md) · [Tablas](Laboratorio72/INDICES.md)
+
+La búsqueda nueva solo interviene cuando las anteriores no proporcionan candidatos. Una proyección reduce el número de parejas de señales que hace falta probar. La aceptación exige reconstruir todos los valores, incluidos los dos extremos reservados. La vía puede perder soluciones por límites de coste, período, coeficientes o candidatos. Una explicación admitida antes puede ocultar otra más adecuada. La confianza de las nuevas hipótesis exploratorias se limita a 0,35 y no se ha calibrado como probabilidad.
+
+En una [validación interna](Pruebas72/validacion/variantes6.json) se cambiaron constantes, signo, escala y puntos de consulta. Hubo 320 aciertos de 336 en las siete clases construidas a partir de estos mecanismos, con 16 abstenciones y ningún acierto en los dos controles. En otras 48 consultas con una función que incluía un seno redondeado, el motor se abstuvo siempre. Las clases se eligieron con conocimiento del diseño del motor.
+
+### Ambigüedad y decisiones entre lectores
+
+Se distinguieron persona, dueño, receptor, lugar y vigencia. El lector de ordenaciones retiene las posiciones compatibles con todas las restricciones. El de categorías permite heredar atributos en la dirección de la inclusión. Las condiciones sin comprobar quedan abiertas y el lector de cantidades identifica unidades, versiones y observaciones pendientes. El arbitraje permite invalidar una ubicación anterior cuando un traslado posterior deja el destino incierto.
+
+| Quinto panel abierto | A | B |
+|---|---:|---:|
+| Dos formulaciones contestables por situación | 9/36 | 36/36 |
+| Variante de información insuficiente | 1/18 | 18/18 |
+| Total | 10/54 · 18,52 % | 54/54 |
+| Tríos completos | 1/18 | 18/18 |
+| Conversación libre de aquel examen | 17/72 | 25/72 |
+| Pares completos de esa conversación | 8/36 | 12/36 |
+
+Dos de los ocho aciertos nuevos del chat corresponden a respuestas que ya contenían el nombre correcto. Una advertencia adicional provocaba el rechazo del evaluador. Los otros seis casos requieren clasificar, heredar una propiedad o aplicar un recuento a una clase. Los cambios tienen alcance limitado. El lector aún depende de listas de vocabulario funcional, análisis verbal, expresiones regulares y prioridades que pueden descartar una descripción más precisa.
+
+[Lectores y arbitraje](Laboratorio72/CONTEXTO.md) · [Referentes](Laboratorio72/REFERENTES.md) · [Medidas](Laboratorio72/MEDIDAS.md) · [Reensayo del quinto corte](Pruebas72/regresion/corte5.json)
+
+## Persistencia, autonomía e inventario
+
+En el [control de ocho procesos de chat](Pruebas72/validacion/reinicio6.json), el primero aprendió 52 pares y el segundo transfirió esa experiencia a otro dominio con trece observaciones. En otro proceso predijo dos puntos lejanos. Una observación incompatible suspendió la predicción al reabrir. Después de corregir el dato y reiniciar, acertó otros dos puntos. El perfil guardó las trece observaciones y el vínculo con el origen. Un perfil limpio declaró desconocer la regla. Este control usa una ley de desarrollo y enseña mediante órdenes explícitas.
+
+La memoria local de conversación conserva hasta doce intervenciones declarativas y veinticuatro frases. Se pierde al cerrar el hilo. El guardado de una historia conserva las relaciones que reconoció el grafo. En la [migración de cinco procesos](Pruebas72/validacion/procesos.json) se mantuvieron 85 campos de la 71 y la copia del perfil original. Los [cuatro planes de colaboración](Pruebas72/validacion/cruces.json) muestran los pasos y el efecto de cambiar una premisa.
+
+### Investigación local
+
+Las [64 sondas locales](Pruebas72/validacion/sondas.json) se reiniciaron entre etapas. Se midieron los mismos 1.472 puntos reservados con distinto número de observaciones.
+
+| Observaciones | Aciertos | Errores emitidos | Abstenciones |
 |---|---:|---:|---:|
-| Ambos mecanismos desactivados | 170/192 | 0/192 | 170/384 |
-| Solo cambio de coordenadas | 182/192 | 0/192 | 182/384 |
-| Solo expresiones compuestas | 182/192 | 93/192 | 275/384 |
-| Ambos activos | 182/192 | 171/192 | 353/384 |
+| 6 | 914 | 2 | 556 |
+| 12 | 1.129 | 21 | 322 |
+| 18 | 1.102 | 2 | 368 |
 
-En el quinto corte, sobre esos mismos problemas, el resultado fue idéntico. En las familias inventadas el nuevo motor llegó al **89,06 %**, frente a 8/192 con solo el destino y 8/192 con un origen ajeno. En conjunto hubo 353 valores correctos, 31 abstenciones y 38/48 grupos completos. Cuatro aciertos iniciales en escalones o residuos pasaron a abstención. También se abstuvo en los seis errores anteriores. Los índices exactos están en [aportes](Pruebas72/regresion/aportes.json). Las observaciones extremas usadas como controles internos participan en la selección del modelo. Solo las consultas externas permiten medir la extrapolación.
+Con más datos pueden bajar tanto los aciertos como los errores. En la [comparación de estrategias](Pruebas72/validacion/metaprueba.json) la política aprendida empató con la de partida. El experimento demuestra persistencia y actualización en problemas acotados. Sigue pendiente demostrar una mejora general de la capacidad de aprender.
 
-[Repetición del tercer examen](Pruebas72/regresion/corte3.json) · [Cómo repetir la desconexión](Laboratorio72/aportes.mjs) · [Informe del punto de partida](https://github.com/guadalupejuan001-code/BBY-Q/blob/b642d82ad74fa71f5bd1c6d13c8a28040a55d4f4/FRANKY-72/RESULTADOS.md)
+### Habilidades históricas
 
-## Qué reveló el cuarto corte
+Las nueve salidas del inventario se volvieron a generar y coincidieron byte por byte con las de `509ac04`.
 
-La mejora en problemas conocidos dejó de ser representativa al cambiar de examinadores. Después del sello `3a706ca` tres agentes diseñaron nuevos problemas sin leer la implementación. El primer panel exigía una respuesta ajustada a variantes literales. Aceptaba pocas explicaciones adicionales. El revisor encontró tres posibles falsos negativos en la versión inicial y uno en la intermedia. Se mantuvo el criterio registrado.
+| Criterio | Resultado |
+|---|---:|
+| Identificadores históricos con ejecución comprobada | 1.065/1.065 |
+| Registros tras resolver alias | 1.050 |
+| Descriptores distintos | 1.045 |
+| Al menos dos respuestas diferentes fuera del ejemplo | 1.027 |
+| Efecto observable en alguna combinación probada | 981 |
+| Aprendizaje persistente medido por uso ordinario de `/usa` | 0 |
+| Enseñanza explícita con dos consultas reservadas correctas en otro proceso | 101/109 |
+| Candidato único con salidas distintas en esas consultas | 15/109 |
 
-| Cuarto examen | Inicial `b642d82` | Intermedia `89eba02` | Final como regresión |
+Una ejecución correcta puede corresponder a una función programada, una tabla o una composición. Los 109 retos de enseñanza cubren un subconjunto numérico. No hay evidencia para atribuir esa capacidad a todos los identificadores.
+
+[Inventario por ID](Pruebas72/auditoria/habilidades.csv) · [Criterios y solapamientos](Pruebas72/auditoria/habilidades.md) · [Auditoría estática heredada](Pruebas72/auditoria/estatico.json)
+
+## Compatibilidad y campañas
+
+| Batería de desarrollo | FRANKY 71 | A | B |
 |---|---:|---:|---:|
-| Chat completo | 0/72 | 4/72 | 39/72 |
-| Pares de chat | 0/36 | 1/36 | 18/36 |
-| Contexto | 6/54 | 6/54 | 38/54 |
-| Tríos válidos | 0/18 | 0/18 | 9/18 |
-| Transferencia general | 372/672 | 565/672 | 565/672 |
-| Transferencia inventada | 172/384 | 330/384 | 330/384 |
+| [Conversaciones de la 71](Pruebas72/regresion/dialogos.json) | 19/30 | 30/30 | 30/30 |
+| Lenguaje libre de esa batería | 4/15 | 15/15 | 15/15 |
+| Grupos completos | 5/10 | 10/10 | 10/10 |
+| [Segunda batería de la 71](Pruebas72/regresion/ciegas.json) | 22/27 | 23/27 | 23/27 |
+| [Primer corte de la 72, lenguaje](Pruebas72/regresion/corte1.json) | — | 53/72 | 55/72 |
+| [Segundo corte, diálogo](Pruebas72/regresion/corte2.json) | — | 26/64 | 26/64 |
+| Segundo corte, series con origen | — | 3.632/5.760 | 3.710/5.760 |
+| [Tercer corte, conversación](Pruebas72/regresion/corte3.json) | — | 47/72 | 47/72 |
+| [Cuarto corte, conversación](Pruebas72/regresion/corte4.json) | — | 39/72 | 39/72 |
+| Cuarto corte, contexto | — | 38/54 | 39/54 |
+| Cuarto corte, transferencia inventada | — | 330/384 | 374/384 |
+| Cuarto corte, transferencia total | — | 565/672 | 633/672 |
 
-La transferencia en las ocho familias inventadas llegó al **85,94 %**. El suelo experimental con el destino solo o con una fuente distractora fue 16/384 en ambos casos. En la prueba entera, con 36 observaciones de origen y ocho de destino, el motor intermedio completó 44/56 grupos, se abstuvo 107 veces y no propuso valores erróneos. Al cambiar ambos ejes pasó de 45 a 142 aciertos sobre 168. En cambio, solo dos de ocho preguntas distinguieron las hipótesis rivales, igual a la expectativa de una elección uniforme. Ninguna predicción superó el umbral de confianza alta. El ajuste numérico quedó sin cambios en el quinto corte.
+En el primer corte se recuperaron dos historias sobre preferencias y propiedad de objetos prestados. En `05D` la aclaración «¿Dónde quedó la maceta?» sigue fuera de las expresiones admitidas y se mantiene como fallo. En el bloque difícil de transferencia con origen del primer corte aumentaron los valores erróneos de 15 a 18, con 351/480 aciertos en ambas versiones. En las series del segundo corte con origen distractor B emitió 24 valores adicionales sin ganar aciertos. Las pruebas estructuradas de lógica del tercer corte siguen en 624/624. Las contradicciones conversacionales requieren otra medición.
 
-El resultado de chat motivó una segunda ronda. La diferencia entre comprender una lista y deducir de ella una elección, por ejemplo, exige saber si se agotaron todas las posibilidades. El quinto motor reconstruye conjuntos finitos y comprueba las restricciones antes de dar un elemento. También usa participantes y acciones para distinguir titular, origen y último receptor, intenta recuperar una relación en una pregunta elíptica y calcula el estado que resulta de una serie de cambios en orden. La evidencia se puede inspeccionar con `/evidencia72`.
+Los [120.000 patrones y 40.000 composiciones de la 71](Pruebas72/base71/masiva.json) se conservan como referencia. El [contraste repetido](Pruebas72/validacion/contraste.json) muestra que los 1.380 resultados contabilizados en anomalías de la 71 eran abstenciones. La 72 acierta 1.380 valores ya vistos y se equivoca en los otros 8.620. En el salto oculto la 72 pide observaciones en los 10.000 casos, pero emite también valores que fallan en todos. Al ampliar las mediciones llega a 10.000/10.000, con solo 133 configuraciones distintas. El valor de un salto arbitrario no queda determinado por el tramo previo.
 
-Después de trabajar con esos datos, el chat ganó 35 respuestas y el panel de contexto ganó 32, sin perder aciertos en esos dos paneles. El chat llegó a 30/36 en las cotidianas y 9/36 en las inventadas. En contexto resolvió 28/36 consultas contestables y 10/18 indeterminadas. Son mejoras de desarrollo. Solo el quinto examen permaneció cerrado hasta la última congelación.
+### Séptimo millón de comprobaciones
 
-[Entradas y criterios del cuarto corte](Pruebas72/corte4/README.md) · [Cambios de respuesta](Pruebas72/regresion/cambios-4-a-5.json) · [Chat repetido](Pruebas72/regresion/corte4-chat.json) · [Contexto repetido](Pruebas72/regresion/corte4-contexto.json) · [Totales](Pruebas72/regresion/corte4.json)
+Se ejecutó una campaña de trece familias de desarrollo con semilla `82091471`. El generador excluyó 29 repeticiones exactas. Hubo **999.129 aciertos y 871 fallos**, sin excepciones ni errores con confianza de al menos 0,8. Los 871 fallos incluyen 769 abstenciones y 102 valores erróneos.
 
-## Alcance del aprendizaje
+| Familia con fallos | Fallos | Abstenciones | Valores erróneos | Mejoran al pedir más datos |
+|---|---:|---:|---:|---:|
+| Matemáticas | 512 | 486 | 26 | 512 |
+| Generalización | 356 | 280 | 76 | 355 |
+| Conversación | 3 | 3 | 0 | Sin ensayo numérico |
 
-- **Lenguaje.** Los analizadores del [grafo](Laboratorio72/COTIDIANO.md) y el [lector local](Laboratorio72/RELATO.md) comparten el chat y la salida de evidencia. La ventana de trabajo conserva hasta doce intervenciones declarativas y veinticuatro frases. Las preguntas no añaden hechos por sí mismas. Las reglas locales reconstruidas desde esas frases se pierden al salir. Solo las relaciones registradas en el grafo se pueden guardar como historia.
-- **Inferencia numérica.** El [generador de expresiones](Laboratorio72/CURVAS.md) combina tendencias, potencias, distancias, divisiones enteras, residuos y productos. El [cambio de coordenadas](Laboratorio72/TRASLADO.md) prueba entradas de la forma `(k·x + h)/q` y salidas afines. Si dos explicaciones de igual coste divergen en la consulta, puede pedir otra medición. La gramática, los desplazamientos, la escala y los recursos de búsqueda son finitos. La confianza en los cambios de entrada tiene un máximo de 0,35 y es heurística.
-- **Persistencia.** La [prueba de cinco procesos](Pruebas72/validacion/procesos.json) creó un perfil de la 71, lo migró, reanudó una investigación, corrigió una contradicción y reabrió el perfil. Conservó los 85 campos anteriores y la copia original. Un programa de dos operaciones elegido con tres ejemplos y dos controles produjo 7.225 para la entrada 9 en otro proceso. Las cuatro [composiciones de especialidades](Pruebas72/validacion/cruces.json) incluyen sus pasos y el cambio de una premisa.
-- **Autonomía.** En [64 sondas locales](Pruebas72/validacion/sondas.json) se repitieron las mismas 1.472 consultas reservadas después de seis, doce y dieciocho mediciones. Hubo 914, 1.129 y 1.102 aciertos, con 2, 21 y 2 errores emitidos. Los demás fueron abstenciones. El rendimiento puede bajar con más observaciones. En la [prueba de selección de estrategias](Pruebas72/validacion/metaprueba.json) la política aprendida empató con la de partida. Estos experimentos no demuestran una mejora general de la capacidad de aprender.
+Se volvieron a generar los fallos. Para los numéricos se solicitaron hasta cuatro observaciones por caso, evitando revelar la respuesta pedida. Mejoraron 867 de 868. Se conservan las notas iniciales. El generador conversacional de este lote se limita a movimientos y distractores. Las variantes dentro de un molde están correlacionadas y su tasa de éxito no estima la conversación libre.
 
-La ejecución usa Node local. Se conservan el planificador, el perfil, la agenda de investigación y las órdenes anteriores. El razonamiento lingüístico todavía depende de vocabulario funcional, reglas gramaticales y expresiones regulares. El género de un nombre, las referencias implícitas y la prioridad entre módulos pueden producir asociaciones erróneas. [Participantes](Laboratorio72/PARTICIPANTES.md), [magnitudes](Laboratorio72/MAGNITUDES.md) y [conjuntos](Laboratorio72/CONJUNTOS.md) documentan sus límites.
+[Resumen](Pruebas72/desarrollo/septimo/resumen.json) · [Revisión de los fallos](Pruebas72/desarrollo/revision-septimo.json) · [Reensayo del sexto millón](Pruebas72/regresion/revision-sexto.json)
 
-## Compatibilidad e inventario
+## Verificación y próximos experimentos
 
-| Control abierto | FRANKY 71 | Inicio de esta sesión | Quinto corte |
-|---|---:|---:|---:|
-| Conversaciones publicadas de la 71 | 19/30 | 28/30 | 30/30 |
-| Subconjunto de lenguaje libre | 4/15 | 13/15 | 15/15 |
-| Grupos de tres completos | 5/10 | 9/10 | 10/10 |
-| Segunda batería de chat de la 71 | 22/27 | 23/27 | 23/27 |
-| Primer examen de la 72, ahora abierto | — | 53/72 | 53/72 |
-| Segundo examen de la 72, ahora abierto | — | 16/64 | 26/64 |
+Pasaron las [170 pruebas del laboratorio](Pruebas72/validacion/laboratorio.log) y las [71 pruebas de base y observación](Pruebas72/validacion/observa.log). En la [batería histórica](Pruebas72/regresion/node.log) pasaron 2.048 de 2.050. Una prueba requiere el archivo ausente `Pruebas67/regreso.json` y otra se omitió porque Chromium aislado no arrancó. Las pruebas de instalación y de la opción Termux se realizan en Linux. Falta una comprobación en un teléfono Android.
 
-La revisión intermedia obtuvo 56/72 en el primer examen. Al integrar el lector de participantes, tres respuestas sobre datos ausentes dejaron de superar el criterio. En `05D` preguntó por el objeto en lugar de reconocer que faltaba su ubicación. En `07D` y `09D` atribuyó una preferencia y una propiedad sin suficiente fundamento. Estos casos figuran en el [registro de regresiones](Pruebas72/regresion/cambios-4-a-5.json). Los totales ocultan cambios de comportamiento.
+1. Comparar qué referente, modificador y unidad conserva cada formulación de una historia. Una aclaración tiene que identificar la variable pendiente y el objeto correcto.
+2. Medir por separado si la contradicción entra en el grafo, si se mantiene la fuente y si el chat solicita resolverla. Revisar el arbitraje cuando compiten una respuesta abreviada y una descripción más específica.
+3. Separar ausencia de regla de origen, hipótesis alternativas compatibles y errores al cambiar de dominio. Medir cuándo conviene abstenerse, sobre todo si al cambiar la cantidad de ejemplos se pierde una solución anterior.
+4. Antes de corregir a partir de estos casos, retirar el sexto examen y conservar las huellas. Volver a congelar y encargar familias y oráculos distintos. No hay alarmas ni investigaciones diferidas programadas.
 
-Los módulos históricos volvieron a dar los resultados originales en [120.000 patrones y 40.000 composiciones](Pruebas72/base71/masiva.json). En la prueba de anomalía, los 1.380 resultados favorables de la 71 eran abstenciones. La 72 devuelve los 1.380 valores ya vistos y sigue fallando en las otras 8.620 consultas. El salto oculto sigue en 0/10.000 sin información adicional. La 72 solicita otra medición en los 10.000 casos. Tras ampliar los datos, el ensayo llega a 10.000/10.000 sobre solo 133 configuraciones distintas. El [contraste](Pruebas72/validacion/contraste.json) separa ambas condiciones. El [panel retirado de lógica](Pruebas72/regresion/corte3.json) conserva 624/624 consultas de grafos ya estructurados. No se ha medido de nuevo la detección general de contradicciones en conversación libre.
-
-Se volvió a ejecutar el inventario y las nueve salidas de auditoría coincidieron byte por byte. Hay **1.065 identificadores ejecutables**, 1.050 registros tras resolver alias y 1.045 descriptores distintos. En 1.027 se observaron dos resultados diferentes fuera del ejemplo. En 981 se midió un efecto al combinar capacidades. El uso rutinario de `/usa` no mostró aprendizaje persistente en ninguno. De 109 retos numéricos con enseñanza explícita, 101 pasaron las dos consultas reservadas en otro proceso y 15 aislaron un único candidato con salidas distintas. No se puede extrapolar el aprendizaje de esos 109 al resto.
-
-[Inventario CSV](Pruebas72/auditoria/habilidades.csv) · [Cómo se verificó](Pruebas72/auditoria/habilidades.md) · [Auditoría de la base](Pruebas72/auditoria/estatico.json) · [Diálogos](Pruebas72/regresion/dialogos.json) · [Segunda batería](Pruebas72/regresion/ciegas.json) · [Primer corte](Pruebas72/regresion/corte1.json) · [Segundo corte](Pruebas72/regresion/corte2.json)
-
-## Dos millones de comprobaciones adicionales
-
-| Lote y semilla | Aciertos de 1.000.000 | Fallos | Errores con confianza ≥ 0,8 | Repeticiones excluidas | Fallos numéricos resueltos con más datos |
-|---|---:|---:|---:|---:|---:|
-| [Quinto · 31078769](Pruebas72/desarrollo/quinto/resumen.json) | 999.171 | 829 | 4 | 18 | 823/825 |
-| [Sexto · 74051693](Pruebas72/desarrollo/sexto/resumen.json) | 999.117 | 883 | 0 | 20 | 880/881 |
-
-Cada campaña recorre trece familias de desarrollo. No se registraron excepciones. Las entradas exactas duplicadas se descartan dentro de cada familia, pero muchas variantes comparten la misma plantilla. El generador conversacional de estos lotes mide sobre todo movimientos de objetos y distractores. Por eso su tasa de éxito no estima el rendimiento del chat libre. Tampoco es una comparación controlada entre versiones, ya que cambió la semilla.
-
-Los cuatro errores con confianza alta del quinto millón ocurrieron cuando el generador utilizó la palabra «como» como nombre. El analizador tomó la frase por una pregunta y dio por vigente la ubicación anterior. Se añadió un control para traslados con un posible interrogativo átono en posición de sujeto. En el [reensayo](Pruebas72/regresion/revision-quinto.json), las cuatro predicciones equivocadas pasaron a abstenciones. Siguen sin aportar la ubicación correcta.
-
-En el sexto millón hubo 796 abstenciones y 87 errores con valor. El revisor volvió a generar cada fallo numérico y solicitó hasta cuatro lecturas adicionales evitando la coordenada objetivo. Tras 3.524 mediciones se resolvieron 526 de 526 fallos matemáticos y 354 de 355 de generalización. Quedaron dos abstenciones conversacionales y un fallo de generalización. Los aciertos posteriores se mantienen separados de la nota inicial. Este proceso usa oráculos del simulador y no escribe el perfil personal.
-
-[Análisis del quinto lote](Pruebas72/desarrollo/revision-quinto.json) · [Análisis del sexto](Pruebas72/desarrollo/revision-sexto.json) · [Instrucciones y recuperación](Laboratorio72/LEEME.md)
-
-## Verificación y continuación
-
-- Pasaron [138 pruebas del laboratorio](Pruebas72/validacion/laboratorio.log) y [71 de base y observación](Pruebas72/validacion/observa.log). En la [batería histórica](Pruebas72/regresion/node.log) pasaron 2.048 de 2.050. Un control exige el archivo heredado ausente `Pruebas67/regreso.json`. El otro se omitió porque Chromium aislado no arrancó. No se fabricaron datos de sustitución.
-- El paquete incluye la reconstrucción del código inicial y de los cuatro motores retirados. El [guion de reproducción](Laboratorio72/reserva5.mjs) verifica las huellas, crea perfiles temporales, elimina las salidas de las copias y repite ambos motores sobre las tres reservas. La [repetición](Pruebas72/validacion/reserva5.log) reprodujo los resultados sellados. Las pruebas se hicieron en Linux. La opción Termux se comprueba sobre Linux y queda pendiente la verificación en un teléfono Android.
-- El siguiente desarrollo debería distinguir entre dato aportado, preferencia y procedencia, y pedir la variable concreta ausente. Para transferencia, conviene estudiar las siete estructuras sin un solo acierto y separar si falla la inducción de origen, la transformación o la elección entre hipótesis. Hay que medir por separado las dos ramas después de cada pregunta y conservar controles negativos.
-- Toda reserva que se use para corregir el motor debe pasar a desarrollo. Antes de medir la siguiente revisión hay que registrar un sello nuevo y encargar problemas y oráculos nuevos, sin dar al evaluador el código ni a FRANKY la operación. No quedaron tareas diferidas en marcha.
-
-[Guía de uso y respaldo](README.md) · [Repetir el quinto corte](Pruebas72/inedita/README.md) · [Campañas reproducibles](Laboratorio72/LEEME.md)
+[Instalación y respaldo](README.md) · [Reproducción desde el ZIP](Pruebas72/inedita/README.md) · [Continuar una campaña](Laboratorio72/LEEME.md)

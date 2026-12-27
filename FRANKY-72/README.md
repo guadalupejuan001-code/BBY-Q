@@ -4,7 +4,9 @@ Edición experimental que amplía directamente el código de [FRANKY 71](../FRAN
 
 [Informe y fallos](RESULTADOS.md) · [Informe HTML sin conexión](Pruebas72/informe.html) · [Inventario por ID](Pruebas72/auditoria/habilidades.csv) · [Criterios del inventario](Pruebas72/auditoria/habilidades.md) · [Reservas](Pruebas72/inedita/) · [Registros](Pruebas72/)
 
-El quinto corte de Genesis parte de la entrega `b642d82`. Añade interpretación de eventos, referencias y cantidades en relatos, búsqueda de expresiones numéricas compuestas y transferencia entre escalas. Los ejemplos de esta guía son material de desarrollo. Consulta las [mediciones independientes](RESULTADOS.md) para conocer los errores, las abstenciones y el efecto de cambiar una premisa.
+El sexto corte de Genesis parte de `509ac04`. Añade [razonamiento sobre referentes, condiciones y órdenes posibles](Laboratorio72/CONTEXTO.md), [inducción de señales discretas](Laboratorio72/DISCRETAS.md) y [tablas de índices transformados](Laboratorio72/INDICES.md). Los ejemplos de esta guía son material de desarrollo. Consulta las [mediciones independientes](RESULTADOS.md) para conocer los errores, las abstenciones y el efecto de cambiar una premisa.
+
+Para reproducir la comparación desde el ZIP, abre la carpeta extraída `FRANKY-72` y ejecuta `node Laboratorio72/reserva6.mjs` con Node 24 y `sha256sum`. Consulta las [instrucciones de campañas](Laboratorio72/LEEME.md) para repetir lotes y recuperar versiones anteriores.
 
 ## Instalación y actualización
 

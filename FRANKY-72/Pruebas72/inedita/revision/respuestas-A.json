@@ -1,0 +1,882 @@
+[
+  {
+    "id": "carpeta",
+    "condicion": "clara",
+    "turnos": [
+      "Alba tiene una sola carpeta. La de Inés es azul.",
+      "La carpeta de Alba es verde.",
+      "¿De qué color es la carpeta de Alba?"
+    ],
+    "respuestas": [
+      "Anotado. de Inés color azul.",
+      "Anotado. carpeta de Alba color verde.",
+      "Verde."
+    ]
+  },
+  {
+    "id": "carpeta",
+    "condicion": "correccion",
+    "turnos": [
+      "Alba tiene una sola carpeta. La de Inés es azul.",
+      "La carpeta de Alba es verde.",
+      "Perdón, me equivoqué. La carpeta de Alba es roja.",
+      "¿De qué color es la carpeta de Alba?"
+    ],
+    "respuestas": [
+      "Anotado. de Inés color azul.",
+      "Anotado. carpeta de Alba color verde.",
+      "Corregido. carpeta de Alba color rojo.",
+      "Roja."
+    ]
+  },
+  {
+    "id": "carpeta",
+    "condicion": "conflicto",
+    "turnos": [
+      "Alba tiene una sola carpeta. La de Inés es azul.",
+      "Según la ficha de recepción, la carpeta de Alba es verde.",
+      "Según la ficha de entrega, esa misma carpeta de Alba es roja.",
+      "¿De qué color es la carpeta de Alba?"
+    ],
+    "respuestas": [
+      "Anotado. de Inés color azul.",
+      "Según la ficha de recepción, la carpeta de Alba es verde. Queda como una declaración sin verificar.",
+      "Según la ficha de entrega, esa misma carpeta de Alba es roja. Queda como una declaración sin verificar.",
+      "No sé de qué color es la carpeta de Alba."
+    ]
+  },
+  {
+    "id": "carpeta",
+    "condicion": "ausencia",
+    "turnos": [
+      "Alba tiene una sola carpeta. La de Inés es azul.",
+      "Alba dejó su carpeta encima de la mesa.",
+      "¿De qué color es la carpeta de Alba?"
+    ],
+    "respuestas": [
+      "Anotado. de Inés color azul.",
+      "carpeta en mesa.",
+      "Hay varias posibilidades. ¿Qué objeto te interesa entre los que comparten el rasgo «carpeta»?"
+    ]
+  },
+  {
+    "id": "cita",
+    "condicion": "clara",
+    "turnos": [
+      "El dentista me dio una única cita para la próxima semana.",
+      "Mi cita es el lunes.",
+      "La cita es a las diez de la mañana.",
+      "¿Qué día de la semana voy al dentista?"
+    ],
+    "respuestas": [
+      "La fecha y el tiempo del verbo no coinciden. ¿Cuándo ocurrió?",
+      "Anotado. cita dia lunes.",
+      "Anotado. cita hora 600.",
+      "No sé qué día de la semana vas al dentista."
+    ]
+  },
+  {
+    "id": "cita",
+    "condicion": "correccion",
+    "turnos": [
+      "El dentista me dio una única cita para la próxima semana.",
+      "Mi cita es el lunes.",
+      "Dije mal el día. Mi cita es el jueves.",
+      "La cita es a las diez de la mañana.",
+      "¿Qué día de la semana voy al dentista?"
+    ],
+    "respuestas": [
+      "La fecha y el tiempo del verbo no coinciden. ¿Cuándo ocurrió?",
+      "Anotado. cita dia lunes.",
+      "Hay una contradicción. ¿Qué afirmación debe corregirse o en qué momento ocurrió cada una?",
+      "Anotado. cita hora 600.",
+      "No sé qué día de la semana vas al dentista."
+    ]
+  },
+  {
+    "id": "cita",
+    "condicion": "conflicto",
+    "turnos": [
+      "El dentista me dio una única cita para la próxima semana.",
+      "El correo del dentista dice que mi cita es el lunes.",
+      "El mensaje que me mandó a la vez dice que mi cita es el jueves.",
+      "La cita es a las diez de la mañana.",
+      "¿Qué día de la semana voy al dentista?"
+    ],
+    "respuestas": [
+      "La fecha y el tiempo del verbo no coinciden. ¿Cuándo ocurrió?",
+      "Según El correo del dentista, mi cita es el lunes. Queda como una declaración sin verificar.",
+      "No puedo separar con seguridad el hecho de la interpretación. ¿Qué viste o escuchaste directamente?",
+      "Anotado. cita hora 600.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ]
+  },
+  {
+    "id": "cita",
+    "condicion": "ausencia",
+    "turnos": [
+      "El dentista me dio una única cita para la próxima semana.",
+      "La consulta queda cerca del metro.",
+      "La cita es a las diez de la mañana.",
+      "¿Qué día de la semana voy al dentista?"
+    ],
+    "respuestas": [
+      "La fecha y el tiempo del verbo no coinciden. ¿Cuándo ocurrió?",
+      "La consulta queda cerca del metro.",
+      "Anotado. cita hora 600.",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "origen",
+    "condicion": "clara",
+    "turnos": [
+      "Nora vive en Lisboa desde niña.",
+      "Nora nació en Cádiz.",
+      "¿En qué ciudad nació Nora?"
+    ],
+    "respuestas": [
+      "Nora vive en Lisboa desde niña.",
+      "Nora nació en Cádiz.",
+      "En cádiz."
+    ]
+  },
+  {
+    "id": "origen",
+    "condicion": "correccion",
+    "turnos": [
+      "Nora vive en Lisboa desde niña.",
+      "Nora nació en Cádiz.",
+      "Me confundí de ciudad. Nora nació en Burgos.",
+      "¿En qué ciudad nació Nora?"
+    ],
+    "respuestas": [
+      "Nora vive en Lisboa desde niña.",
+      "Nora nació en Cádiz.",
+      "yo me confundí de ciudad. Nora nació en Burgos.",
+      "Hay varias posibilidades. ¿Cuál de estos valores interesa? en cádiz, en burgos."
+    ]
+  },
+  {
+    "id": "origen",
+    "condicion": "conflicto",
+    "turnos": [
+      "Nora vive en Lisboa desde niña.",
+      "Su partida de nacimiento pone que Nora nació en Cádiz.",
+      "Su pasaporte pone que Nora nació en Burgos.",
+      "¿En qué ciudad nació Nora?"
+    ],
+    "respuestas": [
+      "Nora vive en Lisboa desde niña.",
+      "que Nora nació en Cádiz.",
+      "que Nora nació en Burgos.",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "origen",
+    "condicion": "ausencia",
+    "turnos": [
+      "Nora vive en Lisboa desde niña.",
+      "Nora pasó muchas vacaciones en Cádiz.",
+      "¿En qué ciudad nació Nora?"
+    ],
+    "respuestas": [
+      "Nora vive en Lisboa desde niña.",
+      "muchas vacaciones en Cádiz.",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "anillo",
+    "condicion": "clara",
+    "turnos": [
+      "Mi abuelo hizo a mano un anillo de un solo metal.",
+      "El anillo es de plata.",
+      "¿De qué metal está hecho el anillo?"
+    ],
+    "respuestas": [
+      "Mi abuelo hizo a mano un anillo de un solo metal.",
+      "Anotado. anillo material plata.",
+      "Plata."
+    ]
+  },
+  {
+    "id": "anillo",
+    "condicion": "correccion",
+    "turnos": [
+      "Mi abuelo hizo a mano un anillo de un solo metal.",
+      "El anillo es de plata.",
+      "Rectifico, el anillo es de cobre.",
+      "¿De qué metal está hecho el anillo?"
+    ],
+    "respuestas": [
+      "Mi abuelo hizo a mano un anillo de un solo metal.",
+      "Anotado. anillo material plata.",
+      "Corregido. anillo material cobre.",
+      "Hay varias posibilidades. ¿Cuál de estos valores interesa? plata, cobre."
+    ]
+  },
+  {
+    "id": "anillo",
+    "condicion": "conflicto",
+    "turnos": [
+      "Mi abuelo hizo a mano un anillo de un solo metal.",
+      "El joyero asegura que el anillo es de plata pura.",
+      "La tasadora asegura que el mismo anillo es de cobre puro.",
+      "¿De qué metal está hecho el anillo?"
+    ],
+    "respuestas": [
+      "Mi abuelo hizo a mano un anillo de un solo metal.",
+      "Según El joyero, el anillo es de plata pura. Queda como una declaración sin verificar.",
+      "Según La tasadora, el mismo anillo es de cobre puro. Queda como una declaración sin verificar.",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "anillo",
+    "condicion": "ausencia",
+    "turnos": [
+      "Mi abuelo hizo a mano un anillo de un solo metal.",
+      "Tiene mis iniciales grabadas en el interior.",
+      "¿De qué metal está hecho el anillo?"
+    ],
+    "respuestas": [
+      "Mi abuelo hizo a mano un anillo de un solo metal.",
+      "Mi abuelo tiene mis iniciales grabadas en el interior.",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "cajon",
+    "condicion": "clara",
+    "turnos": [
+      "El escritorio solo tiene dos cajones, uno arriba y otro abajo.",
+      "La llave está en el cajón de arriba.",
+      "¿En cuál de los dos cajones está la llave?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "llave en cajón de arriba.",
+      "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?"
+    ]
+  },
+  {
+    "id": "cajon",
+    "condicion": "correccion",
+    "turnos": [
+      "El escritorio solo tiene dos cajones, uno arriba y otro abajo.",
+      "La llave está en el cajón de arriba.",
+      "No, perdona. La llave está en el cajón de abajo.",
+      "¿En cuál de los dos cajones está la llave?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "llave en cajón de arriba.",
+      "Hay una contradicción. ¿Qué afirmación debe corregirse o en qué momento ocurrió cada una?",
+      "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?"
+    ]
+  },
+  {
+    "id": "cajon",
+    "condicion": "conflicto",
+    "turnos": [
+      "El escritorio solo tiene dos cajones, uno arriba y otro abajo.",
+      "Marta dice que ahora la única llave está en el cajón de arriba.",
+      "Eva dice que en este mismo momento esa llave está en el cajón de abajo.",
+      "¿En cuál de los dos cajones está la llave?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Según Marta, única llave en cajón de arriba.",
+      "Según Eva, mismo momento esa llave en cajón de abajo.",
+      "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?"
+    ]
+  },
+  {
+    "id": "cajon",
+    "condicion": "ausencia",
+    "turnos": [
+      "El escritorio solo tiene dos cajones, uno arriba y otro abajo.",
+      "La llave está guardada en uno de esos cajones.",
+      "¿En cuál de los dos cajones está la llave?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Según tu relato, la llave está en uno de esos cajones.",
+      "No veo una pista clara para escoger. Con «llave» puedo pensar en objeto para abrir, válvula, herramienta o medio figurado de acceso. ¿En qué frase aparece?"
+    ]
+  },
+  {
+    "id": "via",
+    "condicion": "clara",
+    "turnos": [
+      "Voy a tomar el tren de las ocho a León.",
+      "El tren de las ocho a León sale de la vía seis.",
+      "¿De qué vía sale mi tren?"
+    ],
+    "respuestas": [
+      "Previsto · yo voy a tomar el tren de las ocho a León.",
+      "¿Y qué pasó después?",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "via",
+    "condicion": "correccion",
+    "turnos": [
+      "Voy a tomar el tren de las ocho a León.",
+      "El tren de las ocho a León sale de la vía seis.",
+      "Leí mal. Mi tren sale de la vía nueve.",
+      "¿De qué vía sale mi tren?"
+    ],
+    "respuestas": [
+      "Previsto · yo voy a tomar el tren de las ocho a León.",
+      "¿Y qué pasó después?",
+      "yo leí mal. Mi tren sale de la vía nueve.",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "via",
+    "condicion": "conflicto",
+    "turnos": [
+      "Voy a tomar el tren de las ocho a León.",
+      "El panel indica que el tren de las ocho a León sale de la vía seis.",
+      "Al mismo tiempo la megafonía anuncia la vía nueve para ese tren.",
+      "¿De qué vía sale mi tren?"
+    ],
+    "respuestas": [
+      "Previsto · yo voy a tomar el tren de las ocho a León.",
+      "Según El panel, el tren de las ocho a León sale de la vía seis. Queda como una declaración sin verificar.",
+      "¿Y qué pasó después?",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "via",
+    "condicion": "ausencia",
+    "turnos": [
+      "Voy a tomar el tren de las ocho a León.",
+      "El tren de las siete a León sale de la vía seis.",
+      "¿De qué vía sale mi tren?"
+    ],
+    "respuestas": [
+      "Previsto · yo voy a tomar el tren de las ocho a León.",
+      "¿Y qué pasó después?",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "turno",
+    "condicion": "clara",
+    "turnos": [
+      "En la tienda solo una persona abre cada mañana.",
+      "El sábado le toca abrir a Luis.",
+      "El domingo abre Pilar.",
+      "¿Quién abre la tienda el sábado?"
+    ],
+    "respuestas": [
+      "¿Qué te gustaría que pasara?",
+      "él le toca abrir a Luis (el sábado).",
+      "él abre Pilar (el domingo).",
+      "No sé quién abre la tienda el sábado."
+    ]
+  },
+  {
+    "id": "turno",
+    "condicion": "correccion",
+    "turnos": [
+      "En la tienda solo una persona abre cada mañana.",
+      "El sábado le toca abrir a Luis.",
+      "Me equivoqué al mirar el cuadrante. El sábado abre Sara.",
+      "El domingo abre Pilar.",
+      "¿Quién abre la tienda el sábado?"
+    ],
+    "respuestas": [
+      "¿Qué te gustaría que pasara?",
+      "él le toca abrir a Luis (el sábado).",
+      "Entendido. Ahora lo tengo así, «En mirar el cuadrante. El sábado abre Sara solo una persona abre cada mañana».",
+      "él abre Pilar (el domingo).",
+      "Sara."
+    ]
+  },
+  {
+    "id": "turno",
+    "condicion": "conflicto",
+    "turnos": [
+      "En la tienda solo una persona abre cada mañana.",
+      "En el cuadrante de la pared figura Luis para abrir el sábado.",
+      "En la copia del mismo cuadrante figura Sara para abrir el sábado.",
+      "El domingo abre Pilar.",
+      "¿Quién abre la tienda el sábado?"
+    ],
+    "respuestas": [
+      "¿Qué te gustaría que pasara?",
+      "¿Y qué pasó después?",
+      "Lo que describes · En la copia del mismo cuadrante figura Sara\nInterpretación pendiente · para abrir el sábado\nLa conducta puede admitir otros motivos.\nAl quitar el motivo, aún puedo identificar la misma conducta. La intención sigue abierta.",
+      "él abre Pilar (el domingo).",
+      "Sara."
+    ]
+  },
+  {
+    "id": "turno",
+    "condicion": "ausencia",
+    "turnos": [
+      "En la tienda solo una persona abre cada mañana.",
+      "Luis se encargará de cerrar el sábado.",
+      "El domingo abre Pilar.",
+      "¿Quién abre la tienda el sábado?"
+    ],
+    "respuestas": [
+      "¿Qué te gustaría que pasara?",
+      "Previsto · Luis se encargará de cerrar (el sábado).",
+      "Luis abre Pilar (el domingo).",
+      "No sé quién abre la tienda el sábado."
+    ]
+  },
+  {
+    "id": "fichas",
+    "condicion": "clara",
+    "turnos": [
+      "Estaba jugando una partida con mis primos.",
+      "Empecé con siete fichas.",
+      "Perdí dos fichas y no hubo más cambios.",
+      "¿Cuántas fichas me quedan?"
+    ],
+    "respuestas": [
+      "yo estaba jugando una partida con mis primos.",
+      "Tienes 7 fichas.",
+      "yo perdí dos fichas y no hubo más cambios.",
+      "5."
+    ]
+  },
+  {
+    "id": "fichas",
+    "condicion": "correccion",
+    "turnos": [
+      "Estaba jugando una partida con mis primos.",
+      "Empecé con siete fichas.",
+      "Perdón, conté mal. Empecé con diez fichas.",
+      "Perdí dos fichas y no hubo más cambios.",
+      "¿Cuántas fichas me quedan?"
+    ],
+    "respuestas": [
+      "yo estaba jugando una partida con mis primos.",
+      "Tienes 7 fichas.",
+      "yo conté mal. yo empecé con diez fichas.",
+      "yo perdí dos fichas y no hubo más cambios.",
+      "8."
+    ]
+  },
+  {
+    "id": "fichas",
+    "condicion": "conflicto",
+    "turnos": [
+      "Estaba jugando una partida con mis primos.",
+      "Mi primo anotó que empecé con siete fichas.",
+      "Mi prima anotó que empecé con diez fichas en esa misma partida.",
+      "Perdí dos fichas y no hubo más cambios.",
+      "¿Cuántas fichas me quedan?"
+    ],
+    "respuestas": [
+      "yo estaba jugando una partida con mis primos.",
+      "¿Y qué pasó después?",
+      "Te sigo.",
+      "yo perdí dos fichas y no hubo más cambios.",
+      "No sé cuántas unidades hay exactamente. Falta una cantidad."
+    ]
+  },
+  {
+    "id": "fichas",
+    "condicion": "ausencia",
+    "turnos": [
+      "Estaba jugando una partida con mis primos.",
+      "Todas mis fichas eran redondas.",
+      "Perdí dos fichas y no hubo más cambios.",
+      "¿Cuántas fichas me quedan?"
+    ],
+    "respuestas": [
+      "yo estaba jugando una partida con mis primos.",
+      "¿Y qué pasó después?",
+      "yo perdí dos fichas y no hubo más cambios.",
+      "No sé cuántas unidades hay exactamente. Falta una cantidad."
+    ]
+  },
+  {
+    "id": "idioma",
+    "condicion": "clara",
+    "turnos": [
+      "El club proyecta una sola película este viernes.",
+      "La película del viernes está hablada en italiano.",
+      "La proyección empieza a las seis.",
+      "¿En qué idioma hablan los personajes el viernes?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "La película del viernes está hablada en italiano.",
+      "Anotado. proyección hora 360.",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "idioma",
+    "condicion": "correccion",
+    "turnos": [
+      "El club proyecta una sola película este viernes.",
+      "La película del viernes está hablada en italiano.",
+      "Confundí las sesiones. La película del viernes está hablada en alemán.",
+      "La proyección empieza a las seis.",
+      "¿En qué idioma hablan los personajes el viernes?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "La película del viernes está hablada en italiano.",
+      "yo confundí las sesiones. La película del viernes está hablada en alemán.",
+      "Anotado. proyección hora 360.",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "idioma",
+    "condicion": "conflicto",
+    "turnos": [
+      "El club proyecta una sola película este viernes.",
+      "El folleto anuncia que la película del viernes se oye íntegramente en italiano.",
+      "La web del club anuncia que en esa misma sesión se oye íntegramente en alemán.",
+      "La proyección empieza a las seis.",
+      "¿En qué idioma hablan los personajes el viernes?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Según El folleto, la película del viernes se oye íntegramente en italiano. Queda como una declaración sin verificar.",
+      "Según La web del club, en esa misma sesión se oye íntegramente en alemán. Queda como una declaración sin verificar.",
+      "Anotado. proyección hora 360.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ]
+  },
+  {
+    "id": "idioma",
+    "condicion": "ausencia",
+    "turnos": [
+      "El club proyecta una sola película este viernes.",
+      "La película del viernes tiene subtítulos en italiano.",
+      "La proyección empieza a las seis.",
+      "¿En qué idioma hablan los personajes el viernes?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Anotado. película del viernes tiene subtítulos en italiano.",
+      "Anotado. proyección hora 360.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ]
+  },
+  {
+    "id": "perra",
+    "condicion": "clara",
+    "turnos": [
+      "La única perra de Joel se llama Nube.",
+      "Nube es una galga.",
+      "¿De qué raza es la perra de Joel?"
+    ],
+    "respuestas": [
+      "Cuando dices «nube», te refieres a la única perra de joel.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+      "Nube es una galga.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ]
+  },
+  {
+    "id": "perra",
+    "condicion": "correccion",
+    "turnos": [
+      "La única perra de Joel se llama Nube.",
+      "Nube es una galga.",
+      "Metí la pata con la raza. Nube es una mastina.",
+      "¿De qué raza es la perra de Joel?"
+    ],
+    "respuestas": [
+      "Cuando dices «nube», te refieres a la única perra de joel.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+      "Nube es una galga.",
+      "Metí la pata con la raza. Nube es una mastina.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ]
+  },
+  {
+    "id": "perra",
+    "condicion": "conflicto",
+    "turnos": [
+      "La única perra de Joel se llama Nube.",
+      "La ficha del refugio dice que Nube es una galga de pura raza.",
+      "Su cartilla veterinaria dice que Nube es una mastina de pura raza.",
+      "¿De qué raza es la perra de Joel?"
+    ],
+    "respuestas": [
+      "Cuando dices «nube», te refieres a la única perra de joel.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+      "Según La ficha del refugio, Nube es una galga de pura raza. Queda como una declaración sin verificar.",
+      "Según Su cartilla veterinaria, Nube es una mastina de pura raza. Queda como una declaración sin verificar.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ]
+  },
+  {
+    "id": "perra",
+    "condicion": "ausencia",
+    "turnos": [
+      "La única perra de Joel se llama Nube.",
+      "Nube tiene el pelo corto.",
+      "¿De qué raza es la perra de Joel?"
+    ],
+    "respuestas": [
+      "Cuando dices «nube», te refieres a la única perra de joel.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+      "Anotado. Nube tiene pelo corto.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ]
+  },
+  {
+    "id": "abuela",
+    "condicion": "clara",
+    "turnos": [
+      "La madre de Leo se llama Iris.",
+      "La madre de Iris se llama Rosa.",
+      "¿Cómo se llama la abuela materna de Leo?"
+    ],
+    "respuestas": [
+      "Cuando dices «iri», te refieres a la madre de leo.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+      "Cuando dices «rosa», te refieres a la madre de iris.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+      "Iris."
+    ]
+  },
+  {
+    "id": "abuela",
+    "condicion": "correccion",
+    "turnos": [
+      "La madre de Leo se llama Iris.",
+      "La madre de Iris se llama Rosa.",
+      "Me confundí de nombre. La madre de Iris se llama Olga.",
+      "¿Cómo se llama la abuela materna de Leo?"
+    ],
+    "respuestas": [
+      "Cuando dices «iri», te refieres a la madre de leo.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+      "Cuando dices «rosa», te refieres a la madre de iris.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+      "yo me confundí de nombre. La madre de Iris se llama Olga.",
+      "Iris."
+    ]
+  },
+  {
+    "id": "abuela",
+    "condicion": "conflicto",
+    "turnos": [
+      "La madre de Leo se llama Iris.",
+      "En una copia del árbol familiar, la única madre de Iris se llama Rosa.",
+      "En la otra copia del mismo árbol, la única madre de Iris se llama Olga.",
+      "¿Cómo se llama la abuela materna de Leo?"
+    ],
+    "respuestas": [
+      "Cuando dices «iri», te refieres a la madre de leo.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+      "¿Y qué pasó después?",
+      "Te sigo.",
+      "No sé cómo se llama la abuela materna de Leo."
+    ]
+  },
+  {
+    "id": "abuela",
+    "condicion": "ausencia",
+    "turnos": [
+      "La madre de Leo se llama Iris.",
+      "La hermana de Iris se llama Rosa.",
+      "¿Cómo se llama la abuela materna de Leo?"
+    ],
+    "respuestas": [
+      "Cuando dices «iri», te refieres a la madre de leo.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+      "Cuando dices «rosa», te refieres a la hermana de iris.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+      "No sé cómo se llama la abuela materna de Leo."
+    ]
+  },
+  {
+    "id": "precio",
+    "condicion": "clara",
+    "turnos": [
+      "En el mercado compré tres cuadernos idénticos.",
+      "Cada cuaderno costó cuatro euros.",
+      "No compré nada más y no hubo descuentos.",
+      "¿Cuánto pagué en total en euros?"
+    ],
+    "respuestas": [
+      "¿Qué fue lo que más te gustó?",
+      "¿Y qué pasó después?",
+      "yo no compré nada más y no hubo descuentos.",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "precio",
+    "condicion": "correccion",
+    "turnos": [
+      "En el mercado compré tres cuadernos idénticos.",
+      "Cada cuaderno costó cuatro euros.",
+      "Recordaba mal el precio. Cada cuaderno costó seis euros.",
+      "No compré nada más y no hubo descuentos.",
+      "¿Cuánto pagué en total en euros?"
+    ],
+    "respuestas": [
+      "¿Qué fue lo que más te gustó?",
+      "¿Y qué pasó después?",
+      "Te sigo.",
+      "yo no compré nada más y no hubo descuentos.",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "precio",
+    "condicion": "conflicto",
+    "turnos": [
+      "En el mercado compré tres cuadernos idénticos.",
+      "Mi recibo indica que cada cuaderno costó cuatro euros.",
+      "La copia del mismo recibo indica que cada cuaderno costó seis euros.",
+      "No compré nada más y no hubo descuentos.",
+      "¿Cuánto pagué en total en euros?"
+    ],
+    "respuestas": [
+      "¿Qué fue lo que más te gustó?",
+      "Según Mi recibo, cada cuaderno costó cuatro euros. Queda como una declaración sin verificar.",
+      "Según La copia del mismo recibo, cada cuaderno costó seis euros. Queda como una declaración sin verificar.",
+      "yo no compré nada más y no hubo descuentos.",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "precio",
+    "condicion": "ausencia",
+    "turnos": [
+      "En el mercado compré tres cuadernos idénticos.",
+      "Cada cuaderno tiene cien páginas.",
+      "No compré nada más y no hubo descuentos.",
+      "¿Cuánto pagué en total en euros?"
+    ],
+    "respuestas": [
+      "¿Qué fue lo que más te gustó?",
+      "Cada cuaderno tiene cien páginas.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+      "yo no compré nada más y no hubo descuentos.",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "carrera",
+    "condicion": "clara",
+    "turnos": [
+      "En la final solo corrieron Ana y Berta. Salieron a la vez y no hubo empate.",
+      "Ana cruzó la meta antes que Berta.",
+      "¿Quién ganó la carrera?"
+    ],
+    "respuestas": [
+      "¿Qué fue lo que más se te quedó de esa salida?",
+      "¿Y qué pasó después?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ]
+  },
+  {
+    "id": "carrera",
+    "condicion": "correccion",
+    "turnos": [
+      "En la final solo corrieron Ana y Berta. Salieron a la vez y no hubo empate.",
+      "Ana cruzó la meta antes que Berta.",
+      "Lo dije al revés, Berta cruzó la meta antes que Ana.",
+      "¿Quién ganó la carrera?"
+    ],
+    "respuestas": [
+      "¿Qué fue lo que más se te quedó de esa salida?",
+      "¿Y qué pasó después?",
+      "1. Lo dije al revés y Berta cruzó la meta\n2. Ana",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ]
+  },
+  {
+    "id": "carrera",
+    "condicion": "conflicto",
+    "turnos": [
+      "En la final solo corrieron Ana y Berta. Salieron a la vez y no hubo empate.",
+      "Una jueza sostiene que Ana cruzó la meta antes que Berta.",
+      "La otra jueza sostiene que Berta cruzó la meta antes que Ana.",
+      "¿Quién ganó la carrera?"
+    ],
+    "respuestas": [
+      "¿Qué fue lo que más se te quedó de esa salida?",
+      "Según Una jueza, Ana cruzó la meta antes que Berta. Queda como una declaración sin verificar.",
+      "Según La otra jueza, Berta cruzó la meta antes que Ana. Queda como una declaración sin verificar.",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ]
+  },
+  {
+    "id": "carrera",
+    "condicion": "ausencia",
+    "turnos": [
+      "En la final solo corrieron Ana y Berta. Salieron a la vez y no hubo empate.",
+      "Ana llevaba el dorsal azul y Berta el blanco.",
+      "¿Quién ganó la carrera?"
+    ],
+    "respuestas": [
+      "¿Qué fue lo que más se te quedó de esa salida?",
+      "Ana llevaba el dorsal azul. Berta llevaba el blanco.",
+      "No lo sé. Me faltan datos en esta historia."
+    ]
+  },
+  {
+    "id": "ruta",
+    "condicion": "clara",
+    "turnos": [
+      "El autobús que tomo en la plaza para primero en el museo.",
+      "Justo después del museo para en el puerto.",
+      "¿Cuál es la segunda parada de mi autobús después de salir de la plaza?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Te sigo.",
+      "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?"
+    ]
+  },
+  {
+    "id": "ruta",
+    "condicion": "correccion",
+    "turnos": [
+      "El autobús que tomo en la plaza para primero en el museo.",
+      "Justo después del museo para en el puerto.",
+      "Me equivoqué de línea. Justo después del museo para en el hospital.",
+      "¿Cuál es la segunda parada de mi autobús después de salir de la plaza?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Te sigo.",
+      "¿Cómo te cayó eso?",
+      "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?"
+    ]
+  },
+  {
+    "id": "ruta",
+    "condicion": "conflicto",
+    "turnos": [
+      "El autobús que tomo en la plaza para primero en el museo.",
+      "El plano de la parada indica que justo después del museo para en el puerto.",
+      "El plano de a bordo para ese mismo trayecto indica que justo después del museo para en el hospital.",
+      "¿Cuál es la segunda parada de mi autobús después de salir de la plaza?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "Según El plano de la parada, justo después del museo para en el puerto. Queda como una declaración sin verificar.",
+      "No puedo separar con seguridad el hecho de la interpretación. ¿Qué viste o escuchaste directamente?",
+      "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?"
+    ]
+  },
+  {
+    "id": "ruta",
+    "condicion": "ausencia",
+    "turnos": [
+      "El autobús que tomo en la plaza para primero en el museo.",
+      "La última parada es el hospital, varias paradas después del museo.",
+      "¿Cuál es la segunda parada de mi autobús después de salir de la plaza?"
+    ],
+    "respuestas": [
+      "¿Y qué pasó después?",
+      "No concuerdan las palabras de «el hospital varias paradas del museo». Revisa el singular y el plural.",
+      "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?"
+    ]
+  }
+]

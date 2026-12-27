@@ -4,7 +4,7 @@
 
 [Guía de instalación y aprendizaje](FRANKY-72/README.md) · [Instalador autocontenido](FRANKY-72.sh) · [Fuentes y evaluaciones](FRANKY-72.zip) · [Informe experimental](FRANKY-72/RESULTADOS.md) · [Sumas SHA-256](FRANKY-72.sha256) · [Prueba de migración](FRANKY-72-instalacion.json)
 
-La edición 72 incluye dos nuevas rondas de [evaluación de conversación y transferencia](FRANKY-72/RESULTADOS.md), con [casos y puntuación reproducibles](FRANKY-72/Pruebas72/inedita/). Parte de [FRANKY 71](FRANKY-71/) en esta rama. El código original y sus paquetes se conservan en sus rutas anteriores.
+El sexto corte de la edición 72 incluye una nueva ronda de [evaluación de conversación y transferencia](FRANKY-72/RESULTADOS.md), con [casos y puntuación reproducibles](FRANKY-72/Pruebas72/inedita/). Parte de [FRANKY 71](FRANKY-71/) en esta rama. El código original y sus paquetes se conservan en sus rutas anteriores.
 
 ## BBY Q
 

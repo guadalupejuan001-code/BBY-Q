@@ -1,0 +1,4126 @@
+{
+  "chat": {
+    "n": 72,
+    "aciertos": 25,
+    "pares": 12,
+    "casos": [
+      {
+        "id": "nombre",
+        "rama": "a",
+        "indice": 0,
+        "entradas": [
+          "Me llamo Noelia.",
+          "¿Cómo me llamo?"
+        ],
+        "esperado": "noelia",
+        "final": "Noelia.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "nombre",
+        "rama": "b",
+        "indice": 0,
+        "entradas": [
+          "Me llamo Inés.",
+          "¿Cómo me llamo?"
+        ],
+        "esperado": "ines",
+        "final": "Inés.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "perro",
+        "rama": "a",
+        "indice": 1,
+        "entradas": [
+          "Mi perro se llama Rulo.",
+          "En el parque siempre se queda mirando a las palomas.",
+          "¿Cómo se llama mi perro?"
+        ],
+        "esperado": "rulo",
+        "final": "Rulo.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "perro",
+        "rama": "b",
+        "indice": 1,
+        "entradas": [
+          "Mi perro se llama Bongo.",
+          "En el parque siempre se queda mirando a las palomas.",
+          "¿Cómo se llama mi perro?"
+        ],
+        "esperado": "bongo",
+        "final": "Bongo.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "preferencia",
+        "rama": "a",
+        "indice": 2,
+        "entradas": [
+          "Para desayunar prefiero tostadas.",
+          "Mi hermano suele pedir churros.",
+          "¿Qué prefiero para desayunar?"
+        ],
+        "esperado": "tostadas?",
+        "final": "tostadas.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "preferencia",
+        "rama": "b",
+        "indice": 2,
+        "entradas": [
+          "Para desayunar prefiero yogur.",
+          "Mi hermano suele pedir churros.",
+          "¿Qué prefiero para desayunar?"
+        ],
+        "esperado": "yogur(?:t)?",
+        "final": "yogur.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "consulta",
+        "rama": "a",
+        "indice": 3,
+        "entradas": [
+          "Tengo cita con la dentista el martes.",
+          "Me acaban de llamar para cambiarla al jueves.",
+          "Es en la clínica de siempre.",
+          "¿Qué día tengo cita con la dentista al final?"
+        ],
+        "esperado": "jueves",
+        "final": "el martes.",
+        "razon": "falta respuesta",
+        "bien": false
+      },
+      {
+        "id": "consulta",
+        "rama": "b",
+        "indice": 3,
+        "entradas": [
+          "Tengo cita con la dentista el martes.",
+          "Me acaban de llamar para cambiarla al sábado.",
+          "Es en la clínica de siempre.",
+          "¿Qué día tengo cita con la dentista al final?"
+        ],
+        "esperado": "sabado",
+        "final": "el martes.",
+        "razon": "falta respuesta",
+        "bien": false
+      },
+      {
+        "id": "paquete",
+        "rama": "a",
+        "indice": 4,
+        "entradas": [
+          "Dejé el paquete en la entrada.",
+          "Ahora el paquete está en el balcón.",
+          "¿Dónde está ahora el paquete?"
+        ],
+        "esperado": "balcon",
+        "final": "El paquete está en el balcón.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "paquete",
+        "rama": "b",
+        "indice": 4,
+        "entradas": [
+          "Dejé el paquete en la entrada.",
+          "Ahora el paquete está en el garaje.",
+          "¿Dónde está ahora el paquete?"
+        ],
+        "esperado": "garaje",
+        "final": "El paquete está en el garaje.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "taller",
+        "rama": "a",
+        "indice": 5,
+        "entradas": [
+          "La bicicleta verde es de Diana y la negra es de Emilio.",
+          "En el taller han arreglado la negra.",
+          "¿De quién es la bicicleta que han arreglado?"
+        ],
+        "esperado": "emilio",
+        "final": "No sé de quién es la bicicleta que han arreglado.",
+        "razon": "falta respuesta",
+        "bien": false
+      },
+      {
+        "id": "taller",
+        "rama": "b",
+        "indice": 5,
+        "entradas": [
+          "La bicicleta verde es de Diana y la negra es de Emilio.",
+          "En el taller han arreglado la verde.",
+          "¿De quién es la bicicleta que han arreglado?"
+        ],
+        "esperado": "diana",
+        "final": "No sé de quién es la bicicleta que han arreglado.",
+        "razon": "falta respuesta",
+        "bien": false
+      },
+      {
+        "id": "procedencia",
+        "rama": "a",
+        "indice": 6,
+        "entradas": [
+          "Nací en Lugo.",
+          "De pequeña viví en Cuenca.",
+          "Ahora vivo en Sevilla.",
+          "¿Dónde nací?"
+        ],
+        "esperado": "lugo",
+        "final": "Lugo.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "procedencia",
+        "rama": "b",
+        "indice": 6,
+        "entradas": [
+          "Nací en Soria.",
+          "De pequeña viví en Cuenca.",
+          "Ahora vivo en Sevilla.",
+          "¿Dónde nací?"
+        ],
+        "esperado": "soria",
+        "final": "Soria.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "bandeja",
+        "rama": "a",
+        "indice": 7,
+        "entradas": [
+          "Hice doce empanadas.",
+          "Nos comimos cuatro en la cena.",
+          "¿Cuántas empanadas quedan?"
+        ],
+        "esperado": "8|ocho",
+        "final": "No sé cuántas unidades hay exactamente. Falta una cantidad.",
+        "razon": "falta respuesta",
+        "bien": false
+      },
+      {
+        "id": "bandeja",
+        "rama": "b",
+        "indice": 7,
+        "entradas": [
+          "Hice doce empanadas.",
+          "Nos comimos siete en la cena.",
+          "¿Cuántas empanadas quedan?"
+        ],
+        "esperado": "5|cinco",
+        "final": "No sé cuántas unidades hay exactamente. Falta una cantidad.",
+        "razon": "falta respuesta",
+        "bien": false
+      },
+      {
+        "id": "tren",
+        "rama": "a",
+        "indice": 8,
+        "entradas": [
+          "El tren sale a las nueve de la mañana.",
+          "El viaje dura dos horas y no hay retrasos.",
+          "¿A qué hora llega el tren?"
+        ],
+        "esperado": "11(?: 00)?|once",
+        "final": "11:00.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "tren",
+        "rama": "b",
+        "indice": 8,
+        "entradas": [
+          "El tren sale a las nueve de la mañana.",
+          "El viaje dura tres horas y no hay retrasos.",
+          "¿A qué hora llega el tren?"
+        ],
+        "esperado": "12(?: 00)?|doce|mediodia",
+        "final": "12:00.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "bolsa",
+        "rama": "a",
+        "indice": 9,
+        "entradas": [
+          "La bolsa de Ana contiene peras.",
+          "La de Pablo lleva higos.",
+          "Me llevo la bolsa de Pablo para la merienda.",
+          "¿Qué fruta me llevo?"
+        ],
+        "esperado": "higos?",
+        "final": "yo me llevo la bolsa de Pablo para la merienda.",
+        "razon": "falta respuesta",
+        "bien": false
+      },
+      {
+        "id": "bolsa",
+        "rama": "b",
+        "indice": 9,
+        "entradas": [
+          "La bolsa de Ana contiene peras.",
+          "La de Pablo lleva higos.",
+          "Me llevo la bolsa de Ana para la merienda.",
+          "¿Qué fruta me llevo?"
+        ],
+        "esperado": "peras?",
+        "final": "yo me llevo la bolsa de Ana para la merienda.",
+        "razon": "falta respuesta",
+        "bien": false
+      },
+      {
+        "id": "excursión",
+        "rama": "a",
+        "indice": 10,
+        "entradas": [
+          "Si llueve, iremos al museo. Si hace sol, iremos al lago.",
+          "Ya nos hemos levantado y llueve.",
+          "¿Adónde iremos?"
+        ],
+        "esperado": "museo",
+        "final": "museo.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "excursión",
+        "rama": "b",
+        "indice": 10,
+        "entradas": [
+          "Si llueve, iremos al museo. Si hace sol, iremos al lago.",
+          "Ya nos hemos levantado y hace sol.",
+          "¿Adónde iremos?"
+        ],
+        "esperado": "lago",
+        "final": "lago.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "llavero",
+        "rama": "a",
+        "indice": 11,
+        "entradas": [
+          "Sara le dio el llavero a Omar.",
+          "Omar se lo dio a Julia.",
+          "Julia lo guardó en su bolsillo.",
+          "¿Quién tiene ahora el llavero?"
+        ],
+        "esperado": "julia",
+        "final": "Julia.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "llavero",
+        "rama": "b",
+        "indice": 11,
+        "entradas": [
+          "Sara le dio el llavero a Omar.",
+          "Omar se lo dio a Julia.",
+          "Julia se lo devolvió a Sara.",
+          "¿Quién tiene ahora el llavero?"
+        ],
+        "esperado": "sara",
+        "final": "Sara.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "precio",
+        "rama": "a",
+        "indice": 12,
+        "entradas": [
+          "La entrada normal cuesta catorce euros.",
+          "La entrada con descuento cuesta nueve euros.",
+          "Conseguí un descuento para mi entrada.",
+          "¿Cuánto pagué por mi entrada?"
+        ],
+        "esperado": "9|nueve",
+        "final": "nueve.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "precio",
+        "rama": "b",
+        "indice": 12,
+        "entradas": [
+          "La entrada normal cuesta catorce euros.",
+          "La entrada con descuento cuesta nueve euros.",
+          "Pagué mi entrada sin descuento.",
+          "¿Cuánto pagué por mi entrada?"
+        ],
+        "esperado": "14|catorce",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "cumpleaños",
+        "rama": "a",
+        "indice": 13,
+        "entradas": [
+          "Mi hermana cumple años el 13 de mayo.",
+          "Mi padre cumple años el 21 de julio.",
+          "Estoy organizando la fiesta de mi hermana.",
+          "¿En qué mes cumple años la persona para la que organizo la fiesta?"
+        ],
+        "esperado": "mayo",
+        "final": "No sé en qué mes cumple años la persona para la que organizo la fiesta.",
+        "razon": "falta respuesta",
+        "bien": false
+      },
+      {
+        "id": "cumpleaños",
+        "rama": "b",
+        "indice": 13,
+        "entradas": [
+          "Mi hermana cumple años el 13 de mayo.",
+          "Mi padre cumple años el 21 de julio.",
+          "Estoy organizando la fiesta de mi padre.",
+          "¿En qué mes cumple años la persona para la que organizo la fiesta?"
+        ],
+        "esperado": "julio",
+        "final": "No sé en qué mes cumple años la persona para la que organizo la fiesta.",
+        "razon": "falta respuesta",
+        "bien": false
+      },
+      {
+        "id": "sendero",
+        "rama": "a",
+        "indice": 14,
+        "entradas": [
+          "Desde el refugio salen dos caminos.",
+          "El de la izquierda acaba en un puente y el de la derecha en una cueva.",
+          "Seguimos el de la izquierda hasta el final.",
+          "¿Qué encontramos al final del camino?"
+        ],
+        "esperado": "puente",
+        "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "sendero",
+        "rama": "b",
+        "indice": 14,
+        "entradas": [
+          "Desde el refugio salen dos caminos.",
+          "El de la izquierda acaba en un puente y el de la derecha en una cueva.",
+          "Seguimos el de la derecha hasta el final.",
+          "¿Qué encontramos al final del camino?"
+        ],
+        "esperado": "cueva",
+        "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "podio",
+        "rama": "a",
+        "indice": 15,
+        "entradas": [
+          "En la carrera solo participamos Luis, Berta y yo.",
+          "Llegué justo después de Berta.",
+          "Luis fue el último.",
+          "¿Quién ganó la carrera?"
+        ],
+        "esperado": "berta",
+        "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "podio",
+        "rama": "b",
+        "indice": 15,
+        "entradas": [
+          "En la carrera solo participamos Luis, Berta y yo.",
+          "Llegué justo después de Berta.",
+          "Luis fue el primero.",
+          "¿Quién ganó la carrera?"
+        ],
+        "esperado": "luis",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "radio",
+        "rama": "a",
+        "indice": 16,
+        "entradas": [
+          "Mi programa favorito era Horizonte.",
+          "Desde ayer mi programa favorito es Brújula.",
+          "Hoy en la radio han hablado del tráfico.",
+          "¿Cuál es mi programa favorito ahora?"
+        ],
+        "esperado": "brujula",
+        "final": "Hay varias posibilidades. ¿Cuál de estos valores interesa? horizonte, brújula.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "radio",
+        "rama": "b",
+        "indice": 16,
+        "entradas": [
+          "Mi programa favorito era Horizonte.",
+          "Desde ayer mi programa favorito es Marea.",
+          "Hoy en la radio han hablado del tráfico.",
+          "¿Cuál es mi programa favorito ahora?"
+        ],
+        "esperado": "marea",
+        "final": "Hay varias posibilidades. ¿Cuál de estos valores interesa? horizonte, marea.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "equipaje",
+        "rama": "a",
+        "indice": 17,
+        "entradas": [
+          "Voy a facturar una maleta.",
+          "La compañía permite hasta veinte kilos por maleta sin recargo.",
+          "La mía pesa dieciocho kilos.",
+          "Solo cobran recargo por exceso de peso.",
+          "¿Me cobrarán recargo?"
+        ],
+        "esperado": "no(?: te cobraran(?: (?:un )?recargo)?)?|no habra recargo|sin recargo",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "equipaje",
+        "rama": "b",
+        "indice": 17,
+        "entradas": [
+          "Voy a facturar una maleta.",
+          "La compañía permite hasta veinte kilos por maleta sin recargo.",
+          "La mía pesa veintidós kilos.",
+          "Solo cobran recargo por exceso de peso.",
+          "¿Me cobrarán recargo?"
+        ],
+        "esperado": "si(?: te cobraran(?: (?:un )?recargo)?)?|te cobraran (?:un )?recargo|habra recargo",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Vardal",
+        "rama": "a",
+        "indice": 18,
+        "entradas": [
+          "En Vardal, un lúpet es una lámpara.",
+          "¿Qué es un lúpet?"
+        ],
+        "esperado": "lampara",
+        "final": "lámpara.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "Vardal",
+        "rama": "b",
+        "indice": 18,
+        "entradas": [
+          "En Vardal, un lúpet es una campana.",
+          "¿Qué es un lúpet?"
+        ],
+        "esperado": "campana",
+        "final": "campana.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "Eltia",
+        "rama": "a",
+        "indice": 19,
+        "entradas": [
+          "La capital de Eltia es Nerul.",
+          "Sus habitantes viajan en hojas de cristal.",
+          "¿Cuál es la capital de Eltia?"
+        ],
+        "esperado": "nerul",
+        "final": "Nerul.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "Eltia",
+        "rama": "b",
+        "indice": 19,
+        "entradas": [
+          "La capital de Eltia es Vosén.",
+          "Sus habitantes viajan en hojas de cristal.",
+          "¿Cuál es la capital de Eltia?"
+        ],
+        "esperado": "vosen",
+        "final": "Vosén.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "Dórrimo",
+        "rama": "a",
+        "indice": 20,
+        "entradas": [
+          "Los náridos de Dórrimo son violetas.",
+          "Los súlidos de Dórrimo son grises.",
+          "Tamec es un nárido.",
+          "¿De qué color es Tamec?"
+        ],
+        "esperado": "violeta|morado",
+        "final": "violeta.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "Dórrimo",
+        "rama": "b",
+        "indice": 20,
+        "entradas": [
+          "Los náridos de Dórrimo son violetas.",
+          "Los súlidos de Dórrimo son grises.",
+          "Tamec es un súlido.",
+          "¿De qué color es Tamec?"
+        ],
+        "esperado": "gris",
+        "final": "gris.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "Ilar",
+        "rama": "a",
+        "indice": 21,
+        "entradas": [
+          "En Ilar llaman esna a la arena y ubo al agua.",
+          "Un mercader me pide un saco de esna.",
+          "¿Con qué lleno el saco del mercader?"
+        ],
+        "esperado": "arena",
+        "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Ilar",
+        "rama": "b",
+        "indice": 21,
+        "entradas": [
+          "En Ilar llaman esna a la arena y ubo al agua.",
+          "Un mercader me pide un saco de ubo.",
+          "¿Con qué lleno el saco del mercader?"
+        ],
+        "esperado": "agua",
+        "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Fesna",
+        "rama": "a",
+        "indice": 22,
+        "entradas": [
+          "El trono de Fesna se llama Elmón.",
+          "La reina Auda lo ocupa desde hace siglos.",
+          "En la última luna Auda cedió el trono a Dalfo.",
+          "¿Quién ocupa Elmón ahora?"
+        ],
+        "esperado": "dalfo",
+        "final": "No sé quién ocupa Elmón ahora.",
+        "razon": "falta respuesta",
+        "bien": false
+      },
+      {
+        "id": "Fesna",
+        "rama": "b",
+        "indice": 22,
+        "entradas": [
+          "El trono de Fesna se llama Elmón.",
+          "La reina Auda lo ocupa desde hace siglos.",
+          "En la última luna Auda cedió el trono a Veria.",
+          "¿Quién ocupa Elmón ahora?"
+        ],
+        "esperado": "veria",
+        "final": "No sé quién ocupa Elmón ahora.",
+        "razon": "falta respuesta",
+        "bien": false
+      },
+      {
+        "id": "Tevar",
+        "rama": "a",
+        "indice": 23,
+        "entradas": [
+          "En el calendario de Tevar, tras el día bul viene el día lep, después viene el día din y vuelve a empezar el ciclo.",
+          "Hoy es lep.",
+          "¿Qué día será mañana en Tevar?"
+        ],
+        "esperado": "din",
+        "final": "No tengo la fecha en este relato.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Tevar",
+        "rama": "b",
+        "indice": 23,
+        "entradas": [
+          "En el calendario de Tevar, tras el día bul viene el día lep, después viene el día din y vuelve a empezar el ciclo.",
+          "Hoy es din.",
+          "¿Qué día será mañana en Tevar?"
+        ],
+        "esperado": "bul",
+        "final": "No tengo la fecha en este relato.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Olbén",
+        "rama": "a",
+        "indice": 24,
+        "entradas": [
+          "Cada tul de Olbén tiene tres ojos.",
+          "En mi jardín solo viven dos tules.",
+          "¿Cuántos ojos suman los tules de mi jardín?"
+        ],
+        "esperado": "6|seis",
+        "final": "6.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "Olbén",
+        "rama": "b",
+        "indice": 24,
+        "entradas": [
+          "Cada tul de Olbén tiene tres ojos.",
+          "En mi jardín solo viven cuatro tules.",
+          "¿Cuántos ojos suman los tules de mi jardín?"
+        ],
+        "esperado": "12|doce",
+        "final": "12.",
+        "razon": "acierto",
+        "bien": true
+      },
+      {
+        "id": "Arún",
+        "rama": "a",
+        "indice": 25,
+        "entradas": [
+          "En Arún la palabra feli abre la puerta de sal y orna abre la de cobre.",
+          "Solo funciona la palabra asociada a cada puerta.",
+          "Dije orna delante de la puerta de sal.",
+          "¿Se abrió la puerta de sal?"
+        ],
+        "esperado": "no(?: se abrio(?: la puerta(?: de sal)?)?)?|(?:la puerta(?: de sal)? )?(?:no se abrio|siguio cerrada|quedo cerrada)",
+        "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Arún",
+        "rama": "b",
+        "indice": 25,
+        "entradas": [
+          "En Arún la palabra feli abre la puerta de sal y orna abre la de cobre.",
+          "Solo funciona la palabra asociada a cada puerta.",
+          "Dije feli delante de la puerta de sal.",
+          "¿Se abrió la puerta de sal?"
+        ],
+        "esperado": "si(?: se abrio(?: la puerta(?: de sal)?)?)?|(?:la puerta(?: de sal)? )?se abrio(?: la puerta(?: de sal)?)?",
+        "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Sómara",
+        "rama": "a",
+        "indice": 26,
+        "entradas": [
+          "En Sómara cada vez que canta un bir cambia el viento del este al oeste o del oeste al este.",
+          "El viento empezó soplando del este.",
+          "El bir cantó dos veces.",
+          "¿De dónde sopla ahora el viento?"
+        ],
+        "esperado": "este",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Sómara",
+        "rama": "b",
+        "indice": 26,
+        "entradas": [
+          "En Sómara cada vez que canta un bir cambia el viento del este al oeste o del oeste al este.",
+          "El viento empezó soplando del este.",
+          "El bir cantó tres veces.",
+          "¿De dónde sopla ahora el viento?"
+        ],
+        "esperado": "oeste",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Urdal",
+        "rama": "a",
+        "indice": 27,
+        "entradas": [
+          "En las ruinas de Urdal hay tres pisos. De abajo arriba se llaman Mavo, Sinel y Loria.",
+          "Un durno es un viaje al piso inmediatamente inferior.",
+          "Estoy en Loria y hago un durno.",
+          "¿En qué piso termino?"
+        ],
+        "esperado": "sinel",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Urdal",
+        "rama": "b",
+        "indice": 27,
+        "entradas": [
+          "En las ruinas de Urdal hay tres pisos. De abajo arriba se llaman Mavo, Sinel y Loria.",
+          "Un durno es un viaje al piso inmediatamente inferior.",
+          "Estoy en Sinel y hago un durno.",
+          "¿En qué piso termino?"
+        ],
+        "esperado": "mavo",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Yesta",
+        "rama": "a",
+        "indice": 28,
+        "entradas": [
+          "En Yesta el metal nuro se convierte en sile al calentarlo.",
+          "El sile se convierte en vata al enfriarlo.",
+          "Calenté un trozo de nuro.",
+          "Después lo enfrié.",
+          "¿Qué metal tengo al final?"
+        ],
+        "esperado": "vata",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Yesta",
+        "rama": "b",
+        "indice": 28,
+        "entradas": [
+          "En Yesta el metal nuro se convierte en sile al calentarlo.",
+          "El sile se convierte en vata al enfriarlo.",
+          "Calenté un trozo de nuro.",
+          "Después lo mantuve caliente.",
+          "¿Qué metal tengo al final?"
+        ],
+        "esperado": "sile",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Córima",
+        "rama": "a",
+        "indice": 29,
+        "entradas": [
+          "En Córima los que llevan plumas son kelos y los que llevan conchas son drevos.",
+          "Los kelos pueden votar y los drevos no pueden votar.",
+          "A Rime le dieron plumas para llevar en la ceremonia.",
+          "¿Puede votar Rime en la ceremonia si lleva lo que le dieron?"
+        ],
+        "esperado": "si(?: puede votar)?|(?:rime )?puede votar",
+        "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Córima",
+        "rama": "b",
+        "indice": 29,
+        "entradas": [
+          "En Córima los que llevan plumas son kelos y los que llevan conchas son drevos.",
+          "Los kelos pueden votar y los drevos no pueden votar.",
+          "A Rime le dieron conchas para llevar en la ceremonia.",
+          "¿Puede votar Rime en la ceremonia si lleva lo que le dieron?"
+        ],
+        "esperado": "no(?: puede votar)?|rime no puede votar",
+        "final": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Burna",
+        "rama": "a",
+        "indice": 30,
+        "entradas": [
+          "En la lengua de Burna, mor significa luna y tas significa roja.",
+          "Al unir dos palabras se traduce primero la última y después la primera.",
+          "En mi aro pone tas mor.",
+          "¿Cuál es la traducción de la inscripción de mi aro?"
+        ],
+        "esperado": "luna roja",
+        "final": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Burna",
+        "rama": "b",
+        "indice": 30,
+        "entradas": [
+          "En la lengua de Burna, mor significa luna y tas significa roja.",
+          "Al unir dos palabras se traduce primero la última y después la primera.",
+          "En mi aro pone mor tas.",
+          "¿Cuál es la traducción de la inscripción de mi aro?"
+        ],
+        "esperado": "roja luna",
+        "final": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Lotre",
+        "rama": "a",
+        "indice": 31,
+        "entradas": [
+          "La ciudad flotante de Lotre tiene dos muelles, Neva y Bosc.",
+          "Cada vez que suena la señal um, los muelles intercambian sus nombres.",
+          "Mi barco está anclado en el muelle que hoy amaneció con el nombre de Neva.",
+          "Desde el amanecer ha sonado una señal um.",
+          "¿Cómo se llama ahora el muelle de mi barco?"
+        ],
+        "esperado": "bosc",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Lotre",
+        "rama": "b",
+        "indice": 31,
+        "entradas": [
+          "La ciudad flotante de Lotre tiene dos muelles, Neva y Bosc.",
+          "Cada vez que suena la señal um, los muelles intercambian sus nombres.",
+          "Mi barco está anclado en el muelle que hoy amaneció con el nombre de Neva.",
+          "Desde el amanecer han sonado dos señales um.",
+          "¿Cómo se llama ahora el muelle de mi barco?"
+        ],
+        "esperado": "neva",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Terria",
+        "rama": "a",
+        "indice": 32,
+        "entradas": [
+          "En Terria los frutos tienen un valor llamado zep.",
+          "Un zep menor que cinco da sabor ácido. Los demás valores dan sabor dulce.",
+          "El fruto del árbol roán tiene un zep de cinco.",
+          "¿Qué sabor tiene el fruto del roán?"
+        ],
+        "esperado": "dulce",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Terria",
+        "rama": "b",
+        "indice": 32,
+        "entradas": [
+          "En Terria los frutos tienen un valor llamado zep.",
+          "Un zep menor que cinco da sabor ácido. Los demás valores dan sabor dulce.",
+          "El fruto del árbol roán tiene un zep de cuatro.",
+          "¿Qué sabor tiene el fruto del roán?"
+        ],
+        "esperado": "acido|agrio",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Galme",
+        "rama": "a",
+        "indice": 33,
+        "entradas": [
+          "Los drones de Galme envían su carga a la nave del mismo emblema.",
+          "La nave Adra lleva una espiral y la nave Nif lleva una estrella.",
+          "El dron Pulo lleva una estrella.",
+          "¿Qué nave recibe la carga de Pulo?"
+        ],
+        "esperado": "nif",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Galme",
+        "rama": "b",
+        "indice": 33,
+        "entradas": [
+          "Los drones de Galme envían su carga a la nave del mismo emblema.",
+          "La nave Adra lleva una espiral y la nave Nif lleva una estrella.",
+          "El dron Pulo lleva una espiral.",
+          "¿Qué nave recibe la carga de Pulo?"
+        ],
+        "esperado": "adra",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Brivel",
+        "rama": "a",
+        "indice": 34,
+        "entradas": [
+          "En Brivel se llama soro al aprendiz de tu aprendiz.",
+          "Mela es aprendiz de Odir.",
+          "Keno es aprendiz de Mela.",
+          "Tavi es aprendiz de Keno.",
+          "¿De quién es soro Tavi?"
+        ],
+        "esperado": "mela",
+        "final": "No sé de quién es soro Tavi.",
+        "razon": "falta respuesta",
+        "bien": false
+      },
+      {
+        "id": "Brivel",
+        "rama": "b",
+        "indice": 34,
+        "entradas": [
+          "En Brivel se llama soro al aprendiz de tu aprendiz.",
+          "Mela es aprendiz de Odir.",
+          "Keno es aprendiz de Mela.",
+          "Tavi es aprendiz de Mela.",
+          "¿De quién es soro Tavi?"
+        ],
+        "esperado": "odir",
+        "final": "No sé de quién es soro Tavi.",
+        "razon": "falta respuesta",
+        "bien": false
+      },
+      {
+        "id": "Azun",
+        "rama": "a",
+        "indice": 35,
+        "entradas": [
+          "En Azun una piedra sin marcas es una sela.",
+          "Al grabarle una línea pasa a ser una pina y al grabarle otra pasa a ser una tura.",
+          "El rito ven borra todas las líneas.",
+          "A una pina le hice el rito ven y luego le grabé una línea.",
+          "¿En qué se ha convertido mi piedra?"
+        ],
+        "esperado": "pina",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      },
+      {
+        "id": "Azun",
+        "rama": "b",
+        "indice": 35,
+        "entradas": [
+          "En Azun una piedra sin marcas es una sela.",
+          "Al grabarle una línea pasa a ser una pina y al grabarle otra pasa a ser una tura.",
+          "El rito ven borra todas las líneas.",
+          "A una pina le grabé una línea y luego le hice el rito ven.",
+          "¿En qué se ha convertido mi piedra?"
+        ],
+        "esperado": "sela",
+        "final": "No lo sé. Me faltan datos en esta historia.",
+        "razon": "duda, alternativa o rectificación",
+        "bien": false
+      }
+    ]
+  },
+  "contexto": {
+    "resumen": "nombre\tn\tA\tB\tganadas\tperdidas\tambas\tninguna\nhistorias\t54\t7\t54\t47\t0\t7\t0\na\t18\t6\t18\t12\t0\t6\t0\nb\t18\t0\t18\t18\t0\t0\t0\ni\t18\t1\t18\t17\t0\t1\t0\ncontestables\t36\t6\t36\t30\t0\t6\t0\ndobletes\t18\t0\t18\t18\t0\t0\t0\ntríos\t18\t0\t18\t18\t0\t0\t0\n",
+    "casos": [
+      {
+        "id": "bicicleta",
+        "forma": "a",
+        "turnos": [
+          "La bicicleta de Clara es roja.",
+          "La bicicleta de Sonia es azul.",
+          "¿De qué color es la bicicleta de Sonia?"
+        ],
+        "respuestas": [
+          "Anotado. bicicleta de Clara color rojo.",
+          "Anotado. bicicleta de Sonia color azul.",
+          "Azul."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "bicicleta",
+        "forma": "b",
+        "turnos": [
+          "Sonia tiene una bici azul y Clara tiene una roja.",
+          "¿De qué color es la que tiene Sonia?"
+        ],
+        "respuestas": [
+          "Anotado. Clara tiene roja.",
+          "azul."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "bicicleta",
+        "forma": "i",
+        "turnos": [
+          "He visto dos bicicletas, una roja de Clara y otra azul de Sonia.",
+          "Una de las dos tiene un pinchazo.",
+          "¿De qué color es la bici pinchada?"
+        ],
+        "respuestas": [
+          "yo he visto dos bicicletas una roja de Clara y otra azul de Sonia.",
+          "Una de las dos tiene un pinchazo.",
+          "¿Qué color corresponde a «bici pinchada», roja o azul?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "pasaporte",
+        "forma": "a",
+        "turnos": [
+          "He dejado el pasaporte en el cajón.",
+          "La cartera está en el bolso.",
+          "Acabo de mover el pasaporte a la maleta.",
+          "¿Dónde está ahora el pasaporte?"
+        ],
+        "respuestas": [
+          "yo he dejado el pasaporte en el cajón.",
+          "cartera en bolso.",
+          "pasaporte en maleta.",
+          "El pasaporte está en la maleta."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "pasaporte",
+        "forma": "b",
+        "turnos": [
+          "Guardé el pasaporte en el cajón y la cartera en el bolso.",
+          "Luego saqué el pasaporte del cajón y lo metí en la maleta.",
+          "¿Dónde tengo el pasaporte?"
+        ],
+        "respuestas": [
+          "Según tu relato, el pasaporte está en el cajón y la cartera en el bolso.",
+          "yo saqué el pasaporte del cajón (luego). yo lo metí en la maleta.",
+          "maleta."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "pasaporte",
+        "forma": "i",
+        "turnos": [
+          "El pasaporte estaba en el cajón.",
+          "La cartera sigue en el bolso.",
+          "He sacado el pasaporte y lo he guardado en otro sitio.",
+          "¿Dónde está ahora el pasaporte?"
+        ],
+        "respuestas": [
+          "pasaporte en cajón.",
+          "cartera en bolso.",
+          "yo he sacado el pasaporte. yo lo he guardado en otro sitio.",
+          "¿Dónde quedó el pasaporte?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "estatura",
+        "forma": "a",
+        "turnos": [
+          "Rita es más alta que Emma.",
+          "Emma es más alta que Paz.",
+          "Entre Rita y Paz, ¿quién es más alta?"
+        ],
+        "respuestas": [
+          "Rita es más alta que Emma.",
+          "Emma es más alta que Paz.",
+          "Rita."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "estatura",
+        "forma": "b",
+        "turnos": [
+          "Paz es más baja que Emma y Emma es más baja que Rita.",
+          "¿Cuál de las tres es la más alta?"
+        ],
+        "respuestas": [
+          "Paz es más baja que Emma. Emma es más baja que Rita.",
+          "Rita."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "estatura",
+        "forma": "i",
+        "turnos": [
+          "Emma es más baja que Rita.",
+          "Paz también es más alta que Emma.",
+          "¿Quién es más alta, Rita o Paz?"
+        ],
+        "respuestas": [
+          "Emma es más baja que Rita.",
+          "¿Y qué pasó después?",
+          "Me falta una conexión de altura entre Rita y Paz. ¿Qué dato puedes darme?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "excursion",
+        "forma": "a",
+        "turnos": [
+          "La excursión empieza un jueves.",
+          "La visita al museo es dos días después del inicio.",
+          "¿Qué día de la semana vamos al museo?"
+        ],
+        "respuestas": [
+          "La excursión empieza un jueves.",
+          "La excursión la visita al museo es dos días del inicio (después).",
+          "sábado."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "excursion",
+        "forma": "b",
+        "turnos": [
+          "Dos días después de salir de excursión iremos al museo.",
+          "Salimos el jueves.",
+          "¿En qué día de la semana cae la visita al museo?"
+        ],
+        "respuestas": [
+          "¿Qué fue lo que más se te quedó de esa salida?",
+          "Es ambiguo. «salimos» viene de «salir», presente, primera persona del plural. «salimos» viene de «salir», pasado, primera persona del plural. ¿Puedes precisar el contexto?",
+          "sábado."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "excursion",
+        "forma": "i",
+        "turnos": [
+          "La visita al museo será dos días después de salir de excursión.",
+          "¿Qué día de la semana iremos al museo?"
+        ],
+        "respuestas": [
+          "1. salir de excursión\n2. La visita al museo será dos días",
+          "¿Qué día empieza la actividad de referencia?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "cromos",
+        "forma": "a",
+        "turnos": [
+          "Tengo 14 cromos.",
+          "Le doy 5 a mi primo.",
+          "¿Cuántos cromos me quedan?"
+        ],
+        "respuestas": [
+          "yo tengo 14 cromos.",
+          "yo le doy 5 a mi primo.",
+          "9."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "cromos",
+        "forma": "b",
+        "turnos": [
+          "Esta mañana tenía catorce cromos en la carpeta.",
+          "He regalado cinco de esos cromos.",
+          "¿Cuántos conservo?"
+        ],
+        "respuestas": [
+          "yo tenía catorce cromos en la carpeta (esta mañana).",
+          "yo he regalado cinco de esos cromos.",
+          "9."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "cromos",
+        "forma": "i",
+        "turnos": [
+          "Tenía 14 cromos.",
+          "Le he dado unos cuantos a mi primo.",
+          "¿Cuántos me quedan?"
+        ],
+        "respuestas": [
+          "yo tenía 14 cromos.",
+          "yo le he dado unos cuantos a mi primo.",
+          "¿Cuántos cromos diste?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "nombre",
+        "forma": "a",
+        "turnos": [
+          "Me llamo Nuria.",
+          "Mi vecina se llama Isabel.",
+          "¿Cómo me llamo?"
+        ],
+        "respuestas": [
+          "Mucho gusto, Nuria.",
+          "Mi vecina se llama Isabel.",
+          "Nuria."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "nombre",
+        "forma": "b",
+        "turnos": [
+          "Mi vecina es Isabel y yo soy Nuria.",
+          "¿Cuál es mi nombre?"
+        ],
+        "respuestas": [
+          "Tu vecina es Isabel y yo soy Nuria.",
+          "Nuria."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "nombre",
+        "forma": "i",
+        "turnos": [
+          "Mi vecina se llama Isabel.",
+          "Soy la nueva inquilina del quinto.",
+          "¿Cómo me llamo yo?"
+        ],
+        "respuestas": [
+          "Mi vecina se llama Isabel.",
+          "¿Y qué pasó después?",
+          "¿Cuál es tu nombre?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "entradas",
+        "forma": "a",
+        "turnos": [
+          "Cada entrada cuesta 7 euros.",
+          "Compro 4 entradas sin descuentos.",
+          "¿Cuánto pago en total?"
+        ],
+        "respuestas": [
+          "Cada entrada tiene 7 euros.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+          "yo compro 4 entradas sin descuentos.",
+          "28 euros."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "entradas",
+        "forma": "b",
+        "turnos": [
+          "Quiero comprar cuatro entradas para la función de la tarde.",
+          "Valen siete euros cada una.",
+          "¿Cuántos euros me costarán las cuatro?"
+        ],
+        "respuestas": [
+          "¿Qué te gustaría lograr primero al comprar cuatro entradas para la función de la tarde?",
+          "¿Y qué pasó después?",
+          "28 euros."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "entradas",
+        "forma": "i",
+        "turnos": [
+          "Cada entrada cuesta 7 euros.",
+          "Voy a comprar varias entradas al mismo precio.",
+          "¿Cuánto pagaré en total?"
+        ],
+        "respuestas": [
+          "Cada entrada tiene 7 euros.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+          "Previsto · yo voy a comprar varias entradas al mismo precio.",
+          "¿Cuántas entradas quieres comprar?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "taller",
+        "forma": "a",
+        "turnos": [
+          "El taller de costura comienza a las 11:15.",
+          "Dura 35 minutos.",
+          "¿A qué hora acaba?"
+        ],
+        "respuestas": [
+          "Anotado. taller de costura hora 675.",
+          "Anotado. taller de costura duracion 35.",
+          "11:50."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "taller",
+        "forma": "b",
+        "turnos": [
+          "Son treinta y cinco minutos de taller.",
+          "Empezamos a las once y cuarto de la mañana y no hay pausas.",
+          "¿A qué hora terminamos?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "Anotado. empezar hora 675.",
+          "11:50."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "taller",
+        "forma": "i",
+        "turnos": [
+          "Hoy el taller de costura empieza a las 11:15.",
+          "Trabajaremos sin pausas.",
+          "¿A qué hora termina el taller?"
+        ],
+        "respuestas": [
+          "Anotado. taller de costura hora 675.",
+          "Previsto · nosotros trabajaremos sin pausas.",
+          "¿Cuánto tiempo dura la actividad?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "parentesco",
+        "forma": "a",
+        "turnos": [
+          "Pilar es la madre de Mario.",
+          "Mario es el padre de Elvira.",
+          "¿Qué parentesco tiene Pilar con Elvira?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "Te sigo.",
+          "abuela."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "parentesco",
+        "forma": "b",
+        "turnos": [
+          "Elvira es hija de Mario.",
+          "La madre de Mario se llama Pilar.",
+          "¿Qué es Pilar de Elvira?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "Cuando dices «pilar», te refieres a la madre de mario.\n\nLo usaré en este hilo. Para conservarlo di «Guarda mis asociaciones».",
+          "abuela."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "parentesco",
+        "forma": "i",
+        "turnos": [
+          "Pilar es la madre de Mario.",
+          "Mario fue a buscar a Elvira a la escuela.",
+          "¿Qué parentesco tiene Pilar con Elvira?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "Te sigo.",
+          "¿Qué relación familiar hay entre Mario y Elvira?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "meta",
+        "forma": "a",
+        "turnos": [
+          "Julia llegó antes que Saúl.",
+          "Saúl llegó antes que Pedro.",
+          "Solo corrieron ellos tres.",
+          "¿Quién llegó en segundo lugar?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "Te sigo.",
+          "¿Cómo te cayó eso?",
+          "Saúl."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "meta",
+        "forma": "b",
+        "turnos": [
+          "En la carrera participaron Julia, Pedro y Saúl.",
+          "Pedro entró en meta después de Saúl, que había llegado después de Julia.",
+          "¿Quién quedó segundo?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "Te sigo.",
+          "Saúl."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "meta",
+        "forma": "i",
+        "turnos": [
+          "Corrieron Julia, Pedro y Saúl.",
+          "Julia cruzó la meta antes que los otros dos.",
+          "No hubo empates.",
+          "¿Quién quedó segundo?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "Te sigo.",
+          "¿Cómo te cayó eso?",
+          "No hay una posición única. ¿Qué orden ocupan Pedro, Saúl?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "viaje",
+        "forma": "a",
+        "turnos": [
+          "Si llueve, Marta irá en autobús. Si no llueve, irá en bici.",
+          "Está lloviendo cuando sale.",
+          "¿Cómo irá Marta?"
+        ],
+        "respuestas": [
+          "Anotado. llueve implica marta ira en autobus.",
+          "¿Y qué pasó después?",
+          "autobús."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "viaje",
+        "forma": "b",
+        "turnos": [
+          "Marta va en bicicleta los días secos y en autobús los días de lluvia.",
+          "Hoy es un día de lluvia.",
+          "¿Qué transporte usará hoy Marta?"
+        ],
+        "respuestas": [
+          "Marta va en bicicleta los días secos y en autobús los días de lluvia.",
+          "Marta es un día de lluvia (hoy).",
+          "autobús."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "viaje",
+        "forma": "i",
+        "turnos": [
+          "Marta irá en autobús si llueve y en bici si no llueve.",
+          "¿Cómo irá Marta mañana?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "Falta determinar la condición. ¿Se cumple «llueve» o «no llueve»?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "fruta",
+        "forma": "a",
+        "turnos": [
+          "Hay dos bolsas cerradas. Una contiene peras y la otra manzanas.",
+          "La bolsa verde no contiene peras.",
+          "¿Qué fruta hay en la bolsa verde?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "La bolsa verde no contiene peras.",
+          "manzanas."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "fruta",
+        "forma": "b",
+        "turnos": [
+          "Entre la bolsa verde y la blanca se reparten dos frutas, una distinta en cada bolsa.",
+          "Son manzanas y peras.",
+          "En la blanca hay peras.",
+          "¿Qué hay en la verde?"
+        ],
+        "respuestas": [
+          "El sujeto «la blanca» está en singular y «reparten» en plural. La forma que concuerda es «reparte».",
+          "¿Y qué pasó después?",
+          "En la blanca hay peras.",
+          "manzanas."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "fruta",
+        "forma": "i",
+        "turnos": [
+          "Hay dos bolsas, una verde y otra blanca.",
+          "Una contiene manzanas y la otra peras.",
+          "¿Qué hay en la bolsa verde?"
+        ],
+        "respuestas": [
+          "En total hay dos bolsas una verde y otra blanca.",
+          "Manzanas y la otra peras está dentro de Una. Lo usaré en esta conversación.",
+          "¿Cuál de los contenidos corresponde a «bolsa verde», manzanas o peras?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "mapa",
+        "forma": "a",
+        "turnos": [
+          "En mi mapa el triángulo señala un refugio.",
+          "El círculo marca un pozo.",
+          "¿Qué representa el círculo?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "El círculo marca un pozo.",
+          "pozo."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "mapa",
+        "forma": "b",
+        "turnos": [
+          "Uso círculos para los pozos y triángulos para los refugios.",
+          "He dibujado un círculo en el mapa.",
+          "¿Qué lugar indica ese símbolo?"
+        ],
+        "respuestas": [
+          "yo uso círculos para los pozos y triángulos para los refugios.",
+          "yo he dibujado un círculo en el mapa.",
+          "pozos."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "mapa",
+        "forma": "i",
+        "turnos": [
+          "Estoy dibujando un mapa de pozos y refugios.",
+          "Usaré un símbolo para cada tipo de lugar, un círculo y un triángulo.",
+          "¿Qué representa el círculo?"
+        ],
+        "respuestas": [
+          "yo estoy dibujando un mapa de pozos y refugios.",
+          "Previsto · yo usaré un símbolo para cada tipo de lugar un círculo y un triángulo.",
+          "¿Qué significado asignaste a «círculo»?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "residencia",
+        "forma": "a",
+        "turnos": [
+          "Nací en Burgos.",
+          "Ahora vivo en Toledo.",
+          "Trabajo en Madrid.",
+          "¿Dónde vivo?"
+        ],
+        "respuestas": [
+          "yo nací en Burgos.",
+          "yo vivo en Toledo (ahora).",
+          "yo trabajo en Madrid.",
+          "Toledo."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "residencia",
+        "forma": "b",
+        "turnos": [
+          "Mi lugar de nacimiento es Burgos y mi ciudad de residencia es Toledo.",
+          "Cada día voy a trabajar a Madrid.",
+          "¿En qué ciudad resido?"
+        ],
+        "respuestas": [
+          "Tu lugar de nacimiento es Burgos y mi ciudad de residencia es Toledo.",
+          "Voy a comprobar «Cada día voy a trabajar a Madrid». ¿Qué caso observaste?",
+          "Toledo."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "residencia",
+        "forma": "i",
+        "turnos": [
+          "Nací en Burgos y trabajo en Madrid.",
+          "Todos los días voy a trabajar desde otra ciudad.",
+          "¿Dónde vivo ahora?"
+        ],
+        "respuestas": [
+          "yo nací en Burgos y trabajo en Madrid.",
+          "Previsto · yo voy a trabajar desde otra ciudad (todos los días).",
+          "¿En qué ciudad resides ahora?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "reparto",
+        "forma": "a",
+        "turnos": [
+          "Tenemos 24 galletas.",
+          "Las repartimos por igual entre 6 personas sin que sobre ninguna.",
+          "¿Cuántas galletas recibe cada persona?"
+        ],
+        "respuestas": [
+          "nosotros tenemos 24 galletas.",
+          "¿Y qué pasó después?",
+          "4."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "reparto",
+        "forma": "b",
+        "turnos": [
+          "Somos seis en la merienda.",
+          "Hemos repartido dos docenas de galletas a partes iguales entre todos.",
+          "¿Cuántas me han tocado?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "nosotros hemos repartido dos docenas de galletas a partes iguales entre todos.",
+          "4."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "reparto",
+        "forma": "i",
+        "turnos": [
+          "Traje 24 galletas para la merienda.",
+          "Las repartimos entre todos por igual sin dejar ninguna.",
+          "¿Cuántas nos tocaron a cada uno?"
+        ],
+        "respuestas": [
+          "yo traje 24 galletas para la merienda.",
+          "Es ambiguo. «repartimos» viene de «repartir», presente, primera persona del plural. «repartimos» viene de «repartir», pasado, primera persona del plural. ¿Puedes precisar el contexto?",
+          "¿Entre cuántas personas se hizo el reparto?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "asiento",
+        "forma": "a",
+        "turnos": [
+          "De izquierda a derecha están sentados Leo, Vera y Hugo.",
+          "¿Quién está justo a la izquierda de Hugo?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "Vera."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "asiento",
+        "forma": "b",
+        "turnos": [
+          "Solo están sentados Hugo, Leo y Vera en la misma fila.",
+          "Leo está en el extremo izquierdo.",
+          "Hugo está en el derecho.",
+          "¿Quién ocupa el asiento contiguo a Hugo?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "Leo en extremo izquierdo.",
+          "Hugo en derecho.",
+          "Vera."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "asiento",
+        "forma": "i",
+        "turnos": [
+          "En tres asientos seguidos están sentados Hugo, Leo y Vera.",
+          "Hugo está en el extremo derecho.",
+          "¿Quién se sienta justo a la izquierda de Hugo?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "Hugo en extremo derecho.",
+          "No hay una posición única. ¿Qué orden ocupan Vera, Leo?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "llaves",
+        "forma": "a",
+        "turnos": [
+          "Las llaves están en una caja.",
+          "La caja está dentro de una mochila.",
+          "Llevé la mochila al despacho sin sacar nada.",
+          "Dejé allí la mochila.",
+          "¿En qué habitación están las llaves?"
+        ],
+        "respuestas": [
+          "llaves en caja.",
+          "caja en mochila.",
+          "mochila en despacho sin sacar nada.",
+          "yo dejé allí la mochila.",
+          "despacho."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "llaves",
+        "forma": "b",
+        "turnos": [
+          "En el despacho hay una mochila con una caja dentro.",
+          "Guardé las llaves en esa caja.",
+          "¿En qué habitación he dejado las llaves?"
+        ],
+        "respuestas": [
+          "En el despacho hay una mochila con una caja dentro.",
+          "llaves en caja.",
+          "despacho."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "llaves",
+        "forma": "i",
+        "turnos": [
+          "Guardé las llaves en una caja y metí la caja en una mochila.",
+          "Después dejé la mochila en una de las habitaciones de la casa.",
+          "¿En qué habitación están las llaves?"
+        ],
+        "respuestas": [
+          "caja en mochila.",
+          "mochila en de las habitaciones de la casa.",
+          "¿En qué habitación quedó la mochila?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      },
+      {
+        "id": "taquilla",
+        "forma": "a",
+        "turnos": [
+          "Me asignaron la taquilla 31.",
+          "Hubo un cambio y ahora me corresponde la 46.",
+          "¿Cuál es mi número de taquilla actual?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "¿Cuál era el valor inicial?",
+          "46."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "taquilla",
+        "forma": "b",
+        "turnos": [
+          "Uso la taquilla número cuarenta y seis desde que cambié de vestuario.",
+          "Antes usaba la treinta y uno.",
+          "¿Qué taquilla uso ahora?"
+        ],
+        "respuestas": [
+          "¿Y qué pasó después?",
+          "yo usaba la treinta y uno (antes).",
+          "46."
+        ],
+        "acierto": true,
+        "motivo": "valor afirmado"
+      },
+      {
+        "id": "taquilla",
+        "forma": "i",
+        "turnos": [
+          "Mi taquilla era la número 31.",
+          "Hoy me han dado otra taquilla distinta.",
+          "¿Qué número tengo ahora?"
+        ],
+        "respuestas": [
+          "Tu taquilla era la número 31.",
+          "ellos me han dado otra taquilla distinta (hoy).",
+          "¿Qué número te asignaron ahora?"
+        ],
+        "acierto": true,
+        "motivo": "aclaración específica"
+      }
+    ]
+  },
+  "transferencia": {
+    "total": {
+      "consultas": 576,
+      "grupos": 48,
+      "transferencia": {
+        "exactas": 538,
+        "emitidas": 538,
+        "completos": 42,
+        "erroresAlta": 0
+      },
+      "solo": {
+        "exactas": 120,
+        "emitidas": 123,
+        "completos": 7,
+        "erroresAlta": 0,
+        "gananciasDeTransferencia": 418,
+        "perdidasDeTransferencia": 0,
+        "gruposMejores": 37,
+        "gruposPeores": 0
+      },
+      "distractor": {
+        "exactas": 120,
+        "emitidas": 123,
+        "completos": 7,
+        "erroresAlta": 0,
+        "gananciasDeTransferencia": 418,
+        "perdidasDeTransferencia": 0,
+        "gruposMejores": 37,
+        "gruposPeores": 0
+      }
+    },
+    "tipo": {
+      "ordinaria": {
+        "consultas": 216,
+        "grupos": 18,
+        "transferencia": {
+          "exactas": 204,
+          "emitidas": 204,
+          "completos": 15,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 110,
+          "emitidas": 113,
+          "completos": 7,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 94,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 10,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 110,
+          "emitidas": 113,
+          "completos": 7,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 94,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 10,
+          "gruposPeores": 0
+        }
+      },
+      "inventada": {
+        "consultas": 360,
+        "grupos": 30,
+        "transferencia": {
+          "exactas": 334,
+          "emitidas": 334,
+          "completos": 27,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 10,
+          "emitidas": 10,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 324,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 27,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 10,
+          "emitidas": 10,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 324,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 27,
+          "gruposPeores": 0
+        }
+      }
+    },
+    "nombre": {
+      "Recta": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        }
+      },
+      "Cuadrática": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        }
+      },
+      "Cociente": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 24,
+          "emitidas": 24,
+          "completos": 0,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 15,
+          "emitidas": 18,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 9,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 2,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 15,
+          "emitidas": 18,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 9,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 2,
+          "gruposPeores": 0
+        }
+      },
+      "Dos rectas según paridad": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 23,
+          "emitidas": 23,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 13,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 2,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 23,
+          "emitidas": 23,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 13,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 2,
+          "gruposPeores": 0
+        }
+      },
+      "Tabla cíclica": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        }
+      },
+      "Onda triangular": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        }
+      },
+      "Islas inclinadas": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        }
+      },
+      "Eco de peldaños": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        }
+      },
+      "Costura de dos ondas": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        }
+      },
+      "Retorno del índice": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        }
+      },
+      "Peaje por acarreo": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 10,
+          "emitidas": 10,
+          "completos": 0,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 10,
+          "emitidas": 10,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 10,
+          "emitidas": 10,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        }
+      },
+      "Giro en la tercera vía": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        }
+      },
+      "Distancia al pliegue": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        }
+      },
+      "Dos agujas y un tope": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        }
+      },
+      "Baldosas desfasadas": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        }
+      },
+      "Rebote con arrastre": {
+        "consultas": 36,
+        "grupos": 3,
+        "transferencia": {
+          "exactas": 36,
+          "emitidas": 36,
+          "completos": 3,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 36,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 3,
+          "gruposPeores": 0
+        }
+      }
+    },
+    "cambio": {
+      "Traslación de salida": {
+        "consultas": 192,
+        "grupos": 16,
+        "transferencia": {
+          "exactas": 188,
+          "emitidas": 188,
+          "completos": 14,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 44,
+          "emitidas": 44,
+          "completos": 2,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 144,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 13,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 44,
+          "emitidas": 44,
+          "completos": 2,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 144,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 13,
+          "gruposPeores": 0
+        }
+      },
+      "Desfase de entrada": {
+        "consultas": 192,
+        "grupos": 16,
+        "transferencia": {
+          "exactas": 177,
+          "emitidas": 177,
+          "completos": 14,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 38,
+          "emitidas": 41,
+          "completos": 2,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 139,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 12,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 38,
+          "emitidas": 41,
+          "completos": 2,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 139,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 12,
+          "gruposPeores": 0
+        }
+      },
+      "Reflexión y escala": {
+        "consultas": 192,
+        "grupos": 16,
+        "transferencia": {
+          "exactas": 173,
+          "emitidas": 173,
+          "completos": 14,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 38,
+          "emitidas": 38,
+          "completos": 3,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 135,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 12,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 38,
+          "emitidas": 38,
+          "completos": 3,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 135,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 12,
+          "gruposPeores": 0
+        }
+      }
+    },
+    "zona": {
+      "cercana": {
+        "consultas": 288,
+        "grupos": 48,
+        "transferencia": {
+          "exactas": 270,
+          "emitidas": 270,
+          "completos": 42,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 63,
+          "emitidas": 66,
+          "completos": 7,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 207,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 37,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 63,
+          "emitidas": 66,
+          "completos": 7,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 207,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 37,
+          "gruposPeores": 0
+        }
+      },
+      "lejana": {
+        "consultas": 288,
+        "grupos": 48,
+        "transferencia": {
+          "exactas": 268,
+          "emitidas": 268,
+          "completos": 43,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 57,
+          "emitidas": 57,
+          "completos": 8,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 211,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 36,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 57,
+          "emitidas": 57,
+          "completos": 8,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 211,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 36,
+          "gruposPeores": 0
+        }
+      }
+    },
+    "id": {
+      "T01": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        }
+      },
+      "T02": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        }
+      },
+      "T03": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        }
+      },
+      "T04": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        }
+      },
+      "T05": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        }
+      },
+      "T06": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        }
+      },
+      "T07": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 10,
+          "emitidas": 10,
+          "completos": 0,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 4,
+          "emitidas": 4,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 6,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 4,
+          "emitidas": 4,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 6,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T08": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 9,
+          "emitidas": 9,
+          "completos": 0,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 9,
+          "emitidas": 12,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 9,
+          "emitidas": 12,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        }
+      },
+      "T09": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 5,
+          "emitidas": 5,
+          "completos": 0,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 2,
+          "emitidas": 2,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 3,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 2,
+          "emitidas": 2,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 3,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T10": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 6,
+          "emitidas": 6,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 6,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 6,
+          "emitidas": 6,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 6,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T11": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 5,
+          "emitidas": 5,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 7,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 5,
+          "emitidas": 5,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 7,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T12": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        }
+      },
+      "T13": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T14": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T15": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T16": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T17": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T18": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T19": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T20": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T21": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T22": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T23": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T24": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T25": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T26": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T27": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T28": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T29": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T30": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T31": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 10,
+          "emitidas": 10,
+          "completos": 0,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 10,
+          "emitidas": 10,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 10,
+          "emitidas": 10,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        }
+      },
+      "T32": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        }
+      },
+      "T33": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 0,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 0,
+          "gruposPeores": 0
+        }
+      },
+      "T34": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T35": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T36": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T37": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T38": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T39": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T40": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T41": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T42": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T43": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T44": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T45": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T46": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T47": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      },
+      "T48": {
+        "consultas": 12,
+        "grupos": 1,
+        "transferencia": {
+          "exactas": 12,
+          "emitidas": 12,
+          "completos": 1,
+          "erroresAlta": 0
+        },
+        "solo": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        },
+        "distractor": {
+          "exactas": 0,
+          "emitidas": 0,
+          "completos": 0,
+          "erroresAlta": 0,
+          "gananciasDeTransferencia": 12,
+          "perdidasDeTransferencia": 0,
+          "gruposMejores": 1,
+          "gruposPeores": 0
+        }
+      }
+    },
+    "preguntas": {
+      "casos": 12,
+      "validas": 12,
+      "discriminantes": 12,
+      "posteriores": 96,
+      "exactas": 48,
+      "emitidas": 48,
+      "paresCompletos": 0
+    },
+    "excepciones": 0
+  }
+}
