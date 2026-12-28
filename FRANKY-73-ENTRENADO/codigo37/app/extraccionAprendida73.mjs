@@ -10,6 +10,7 @@ const clitico=grupo('lo la los las')
 const inespecifico=grupo('otro otra otros otras algun algun alguna cierto cierta cualquier cualquiera desconocido desconocida')
 const deja=grupo('que cual a al con sin por para en de del desde hacia y o pero si tras como cuando quien donde cuantos cuantas dia hora color un una unos unas cada ya me te se le nos les ahora aqui solo finalmente hoy el la los las mi mis tus su sus ha hemos han hay')
 const condicional=grupo('creo creemos crees creer digo diria supongo suponemos pienso pensamos pensar puede parecer probable posible igual quiza quizas podria serian debia parece posiblemente tal falta nadie iban si salvo segun ignoro desconozco hubiera fuese seria acaso sueno supongamos pendiente dudoso duda supon variar')
+const interlocutor=grupo('te ti tu tus contigo usted ustedes vosotros os vuestro vuestra')
 const veto=grupo('cree creeis penso creia antes entonces por si salvo excepto primer principio seria pudo hubiera podria pasaria dondequiera segun alguien dijeron quienquiera')
 const lug=grupo('en sobre bajo entre hacia dentro junto tras alrededor')
 const cambio=grupo('ahora final finalmente luego nuevo nueva despues cambie cambiamos cambiaron corrijo rectifico definitivo definitiva ultimo ultima')
@@ -89,6 +90,11 @@ export function mejor73(candidatas,w){
 }
 export function extraerRespuesta73(q,filas,previos){
  if(process.env.FRANKY_SIN_EXTRACCION==='1'||previos.some(r=>r&&(r.decisivo||r.estado!=='desconocido')))return null
+ // Las preguntas personales dirigidas al interlocutor requieren resolver
+ // los roles de hablante y oyente. Una cantidad en la consulta puede
+ // requerir calcular. La extracción literal cede a los motores anteriores.
+ const palabras=api.leer(q)
+ if(tiene(palabras,interlocutor)||palabras.some(t=>t.forma?.persona===2||t.n!==null))return null
  const propuestas=proponer73(q,filas)
  if(!propuestas.length)return null
  const {w,umbral,margen}=pesos??=JSON.parse(readFileSync(new URL('./datos/extraccion73.json',import.meta.url)))
