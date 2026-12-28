@@ -1,12 +1,12 @@
 {
- "procesos": 8,
+ "procesos": 14,
  "camposHeredados": 87,
  "mismoArchivo": true,
  "instalacion": {
   "zipIdentico": true,
-  "archivos": 586,
-  "zip": "0d514394e865a30f41ab4731c42481cae52d558d62104103f45f88255f92875f",
-  "instalador": "1b7b50f7463f7e4e3652882a39855352245980958e0f8e557a97a0f3f3bb74f9"
+  "archivos": 601,
+  "zip": "bac605d76cb3a274354bd1127d22476177eb1a6221f590195190263418db5f7c",
+  "instalador": "fb4a72e168f409a9a72b5c7a336c19cc47e914ebaf3a62eb784872754f863939"
  },
  "registro": [
   {
@@ -85,12 +85,69 @@
   },
   {
    "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/patron73 orla [[\"a b\",\"b a\"],[\"c d\",\"d c\"],[\"ola sal\",\"sal ola\"]]",
+    "/ejemplos73 senda [[-8,5],[-7,6],[-2,11],[0,13],[4,17],[6,19],[9,22],[15,28]]"
+   ],
+   "respuestas": "{\"estado\":\"hipotesis\",\"ejemplos\":3,\"coste\":2,\"programas\":[[\"invertir\"],[\"pares vecinos\"],[\"extremos cruzados\"],[\"rotar derecha\"],[\"rotar izquierda\"]],\"unidad\":\"palabras\"}\n{\"nombre\":\"senda\",\"estado\":\"hipotesis\",\"entradas\":1,\"alternativas\":1,\"programa\":[\"suma\",0,[\"constante\",13]],\"aciertos\":0,\"controles\":0,\"origenes\":[]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/aplica73 orla \"roble oro pez nube\"",
+    "/sondea73 orla [\"río sal\",\"roble oro pez nube\"]",
+    "/deduce73 senda [38]"
+   ],
+   "respuestas": "{\"estado\":\"ambiguo\",\"valor\":null,\"alternativas\":[\"nube pez oro roble\",\"oro roble nube pez\",\"nube oro pez roble\",\"nube roble oro pez\",\"oro pez nube roble\"],\"confianza\":0,\"evidencia\":{\"ejemplos\":3,\"programas\":[[\"invertir\"],[\"pares vecinos\"],[\"extremos cruzados\"],[\"rotar derecha\"],[\"rotar izquierda\"]],\"coste\":2,\"unidad\":\"palabras\"}}\n{\"x\":\"roble oro pez nube\",\"alternativas\":[\"nube pez oro roble\",\"oro roble nube pez\",\"nube oro pez roble\",\"nube roble oro pez\",\"oro pez nube roble\"]}\n{\"estado\":\"hipotesis\",\"valor\":51,\"confianza\":0.19208546089760817,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",0,[\"constante\",13]]],\"origenes\":[],\"observaciones\":8,\"aciertos\":0,\"controles\":0,\"validada\":false}}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/patron73 orla [[\"roble oro pez nube\",\"nube pez oro roble\"]]",
+    "/control73 senda [[1,15],[-3,11],[8,22]]"
+   ],
+   "respuestas": "{\"estado\":\"hipotesis\",\"ejemplos\":4,\"coste\":2,\"programas\":[[\"invertir\"]],\"unidad\":\"palabras\"}\n{\"nombre\":\"senda\",\"estado\":\"refutada\",\"entradas\":1,\"alternativas\":1,\"programa\":[\"suma\",0,[\"constante\",13]],\"aciertos\":0,\"controles\":3,\"origenes\":[]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/deduce73 senda [38]",
+    "/aplica73 orla \"norte oeste agua tierra aire\""
+   ],
+   "respuestas": "{\"estado\":\"refutada\",\"valor\":null,\"confianza\":0,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",0,[\"constante\",13]]],\"origenes\":[],\"observaciones\":8,\"aciertos\":0,\"controles\":3,\"validada\":false}}\n{\"estado\":\"hipotesis\",\"valor\":\"aire tierra agua oeste norte\",\"alternativas\":[\"aire tierra agua oeste norte\"],\"confianza\":0.58,\"evidencia\":{\"ejemplos\":4,\"programas\":[[\"invertir\"]],\"coste\":2,\"unidad\":\"palabras\"}}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/rectifica73 senda [[-8,6],[-7,7],[-2,12],[0,14],[4,18],[6,20],[9,23],[15,29]]"
+   ],
+   "respuestas": "{\"nombre\":\"senda\",\"estado\":\"contrastada\",\"entradas\":1,\"alternativas\":1,\"programa\":[\"suma\",0,[\"constante\",14]],\"aciertos\":3,\"controles\":3,\"origenes\":[]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/deduce73 senda [99]",
+    "/plan72 {\"datos\":{\"x\":\"sol lluvia bosque\"},\"pasos\":[{\"id\":\"&orla\",\"usa\":[\"x\"],\"da\":\"y\"}],\"meta\":\"y\"}",
+    "/deduce73 vientos [13,8,-3,5]"
+   ],
+   "respuestas": "{\"estado\":\"hipotesis\",\"valor\":113,\"confianza\":0.19208546089760817,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",0,[\"constante\",14]]],\"origenes\":[],\"observaciones\":8,\"aciertos\":3,\"controles\":3,\"validada\":true}}\n{\"estado\":\"resuelto\",\"valor\":\"bosque lluvia sol\",\"confianza\":0.58,\"prueba\":[{\"id\":\"&orla\",\"usa\":[\"x\"],\"da\":\"y\",\"valor\":\"bosque lluvia sol\",\"evidencia\":{\"ejemplos\":4,\"programas\":[[\"invertir\"]],\"coste\":2,\"unidad\":\"palabras\"}}],\"fallos\":[]}\n{\"estado\":\"hipotesis\",\"valor\":89,\"confianza\":0.25,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",[\"producto\",0,1],[\"producto\",2,3]]],\"origenes\":[],\"observaciones\":7,\"aciertos\":3,\"controles\":3,\"validada\":true}}"
+  },
+  {
+   "version": "B",
    "perfil": "vacío",
    "turnos": [
     "/deduce73 vientos [5,7,11,9]",
-    "/calcula73 energia [66,11]"
+    "/calcula73 energia [66,11]",
+    "/deduce73 senda [99]",
+    "/aplica73 orla \"sol lluvia bosque\""
    ],
-   "respuestas": "FRANKY · No hay una tarea con ese nombre.\n{\"valor\":726,\"estado\":\"hipotesis\",\"confianza\":0.6,\"evidencia\":{\"area\":\"fisica\",\"tipo\":\"entero\",\"entradas\":[\"potencia\",\"tiempo\"],\"reglas\":[[\"producto\",0,1]],\"ajuste\":18,\"control\":192,\"unidad\":\"J\"}}"
+   "respuestas": "FRANKY · No hay una tarea con ese nombre.\n{\"valor\":726,\"estado\":\"hipotesis\",\"confianza\":0.6,\"evidencia\":{\"area\":\"fisica\",\"tipo\":\"entero\",\"entradas\":[\"potencia\",\"tiempo\"],\"reglas\":[[\"producto\",0,1]],\"ajuste\":18,\"control\":192,\"unidad\":\"J\"}}\nFRANKY · No hay una tarea con ese nombre.\nFRANKY · Falta el patrón solicitado."
   }
  ]
 }
