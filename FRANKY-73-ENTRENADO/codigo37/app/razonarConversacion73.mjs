@@ -1,3 +1,5 @@
+import {directa73,separarPeticion73} from './marcoPragmatico73.mjs'
+import {criterioContexto73} from './criterioContexto73.mjs'
 import {eleccionDialogo73} from './eleccionDialogo73.mjs'
 import {discordancia73} from './discordancia73.mjs'
 import {ordenContexto73} from './ordenContexto73.mjs'
@@ -47,25 +49,34 @@ function continuar(anterior,s,filas){
 // Mantener la interfaz del lector aislado. Genesis activa el arbitraje global
 // con los resultados del grafo y del relato en cada turno.
 export function crearConversacion73({integrar=false}={}){
+ const criterio=criterioContexto73()
  let filas=[],i=0,anterior=null,ultima=null
- function borrar(){filas=[];i=0;anterior=ultima=null}
+ function borrar(){criterio.borrar();filas=[];i=0;anterior=ultima=null}
  function turno(s,local,grafo,especial=false){
   if(process.env.FRANKY_SIN_CONVERSACION==='1'){borrar();return null}
   const previa=anterior
   const anteriorTexto=ultima,profundo=integrar&&process.env.FRANKY_SIN_PROFUNDIZACION!=='1'
+  const contexto=profundo&&process.env.FRANKY_SIN_CONTEXTO!=='1'
   anterior=ultima=null
   if(s.length>1200||/[\p{C}]/u.test(s)||s.split(/[¿]/u).length>2||s.split(/[?]/u).length>2)return null
   let corte=s.indexOf('¿')
   if(corte<0&&s.endsWith('?'))corte=Math.max(s.lastIndexOf('.'),s.lastIndexOf(';'))+1
   if(corte<0&&/^(?:qu[ée]|cu[aá]l|qui[eé]n|cu[aá]nt[oa]s|c[oó]mo|cu[aá]ndo|(?:en|con|de|a) qu[ée]|dime|recu[eé]rdame|puedes decirme)\b/iu.test(s))corte=0
-  const implicita=profundo&&corte<0&&filas.length?indirecta73(s):null
+  // Un nexo relativo o condicional al principio de una afirmación
+  // no la convierte en pregunta. Conservamos las consultas sin signos.
+  if(contexto&&corte===0&&!/[?¿]/u.test(s)&&/^(?:cuando|como|quien)\s/iu.test(s)&&
+    (s.includes(',')||s.endsWith('.')))corte=-1
+  const simple=contexto&&filas.length&&corte<0?directa73(s,true):null
+  let implicita=simple?{pregunta:simple,entrada:''}:profundo&&corte<0&&filas.length?indirecta73(s):null
+  if(contexto)implicita=separarPeticion73(s,implicita)
   let entrada=implicita?.entrada??(corte<0?s:s.slice(0,corte))
   if(implicita)corte=0
   if(profundo&&corte>0){
    // Las muletillas que abren una pregunta no son hechos del mundo.
    const inicio=entrada.search(/[^.!;]*$/u),parte=entrada.slice(inicio).trim()
    const claves=normal59(parte).split(' ').filter(Boolean)
-   if(['segun','para'].includes(claves[0])&&claves.length>=2&&claves.length<=5&&parte.endsWith(',')){
+   if((['segun','para'].includes(claves[0])&&claves.length>=2&&claves.length<=5||
+     contexto&&claves[0]==='si')&&parte.endsWith(',')){
     entrada=entrada.slice(0,inicio)
     corte=inicio
    }else if(claves.length&&claves.every(x=>apertura.has(x)))entrada=entrada.slice(0,inicio)
@@ -76,23 +87,31 @@ export function crearConversacion73({integrar=false}={}){
    i++
    filas.push(...frases.map((s,j)=>({s,i,j:j+1})))
    filas=filas.filter(f=>f.i>i-12).slice(-24)
+   if(contexto){
+    const aclarada=criterio.observar(filas,frases)
+    if(aclarada&&corte<0&&!especial)return aclarada
+   }
   }
   if(corte<0||!filas.length||corte>0&&/[,]\s*$/.test(entrada))return null
   const interrogacion=s.indexOf('?',corte)
-  const pregunta=implicita?.pregunta??s.slice(corte,profundo&&interrogacion>=0?interrogacion+1:undefined)
+  const extraida=implicita?.pregunta??s.slice(corte,profundo&&interrogacion>=0?interrogacion+1:undefined)
+  const pregunta=contexto?directa73(extraida)??extraida:extraida
   const seguimiento=frases.length?null:anteriorTexto
   ultima=pregunta
   if(!profundo||reservar(normal59(pregunta).split(' '),filas))return legado(pregunta,frases,previa,local,grafo)
+  const combinar=r=>contexto?criterio.resolver({pregunta,filas,previa:seguimiento,legado:r,local,grafo,especial}):r
   if(especial){
    // Si un turno mezcla reglas y su propia pregunta se protege el
    // planificador e inventario, conservando la inferencia de relaciones.
    if(frases.length>=2&&sigueRegla(pregunta,entrada)){
     const r=discordancia73(pregunta,filas)??relaciones(pregunta,filas)??contrastes73(pregunta,filas)
-    if(r?.decisivo)return {...r,conversacion:true}
+    if(r?.decisivo)return {...combinar(r),conversacion:true}
    }
-   return legado(pregunta,frases,previa,local,grafo)
+   const r=legado(pregunta,frases,previa,local,grafo)
+   if(!frases.length||!sigueRegla(pregunta,entrada))return r
+   return combinar(r)
   }
-  const nuevo=acordar(pregunta,filas,seguimiento,local,grafo,legado(pregunta,frases,previa,local,grafo),!!implicita)
+  const nuevo=combinar(acordar(pregunta,filas,seguimiento,local,grafo,legado(pregunta,frases,previa,local,grafo),!!implicita))
   return nuevo?Object.freeze({...nuevo,conversacion:true}):null
  }
  function legado(pregunta,frases,previa,local,grafo){

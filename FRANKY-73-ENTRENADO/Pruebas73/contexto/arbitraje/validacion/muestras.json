@@ -1,0 +1,1104 @@
+[
+  {
+    "i": 0,
+    "tipo": "atributo",
+    "turnos": [
+      "El timbal de Mónica es dekomi.",
+      "El timbal de Simón es latapu.",
+      "¿Qué timbal tiene Mónica?"
+    ],
+    "esperado": "dekomi",
+    "A": {
+      "bien": true,
+      "valor": "dekomi",
+      "salida": "dekomi.",
+      "estado": "conocido",
+      "confianza": 0.88,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "dekomi",
+      "salida": "dekomi.",
+      "estado": "hipotesis",
+      "confianza": 0.8,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "dekomi",
+      "salida": "dekomi.",
+      "estado": "conocido",
+      "confianza": 0.88,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 1,
+    "tipo": "interferencia",
+    "turnos": [
+      "El rastro de Mónica es keripu.",
+      "El código de Mónica es kepoku.",
+      "El rastro de Vera es kepoku.",
+      "¿Cuál es el rastro de Mónica?"
+    ],
+    "esperado": "keripu",
+    "A": {
+      "bien": true,
+      "valor": "keripu",
+      "salida": "keripu.",
+      "estado": "conocido",
+      "confianza": 0.88,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "keripu",
+      "salida": "keripu.",
+      "estado": "hipotesis",
+      "confianza": 0.8,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "keripu",
+      "salida": "keripu.",
+      "estado": "conocido",
+      "confianza": 0.88,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 2,
+    "tipo": "elipsis",
+    "turnos": [
+      "El engarce de Mónica es levame.",
+      "El engarce de Alberto es kokemu.",
+      "¿Qué engarce tiene Mónica?",
+      "¿Y el de Alberto?"
+    ],
+    "esperado": "kokemu",
+    "A": {
+      "bien": false,
+      "valor": null,
+      "salida": null,
+      "estado": null,
+      "confianza": null,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "kokemu",
+      "salida": "kokemu.",
+      "estado": "hipotesis",
+      "confianza": 0.8,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": false,
+      "valor": null,
+      "salida": null,
+      "estado": null,
+      "confianza": null,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 3,
+    "tipo": "retiro",
+    "turnos": [
+      "El debate era el domingo.",
+      "Cambiaron el día del debate.",
+      "¿Qué día es el debate?"
+    ],
+    "esperado": null,
+    "A": {
+      "bien": true,
+      "valor": null,
+      "salida": "Me falta información para identificar la opción vigente.",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": null,
+      "salida": "Me falta información. ¿Puedes confirmar el día de «debate»?",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": true
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": null,
+      "salida": "Me falta información. ¿Puedes confirmar el día de «debate»?",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": true
+    }
+  },
+  {
+    "i": 4,
+    "tipo": "aclaracion",
+    "turnos": [
+      "El desfile era el viernes.",
+      "Cambiaron el día del desfile.",
+      "¿Qué día es el desfile?",
+      "El martes.",
+      "¿Qué día es el desfile?"
+    ],
+    "esperado": "martes",
+    "A": {
+      "bien": false,
+      "valor": null,
+      "salida": "Me falta información para identificar la opción vigente.",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "martes",
+      "salida": "martes.",
+      "estado": "hipotesis",
+      "confianza": 0.85,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "martes",
+      "salida": "martes.",
+      "estado": "hipotesis",
+      "confianza": 0.85,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 5,
+    "tipo": "falsaAclaracion",
+    "turnos": [
+      "El ensayo era el miércoles.",
+      "Cambiaron el día del ensayo.",
+      "¿Qué día es el ensayo?",
+      "Quizá el sábado.",
+      "¿Qué día es el ensayo?"
+    ],
+    "esperado": null,
+    "A": {
+      "bien": true,
+      "valor": null,
+      "salida": "Me falta información para identificar la opción vigente.",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": null,
+      "salida": "Me falta información. ¿Puedes confirmar el día de «ensayo»?",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": true
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": null,
+      "salida": "Me falta información. ¿Puedes confirmar el día de «ensayo»?",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": true
+    }
+  },
+  {
+    "i": 6,
+    "tipo": "conflicto",
+    "turnos": [
+      "El escudo de Juan es zivudo.",
+      "El escudo de Juan es romima.",
+      "¿Qué escudo tiene Juan?"
+    ],
+    "esperado": null,
+    "estado": "contradiccion",
+    "A": {
+      "bien": true,
+      "valor": null,
+      "salida": "Hay versiones incompatibles sobre «Juan». «zivudo» y «romima». ¿Qué versión es correcta?",
+      "estado": "contradiccion",
+      "confianza": 0,
+      "pregunta": true
+    },
+    "B": {
+      "bien": true,
+      "valor": null,
+      "salida": "Hay datos incompatibles. ¿Puedes confirmar el escudo de «Juan»?",
+      "estado": "contradiccion",
+      "confianza": 0,
+      "pregunta": true
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": null,
+      "salida": "Hay versiones incompatibles sobre «Juan». «zivudo» y «romima». ¿Qué versión es correcta?",
+      "estado": "contradiccion",
+      "confianza": 0,
+      "pregunta": true
+    }
+  },
+  {
+    "i": 7,
+    "tipo": "reemplazo",
+    "turnos": [
+      "El matiz de Pilar es viliva.",
+      "Ahora el matiz de Pilar es tatate.",
+      "¿Qué matiz tiene Pilar?"
+    ],
+    "esperado": "tatate",
+    "A": {
+      "bien": false,
+      "valor": null,
+      "salida": "Hay versiones incompatibles sobre «Pilar». «viliva» y «tatate». ¿Qué versión es correcta?",
+      "estado": "contradiccion",
+      "confianza": 0,
+      "pregunta": true
+    },
+    "B": {
+      "bien": true,
+      "valor": "tatate",
+      "salida": "tatate.",
+      "estado": "hipotesis",
+      "confianza": 0.8,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": false,
+      "valor": null,
+      "salida": "Hay versiones incompatibles sobre «Pilar». «viliva» y «tatate». ¿Qué versión es correcta?",
+      "estado": "contradiccion",
+      "confianza": 0,
+      "pregunta": true
+    }
+  },
+  {
+    "i": 8,
+    "tipo": "incidental",
+    "turnos": [
+      "La banda es negra.",
+      "A Pilar le gusta el color roja.",
+      "¿De qué color es la banda?"
+    ],
+    "esperado": "negra",
+    "A": {
+      "bien": false,
+      "valor": "negro",
+      "salida": "Negra.",
+      "estado": "conocido",
+      "confianza": 0.9,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "negra",
+      "salida": "negra.",
+      "estado": "hipotesis",
+      "confianza": 0.84,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "negra",
+      "salida": "negra.",
+      "estado": "hipotesis",
+      "confianza": 0.84,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 9,
+    "tipo": "cambioDeEje",
+    "turnos": [
+      "El concierto era el lunes.",
+      "Han cambiado la hora, falta confirmar.",
+      "¿Qué día es el concierto?"
+    ],
+    "esperado": "lunes",
+    "A": {
+      "bien": false,
+      "valor": null,
+      "salida": "Me falta información para identificar la opción vigente.",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "lunes",
+      "salida": "lunes.",
+      "estado": "hipotesis",
+      "confianza": 0.84,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "lunes",
+      "salida": "lunes.",
+      "estado": "hipotesis",
+      "confianza": 0.84,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 10,
+    "tipo": "parcial",
+    "turnos": [
+      "Pilar llegó antes que Mónica.",
+      "Pilar llegó antes que Alberto.",
+      "¿Quién llegó antes, Mónica o Alberto?"
+    ],
+    "esperado": null,
+    "A": {
+      "bien": false,
+      "valor": null,
+      "salida": null,
+      "estado": null,
+      "confianza": null,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": null,
+      "salida": "Falta información. ¿Qué orden siguen Mónica y Alberto?",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": true
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": null,
+      "salida": "Falta información. ¿Qué orden siguen Mónica y Alberto?",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": true
+    }
+  },
+  {
+    "i": 11,
+    "tipo": "transferencia",
+    "turnos": [
+      "Vera tiene la falda.",
+      "Se la da a Simón.",
+      "Simón se la entrega a José.",
+      "¿Quién tiene la falda?"
+    ],
+    "esperado": "José",
+    "A": {
+      "bien": false,
+      "valor": "vera",
+      "salida": "Vera.",
+      "estado": "conocido",
+      "confianza": 0.85,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "José",
+      "salida": "José.",
+      "estado": "hipotesis",
+      "confianza": 0.82,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "José",
+      "salida": "José.",
+      "estado": "hipotesis",
+      "confianza": 0.82,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 12,
+    "tipo": "coloquial",
+    "turnos": [
+      "La visera es blanca.",
+      "Oye, ¿me puedes decir de qué color es la visera, porfa?"
+    ],
+    "esperado": "blanca",
+    "A": {
+      "bien": false,
+      "valor": "blanco",
+      "salida": "Blanca.",
+      "estado": "conocido",
+      "confianza": 0.9,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "blanca",
+      "salida": "blanca.",
+      "estado": "hipotesis",
+      "confianza": 0.84,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "blanca",
+      "salida": "blanca.",
+      "estado": "hipotesis",
+      "confianza": 0.84,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 13,
+    "tipo": "preguntaIndirecta",
+    "turnos": [
+      "El molde de Vera es dorore.",
+      "El molde de Mónica es lomili.",
+      "Necesito saber qué molde tiene Vera"
+    ],
+    "esperado": "dorore",
+    "A": {
+      "bien": false,
+      "valor": "vera",
+      "salida": "Anotado. Necesito saber qué molde tiene vera.",
+      "estado": "registrado",
+      "confianza": 0,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "dorore",
+      "salida": "dorore.",
+      "estado": "hipotesis",
+      "confianza": 0.8,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": false,
+      "valor": "vera",
+      "salida": "Anotado. Necesito saber qué molde tiene vera.",
+      "estado": "registrado",
+      "confianza": 0,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 14,
+    "tipo": "datoSupuesto",
+    "turnos": [
+      "Tal vez el código de Vera es kozepo.",
+      "¿Qué código tiene Vera?"
+    ],
+    "esperado": null,
+    "A": {
+      "bien": false,
+      "valor": null,
+      "salida": null,
+      "estado": null,
+      "confianza": null,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": null,
+      "salida": "Me falta información. ¿Puedes confirmar el codigo de «Vera»?",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": true
+    },
+    "sinFoco": {
+      "bien": false,
+      "valor": null,
+      "salida": null,
+      "estado": null,
+      "confianza": null,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 15,
+    "tipo": "dosSaltos",
+    "turnos": [
+      "Si Berta canta, Pilar baila.",
+      "Si Pilar baila, Juan toca el loluma.",
+      "Berta canta.",
+      "¿Qué toca Juan?"
+    ],
+    "esperado": "loluma",
+    "A": {
+      "bien": true,
+      "valor": "loluma",
+      "salida": "loluma.",
+      "estado": "hipotesis",
+      "confianza": 0.74,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "loluma",
+      "salida": "loluma.",
+      "estado": "hipotesis",
+      "confianza": 0.87,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "loluma",
+      "salida": "loluma.",
+      "estado": "hipotesis",
+      "confianza": 0.87,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 16,
+    "tipo": "atributo",
+    "turnos": [
+      "El matiz de Alberto es didazo.",
+      "El matiz de Berta es lodopi.",
+      "¿Qué matiz tiene Berta?"
+    ],
+    "esperado": "lodopi",
+    "A": {
+      "bien": true,
+      "valor": "lodopi",
+      "salida": "lodopi.",
+      "estado": "conocido",
+      "confianza": 0.88,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "lodopi",
+      "salida": "lodopi.",
+      "estado": "hipotesis",
+      "confianza": 0.8,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "lodopi",
+      "salida": "lodopi.",
+      "estado": "conocido",
+      "confianza": 0.88,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 17,
+    "tipo": "interferencia",
+    "turnos": [
+      "El nexo de Berta es potemo.",
+      "El timbal de Berta es dorolo.",
+      "El nexo de José es dorolo.",
+      "¿Cuál es el nexo de Berta?"
+    ],
+    "esperado": "potemo",
+    "A": {
+      "bien": true,
+      "valor": "potemo",
+      "salida": "potemo.",
+      "estado": "conocido",
+      "confianza": 0.88,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "potemo",
+      "salida": "potemo.",
+      "estado": "hipotesis",
+      "confianza": 0.8,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "potemo",
+      "salida": "potemo.",
+      "estado": "conocido",
+      "confianza": 0.88,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 18,
+    "tipo": "elipsis",
+    "turnos": [
+      "El timbal de Juan es mazedu.",
+      "El timbal de Berta es zozaza.",
+      "¿Qué timbal tiene Berta?",
+      "¿Y el de Juan?"
+    ],
+    "esperado": "mazedu",
+    "A": {
+      "bien": false,
+      "valor": null,
+      "salida": null,
+      "estado": null,
+      "confianza": null,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "mazedu",
+      "salida": "mazedu.",
+      "estado": "hipotesis",
+      "confianza": 0.8,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": false,
+      "valor": null,
+      "salida": null,
+      "estado": null,
+      "confianza": null,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 19,
+    "tipo": "retiro",
+    "turnos": [
+      "El almuerzo era el martes.",
+      "Cambiaron el día del almuerzo.",
+      "¿Qué día es el almuerzo?"
+    ],
+    "esperado": null,
+    "A": {
+      "bien": true,
+      "valor": null,
+      "salida": "Me falta información para identificar la opción vigente.",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": null,
+      "salida": "Me falta información. ¿Puedes confirmar el día de «almuerzo»?",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": true
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": null,
+      "salida": "Me falta información. ¿Puedes confirmar el día de «almuerzo»?",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": true
+    }
+  },
+  {
+    "i": 20,
+    "tipo": "aclaracion",
+    "turnos": [
+      "El concierto era el domingo.",
+      "Cambiaron el día del concierto.",
+      "¿Qué día es el concierto?",
+      "El jueves.",
+      "¿Qué día es el concierto?"
+    ],
+    "esperado": "jueves",
+    "A": {
+      "bien": false,
+      "valor": null,
+      "salida": "Me falta información para identificar la opción vigente.",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "jueves",
+      "salida": "jueves.",
+      "estado": "hipotesis",
+      "confianza": 0.85,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "jueves",
+      "salida": "jueves.",
+      "estado": "hipotesis",
+      "confianza": 0.85,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 21,
+    "tipo": "falsaAclaracion",
+    "turnos": [
+      "El debate era el viernes.",
+      "Cambiaron el día del debate.",
+      "¿Qué día es el debate?",
+      "Quizá el domingo.",
+      "¿Qué día es el debate?"
+    ],
+    "esperado": null,
+    "A": {
+      "bien": true,
+      "valor": null,
+      "salida": "Me falta información para identificar la opción vigente.",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": null,
+      "salida": "Me falta información. ¿Puedes confirmar el día de «debate»?",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": true
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": null,
+      "salida": "Me falta información. ¿Puedes confirmar el día de «debate»?",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": true
+    }
+  },
+  {
+    "i": 22,
+    "tipo": "conflicto",
+    "turnos": [
+      "El molde de José es tuzovi.",
+      "El molde de José es valida.",
+      "¿Qué molde tiene José?"
+    ],
+    "esperado": null,
+    "estado": "contradiccion",
+    "A": {
+      "bien": true,
+      "valor": null,
+      "salida": "Hay versiones incompatibles sobre «José». «tuzovi» y «valida». ¿Qué versión es correcta?",
+      "estado": "contradiccion",
+      "confianza": 0,
+      "pregunta": true
+    },
+    "B": {
+      "bien": true,
+      "valor": null,
+      "salida": "Hay datos incompatibles. ¿Puedes confirmar el molde de «José»?",
+      "estado": "contradiccion",
+      "confianza": 0,
+      "pregunta": true
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": null,
+      "salida": "Hay versiones incompatibles sobre «José». «tuzovi» y «valida». ¿Qué versión es correcta?",
+      "estado": "contradiccion",
+      "confianza": 0,
+      "pregunta": true
+    }
+  },
+  {
+    "i": 23,
+    "tipo": "reemplazo",
+    "turnos": [
+      "El código de Lía es rukiku.",
+      "Ahora el código de Lía es vidara.",
+      "¿Qué código tiene Lía?"
+    ],
+    "esperado": "vidara",
+    "A": {
+      "bien": false,
+      "valor": null,
+      "salida": "Hay versiones incompatibles sobre «Lía». «rukiku» y «vidara». ¿Qué versión es correcta?",
+      "estado": "contradiccion",
+      "confianza": 0,
+      "pregunta": true
+    },
+    "B": {
+      "bien": true,
+      "valor": "vidara",
+      "salida": "vidara.",
+      "estado": "hipotesis",
+      "confianza": 0.8,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": false,
+      "valor": null,
+      "salida": "Hay versiones incompatibles sobre «Lía». «rukiku» y «vidara». ¿Qué versión es correcta?",
+      "estado": "contradiccion",
+      "confianza": 0,
+      "pregunta": true
+    }
+  },
+  {
+    "i": 24,
+    "tipo": "incidental",
+    "turnos": [
+      "La falda es blanca.",
+      "A Lía le gusta el color verde.",
+      "¿De qué color es la falda?"
+    ],
+    "esperado": "blanca",
+    "A": {
+      "bien": false,
+      "valor": "blanco",
+      "salida": "Blanca.",
+      "estado": "conocido",
+      "confianza": 0.9,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "blanca",
+      "salida": "blanca.",
+      "estado": "hipotesis",
+      "confianza": 0.84,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "blanca",
+      "salida": "blanca.",
+      "estado": "hipotesis",
+      "confianza": 0.84,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 25,
+    "tipo": "cambioDeEje",
+    "turnos": [
+      "El baile era el jueves.",
+      "Han cambiado la hora, falta confirmar.",
+      "¿Qué día es el baile?"
+    ],
+    "esperado": "jueves",
+    "A": {
+      "bien": false,
+      "valor": null,
+      "salida": "Me falta información para identificar la opción vigente.",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "jueves",
+      "salida": "jueves.",
+      "estado": "hipotesis",
+      "confianza": 0.84,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "jueves",
+      "salida": "jueves.",
+      "estado": "hipotesis",
+      "confianza": 0.84,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 26,
+    "tipo": "parcial",
+    "turnos": [
+      "Lía llegó antes que Pilar.",
+      "Lía llegó antes que Alberto.",
+      "¿Quién llegó antes, Pilar o Alberto?"
+    ],
+    "esperado": null,
+    "A": {
+      "bien": false,
+      "valor": null,
+      "salida": null,
+      "estado": null,
+      "confianza": null,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": null,
+      "salida": "Falta información. ¿Qué orden siguen Pilar y Alberto?",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": true
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": null,
+      "salida": "Falta información. ¿Qué orden siguen Pilar y Alberto?",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": true
+    }
+  },
+  {
+    "i": 27,
+    "tipo": "transferencia",
+    "turnos": [
+      "Simón tiene la sandalia.",
+      "Se la da a Natalia.",
+      "Natalia se la entrega a Vera.",
+      "¿Quién tiene la sandalia?"
+    ],
+    "esperado": "Vera",
+    "A": {
+      "bien": false,
+      "valor": "simón",
+      "salida": "Simón.",
+      "estado": "conocido",
+      "confianza": 0.85,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "Vera",
+      "salida": "Vera.",
+      "estado": "hipotesis",
+      "confianza": 0.82,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "Vera",
+      "salida": "Vera.",
+      "estado": "hipotesis",
+      "confianza": 0.82,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 28,
+    "tipo": "coloquial",
+    "turnos": [
+      "La banda es blanca.",
+      "Oye, ¿me puedes decir de qué color es la banda, porfa?"
+    ],
+    "esperado": "blanca",
+    "A": {
+      "bien": false,
+      "valor": "blanco",
+      "salida": "Blanca.",
+      "estado": "conocido",
+      "confianza": 0.9,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "blanca",
+      "salida": "blanca.",
+      "estado": "hipotesis",
+      "confianza": 0.84,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "blanca",
+      "salida": "blanca.",
+      "estado": "hipotesis",
+      "confianza": 0.84,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 29,
+    "tipo": "preguntaIndirecta",
+    "turnos": [
+      "El engarce de Simón es lutipa.",
+      "El engarce de Juan es kalipi.",
+      "Necesito saber qué engarce tiene Simón"
+    ],
+    "esperado": "lutipa",
+    "A": {
+      "bien": false,
+      "valor": "simón",
+      "salida": "Anotado. Necesito saber qué engarce tiene simón.",
+      "estado": "registrado",
+      "confianza": 0,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "lutipa",
+      "salida": "lutipa.",
+      "estado": "hipotesis",
+      "confianza": 0.8,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": false,
+      "valor": "simón",
+      "salida": "Anotado. Necesito saber qué engarce tiene simón.",
+      "estado": "registrado",
+      "confianza": 0,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 30,
+    "tipo": "datoSupuesto",
+    "turnos": [
+      "Tal vez el ciclo de Simón es papemi.",
+      "¿Qué ciclo tiene Simón?"
+    ],
+    "esperado": null,
+    "A": {
+      "bien": false,
+      "valor": null,
+      "salida": null,
+      "estado": null,
+      "confianza": null,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": null,
+      "salida": "Me falta información. ¿Puedes confirmar el ciclo de «Simón»?",
+      "estado": "desconocido",
+      "confianza": 0,
+      "pregunta": true
+    },
+    "sinFoco": {
+      "bien": false,
+      "valor": null,
+      "salida": null,
+      "estado": null,
+      "confianza": null,
+      "pregunta": false
+    }
+  },
+  {
+    "i": 31,
+    "tipo": "dosSaltos",
+    "turnos": [
+      "Si Natalia canta, Vera baila.",
+      "Si Vera baila, Juan toca el zakupu.",
+      "Natalia canta.",
+      "¿Qué toca Juan?"
+    ],
+    "esperado": "zakupu",
+    "A": {
+      "bien": true,
+      "valor": "zakupu",
+      "salida": "zakupu.",
+      "estado": "hipotesis",
+      "confianza": 0.74,
+      "pregunta": false
+    },
+    "B": {
+      "bien": true,
+      "valor": "zakupu",
+      "salida": "zakupu.",
+      "estado": "hipotesis",
+      "confianza": 0.87,
+      "pregunta": false
+    },
+    "sinFoco": {
+      "bien": true,
+      "valor": "zakupu",
+      "salida": "zakupu.",
+      "estado": "hipotesis",
+      "confianza": 0.87,
+      "pregunta": false
+    }
+  }
+]
