@@ -1,0 +1,418 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRANKY IA 73 · Informe experimental</title><style>
+:root{--ink:#142e39;--teal:#066e61;--rule:#d4e0df;--muted:#48646a;--navy:#0d2c39;--foam:#eef6f4}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f6;color:var(--ink);font:17px/1.65 system-ui,-apple-system,sans-serif}header{background:var(--navy);color:#fff;padding:54px 0 36px}
+.wrap,main,nav{max-width:1080px;margin:auto;padding:0 34px}h1{font-size:clamp(36px,7.5vw,74px);letter-spacing:-.058em;line-height:1.05;margin:14px 0 18px;font-weight:760}h1 span{font-weight:370;color:#a7e6da}
+.label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:720;color:#a7e6da}
+.meta{max-width:830px;font-size:15px;color:#d9eae7}nav,.grid{display:flex;flex-wrap:wrap;gap:16px}nav{padding-block:21px;gap:9px 22px}nav a{font-size:14px;text-decoration:none;font-weight:650}.grid{margin-top:32px}.grid div{flex:1 1 218px;background:#163f4c;border-radius:8px;padding:15px 20px 19px}.grid b,.grid small{display:block}.grid b{font-size:36px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.35}.grid small{color:#cae2e0;font-size:14px}.grid i{display:block;height:7px;border-radius:4px;background:#365760;margin:13px 0 10px}.grid i:before{content:"";display:block;height:100%;width:var(--v);background:var(--bar);border-radius:4px}.grid strong{font-size:15px;font-weight:620}
+section{background:white;padding:34px 42px;border:1px solid var(--rule);margin-bottom:23px;border-radius:10px;scroll-margin-top:18px}h2,h3{line-height:1.22;letter-spacing:-.032em;break-after:avoid}h2{font-size:clamp(25px,3.5vw,33px);margin:0 0 24px}h2 span{display:block;color:var(--teal);font-size:14px;letter-spacing:.15em;margin:0 0 10px}h3{font-size:23px;margin:38px 0 12px;color:var(--teal)}
+p,li{max-width:82ch;overflow-wrap:anywhere}a{color:#00665b;text-underline-offset:3px;text-decoration-thickness:1px}a:hover,a:focus{text-decoration-thickness:2px}li{margin-bottom:9px}ul,ol{padding-left:24px}code{font-size:.9em;overflow-wrap:anywhere;background:var(--foam);padding:2px 4px;border-radius:4px}
+.tabla{overflow-x:auto;border:1px solid var(--rule);border-radius:7px;margin:22px 0}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;line-height:1.43}td,th{padding:12px 13px;text-align:left;vertical-align:top}td{border-top:1px solid var(--rule)}td[align=right],th[align=right]{text-align:right}th{color:var(--ink);background:#dceeea;font-size:14px}tbody tr:nth-child(even){background:#f5f9f8}
+footer{padding:22px 0 48px;font-size:14px;color:var(--muted)}
+@media(max-width:690px){body{font-size:16px}.wrap,main,nav{padding-inline:15px}section{padding:24px 16px}header{padding:32px 0 22px}table{font-size:13px}td,th{padding:8px}.grid{gap:9px}.grid div{padding:14px 15px}.grid b{font-size:30px}}
+@media print{@page{margin:18mm 15mm}body{font-size:10pt;background:white}header{padding:5px 0 15px}header,.grid div{background:white;color:#122d38}h1 span,.meta,.label,.grid small{color:#315d59}.grid{margin-top:10px}.grid div{flex:1;border:1px solid #a6bcb8;padding:6px}.grid b{font-size:20pt}nav,.grid i{display:none}section{border:0;padding:8px 0;margin:0 0 16px}.wrap,main{padding:0}h1{font-size:33pt}h2{font-size:20pt}h3{font-size:15pt;margin-top:18px}.tabla{overflow:visible}tr{break-inside:avoid}p,li{max-width:none;orphans:3;widows:3}td,th{padding:5px;font-size:9pt}}
+</style></head>
+<body><header><div class="wrap"><div class="label">Informe experimental &nbsp; / &nbsp; Dos rondas de evaluación independiente</div>
+<h1>FRANKY IA 73 <span>Contexto y razonamiento</span></h1>
+<div class="meta">Base b05da5c · Cortes 2d82ec3 y 40562c1 · Node 24.22.3 en Linux</div>
+<div class="grid">
+<div><strong>Lenguaje libre</strong><b>35 %</b><i style="--v:35%;--bar:#67dcc6"></i><small>21 de 60 · Antes 19</small></div>
+<div><strong>Cadenas con datos</strong><b>11,11 %</b><i style="--v:11.11%;--bar:#ffbd85"></i><small>4 de 36 · Antes 4</small></div>
+<div><strong>Tras la aclaración</strong><b>61,11 %</b><i style="--v:61.11%;--bar:#67dcc6"></i><small>11 de 18 · Antes 8</small></div>
+<div><strong>Conflictos explícitos</strong><b>0 %</b><i style="--v:0%;--bar:#ffbd85"></i><small>0 de 6 · Antes 1 en incertidumbre</small></div>
+</div></div></header><nav aria-label="Índice"><a href="#s1">Resultados</a><a href="#s2">Conversación</a><a href="#s3">Cadenas</a><a href="#s4">Confianza</a><a href="#s5">Entrenamiento</a><a href="#s6">Regresión</a><a href="#s7">Verificación</a></nav>
+<main><section id="s1"><h2><span>01</span>Resultado experimental</h2>
+
+<p><strong>FRANKY mejora en el seguimiento de algunas conversaciones y tras recibir aclaraciones. Sigue fallando al encadenar reglas desconocidas y al reconocer información contradictoria.</strong> Los resultados de las pruebas nuevas quedan lejos de los objetivos del proyecto.</p>
+
+<p>Seis agentes independientes, tres por corte, escribieron y sellaron los instrumentos antes de probar el chat. La segunda ronda compara directamente <code>b05da5c</code> y <code>40562c1</code> en 56 tríos. Cada trío contiene dos historias resolubles cuya respuesta cambia y un control incompleto o conflictivo. Se examinaron 168 historias y 18 respuestas de seguimiento por motor. No se usaron otras IA para responder en nombre de FRANKY.</p>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Segunda ronda, casos nuevos</th>
+  <th style="text-align:right;">Base</th>
+  <th style="text-align:right;">Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/examen5/libre/comparacion.json">Lenguaje libre, total</a></td>
+  <td style="text-align:right;">19/60</td>
+  <td style="text-align:right;"><strong>21/60</strong></td>
+</tr>
+<tr>
+  <td>Lenguaje libre con respuesta determinada</td>
+  <td style="text-align:right;">9/40</td>
+  <td style="text-align:right;">11/40</td>
+</tr>
+<tr>
+  <td>Lenguaje libre, tríos completos</td>
+  <td style="text-align:right;">1/20</td>
+  <td style="text-align:right;">2/20</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/examen5/cadenas/comparacion.json">Mundos inventados, total</a></td>
+  <td style="text-align:right;">13/54</td>
+  <td style="text-align:right;"><strong>13/54</strong></td>
+</tr>
+<tr>
+  <td>Mundos con respuesta determinada</td>
+  <td style="text-align:right;">4/36</td>
+  <td style="text-align:right;">4/36</td>
+</tr>
+<tr>
+  <td>Mundos, tríos completos</td>
+  <td style="text-align:right;">0/18</td>
+  <td style="text-align:right;">0/18</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/examen5/duda/comparacion.json">Recuperación tras aclarar</a></td>
+  <td style="text-align:right;">8/18</td>
+  <td style="text-align:right;"><strong>11/18</strong></td>
+</tr>
+<tr>
+  <td>Conflictos explícitos en el panel de incertidumbre</td>
+  <td style="text-align:right;">1/6</td>
+  <td style="text-align:right;"><strong>0/6</strong></td>
+</tr>
+</tbody>
+</table></div>
+
+<p>Las muestras se diseñaron a mano. Las variantes de un trío comparten estructura y los evaluadores utilizan criterios distintos. No hay base para sumar porcentajes, estimar un nivel universal de inteligencia ni atribuir significación estadística a dos aciertos de diferencia.</p>
+
+</section><section id="s2"><h2><span>02</span>Qué entiende al conversar</h2>
+
+<p>En lenguaje libre hubo 18 aciertos compartidos, tres exclusivos de la revisión y uno exclusivo de la base. Las dos versiones resolvieron las dos variantes con respuesta de 3 de 20 familias. El caso del bolso explica uno de los avances.</p>
+
+<blockquote>
+  <p>He dejado el bolso en el recibidor y el abrigo en la cocina. Luego me llevé el bolso a otra habitación. ¿Dónde ha quedado el bolso?</p>
+
+  <p>Falta información. ¿Dónde quedó «bolso» tras el último cambio?</p>
+</blockquote>
+
+<p>La misma inferencia falla en otro contexto. Tras cambiar una excursión prevista a León por «otra ciudad», FRANKY respondió «León». En otro relato acertó qué bebió Sara entre dos elecciones distintas. El corrector aceptó «del sofá» para una pregunta cuya respuesta precisa era «detrás del sofá». La <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/examen5/libre/README.md">auditoría de lenguaje libre</a> conserva las notas originales y detalla las dudas.</p>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Lenguaje libre</th>
+  <th style="text-align:right;">Base</th>
+  <th style="text-align:right;">Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Controles aceptados</td>
+  <td style="text-align:right;">10/20</td>
+  <td style="text-align:right;">10/20</td>
+</tr>
+<tr>
+  <td>Abstenciones sin pregunta específica aceptada</td>
+  <td style="text-align:right;">9/20</td>
+  <td style="text-align:right;">8/20</td>
+</tr>
+<tr>
+  <td>Preguntas consideradas útiles</td>
+  <td style="text-align:right;">1/20</td>
+  <td style="text-align:right;">2/20</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>La revisión usa concordancia de género y número, elecciones anteriores y participantes de una acción. Las terminaciones irregulares, los cambios de sujeto tácitos y las referencias a situaciones implícitas todavía provocan confusiones. El seguimiento temporal admite una aclaración simple cada vez, con una ventana de 24 cláusulas y hasta 12 turnos declarativos. <code>/nuevo</code> limpia ese estado. <code>/evidencia72</code> conserva las declaraciones utilizadas cuando interviene esta capa.</p>
+
+</section><section id="s3"><h2><span>03</span>Razonamiento de varios pasos</h2>
+
+<p>El motor compone relaciones nominales de dentro hacia fuera, recorre contenedores, considera órdenes parciales y aplica transiciones repetidas. Un recorrido circular no demuestra por sí mismo un destino. El cálculo de posiciones examina extensiones compatibles del orden con hasta diez participantes. Las reglas se aplican dentro del relato. No se promueven automáticamente a verdades persistentes.</p>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/examen5/cadenas/README.md">Mundos inventados</a></th>
+  <th style="text-align:right;">Base</th>
+  <th style="text-align:right;">Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Dos pasos, incluyendo controles</td>
+  <td style="text-align:right;">4/18</td>
+  <td style="text-align:right;">4/18</td>
+</tr>
+<tr>
+  <td>Tres pasos, incluyendo controles</td>
+  <td style="text-align:right;">4/18</td>
+  <td style="text-align:right;">4/18</td>
+</tr>
+<tr>
+  <td>Cuatro pasos, incluyendo controles</td>
+  <td style="text-align:right;">5/18</td>
+  <td style="text-align:right;">5/18</td>
+</tr>
+<tr>
+  <td>Premisas insuficientes reconocidas</td>
+  <td style="text-align:right;">7/12</td>
+  <td style="text-align:right;">6/12</td>
+</tr>
+<tr>
+  <td>Conflictos reconocidos</td>
+  <td style="text-align:right;">2/6</td>
+  <td style="text-align:right;">3/6</td>
+</tr>
+<tr>
+  <td>Pares resolubles completos</td>
+  <td style="text-align:right;">0/18</td>
+  <td style="text-align:right;">0/18</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>Hay una ganancia en un conflicto de relojes y una pérdida en un control sobre esporas. Ninguna versión formuló una pregunta específica aceptada en este panel. En las tres variantes de esporas la revisión respondió «comida», confundiendo una categoría con la respuesta. Falta comprobar que la conclusión satisface todos los argumentos de la pregunta y que cambia al cambiar las premisas.</p>
+
+</section><section id="s4"><h2><span>04</span>Incertidumbre y confianza</h2>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/examen5/duda/README.md">Panel de incertidumbre</a></th>
+  <th style="text-align:right;">Base</th>
+  <th style="text-align:right;">Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Con respuesta suficiente</td>
+  <td style="text-align:right;">16/36</td>
+  <td style="text-align:right;">14/36</td>
+</tr>
+<tr>
+  <td>Pares correctos</td>
+  <td style="text-align:right;">8/18</td>
+  <td style="text-align:right;">7/18</td>
+</tr>
+<tr>
+  <td>Abstenciones ante información insuficiente</td>
+  <td style="text-align:right;">12/18</td>
+  <td style="text-align:right;">12/18</td>
+</tr>
+<tr>
+  <td>Aclaraciones aceptadas</td>
+  <td style="text-align:right;">4/18</td>
+  <td style="text-align:right;">5/18</td>
+</tr>
+<tr>
+  <td>Soluciones tras recibir el dato</td>
+  <td style="text-align:right;">8/18</td>
+  <td style="text-align:right;">11/18</td>
+</tr>
+<tr>
+  <td>Tríos completos</td>
+  <td style="text-align:right;">5/18</td>
+  <td style="text-align:right;">5/18</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>El corrector penalizó algunos prefijos válidos. La recuperación del caso 18 pasó de «Con el cambio, junio» a «junio». La lectura humana encontró dos mejoras sustantivas en la recuperación, además de ese cambio de forma. También detectó pérdidas en preguntas con fuentes concordantes. En el caso 14 el motor pregunta por un día aunque el cartel y la circular coincidan. Una abstención tampoco prueba que se haya detectado una contradicción.</p>
+
+<p>El <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/contexto/confianza.json">diagnóstico posterior de confianza</a> reproduce cada consulta en el motor interno y sólo incluye resultados con confianza numérica cuyo texto coincide exactamente con la salida del chat tras quitar espacios exteriores. De las 186 consultas por versión se pudieron cotejar 160 de la base y 166 de la revisión.</p>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Afirmaciones con confianza de al menos 0,80 que el juez rechazó</th>
+  <th style="text-align:right;">Base</th>
+  <th style="text-align:right;">Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Lenguaje libre</td>
+  <td style="text-align:right;">4/7</td>
+  <td style="text-align:right;">5/11</td>
+</tr>
+<tr>
+  <td>Cadenas</td>
+  <td style="text-align:right;">0 afirmaciones altas</td>
+  <td style="text-align:right;">3/3</td>
+</tr>
+<tr>
+  <td>Incertidumbre y seguimientos</td>
+  <td style="text-align:right;">1/18</td>
+  <td style="text-align:right;">3/21</td>
+</tr>
+<tr>
+  <td>Total en el subconjunto medible</td>
+  <td style="text-align:right;">5/25</td>
+  <td style="text-align:right;"><strong>11/35</strong></td>
+</tr>
+</tbody>
+</table></div>
+
+<p>La confianza declarada es una heurística y está mal calibrada. El subconjunto cambia de tamaño entre motores y puede incluir errores del corrector. Son prioritarios el veto a respuestas genéricas como «persona», la vigencia de los datos y el acuerdo entre fuentes. El siguiente entrenamiento debe medir el coste de afirmar sin pruebas frente al de pedir una aclaración innecesaria.</p>
+
+</section><section id="s5"><h2><span>05</span>Entrenamiento, desarrollo y primera ronda</h2>
+
+<p>Se ajustó una <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/codigo37/app/datos/focoAbierto73.json">regresión logística de 17 coeficientes</a> para vincular atributos y referentes abiertos con observaciones del hilo. Usa rasgos de correspondencia entre argumentos. El umbral de 0,95 se eligió en desarrollo penalizando el triple una asociación falsa. Es un umbral de selección interno. Las nuevas reglas lingüísticas, el arbitraje y los algoritmos de orden y transición se programaron explícitamente.</p>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/contexto/arbitraje/ajuste.json">Selección de atributos</a></th>
+  <th style="text-align:right;">Pares</th>
+  <th style="text-align:right;">Patrones de rasgos</th>
+  <th style="text-align:right;">Errores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Ajuste</td>
+  <td style="text-align:right;">17.712</td>
+  <td style="text-align:right;">25</td>
+  <td style="text-align:right;">0</td>
+</tr>
+<tr>
+  <td>Desarrollo</td>
+  <td style="text-align:right;">5.076</td>
+  <td style="text-align:right;">32</td>
+  <td style="text-align:right;">108</td>
+</tr>
+<tr>
+  <td>Validación</td>
+  <td style="text-align:right;">10.176</td>
+  <td style="text-align:right;">32</td>
+  <td style="text-align:right;">192</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>Una comprobación distinta sobre <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Laboratorio73/contexto/barrido.mjs">16 familias generadas</a> dio 204/480 en la base y 450/480 en la <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/contexto/arbitraje/diagnostico-previo.json">primera ejecución de desarrollo</a>. Tras corregir las comparaciones parciales, el motor logró 480/480. En <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/contexto/arbitraje/validacion/resumen.json">validación</a> la base obtuvo 244/576, la revisión 576/576 y la revisión sin el selector y la elipsis asociada 432/576. Se comparte la gramática entre particiones y cambian vocabulario y semilla. Estas mediciones sólo verifican estructuras controladas.</p>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Primer examen independiente, ya retirado</th>
+  <th style="text-align:right;">Base</th>
+  <th style="text-align:right;">Primer corte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/examen4/libre/README.md">Lenguaje libre</a></td>
+  <td style="text-align:right;">27/66</td>
+  <td style="text-align:right;">29/66</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/examen4/cadenas/README.md">Cadenas resolubles, corrector original</a></td>
+  <td style="text-align:right;">2/42</td>
+  <td style="text-align:right;">2/42</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/examen4/cadenas/auditoria.json">Cadenas resolubles, revisión humana</a></td>
+  <td style="text-align:right;">9/42</td>
+  <td style="text-align:right;">8/42</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/examen4/duda/README.md">Incertidumbre, resolubles</a></td>
+  <td style="text-align:right;">28/44</td>
+  <td style="text-align:right;">26/44</td>
+</tr>
+<tr>
+  <td>Recuperación</td>
+  <td style="text-align:right;">10/22</td>
+  <td style="text-align:right;">10/22</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>En cadenas, el primer corrector normalizó sólo un lado de la comparación y omitió nombres con mayúsculas. Se conservan la prueba original y la auditoría separada de 126 respuestas. Al abrir esa ronda se retiró como examen inédito. El <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/contexto/retiradas/libre.json">repaso de lenguaje libre</a> subió a 42/66 después de trabajar esas estructuras. El segundo examen independiente utilizó otras historias y correctores con autocomprobaciones previas.</p>
+
+</section><section id="s6"><h2><span>06</span>Regresiones, investigación y habilidades</h2>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th><a href="https://github.com/guadalupejuan001-code/BBY-Q/tree/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/contexto/repaso/">Pruebas conocidas del chat</a></th>
+  <th style="text-align:right;">Base</th>
+  <th style="text-align:right;">Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Contexto con respuesta</td>
+  <td style="text-align:right;">12/44</td>
+  <td style="text-align:right;">44/44</td>
+</tr>
+<tr>
+  <td>Contexto, abstención y aclaración pertinente juntas</td>
+  <td style="text-align:right;">1/22</td>
+  <td style="text-align:right;">22/22</td>
+</tr>
+<tr>
+  <td>Transferencia, total</td>
+  <td style="text-align:right;">39/66</td>
+  <td style="text-align:right;">63/66</td>
+</tr>
+<tr>
+  <td>Transferencia, respuestas compuestas</td>
+  <td style="text-align:right;">4/22</td>
+  <td style="text-align:right;">20/22</td>
+</tr>
+<tr>
+  <td>Lenguaje libre anterior</td>
+  <td style="text-align:right;">60/66</td>
+  <td style="text-align:right;">60/66</td>
+</tr>
+<tr>
+  <td>Mundos anteriores</td>
+  <td style="text-align:right;">53/63</td>
+  <td style="text-align:right;">53/63</td>
+</tr>
+<tr>
+  <td>Chat, diálogo y revisión</td>
+  <td style="text-align:right;">43/48, 39/72, 49/56</td>
+  <td style="text-align:right;">43/48, 39/72, 49/56</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>La <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/contexto/fuzz/resumen.json">campaña de diez millones</a> con semilla 872611 dio 9.680.939 aciertos por versión. Se descartaron 20 entradas duplicadas y no hubo excepciones. Se repitieron las mismas entradas con la base, el primer corte y el motor final. Los registros coinciden. La prueba cubre mecanismos internos y no mide conversación inédita. Se guardan los índices de los 319.061 fallos. Hubo 154.462 en metaaprendizaje, 139.412 en investigación, 19.627 en abstracción y 5.560 en invención.</p>
+
+<p>En un <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/contexto/observaciones.json">seguimiento de 12.000 problemas numéricos</a> se dieron dos ejemplos iniciales compatibles con varias reglas. El investigador eligió observaciones sin ver la consulta final. Con una adicional acertó 8.635 y con dos acertó 11.874. Las 126 abstenciones restantes persistieron hasta la cuarta observación. Se reutilizaron cinco tipos de ambigüedad conocidos. El ensayo mide el beneficio de observar más dentro de esa gramática.</p>
+
+<p>Se volvieron a comprobar los <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/entrenamiento/habilidades.csv">1.065 identificadores históricos</a>. Los <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/contexto/inventario.sha256">nueve archivos</a> coinciden con la auditoría de referencia. Hay 1.050 registros y 1.045 descriptores de ejecución. <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/contexto/habilidades-resumen.json">1.065 identificadores</a> tienen ejecución con paridad, 1.063 completan los dos controles de chat y <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/contexto/habilidades-planes-resumen.json">964 participan como dependencia</a>. De 8.859 planes válidos, 8.859 dieron el resultado exacto. Persisten las <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/contexto/habilidades-incidencias.json">dos incidencias</a> de VII-21 y VII-38. No se demostró aprendizaje individual por uso de cada etiqueta.</p>
+
+</section><section id="s7"><h2><span>07</span>Verificación y continuación</h2>
+
+<div class="tabla" tabindex="0"><table>
+<thead>
+<tr>
+  <th>Control en Linux con Node 24.22.3</th>
+  <th style="text-align:right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Pruebas de las ediciones 72 y 73</td>
+  <td style="text-align:right;">399/399</td>
+</tr>
+<tr>
+  <td>Pruebas históricas</td>
+  <td style="text-align:right;">2.049/2.050</td>
+</tr>
+<tr>
+  <td>Pruebas auxiliares</td>
+  <td style="text-align:right;">71/71</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/contexto/procesos.json">Persistencia y migración</a></td>
+  <td style="text-align:right;">14 procesos, 87 campos preservados</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>En el primer corte se detectaron tres regresiones de las ediciones 57 y 58. Se restauró la delegación de las preguntas sobre evidencia, la respuesta completa del grafo ante una corrección y la unidad con la operación de un saldo. La prueba histórica restante depende de <code>Pruebas67/regreso.json</code>, ausente en la distribución. Se mantuvo visible el fallo.</p>
+
+<p>Se prueban los modos Linux y Termux del instalador en Linux con perfiles desechables. Queda pendiente comprobar un dispositivo Android real. La <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/README.md">guía de uso</a> explica la instalación. El <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Laboratorio73/contexto/LEEME.md">laboratorio</a> permite restaurar las versiones sin Git, reproducir los dos exámenes y reanudar el fuzzing. Las huellas de <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/contexto/corte1/sello.sha256">primer corte</a> y <a href="https://github.com/guadalupejuan001-code/BBY-Q/blob/21f286d642b611536f79250d517375830457f667/FRANKY-73-ENTRENADO/Pruebas73/contexto/sello.sha256">segundo corte</a> cubren el motor completo. Los paneles ya publicados se pueden utilizar para regresión. La próxima medición inédita requiere otras familias tras un nuevo corte.</p>
+</section><footer>FRANKY IA 73 · Genesis &nbsp; / &nbsp; Los enlaces remiten al código y los datos archivados en GitHub. La lectura de este informe funciona sin conexión.</footer></main></body></html>
