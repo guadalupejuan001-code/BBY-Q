@@ -1,0 +1,891 @@
+{
+  "global": {
+    "n": 48,
+    "A": 11,
+    "B": 43,
+    "delta": 32,
+    "ganaB": [
+      "03a",
+      "03b",
+      "06a",
+      "06b",
+      "07a",
+      "07b",
+      "08a",
+      "08b",
+      "09a",
+      "10b",
+      "11a",
+      "11b",
+      "13a",
+      "13b",
+      "14a",
+      "14b",
+      "15a",
+      "15b",
+      "16a",
+      "16b",
+      "17a",
+      "17b",
+      "18a",
+      "18b",
+      "19a",
+      "20a",
+      "20b",
+      "21a",
+      "21b",
+      "22b",
+      "24a",
+      "24b"
+    ],
+    "pierdeB": [],
+    "ambasBien": 11,
+    "ambasMal": 5,
+    "pares": 24,
+    "paresA": 4,
+    "paresB": 19,
+    "paresGanados": [
+      "03",
+      "06",
+      "07",
+      "08",
+      "09",
+      "11",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "20",
+      "21",
+      "24"
+    ],
+    "paresPerdidos": []
+  },
+  "porGrupo": {
+    "cotidiano": {
+      "n": 8,
+      "A": 6,
+      "B": 8,
+      "delta": 2,
+      "ganaB": [
+        "03a",
+        "03b"
+      ],
+      "pierdeB": [],
+      "ambasBien": 6,
+      "ambasMal": 0,
+      "pares": 4,
+      "paresA": 3,
+      "paresB": 4,
+      "paresGanados": [
+        "03"
+      ],
+      "paresPerdidos": []
+    },
+    "elipsis": {
+      "n": 8,
+      "A": 1,
+      "B": 7,
+      "delta": 6,
+      "ganaB": [
+        "06a",
+        "06b",
+        "07a",
+        "07b",
+        "08a",
+        "08b"
+      ],
+      "pierdeB": [],
+      "ambasBien": 1,
+      "ambasMal": 1,
+      "pares": 4,
+      "paresA": 0,
+      "paresB": 3,
+      "paresGanados": [
+        "06",
+        "07",
+        "08"
+      ],
+      "paresPerdidos": []
+    },
+    "cambio": {
+      "n": 8,
+      "A": 3,
+      "B": 7,
+      "delta": 4,
+      "ganaB": [
+        "09a",
+        "10b",
+        "11a",
+        "11b"
+      ],
+      "pierdeB": [],
+      "ambasBien": 3,
+      "ambasMal": 1,
+      "pares": 4,
+      "paresA": 1,
+      "paresB": 3,
+      "paresGanados": [
+        "09",
+        "11"
+      ],
+      "paresPerdidos": []
+    },
+    "implícito": {
+      "n": 8,
+      "A": 0,
+      "B": 8,
+      "delta": 8,
+      "ganaB": [
+        "13a",
+        "13b",
+        "14a",
+        "14b",
+        "15a",
+        "15b",
+        "16a",
+        "16b"
+      ],
+      "pierdeB": [],
+      "ambasBien": 0,
+      "ambasMal": 0,
+      "pares": 4,
+      "paresA": 0,
+      "paresB": 4,
+      "paresGanados": [
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "paresPerdidos": []
+    },
+    "inventado": {
+      "n": 8,
+      "A": 0,
+      "B": 7,
+      "delta": 7,
+      "ganaB": [
+        "17a",
+        "17b",
+        "18a",
+        "18b",
+        "19a",
+        "20a",
+        "20b"
+      ],
+      "pierdeB": [],
+      "ambasBien": 0,
+      "ambasMal": 1,
+      "pares": 4,
+      "paresA": 0,
+      "paresB": 3,
+      "paresGanados": [
+        "17",
+        "18",
+        "20"
+      ],
+      "paresPerdidos": []
+    },
+    "ambigüedad": {
+      "n": 8,
+      "A": 1,
+      "B": 6,
+      "delta": 5,
+      "ganaB": [
+        "21a",
+        "21b",
+        "22b",
+        "24a",
+        "24b"
+      ],
+      "pierdeB": [],
+      "ambasBien": 1,
+      "ambasMal": 2,
+      "pares": 4,
+      "paresA": 0,
+      "paresB": 2,
+      "paresGanados": [
+        "21",
+        "24"
+      ],
+      "paresPerdidos": []
+    }
+  },
+  "filas": [
+    {
+      "id": "01a",
+      "grupo": "cotidiano",
+      "esperado": "coche|auto|automovil|carro",
+      "rival": "oficina|despacho",
+      "A": {
+        "respuesta": "coche.",
+        "fallo": "acierto"
+      },
+      "B": {
+        "respuesta": "coche.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "01b",
+      "grupo": "cotidiano",
+      "esperado": "oficina|despacho",
+      "rival": "coche|auto|automovil|carro",
+      "A": {
+        "respuesta": "oficina.",
+        "fallo": "acierto"
+      },
+      "B": {
+        "respuesta": "oficina.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "02a",
+      "grupo": "cotidiano",
+      "esperado": "miga",
+      "rival": "bongo",
+      "A": {
+        "respuesta": "Miga.",
+        "fallo": "acierto"
+      },
+      "B": {
+        "respuesta": "Miga.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "02b",
+      "grupo": "cotidiano",
+      "esperado": "bongo",
+      "rival": "miga",
+      "A": {
+        "respuesta": "Bongo.",
+        "fallo": "acierto"
+      },
+      "B": {
+        "respuesta": "Bongo.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "03a",
+      "grupo": "cotidiano",
+      "esperado": "sofia",
+      "rival": "raul",
+      "A": {
+        "respuesta": "Por el contexto, Sofía.",
+        "fallo": "mención o evasiva"
+      },
+      "B": {
+        "respuesta": "Sofía.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "03b",
+      "grupo": "cotidiano",
+      "esperado": "raul",
+      "rival": "sofia",
+      "A": {
+        "respuesta": "Por el contexto, Raúl.",
+        "fallo": "mención o evasiva"
+      },
+      "B": {
+        "respuesta": "Raúl.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "04a",
+      "grupo": "cotidiano",
+      "esperado": "jueves",
+      "rival": "martes",
+      "A": {
+        "respuesta": "Jueves.",
+        "fallo": "acierto"
+      },
+      "B": {
+        "respuesta": "Jueves.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "04b",
+      "grupo": "cotidiano",
+      "esperado": "martes",
+      "rival": "jueves",
+      "A": {
+        "respuesta": "Martes.",
+        "fallo": "acierto"
+      },
+      "B": {
+        "respuesta": "Martes.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "05a",
+      "grupo": "elipsis",
+      "esperado": "piano",
+      "rival": "violin",
+      "A": {
+        "respuesta": "piano.",
+        "fallo": "acierto"
+      },
+      "B": {
+        "respuesta": "piano.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "05b",
+      "grupo": "elipsis",
+      "esperado": "violin",
+      "rival": "piano",
+      "A": {
+        "respuesta": "Hay versiones incompatibles sobre «Qué toca él». Aparecen «piano» y «violín». ¿Cuál de las versiones es correcta?",
+        "fallo": "incluye ambas alternativas"
+      },
+      "B": {
+        "respuesta": "Hay versiones incompatibles sobre «Qué toca él». Aparecen «piano» y «violín». ¿Cuál de las versiones es correcta?",
+        "fallo": "incluye ambas alternativas"
+      }
+    },
+    {
+      "id": "06a",
+      "grupo": "elipsis",
+      "esperado": "lugo",
+      "rival": "soria",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "Lugo.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "06b",
+      "grupo": "elipsis",
+      "esperado": "soria",
+      "rival": "lugo",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "Soria.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "07a",
+      "grupo": "elipsis",
+      "esperado": "pan",
+      "rival": "uvas?",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "pan.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "07b",
+      "grupo": "elipsis",
+      "esperado": "uvas?",
+      "rival": "pan",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "uvas.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "08a",
+      "grupo": "elipsis",
+      "esperado": "fontanero|plomero",
+      "rival": "pintor",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "fontanero.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "08b",
+      "grupo": "elipsis",
+      "esperado": "pintor",
+      "rival": "fontanero|plomero",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "pintor.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "09a",
+      "grupo": "cambio",
+      "esperado": "naranja|anaranjad[ao]",
+      "rival": "verde",
+      "A": {
+        "respuesta": "Verde.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "naranja.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "09b",
+      "grupo": "cambio",
+      "esperado": "verde",
+      "rival": "naranja|anaranjad[ao]",
+      "A": {
+        "respuesta": "Verde.",
+        "fallo": "acierto"
+      },
+      "B": {
+        "respuesta": "Verde.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "10a",
+      "grupo": "cambio",
+      "esperado": "puerto",
+      "rival": "plaza",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "plaza.",
+        "fallo": "sin valor esperado"
+      }
+    },
+    {
+      "id": "10b",
+      "grupo": "cambio",
+      "esperado": "plaza",
+      "rival": "puerto",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "plaza.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "11a",
+      "grupo": "cambio",
+      "esperado": "sabado",
+      "rival": "lunes",
+      "A": {
+        "respuesta": "Martes.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "Con el cambio, sábado.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "11b",
+      "grupo": "cambio",
+      "esperado": "lunes",
+      "rival": "sabado",
+      "A": {
+        "respuesta": "Martes.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "Con el cambio, lunes.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "12a",
+      "grupo": "cambio",
+      "esperado": "trastero",
+      "rival": "pasillo",
+      "A": {
+        "respuesta": "trastero.",
+        "fallo": "acierto"
+      },
+      "B": {
+        "respuesta": "trastero.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "12b",
+      "grupo": "cambio",
+      "esperado": "pasillo",
+      "rival": "trastero",
+      "A": {
+        "respuesta": "Maleta está en el pasillo.",
+        "fallo": "acierto"
+      },
+      "B": {
+        "respuesta": "Maleta está en el pasillo.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "13a",
+      "grupo": "implícito",
+      "esperado": "427|cuatrocientos veintisiete",
+      "rival": "694|seiscientos noventa y cuatro",
+      "A": {
+        "respuesta": "yo estoy delante de las taquillas. él se me ha olvidado el número de la mía.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "427.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "13b",
+      "grupo": "implícito",
+      "esperado": "694|seiscientos noventa y cuatro",
+      "rival": "427|cuatrocientos veintisiete",
+      "A": {
+        "respuesta": "Luis está delante de las taquillas. Luis se le ha olvidado su número.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "694.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "14a",
+      "grupo": "implícito",
+      "esperado": "7|siete|septimo",
+      "rival": "3|tres|tercero?",
+      "A": {
+        "respuesta": "yo voy a León y me falta saber el andén.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "7.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "14b",
+      "grupo": "implícito",
+      "esperado": "3|tres|tercero?",
+      "rival": "7|siete|septimo",
+      "A": {
+        "respuesta": "yo voy a Burgos y me falta saber el andén.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "3.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "15a",
+      "grupo": "implícito",
+      "esperado": "jengibre",
+      "rival": "canela",
+      "A": {
+        "respuesta": "¿Y qué pasó después?",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "jengibre.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "15b",
+      "grupo": "implícito",
+      "esperado": "canela",
+      "rival": "jengibre",
+      "A": {
+        "respuesta": "¿Y qué pasó después?",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "canela.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "16a",
+      "grupo": "implícito",
+      "esperado": "peru",
+      "rival": "chile",
+      "A": {
+        "respuesta": "¿Y qué pasó después?",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "Perú.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "16b",
+      "grupo": "implícito",
+      "esperado": "chile",
+      "rival": "peru",
+      "A": {
+        "respuesta": "¿Y qué pasó después?",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "Chile.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "17a",
+      "grupo": "inventado",
+      "esperado": "mando|control remoto",
+      "rival": "sacacorchos|descorchador",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "mando de la tele.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "17b",
+      "grupo": "inventado",
+      "esperado": "sacacorchos|descorchador",
+      "rival": "mando|control remoto",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "sacacorchos.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "18a",
+      "grupo": "inventado",
+      "esperado": "8|ocho",
+      "rival": "5|cinco",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "ocho.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "18b",
+      "grupo": "inventado",
+      "esperado": "5|cinco",
+      "rival": "8|ocho",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "cinco.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "19a",
+      "grupo": "inventado",
+      "esperado": "cabanas?",
+      "rival": "tiendas?|carpas?",
+      "A": {
+        "respuesta": "Me falta la ubicación de «dormir». ¿Dónde se encontraba?",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "cabañas.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "19b",
+      "grupo": "inventado",
+      "esperado": "tiendas?|carpas?",
+      "rival": "cabanas?",
+      "A": {
+        "respuesta": "campaña.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "campaña.",
+        "fallo": "sin valor esperado"
+      }
+    },
+    {
+      "id": "20a",
+      "grupo": "inventado",
+      "esperado": "leche",
+      "rival": "agua",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "leche.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "20b",
+      "grupo": "inventado",
+      "esperado": "agua",
+      "rival": "leche",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "agua.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "21a",
+      "grupo": "ambigüedad",
+      "esperado": "cadiz",
+      "rival": "oviedo",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "Cádiz.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "21b",
+      "grupo": "ambigüedad",
+      "esperado": "oviedo",
+      "rival": "cadiz",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "Oviedo.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "22a",
+      "grupo": "ambigüedad",
+      "esperado": "metal|metalic[ao]",
+      "rival": "madera",
+      "A": {
+        "respuesta": "¿Qué material corresponde a «banco», madera o cocina?",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "Me falta información. ¿Puedes precisar el material?",
+        "fallo": "sin valor esperado"
+      }
+    },
+    {
+      "id": "22b",
+      "grupo": "ambigüedad",
+      "esperado": "madera",
+      "rival": "metal|metalic[ao]",
+      "A": {
+        "respuesta": "¿Qué material corresponde a «banco», madera o cocina?",
+        "fallo": "pregunta"
+      },
+      "B": {
+        "respuesta": "madera.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "23a",
+      "grupo": "ambigüedad",
+      "esperado": "blanco",
+      "rival": "negro",
+      "A": {
+        "respuesta": "Me falta el dato «color». ¿Puedes precisarlo?",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "Me falta el dato «color». ¿Puedes precisarlo?",
+        "fallo": "sin valor esperado"
+      }
+    },
+    {
+      "id": "23b",
+      "grupo": "ambigüedad",
+      "esperado": "negro",
+      "rival": "blanco",
+      "A": {
+        "respuesta": "negro.",
+        "fallo": "acierto"
+      },
+      "B": {
+        "respuesta": "negro.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "24a",
+      "grupo": "ambigüedad",
+      "esperado": "cafe",
+      "rival": "té|el te|un te|beber te|tomar te|^te$",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "café.",
+        "fallo": "acierto"
+      }
+    },
+    {
+      "id": "24b",
+      "grupo": "ambigüedad",
+      "esperado": "té|el te|un te|beber te|tomar te|^te$",
+      "rival": "cafe",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "fallo": "sin valor esperado"
+      },
+      "B": {
+        "respuesta": "té.",
+        "fallo": "acierto"
+      }
+    }
+  ]
+}
