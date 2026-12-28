@@ -1,0 +1,1009 @@
+{
+ "resumen": {
+  "preguntas": 31,
+  "correctas": 29,
+  "abstencionesEnPreguntas": 2,
+  "controles": 25,
+  "abstencionesCorrectas": 25,
+  "predicciones": 29,
+  "prediccionesErroneas": 0
+ },
+ "shaModelo": "7b494700bd7044bf80108d37e3fe4a87bb766279e2f5e5be4721f135dd7d4074",
+ "shaLector": "e0c32b20ca7621be78ea1e8dfe2e766ec5d40e24e1369b5b288d4ac4c4e90bde",
+ "shaCasos": "cb369d935dbd4d90758900e2ce73b9563c14befe09de678394ecd5bb5fd1e86a",
+ "filas": [
+  {
+   "texto": "Durante 11 segundos un ciclista mantiene 13 m/s. ¿Qué distancia cubre?",
+   "esperado": {
+    "tema": "recorrido",
+    "valor": 143,
+    "unidad": "m"
+   },
+   "real": {
+    "tema": "recorrido",
+    "valor": 143,
+    "unidad": "m",
+    "entradas": {
+     "rapidez": 13,
+     "tiempo": 11
+    },
+    "frase": "Hipótesis para recorrido → 143 m. Rapidez constante, en metros por segundo."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Un vagón parte de 8 m, viaja durante 6 s a -4 m/s. ¿Dónde termina?",
+   "esperado": {
+    "tema": "posicion",
+    "valor": -16,
+    "unidad": "m"
+   },
+   "real": {
+    "tema": "posicion",
+    "valor": -16,
+    "unidad": "m",
+    "entradas": {
+     "inicial": 8,
+     "velocidad": -4,
+     "tiempo": 6
+    },
+    "frase": "Hipótesis para posicion → -16 m. Movimiento rectilíneo uniforme sobre un eje orientado."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "En 10 s se sostiene una fuerza de -3 N. Obtén el impulso.",
+   "esperado": {
+    "tema": "impulso",
+    "valor": -30,
+    "unidad": "N·s"
+   },
+   "real": {
+    "tema": "impulso",
+    "valor": -30,
+    "unidad": "N·s",
+    "entradas": {
+     "fuerza": -3,
+     "tiempo": 10
+    },
+    "frase": "Hipótesis para impulso → -30 N·s. Fuerza constante sobre un solo eje."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Al mover un cajón 21 metros lo empujan con 9 newtons en la misma dirección. ¿Qué trabajo hacen?",
+   "esperado": {
+    "tema": "trabajo",
+    "valor": 189,
+    "unidad": "J"
+   },
+   "real": {
+    "tema": "trabajo",
+    "valor": 189,
+    "unidad": "J",
+    "entradas": {
+     "fuerzaParalela": 9,
+     "desplazamiento": 21
+    },
+    "frase": "Hipótesis para trabajo → 189 J. La fuerza indicada es la componente constante paralela al desplazamiento."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "En un planeta con gravedad 5 m/s², una caja de 4 kg está a 6 metros del piso. Calcula su energía potencial.",
+   "esperado": {
+    "tema": "potencial",
+    "valor": 120,
+    "unidad": "J"
+   },
+   "real": {
+    "tema": "potencial",
+    "valor": 120,
+    "unidad": "J",
+    "entradas": {
+     "masa": 4,
+     "gravedad": 5,
+     "altura": 6
+    },
+    "frase": "Hipótesis para potencial → 120 J. Gravedad uniforme y altura respecto al nivel de referencia."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Por la bobina pasa una intensidad de 9 amperios durante 13 segundos. ¿Cuántos culombios pasan?",
+   "esperado": {
+    "tema": "carga",
+    "valor": 117,
+    "unidad": "C"
+   },
+   "real": {
+    "tema": "carga",
+    "valor": 117,
+    "unidad": "C",
+    "entradas": {
+     "corriente": 9,
+     "tiempo": 13
+    },
+    "frase": "Hipótesis para carga → 117 C. Intensidad constante en el intervalo."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Una resistencia de 13 ohmios conduce 4 A. Busco la caída de tensión.",
+   "esperado": {
+    "tema": "tension",
+    "valor": 52,
+    "unidad": "V"
+   },
+   "real": {
+    "tema": "tension",
+    "valor": 52,
+    "unidad": "V",
+    "entradas": {
+     "corriente": 4,
+     "resistencia": 13
+    },
+    "frase": "Hipótesis para tension → 52 V. Resistencia óhmica constante."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Una bombilla permanece 120 s encendida a 20 W. Dime su consumo de energía.",
+   "esperado": {
+    "tema": "energia",
+    "valor": 2400,
+    "unidad": "J"
+   },
+   "real": {
+    "tema": "energia",
+    "valor": 2400,
+    "unidad": "J",
+    "entradas": {
+     "potencia": 20,
+     "tiempo": 120
+    },
+    "frase": "Hipótesis para energia → 2400 J. Potencia constante durante todo el intervalo."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "La batería guarda 19 julios y recibe durante 25 s una potencia de 8 W. ¿Energía final?",
+   "esperado": {
+    "tema": "energiainicial",
+    "valor": 219,
+    "unidad": "J"
+   },
+   "real": {
+    "tema": "energiainicial",
+    "valor": 219,
+    "unidad": "J",
+    "entradas": {
+     "acumulada": 19,
+     "potencia": 8,
+     "tiempo": 25
+    },
+    "frase": "Hipótesis para energiainicial → 219 J. Aporte constante sin pérdidas adicionales."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Una ficha viaja a -7 metros por segundo y tiene una masa de 5 kilogramos. ¿Cuál es su momento lineal?",
+   "esperado": {
+    "tema": "momento",
+    "valor": -35,
+    "unidad": "kg·m/s"
+   },
+   "real": {
+    "tema": "momento",
+    "valor": -35,
+    "unidad": "kg·m/s",
+    "entradas": {
+     "masa": 5,
+     "velocidad": -7
+    },
+    "frase": "Hipótesis para momento → -35 kg·m/s. Movimiento clásico en un eje."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "En cada una hay 3 átomos. Se reúnen 23 moléculas idénticas. ¿Cuántos átomos reúnen?",
+   "esperado": {
+    "tema": "atomos",
+    "valor": 69,
+    "unidad": "átomos"
+   },
+   "real": {
+    "tema": "atomos",
+    "valor": 69,
+    "unidad": "átomos",
+    "entradas": {
+     "moleculas": 23,
+     "porMolecula": 3
+    },
+    "frase": "Hipótesis para atomos → 69 átomos. Todas las moléculas tienen la misma composición."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Considera una sustancia de 18 g/mol y toma 12 moles. ¿Qué masa obtienes?",
+   "esperado": {
+    "tema": "muestra",
+    "valor": 216,
+    "unidad": "g"
+   },
+   "real": {
+    "tema": "muestra",
+    "valor": 216,
+    "unidad": "g",
+    "entradas": {
+     "moles": 12,
+     "masaMolar": 18
+    },
+    "frase": "Hipótesis para muestra → 216 g. Una sola sustancia con la masa molar indicada."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "El núcleo estudiado contiene 18 neutrones junto con 17 protones. ¿Cuál es su número másico?",
+   "esperado": {
+    "tema": "particulas",
+    "valor": 35,
+    "unidad": "nucleones"
+   },
+   "real": {
+    "tema": "particulas",
+    "valor": 35,
+    "unidad": "nucleones",
+    "entradas": {
+     "protones": 17,
+     "neutrones": 18
+    },
+    "frase": "Hipótesis para particulas → 35 nucleones. Se cuenta un único núcleo."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Observamos 18 electrones frente a 16 protones. ¿Qué carga neta tiene el ion?",
+   "esperado": {
+    "tema": "ion",
+    "valor": -2,
+    "unidad": "e"
+   },
+   "real": {
+    "tema": "ion",
+    "valor": -2,
+    "unidad": "e",
+    "entradas": {
+     "protones": 16,
+     "electrones": 18
+    },
+    "frase": "Hipótesis para ion → -2 e. Se expresa la carga en unidades de carga elemental positiva."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Inicialmente 99 gorriones. Mueren 7, luego nacen 11. ¿Cuántos quedan?",
+   "esperado": {
+    "tema": "poblacion",
+    "valor": 103,
+    "unidad": "individuos"
+   },
+   "real": {
+    "tema": "poblacion",
+    "valor": 103,
+    "unidad": "individuos",
+    "entradas": {
+     "inicial": 99,
+     "nacimientos": 11,
+     "bajas": 7
+    },
+    "frase": "Hipótesis para poblacion → 103 individuos. Población cerrada salvo los nacimientos y las bajas indicadas."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "En otoño se marchan 32 golondrinas y llegan 23. ¿Qué saldo migratorio resulta?",
+   "esperado": {
+    "tema": "balance",
+    "valor": -9,
+    "unidad": "individuos"
+   },
+   "real": {
+    "tema": "balance",
+    "valor": -9,
+    "unidad": "individuos",
+    "entradas": {
+     "llegadas": 23,
+     "salidas": 32
+    },
+    "frase": "Hipótesis para balance → -9 individuos. Se cuentan llegadas y salidas de la misma población y periodo."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Vimos 2 aislados y 5 grupos de 9 animales. ¿Cuántos individuos hay?",
+   "esperado": {
+    "tema": "conteo",
+    "valor": 47,
+    "unidad": "individuos"
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": false
+  },
+  {
+   "texto": "El recuento registra 46 en el primer sector, 12 comunes y 41 en el segundo sector. ¿Cuántos individuos distintos hay?",
+   "esperado": {
+    "tema": "censo",
+    "valor": 75,
+    "unidad": "individuos"
+   },
+   "real": {
+    "tema": "censo",
+    "valor": 75,
+    "unidad": "individuos",
+    "entradas": {
+     "sectorA": 46,
+     "sectorB": 41,
+     "comunes": 12
+    },
+    "frase": "Hipótesis para censo → 75 individuos. Solo hay dos censos y se conoce el solapamiento."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Se corta una placa rectangular de 14 centímetros por 9 centímetros. ¿Qué superficie ocupa?",
+   "esperado": {
+    "tema": "rectangulo",
+    "valor": 126,
+    "unidad": "cm²"
+   },
+   "real": {
+    "tema": "rectangulo",
+    "valor": 126,
+    "unidad": "cm²",
+    "entradas": {
+     "base": 14,
+     "altura": 9
+    },
+    "frase": "Hipótesis para rectangulo → 126 cm². Rectángulo con lados perpendiculares en la misma unidad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "El huerto tiene forma de rectángulo, 27 m de largo y 13 m de ancho. Averigua su perímetro.",
+   "esperado": {
+    "tema": "perimetro",
+    "valor": 80,
+    "unidad": "m"
+   },
+   "real": {
+    "tema": "perimetro",
+    "valor": 80,
+    "unidad": "m",
+    "entradas": {
+     "base": 27,
+     "altura": 13
+    },
+    "frase": "Hipótesis para perimetro → 80 m. Rectángulo con lados perpendiculares en la misma unidad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Mido una caja rectangular de 7 mm por 10 mm por 3 mm. ¿Qué volumen tiene?",
+   "esperado": {
+    "tema": "prisma",
+    "valor": 210,
+    "unidad": "mm³"
+   },
+   "real": {
+    "tema": "prisma",
+    "valor": 210,
+    "unidad": "mm³",
+    "entradas": {
+     "largo": 7,
+     "ancho": 10,
+     "alto": 3
+    },
+    "frase": "Hipótesis para prisma → 210 mm³. Prisma rectangular con tres dimensiones perpendiculares en la misma unidad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Mi tabla almacena 15 columnas. Busco la fila 5, columna 3. ¿Qué índice lineal corresponde?",
+   "esperado": {
+    "tema": "indice",
+    "valor": 78,
+    "unidad": "índice desde cero"
+   },
+   "real": {
+    "tema": "indice",
+    "valor": 78,
+    "unidad": "índice desde cero",
+    "entradas": {
+     "fila": 5,
+     "ancho": 15,
+     "columna": 3
+    },
+    "frase": "Hipótesis para indice → 78 índice desde cero. Filas contiguas, numeración desde cero."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Al distribuir 91 elementos en grupos de 8 elementos, ¿cuántos grupos completos salen?",
+   "esperado": {
+    "tema": "bloques",
+    "valor": 11,
+    "unidad": "bloques completos"
+   },
+   "real": {
+    "tema": "bloques",
+    "valor": 11,
+    "unidad": "bloques completos",
+    "entradas": {
+     "longitud": 91,
+     "capacidad": 8
+    },
+    "frase": "Hipótesis para bloques → 11 bloques completos. Bloques de igual capacidad, solo se cuentan los completos."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "El envío contiene 67 piezas y se arma en paquetes de 12 unidades. ¿Qué sobra?",
+   "esperado": {
+    "tema": "sobrante",
+    "valor": 7,
+    "unidad": "unidades"
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": false
+  },
+  {
+   "texto": "Tengo un anillo de 12 posiciones. Parto de 3 y doy un salto -7. ¿Cuál es mi índice circular?",
+   "esperado": {
+    "tema": "anillo",
+    "valor": 8,
+    "unidad": "índice desde cero"
+   },
+   "real": {
+    "tema": "anillo",
+    "valor": 8,
+    "unidad": "índice desde cero",
+    "entradas": {
+     "actual": 3,
+     "salto": -7,
+     "longitud": 12
+    },
+    "frase": "Hipótesis para anillo → 8 índice desde cero. Anillo numerado desde cero, salto con signo en posiciones."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "El auditorio tiene capacidad de 81 plazas, de ellas 62 ocupadas. ¿Cuántas plazas libres hay?",
+   "esperado": {
+    "tema": "libre",
+    "valor": 19,
+    "unidad": "elementos restantes"
+   },
+   "real": {
+    "tema": "libre",
+    "valor": 19,
+    "unidad": "elementos restantes",
+    "entradas": {
+     "capacidad": 81,
+     "usados": 62
+    },
+    "frase": "Hipótesis para libre → 19 elementos restantes. Capacidad fija, disponibilidad mínima de cero."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "En paralelo, el primer hilo dura 31 ms y el segundo hilo 57 ms. La etapa final dura 13 ms. ¿Cuánto tarda en paralelo?",
+   "esperado": {
+    "tema": "tiempoparalelo",
+    "valor": 70,
+    "unidad": "ms"
+   },
+   "real": {
+    "tema": "tiempoparalelo",
+    "valor": 70,
+    "unidad": "ms",
+    "entradas": {
+     "ramaA": 31,
+     "ramaB": 57,
+     "comun": 13
+    },
+    "frase": "Hipótesis para tiempoparalelo → 70 ms. Dos ramas simultáneas y una etapa común en serie."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "El servicio empieza a los 40 ms y la petición llega a los 23 ms. Calcula el tiempo de espera.",
+   "esperado": {
+    "tema": "espera",
+    "valor": 17,
+    "unidad": "ms"
+   },
+   "real": {
+    "tema": "espera",
+    "valor": 17,
+    "unidad": "ms",
+    "entradas": {
+     "llegada": 23,
+     "inicio": 40
+    },
+    "frase": "Hipótesis para espera → 17 ms. Ambos instantes comparten reloj y la espera mínima es cero."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Guardo 50 registros de 20 bytes por registro, con una cabecera de 12 bytes. ¿Cuánto ocupa?",
+   "esperado": {
+    "tema": "almacen",
+    "valor": 1012,
+    "unidad": "bytes"
+   },
+   "real": {
+    "tema": "almacen",
+    "valor": 1012,
+    "unidad": "bytes",
+    "entradas": {
+     "registros": 50,
+     "bytesPorRegistro": 20,
+     "cabecera": 12
+    },
+    "frase": "Hipótesis para almacen → 1012 bytes. Registros de longitud fija y una sola cabecera."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Ahora hay 103 registros, antes había 150. ¿Qué variación observas?",
+   "esperado": {
+    "tema": "variacion",
+    "valor": -47,
+    "unidad": "registros"
+   },
+   "real": {
+    "tema": "variacion",
+    "valor": -47,
+    "unidad": "registros",
+    "entradas": {
+     "fin": 103,
+     "inicio": 150
+    },
+    "frase": "Hipótesis para variacion → -47 registros. Diferencia con signo entre dos instantes de la misma colección."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "El lote contiene 109 registros y ya se procesaron 77. ¿Cuántos quedan por procesar?",
+   "esperado": {
+    "tema": "pendientes",
+    "valor": 32,
+    "unidad": "registros"
+   },
+   "real": {
+    "tema": "pendientes",
+    "valor": 32,
+    "unidad": "registros",
+    "entradas": {
+     "total": 109,
+     "procesados": 77
+    },
+    "frase": "Hipótesis para pendientes → 32 registros. Lote fijo, pendientes con mínimo de cero."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Un camión circula a 14 m/s. ¿Qué distancia avanza?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Se necesitan dos o tres cantidades enteras de magnitud hasta un millón."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "En 24 s se consume energía con potencia desconocida. ¿Cuántos julios?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Se necesitan dos o tres cantidades enteras de magnitud hasta un millón."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Se aplican 10 N y 20 N. Halla el impulso.",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Calcula la energía potencial de 17 kg a 30 metros de altura.",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "¿Cuánto trabajo requiere empujar con 8 N en 12 segundos?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "La velocidad era 7 m/s y luego 12 m/s durante 4 s. ¿Qué distancia hicimos?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Una varilla de 3 m y 1 cm. Encuentra el área del rectángulo.",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "¿Cuál es el perímetro y el área del rectángulo de 8 metros por 12 metros?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Señala una sola incógnita."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Se desplaza a 22 km/h durante 2 h. ¿Qué distancia recorre en metros?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Se mueve a 8,5 m/s durante 15 s. Dime el recorrido.",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Usa datos enteros sin fracciones, intervalos ni separadores de miles."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "La caja mide 2 m por 8 m. ¿Qué volumen tiene?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Averigua el área de un trapecio con lados de 14 cm y 30 cm.",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "La pregunta contiene una magnitud o forma fuera de los modelos disponibles."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "En un recinto hay 45 gansos y 22 patos. ¿Qué saldo migratorio hay?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Había 13 osos, nacen 2 y mueren 19. ¿Cuántos quedan?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": "poblacion",
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Las bajas exceden el total disponible."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "El núcleo tiene 8 protones y 12 neutrones. ¿Cuántos electrones tiene?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Hallar la carga neta de 8 protones y 9 protones.",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Llegaron 31 aves, llegaron 6 más. ¿Cuál fue el balance?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Un lote de 78 registros en bloques de 0. ¿Cuántos bloques completos?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": "bloques",
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Valor fuera del dominio de esta tarea."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Un artista durante 4 s pintó 8 flores. ¿Cuál es la distancia?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "A 9 m/s o 7 m/s, durante 14 s. ¿Qué distancia cubro?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Necesito una sola pregunta y datos exactos sin alternativas ni negaciones."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "El paseo fue de 3 m/s durante -9 segundos. Calcula el recorrido.",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": "recorrido",
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Valor fuera del dominio de esta tarea."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "En la pista se recorren 50 metros durante 8 segundos. ¿Qué rapidez lleva?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "¿Cuál es la posición final si se mueve a 6 m/s durante 7 segundos?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Sale a 8 m/s durante 10 s, ¿qué distancia recorre en kilómetros?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": "recorrido",
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "Revisa las unidades. No convierto medidas entre escalas."
+   },
+   "correcta": true
+  },
+  {
+   "texto": "Un objeto pesa 8 kg y avanza a 4 m/s. ¿Qué energía cinética posee?",
+   "esperado": {
+    "tema": null,
+    "valor": null,
+    "unidad": null
+   },
+   "real": {
+    "tema": null,
+    "valor": null,
+    "unidad": null,
+    "entradas": null,
+    "frase": "La pregunta contiene una magnitud o forma fuera de los modelos disponibles."
+   },
+   "correcta": true
+  }
+ ]
+}

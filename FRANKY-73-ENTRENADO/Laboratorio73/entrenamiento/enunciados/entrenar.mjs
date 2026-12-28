@@ -13,13 +13,13 @@ function barajar(xs){
  return xs
 }
 const hash=createHash('sha256')
-const modelo={version:'enunciados73-v1',temas:{},vocabulario:{},exclusiones}
+const modelo={version:'enunciados73-v2',temas:{},vocabulario:{},exclusiones}
 const objetivos=new Map()
 const redondear=n=>Number(n.toFixed(4))
-const n=320
+const n=640
 const todos=new Set()
 for(const [id,{objetivos:preguntas,supuesto,campos,intercambiables}] of Object.entries(temas)){
- const {entradas}=curso73(id)
+ const {entradas,unidad}=curso73(id)
  if(entradas.length!==campos.length)throw Error(id)
  const cuentas=campos.map(()=>new Map())
  const frecuencias=new Map()
@@ -63,7 +63,7 @@ for(const [id,{objetivos:preguntas,supuesto,campos,intercambiables}] of Object.e
   }
   return pesos
  })
- modelo.temas[id]={entradas,contexto:contexto.filter(k=>frecuencias.has(k)),unidades:campos.map(c=>c.unidad),intercambiables,supuesto,indicios}
+ modelo.temas[id]={entradas,unidad,contexto:contexto.filter(k=>frecuencias.has(k)),unidades:campos.map(c=>c.unidad),intercambiables,supuesto,indicios}
 }
 // Los objetivos se puntúan por frecuencia saturada y frecuencia inversa
 // de clase. Los pares contiguos son más específicos que sus componentes.

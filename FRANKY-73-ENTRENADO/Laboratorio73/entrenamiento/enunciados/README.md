@@ -22,15 +22,25 @@ Desde la raíz del proyecto con Node 24, sin dependencias externas, ejecuta en o
 ```sh
 node Laboratorio73/entrenamiento/enunciados/entrenar.mjs
 node Laboratorio73/entrenamiento/enunciados/validar.mjs
+node Laboratorio73/entrenamiento/enunciados/contraste.mjs
 node --test Laboratorio73/entrenamiento/enunciados/regresion.test.mjs
 ```
 
-El ajuste sobrescribe el modelo y los dos primeros comandos regeneran los informes en `Pruebas73/entrenamiento/enunciados/`. Las rutas internas parten de cada módulo. Reinicia cualquier proceso que ya haya cargado los pesos.
+El ajuste sobrescribe el modelo y los tres primeros comandos regeneran los informes en `Pruebas73/entrenamiento/enunciados/`. Las rutas internas parten de cada módulo. Reinicia cualquier proceso que ya haya cargado los pesos.
 
-`corpus.mjs` define fragmentos anotados, objetivos, dimensiones, papeles intercambiables y supuestos. La semilla 730917 genera 320 textos distintos por tema, 9.920 en total, variando valores y orden. Son combinaciones sintéticas para aprender lenguaje. No todas constituyen problemas numéricos válidos. El ajuste aprende pesos de palabras y pares de palabras de los objetivos según su frecuencia y especificidad. Para cada cantidad pondera indicios anteriores y posteriores contrastándolos con los de otros papeles. Los pesos se calculan sobre los fragmentos anotados, sin usar ninguna respuesta numérica.
+`corpus.mjs` define fragmentos anotados, objetivos, dimensiones, papeles intercambiables y supuestos. La semilla 730917 genera 640 textos distintos por tema, 19.840 en total, variando valores y orden. Son combinaciones sintéticas para aprender lenguaje. No todas constituyen problemas numéricos válidos. El ajuste aprende pesos de palabras y pares de palabras de los objetivos según su frecuencia y especificidad. Para cada cantidad pondera indicios anteriores y posteriores contrastándolos con los de otros papeles. Los pesos se calculan sobre los fragmentos anotados, sin usar ninguna respuesta numérica.
 
 Las dimensiones, las exclusiones léxicas y los umbrales de abstención son decisiones de diseño. El lector compara las asignaciones posibles, descarta incompatibilidades y pide precisión si el apoyo es ambiguo o insuficiente. Solo `calcular73` produce el resultado numérico.
 
-## Validación
+## Validación inicial
 
-Tras el ajuste se escribieron manualmente 31 preguntas nuevas, una por tema, y 25 controles de rechazo. Las soluciones esperadas se fijaron aparte del curso. Se acertaron tema, valor y unidad en 29 preguntas. Hubo dos abstenciones en preguntas válidas, en conteo de grupos y sobrante de paquetes. Se rechazaron los 25 controles. La muestra es pequeña, comparte vocabulario con el ajuste y no permite estimar el acierto en conversación abierta. `validacion.json` detalla cada fila, incluidos los fallos. Las pruebas de regresión verifican por separado el orden de los datos, las unidades y la abstención. No se suman a la validación.
+Tras el primer ajuste se escribieron manualmente 31 preguntas nuevas, una por tema, y 25 controles de rechazo. Las soluciones esperadas se fijaron aparte del curso. Se acertaron tema, valor y unidad en 29 preguntas. Hubo dos abstenciones en preguntas válidas, en conteo de grupos y sobrante de paquetes. Se rechazaron los 25 controles. La muestra es pequeña, comparte vocabulario con el ajuste y no permite estimar el acierto en conversación abierta. `validacion.json` detalla cada fila, incluidos los fallos. Las pruebas de regresión verifican por separado el orden de los datos, las unidades y la abstención. No se suman a la validación.
+
+
+## Segunda versión del lector
+
+La carpeta de informes `v1/` conserva los pesos y resultados del primer ajuste. El panel retirado de problemas sirvió como diagnóstico de la baja cobertura. El entrenamiento sigue leyendo exclusivamente los fragmentos propios de `corpus.mjs` y los nombres de entradas y unidades de `curso73`. No incorpora enunciados ni soluciones de examen.
+
+El segundo ajuste amplía las expresiones para designar magnitudes y papeles. El lector distingue las medidas de entrada de las unidades solicitadas, admite potencias de unidades de longitud y registra los supuestos al interpretar medidas repetidas de lados iguales o ausencia expresa de cabecera. Para fórmulas moleculares planas reconoce un repertorio de símbolos químicos y expande subíndices de hasta tres cifras. No admite mezclas, paréntesis ni símbolos repetidos en la fórmula. La cantidad por molécula alimenta el mismo modelo de átomos del curso.
+
+Las 31 preguntas y los 25 controles iniciales ya son regresión conocida. El lector directo de la segunda versión acertó los 56 casos con idéntico criterio. En otra muestra manual, `contraste.json`, acertó 13 de 14 preguntas, se abstuvo en una sobre archivos pendientes y rechazó los ocho controles. Las muestras son reducidas y la segunda se redactó con conocimiento del modelo. Los informes incluyen las huellas del lector directo y los pesos en el momento de la prueba. Al integrar otros lectores de respaldo, ejecutar el mismo programa mide el resultado conjunto.

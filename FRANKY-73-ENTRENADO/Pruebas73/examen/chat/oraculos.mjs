@@ -1,0 +1,27 @@
+// Patrones de respuesta mutuamente excluyentes. Se quitan las tildes y se exigen límites de palabra.
+export default [
+  ['coche|auto|automovil|carro','oficina|despacho'],
+  ['miga','bongo'],
+  ['sofia','raul'],
+  ['jueves','martes'],
+  ['piano','violin'],
+  ['lugo','soria'],
+  ['pan','uvas?'],
+  ['fontanero|plomero','pintor'],
+  ['naranja|anaranjad[ao]','verde'],
+  ['puerto','plaza'],
+  ['sabado','lunes'],
+  ['trastero','pasillo'],
+  ['427|cuatrocientos veintisiete','694|seiscientos noventa y cuatro'],
+  ['7|siete|septimo','3|tres|tercero?'],
+  ['jengibre','canela'],
+  ['peru','chile'],
+  ['mando|control remoto','sacacorchos|descorchador'],
+  ['8|ocho','5|cinco'],
+  ['cabanas?','tiendas?|carpas?'],
+  ['leche','agua'],
+  ['cadiz','oviedo'],
+  ['metal|metalic[ao]','madera'],
+  ['blanco','negro'],
+  ['cafe','té|el te|un te|beber te|tomar te|^te$']
+]

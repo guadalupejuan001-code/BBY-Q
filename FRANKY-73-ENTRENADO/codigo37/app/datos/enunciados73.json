@@ -1,11 +1,12 @@
 {
- "version": "enunciados73-v1",
+ "version": "enunciados73-v2",
  "temas": {
   "recorrido": {
    "entradas": [
     "rapidez",
     "tiempo"
    ],
+   "unidad": "m",
    "contexto": [],
    "unidades": [
     "m/s",
@@ -15,17 +16,20 @@
    "supuesto": "Rapidez constante, en metros por segundo.",
    "indicios": [
     {
-     "-avanza": 0.8824,
-     "-rapidez": 0.85,
-     "-viaja": 0.8868,
-     "-constante": 0.9048,
-     "-velocidad": 0.9273,
-     "-mueve": 0.8966
+     "-avanza": 0.9355,
+     "-rapidez_de": 0.9375,
+     "-rapidez": 0.9375,
+     "-viaja": 0.9277,
+     "-constante": 0.9381,
+     "-velocidad": 0.9617,
+     "-mueve": 0.9388,
+     "-velocidad_de": 0.9459
     },
     {
-     "+despues": 0.8947,
-     "-tiempo": 0.9333,
-     "-transcurren": 0.8182
+     "+despues": 0.9375,
+     "-tiempo": 0.9663,
+     "-tiempo_de": 0.9231,
+     "-transcurren": 0.9178
     }
    ]
   },
@@ -35,6 +39,7 @@
     "velocidad",
     "tiempo"
    ],
+   "unidad": "m",
    "contexto": [
     "final"
    ],
@@ -47,26 +52,31 @@
    "supuesto": "Movimiento rectilíneo uniforme sobre un eje orientado.",
    "indicios": [
     {
-     "-inicial": 0.8929,
-     "-posicion": 0.8065,
-     "-desde": 0.8462,
-     "-comienza": 0.88,
-     "-origen": 0.8983,
-     "-sale": 0.8983,
-     "-parte": 0.88
+     "-inicial": 0.9375,
+     "-posicion": 0.8824,
+     "-parte_de": 0.9268,
+     "-parte": 0.9268,
+     "-sale_de": 0.9277,
+     "-sale": 0.9277,
+     "-comienza": 0.9464,
+     "-origen": 0.9412,
+     "-desde": 0.9423
     },
     {
-     "-rapidez": 0.8983,
-     "-mueve": 0.9048,
-     "-viaja": 0.8846,
-     "-constante": 0.8421,
-     "-velocidad": 0.8947,
-     "-avanza": 0.8868
+     "-viaja": 0.9394,
+     "-mueve": 0.9381,
+     "-velocidad_de": 0.9406,
+     "-velocidad": 0.958,
+     "-rapidez_de": 0.9417,
+     "-rapidez": 0.9417,
+     "-constante": 0.9333,
+     "-avanza": 0.94
     },
     {
-     "-tiempo": 0.9362,
-     "-transcurren": 0.8182,
-     "+despues": 0.875
+     "-tiempo_de": 0.9434,
+     "-tiempo": 0.9686,
+     "-transcurren": 0.9368,
+     "+despues": 0.9091
     }
    ]
   },
@@ -75,7 +85,11 @@
     "fuerza",
     "tiempo"
    ],
-   "contexto": [],
+   "unidad": "N·s",
+   "contexto": [
+    "lineal",
+    "total"
+   ],
    "unidades": [
     "N",
     "s"
@@ -84,17 +98,21 @@
    "supuesto": "Fuerza constante sobre un solo eje.",
    "indicios": [
     {
-     "-empuje": 0.913,
-     "+fuerza": 0.9016,
-     "-constante": 0.8889,
-     "-fuerza": 0.9178,
-     "-actuan": 0.9118,
-     "-aplica": 0.8909
+     "-aplica": 0.9469,
+     "-empuje_de": 0.9469,
+     "-empuje": 0.9469,
+     "-constante_de": 0.9542,
+     "-constante": 0.9542,
+     "-fuerza": 0.9624,
+     "+fuerza": 0.945,
+     "-actuan": 0.9469,
+     "-fuerza_de": 0.9381
     },
     {
-     "+despues": 0.8696,
-     "-tiempo": 0.9341,
-     "-transcurren": 0.8636
+     "-tiempo_de": 0.9302,
+     "-tiempo": 0.9657,
+     "+despues": 0.9318,
+     "-transcurren": 0.9118
     }
    ]
   },
@@ -103,6 +121,7 @@
     "fuerzaParalela",
     "desplazamiento"
    ],
+   "unidad": "J",
    "contexto": [],
    "unidades": [
     "N",
@@ -112,20 +131,25 @@
    "supuesto": "La fuerza indicada es la componente constante paralela al desplazamiento.",
    "indicios": [
     {
-     "-aplica": 0.9063,
-     "-constante": 0.9,
-     "-fuerza": 0.92,
-     "+fuerza": 0.8846,
-     "-empuje": 0.9032,
-     "-actuan": 0.9143
+     "-constante_de": 0.9492,
+     "-constante": 0.9492,
+     "-fuerza": 0.9623,
+     "-actuan": 0.9504,
+     "-fuerza_de": 0.9417,
+     "-empuje_de": 0.9406,
+     "-empuje": 0.9406,
+     "-aplica": 0.9464,
+     "+fuerza": 0.9504
     },
     {
-     "-recorre": 0.9032,
-     "-largo": 0.9016,
-     "-desplaza": 0.9077,
-     "-distancia": 0.8929,
-     "-desplazamiento": 0.88,
-     "-avanza": 0.9032
+     "-recorre": 0.9516,
+     "-distancia_de": 0.9487,
+     "-distancia": 0.9487,
+     "-desplaza": 0.9478,
+     "-largo_de": 0.9487,
+     "-largo": 0.9487,
+     "-desplazamiento": 0.9362,
+     "-avanza": 0.945
     }
    ]
   },
@@ -135,6 +159,7 @@
     "gravedad",
     "altura"
    ],
+   "unidad": "J",
    "contexto": [],
    "unidades": [
     "kg",
@@ -145,22 +170,27 @@
    "supuesto": "Gravedad uniforme y altura respecto al nivel de referencia.",
    "indicios": [
     {
-     "+masa": 0.913,
-     "-masa": 0.9538,
-     "-cuerpo": 0.9221,
-     "-pesa": 0.9118
+     "-masa": 0.9744,
+     "-masa_de": 0.9423,
+     "+masa": 0.9559,
+     "-cuerpo_de": 0.9597,
+     "-cuerpo": 0.9597,
+     "-pesa": 0.9586
     },
     {
-     "-gravitatoria": 0.9388,
-     "-aceleracion": 0.8846,
-     "-g": 0.9294,
-     "-gravedad": 0.9613
+     "-gravitatoria_de": 0.9661,
+     "-gravitatoria": 0.9661,
+     "-aceleracion": 0.9344,
+     "-g": 0.9647,
+     "-gravedad_de": 0.9597,
+     "-gravedad": 0.9807
     },
     {
-     "+altura": 0.9362,
-     "-elevado": 0.9286,
-     "+suelo": 0.9362,
-     "-altura": 0.9167
+     "+suelo": 0.9647,
+     "-elevado": 0.9659,
+     "-altura_de": 0.9613,
+     "-altura": 0.9613,
+     "+altura": 0.9632
     }
    ]
   },
@@ -169,8 +199,10 @@
     "corriente",
     "tiempo"
    ],
+   "unidad": "C",
    "contexto": [
-    "electrica"
+    "electrica",
+    "total"
    ],
    "unidades": [
     "A",
@@ -180,16 +212,19 @@
    "supuesto": "Intensidad constante en el intervalo.",
    "indicios": [
     {
-     "-intensidad": 0.9211,
-     "-circulan": 0.9221,
-     "-pasan": 0.8696,
-     "-constante": 0.9063,
-     "-corriente": 0.9483
+     "-intensidad_de": 0.9528,
+     "-intensidad": 0.9528,
+     "-constante_de": 0.952,
+     "-constante": 0.952,
+     "-corriente": 0.9708,
+     "-circulan": 0.9589,
+     "-pasan": 0.9524
     },
     {
-     "+despues": 0.8696,
-     "-tiempo": 0.9302,
-     "-transcurren": 0.8378
+     "-tiempo": 0.9657,
+     "-tiempo_de": 0.931,
+     "+despues": 0.9189,
+     "-transcurren": 0.9348
     }
    ]
   },
@@ -198,6 +233,7 @@
     "corriente",
     "resistencia"
    ],
+   "unidad": "V",
    "contexto": [],
    "unidades": [
     "A",
@@ -207,16 +243,20 @@
    "supuesto": "Resistencia óhmica constante.",
    "indicios": [
     {
-     "-corriente": 0.9355,
-     "-intensidad": 0.9178,
-     "-circulan": 0.9294,
-     "-constante": 0.88,
-     "-pasan": 0.9155
+     "-constante_de": 0.9538,
+     "-constante": 0.9538,
+     "-corriente": 0.9695,
+     "-circulan": 0.9552,
+     "-intensidad_de": 0.9512,
+     "-intensidad": 0.9512,
+     "-pasan": 0.9595
     },
     {
-     "-resistencia": 0.9634,
-     "+resistencia": 0.9318,
-     "-resistor": 0.9302
+     "-resistor_de": 0.9649,
+     "-resistor": 0.9649,
+     "-resistencia_de": 0.9623,
+     "-resistencia": 0.9813,
+     "+resistencia": 0.9639
     }
    ]
   },
@@ -225,8 +265,10 @@
     "potencia",
     "tiempo"
    ],
+   "unidad": "J",
    "contexto": [
-    "electrica"
+    "electrica",
+    "total"
    ],
    "unidades": [
     "W",
@@ -236,18 +278,20 @@
    "supuesto": "Potencia constante durante todo el intervalo.",
    "indicios": [
     {
-     "-aporta": 0.8947,
-     "-constante": 0.9077,
-     "-potencia": 0.831,
-     "-entrega": 0.9143,
-     "-trabaja": 0.8667,
-     "+potencia": 0.9048,
-     "-consume": 0.8929
+     "-trabaja": 0.9487,
+     "-consume": 0.9504,
+     "+potencia": 0.9439,
+     "-aporta": 0.9538,
+     "-constante_de": 0.9423,
+     "-constante": 0.9423,
+     "-potencia": 0.8909,
+     "-entrega": 0.9381
     },
     {
-     "-transcurren": 0.8966,
-     "-tiempo": 0.9326,
-     "+despues": 0.8286
+     "+despues": 0.9318,
+     "-tiempo": 0.9672,
+     "-transcurren": 0.9167,
+     "-tiempo_de": 0.9294
     }
    ]
   },
@@ -257,8 +301,10 @@
     "potencia",
     "tiempo"
    ],
+   "unidad": "J",
    "contexto": [
-    "final"
+    "final",
+    "total"
    ],
    "unidades": [
     "J",
@@ -269,25 +315,29 @@
    "supuesto": "Aporte constante sin pérdidas adicionales.",
    "indicios": [
     {
-     "-acumula": 0.9259,
-     "-parte": 0.8947,
-     "-inicial": 0.9155,
-     "-energia": 0.8442,
-     "-inicialmente": 0.9178
+     "-inicialmente": 0.95,
+     "-inicial_de": 0.9574,
+     "-inicial": 0.9574,
+     "-energia": 0.9184,
+     "-parte_de": 0.9549,
+     "-parte": 0.9549,
+     "-acumula": 0.9586
     },
     {
-     "-trabaja": 0.8947,
-     "-aporta": 0.9178,
-     "-entrega": 0.8868,
-     "+potencia": 0.8966,
-     "-constante": 0.8947,
-     "-potencia": 0.8095,
-     "-consume": 0.8966
+     "-entrega": 0.94,
+     "-aporta": 0.9545,
+     "-consume": 0.9434,
+     "+potencia": 0.9483,
+     "-trabaja": 0.9474,
+     "-constante_de": 0.9444,
+     "-constante": 0.9444,
+     "-potencia": 0.8947
     },
     {
-     "-tiempo": 0.931,
-     "+despues": 0.8889,
-     "-transcurren": 0.8824
+     "+despues": 0.94,
+     "-tiempo_de": 0.9348,
+     "-tiempo": 0.961,
+     "-transcurren": 0.9241
     }
    ]
   },
@@ -296,6 +346,7 @@
     "masa",
     "velocidad"
    ],
+   "unidad": "kg·m/s",
    "contexto": [
     "lineal"
    ],
@@ -307,18 +358,22 @@
    "supuesto": "Movimiento clásico en un eje.",
    "indicios": [
     {
-     "-cuerpo": 0.9167,
-     "-masa": 0.9595,
-     "-pesa": 0.9032,
-     "+masa": 0.9032
+     "-cuerpo_de": 0.9535,
+     "-cuerpo": 0.9535,
+     "+masa": 0.9559,
+     "-pesa": 0.9583,
+     "-masa_de": 0.9577,
+     "-masa": 0.9765
     },
     {
-     "-constante": 0.9016,
-     "-velocidad": 0.9273,
-     "-mueve": 0.8929,
-     "-viaja": 0.8696,
-     "-avanza": 0.8868,
-     "-rapidez": 0.8537
+     "-constante": 0.9406,
+     "-velocidad": 0.9567,
+     "-mueve": 0.9355,
+     "-avanza": 0.9429,
+     "-velocidad_de": 0.9341,
+     "-rapidez_de": 0.9394,
+     "-rapidez": 0.9394,
+     "-viaja": 0.925
     }
    ]
   },
@@ -327,8 +382,10 @@
     "moleculas",
     "porMolecula"
    ],
+   "unidad": "átomos",
    "contexto": [
-    "numero"
+    "numero",
+    "total"
    ],
    "unidades": [
     "moléculas",
@@ -338,13 +395,15 @@
    "supuesto": "Todas las moléculas tienen la misma composición.",
    "indicios": [
     {
-     "-dispongo": 0.9388,
-     "-cuentan": 0.9155
+     "-cuentan": 0.9625,
+     "-dispongo_de": 0.9574,
+     "-dispongo": 0.9574
     },
     {
-     "+unidad": 0.9348,
-     "+molecula": 0.9259,
-     "-molecula": 0.9341
+     "+unidad": 0.9605,
+     "+cada": 0.9677,
+     "-molecula": 0.962,
+     "+molecula": 0.9643
     }
    ]
   },
@@ -353,7 +412,10 @@
     "moles",
     "masaMolar"
    ],
-   "contexto": [],
+   "unidad": "g",
+   "contexto": [
+    "total"
+   ],
    "unidades": [
     "mol",
     "g/mol"
@@ -362,15 +424,17 @@
    "supuesto": "Una sola sustancia con la masa molar indicada.",
    "indicios": [
     {
-     "-muestra": 0.9406,
-     "-sustancia": 0.92,
-     "-cantidad": 0.8519
+     "-muestra_de": 0.9667,
+     "-muestra": 0.9667,
+     "-sustancia": 0.9632,
+     "-cantidad": 0.929
     },
     {
-     "-molar": 0.961,
-     "-masa": 0.925,
-     "+masa": 0.9302,
-     "+molar": 0.8696
+     "-molar_de": 0.9643,
+     "-molar": 0.9821,
+     "-masa": 0.9648,
+     "+masa": 0.9625,
+     "+molar": 0.9277
     }
    ]
   },
@@ -379,8 +443,10 @@
     "protones",
     "neutrones"
    ],
+   "unidad": "nucleones",
    "contexto": [
-    "numero"
+    "numero",
+    "total"
    ],
    "unidades": [
     "p",
@@ -390,10 +456,10 @@
    "supuesto": "Se cuenta un único núcleo.",
    "indicios": [
     {
-     "-protones": 0.9143
+     "-protones": 0.9508
     },
     {
-     "-neutrones": 0.9268
+     "-neutrones": 0.9651
     }
    ]
   },
@@ -402,11 +468,13 @@
     "protones",
     "electrones"
    ],
+   "unidad": "e",
    "contexto": [
     "ion",
     "atomo",
     "electrica",
-    "neta"
+    "neta",
+    "total"
    ],
    "unidades": [
     "p",
@@ -416,10 +484,10 @@
    "supuesto": "Se expresa la carga en unidades de carga elemental positiva.",
    "indicios": [
     {
-     "-protones": 0.9016
+     "-protones": 0.952
     },
     {
-     "-electrones": 0.9286
+     "-electrones": 0.9605
     }
    ]
   },
@@ -429,9 +497,11 @@
     "nacimientos",
     "bajas"
    ],
+   "unidad": "individuos",
    "contexto": [
     "individuos",
-    "final"
+    "final",
+    "total"
    ],
    "unidades": [
     "",
@@ -439,44 +509,95 @@
     ""
    ],
    "intercambiables": [],
-   "supuesto": "Población cerrada salvo los nacimientos y las bajas indicadas.",
+   "supuesto": "Las altas y bajas indicadas son los únicos cambios de la población.",
    "indicios": [
     {
-     "-colonia": 0.85,
-     "+aves": 0.9104,
-     "-principio": 0.8,
-     "+individuos": 0.9294,
-     "+iniciales": 0.6667,
-     "-comienza": 0.8,
-     "-inicial": 0.8537,
-     "-poblacion": 0.7447,
-     "-parten": 0.7931,
-     "+animales": 0.8909,
-     "-partimos": 0.7692,
-     "-inicialmente": 0.8182,
-     "-habia": 0.8125,
-     "+conejos": 0.8235
+     "-inicia": 0.8235,
+     "-empieza": 0.8125,
+     "+conejos": 0.8286,
+     "-inicialmente": 0.7857,
+     "+individuos": 0.9048,
+     "-partio": 0.7857,
+     "-inicial": 0.8333,
+     "-poblacion": 0.7143,
+     "-comienza": 0.8182,
+     "-comienzo": 0.7391,
+     "-parten_de": 0.8065,
+     "-parten": 0.8065,
+     "+animales": 0.9032,
+     "-arranca": 0.8,
+     "-habia": 0.9091,
+     "+inicio": 0.7391,
+     "+iniciales": 0.6,
+     "-contaba": 0.7778,
+     "-tenia": 0.7857,
+     "-principio": 0.8723,
+     "-albergaba": 0.8421,
+     "-contaban": 0.8333,
+     "-censaron": 0.75,
+     "-eran": 0.76,
+     "-colonia_de": 0.8235,
+     "-colonia": 0.8235,
+     "+aves": 0.8909,
+     "-existen": 0.8182,
+     "-partimos_de": 0.76,
+     "-partimos": 0.76
     },
     {
-     "-nacimientos": 0.88,
-     "-aumenta": 0.875,
-     "-nacieron": 0.8537,
-     "+altas": 0.8333,
-     "+nacimientos": 0.88,
-     "-incorporan": 0.8723,
-     "-nacen": 0.8723,
-     "-suman": 0.8776
+     "-entran": 0.7391,
+     "-aumenta": 0.76,
+     "-aumento": 0.7857,
+     "+nuevas": 0.8378,
+     "+altas": 0.8788,
+     "+incorporaciones": 0.75,
+     "-nacieron": 0.9032,
+     "-anadieron": 0.8286,
+     "+crias": 0.8286,
+     "-llegaron": 0.7692,
+     "+nuevos": 0.8378,
+     "-agregan": 0.8333,
+     "+llegadas": 0.8,
+     "-unieron": 0.7857,
+     "-recibe": 0.7391,
+     "-incorporan": 0.8462,
+     "-vinieron": 0.8421,
+     "+nacimientos": 0.8421,
+     "-llegan": 0.7391,
+     "-nacen": 0.7692,
+     "-ingresaron": 0.7857,
+     "-aqui": 0.8235,
+     "-hacia": 0.7,
+     "-emigraron": 0.6087,
+     "-nacimientos": 0.8065,
+     "+nacidos": 0.7692,
+     "-suman": 0.75
     },
     {
-     "-bajas": 0.8571,
-     "-desaparecen": 0.85,
-     "-murieron": 0.8182,
-     "-mueren": 0.875,
-     "-van": 0.8696,
-     "+muertes": 0.85,
-     "-fallecen": 0.8605,
-     "-pierden": 0.8537,
-     "+bajas": 0.8537
+     "+fallecimientos": 0.8235,
+     "-fallecieron": 0.75,
+     "+muertos": 0.8,
+     "-desaparecieron": 0.75,
+     "+emigraciones": 0.8333,
+     "-bajo": 0.8462,
+     "-pierden": 0.8235,
+     "-mueren": 0.7778,
+     "-fallecen": 0.8235,
+     "-desaparecen": 0.7273,
+     "-partieron": 0.8378,
+     "-bajas": 0.8235,
+     "-retiraron": 0.7931,
+     "+defunciones": 0.7931,
+     "+muertes": 0.8,
+     "-perdio": 0.7778,
+     "-murieron": 0.8776,
+     "-abandonaron": 0.8235,
+     "-van": 0.8182,
+     "+salidas": 0.8286,
+     "-salieron": 0.8462,
+     "-fueron": 0.7143,
+     "-marcharon": 0.8125,
+     "-pierde": 0.75,
+     "+bajas": 0.8182
     }
    ]
   },
@@ -485,6 +606,7 @@
     "llegadas",
     "salidas"
    ],
+   "unidad": "individuos",
    "contexto": [
     "neta"
    ],
@@ -496,25 +618,36 @@
    "supuesto": "Se cuentan llegadas y salidas de la misma población y periodo.",
    "indicios": [
     {
-     "-llegaron": 0.875,
-     "+entradas": 0.8636,
-     "-inmigran": 0.8667,
-     "-entran": 0.8868,
-     "+aves": 0.8868,
-     "+llegadas": 0.8421,
-     "+inmigrantes": 0.8776,
-     "-llegan": 0.8605,
-     "-incorporan": 0.875
+     "-llegan": 0.8929,
+     "+llegadas": 0.9118,
+     "-recibio": 0.9063,
+     "-entran": 0.9104,
+     "+aves": 0.9104,
+     "-entraron": 0.8846,
+     "+entradas": 0.8667,
+     "-inmigran": 0.8846,
+     "-llegaron": 0.88,
+     "-inmigraron": 0.9032,
+     "-incorporan": 0.8909,
+     "+inmigrantes": 0.8889,
+     "+ingresos": 0.8667,
+     "-vinieron": 0.875
     },
     {
-     "+salidas": 0.8667,
-     "-emigran": 0.8537,
-     "-parten": 0.8723,
-     "-salieron": 0.875,
-     "-salen": 0.8636,
+     "-van": 0.9048,
+     "-emigran": 0.8776,
+     "-parten": 0.8947,
+     "-salieron": 0.8947,
      "+emigrantes": 0.8824,
-     "-marchan": 0.8667,
-     "-van": 0.8723
+     "-marchan": 0.8909,
+     "-partieron": 0.9,
+     "-fueron": 0.8929,
+     "+salidas": 0.8605,
+     "-salen": 0.85,
+     "-retiraron": 0.85,
+     "-marcharon": 0.8929,
+     "-emigraron": 0.8868,
+     "-abandonaron": 0.8636
     }
    ]
   },
@@ -524,9 +657,12 @@
     "individuosPorGrupo",
     "sueltos"
    ],
+   "unidad": "individuos",
    "contexto": [
     "animales",
-    "individuos"
+    "individuos",
+    "numero",
+    "total"
    ],
    "unidades": [
     "",
@@ -537,28 +673,29 @@
    "supuesto": "Grupos disjuntos del mismo tamaño y ejemplares sueltos adicionales.",
    "indicios": [
     {
-     "+manadas": 0.9048,
-     "+bandadas": 0.9167,
-     "+grupos": 0.9552,
-     "+colonias": 0.92
+     "+colonias": 0.9524,
+     "+bandadas": 0.9574,
+     "+grupos": 0.9771,
+     "+manadas": 0.9556
     },
     {
-     "+aves": 0.8723,
-     "+bandada": 0.7736,
-     "-contiene": 0.9189,
-     "-grupo": 0.85,
-     "+uno": 0.8,
-     "+ejemplares": 0.9063,
-     "+grupo": 0.7356,
-     "+animales": 0.8983
+     "+uno": 0.904,
+     "+ejemplares": 0.9459,
+     "+grupo": 0.759,
+     "-undefined_de": 0.9492,
+     "+animales": 0.9492,
+     "-contiene": 0.9483,
+     "-grupo": 0.9016,
+     "+aves": 0.9459,
+     "+bandada": 0.8974
     },
     {
-     "+sueltos": 0.9565,
-     "+mas": 0.8947,
-     "+sin": 0.8095,
-     "+aislados": 0.9048,
-     "+aparte": 0.8947,
-     "-otros": 0.8868
+     "+sueltos": 0.9774,
+     "-otros": 0.9368,
+     "+aislados": 0.9469,
+     "+aparte": 0.9516,
+     "+mas": 0.9394,
+     "+sin": 0.8857
     }
    ]
   },
@@ -568,8 +705,10 @@
     "sectorB",
     "comunes"
    ],
+   "unidad": "individuos",
    "contexto": [
-    "individuos"
+    "individuos",
+    "total"
    ],
    "unidades": [
     "",
@@ -583,24 +722,24 @@
    "supuesto": "Solo hay dos censos y se conoce el solapamiento.",
    "indicios": [
     {
-     "-zona": 0.4512,
-     "+primer": 0.9277,
-     "+zona": 0.4722
+     "-zona": 0.4906,
+     "+zona": 0.4618,
+     "+primer": 0.9653
     },
     {
-     "-b": 0.9286,
-     "+otra": 0.9326,
-     "+b": 0.8652,
-     "+segundo": 0.9318
+     "+segundo": 0.9623,
+     "+b": 0.9322,
+     "-b": 0.9618,
+     "+otra": 0.9661
     },
     {
-     "+dos": 0.8929,
-     "+zonas": 0.8065,
-     "+repetidos": 0.8966,
-     "+ambos": 0.8966,
-     "-coinciden": 0.9063,
-     "+comunes": 0.9032,
-     "+compartidos": 0.8966
+     "+repetidos": 0.9487,
+     "+ambos": 0.952,
+     "+comunes": 0.9516,
+     "+compartidos": 0.9412,
+     "-coinciden": 0.9326,
+     "+dos": 0.9496,
+     "+zonas": 0.904
     }
    ]
   },
@@ -609,6 +748,7 @@
     "base",
     "altura"
    ],
+   "unidad": "u²",
    "contexto": [
     "rectangulo",
     "rectangular",
@@ -625,18 +765,20 @@
    "supuesto": "Rectángulo con lados perpendiculares en la misma unidad.",
    "indicios": [
     {
-     "-base": 0.9211,
-     "+largo": 0.8846,
-     "-longitud": 0.8125,
-     "-largo": 0.9231,
-     "+base": 0.8333
+     "-longitud": 0.9294,
+     "-base": 0.9565,
+     "-largo": 0.9605,
+     "+base": 0.9155,
+     "-largo_de": 0.9143,
+     "+largo": 0.9167
     },
     {
-     "-anchura": 0.8636,
-     "-ancho": 0.9231,
-     "+ancho": 0.8235,
-     "+altura": 0.8824,
-     "-altura": 0.9241
+     "-ancho": 0.9597,
+     "+ancho": 0.9326,
+     "-altura": 0.9565,
+     "-ancho_de": 0.9155,
+     "+altura": 0.9241,
+     "-anchura": 0.9189
     }
    ]
   },
@@ -645,9 +787,11 @@
     "base",
     "altura"
    ],
+   "unidad": "u",
    "contexto": [
     "rectangulo",
-    "rectangular"
+    "rectangular",
+    "total"
    ],
    "unidades": [
     "lado",
@@ -660,18 +804,20 @@
    "supuesto": "Rectángulo con lados perpendiculares en la misma unidad.",
    "indicios": [
     {
-     "+largo": 0.8462,
-     "+base": 0.8889,
-     "-base": 0.9155,
-     "-largo": 0.92,
-     "-longitud": 0.8462
+     "-largo": 0.9577,
+     "-base": 0.9632,
+     "-longitud": 0.92,
+     "+base": 0.9286,
+     "+largo": 0.9167,
+     "-largo_de": 0.9118
     },
     {
-     "-anchura": 0.8571,
-     "-altura": 0.9221,
-     "-ancho": 0.9259,
-     "+ancho": 0.8667,
-     "+altura": 0.8378
+     "+ancho": 0.931,
+     "-anchura": 0.9104,
+     "+altura": 0.9341,
+     "-altura": 0.9618,
+     "-ancho_de": 0.9118,
+     "-ancho": 0.9562
     }
    ]
   },
@@ -681,6 +827,7 @@
     "ancho",
     "alto"
    ],
+   "unidad": "u³",
    "contexto": [
     "rectangular",
     "prisma",
@@ -700,22 +847,25 @@
    "supuesto": "Prisma rectangular con tres dimensiones perpendiculares en la misma unidad.",
    "indicios": [
     {
-     "-largo": 0.9333,
-     "-base": 0.9178,
-     "+base": 0.875,
-     "+largo": 0.8605,
-     "-longitud": 0.8182
+     "-base": 0.9574,
+     "-largo_de": 0.9259,
+     "-largo": 0.9589,
+     "-longitud": 0.9286,
+     "+largo": 0.9155,
+     "+base": 0.9259
     },
     {
-     "+altura": 0.8421,
-     "-ancho": 0.9333,
-     "+ancho": 0.8462,
-     "-anchura": 0.8
+     "+altura": 0.9063,
+     "+ancho": 0.9189,
+     "-ancho_de": 0.9277,
+     "-ancho": 0.9586,
+     "-anchura": 0.9231
     },
     {
-     "+alto": 0.8909,
-     "-alto": 0.9434,
-     "-profundidad": 0.9
+     "-profundidad": 0.9474,
+     "-altura_de": 0.95,
+     "-alto": 0.9717,
+     "+alto": 0.9417
     }
    ]
   },
@@ -725,6 +875,7 @@
     "ancho",
     "columna"
    ],
+   "unidad": "índice desde cero",
    "contexto": [
     "lineal"
    ],
@@ -737,16 +888,16 @@
    "supuesto": "Filas contiguas, numeración desde cero.",
    "indicios": [
     {
-     "-fila": 0.9816
+     "-fila": 0.9907
     },
     {
-     "+columnas": 0.9639,
-     "+fila": 0.8788,
-     "-anchura": 0.9333,
-     "-ancho": 0.9268
+     "+columnas": 0.9825,
+     "+fila": 0.9326,
+     "-anchura": 0.9595,
+     "-ancho": 0.9641
     },
     {
-     "-columna": 0.9816
+     "-columna": 0.9907
     }
    ]
   },
@@ -755,7 +906,10 @@
     "longitud",
     "capacidad"
    ],
-   "contexto": [],
+   "unidad": "bloques completos",
+   "contexto": [
+    "numero"
+   ],
    "unidades": [
     "",
     ""
@@ -764,27 +918,60 @@
    "supuesto": "Bloques de igual capacidad, solo se cuentan los completos.",
    "indicios": [
     {
-     "+registros": 0.85,
-     "+total": 0.9008,
-     "-total": 0.8378,
-     "+objetos": 0.8378,
-     "+archivos": 0.8235,
-     "-lista": 0.8537,
-     "+elementos": 0.5,
-     "-longitud": 0.8065,
-     "+datos": 0.8421
+     "-total_de": 0.76,
+     "-total": 0.76,
+     "+objetos": 0.8696,
+     "+elementos": 0.5231,
+     "-repartir": 0.76,
+     "-repartimos": 0.8286,
+     "+registros": 0.7391,
+     "+fichas": 0.8286,
+     "+piezas": 0.7286,
+     "-separar": 0.7692,
+     "-lista_de": 0.8125,
+     "-lista": 0.8125,
+     "-reparten": 0.7273,
+     "-agrupar": 0.8286,
+     "+total": 0.871,
+     "-dividir": 0.8182,
+     "-dispone_de": 0.7,
+     "-dispone": 0.7,
+     "+archivos": 0.7857,
+     "+distribuir": 0.5714,
+     "-distribuyen": 0.8378,
+     "+datos": 0.75,
+     "-agrupan": 0.8,
+     "-longitud": 0.7857,
+     "-contiene": 0.75,
+     "-formar": 0.5714,
+     "-distribuir": 0.7857,
+     "-reparte": 0.76
     },
     {
-     "-grupos": 0.8421,
-     "-paquetes": 0.8421,
-     "+bloque": 0.9167,
-     "-admite": 0.7778,
-     "-bloque": 0.6364,
-     "-tamano": 0.8378,
-     "-bloques": 0.8992,
-     "-capacidad": 0.8421,
-     "+grupo": 0.85,
-     "+paquete": 0.7391
+     "-grupos_de": 0.9469,
+     "-grupos": 0.8053,
+     "+paquete": 0.8209,
+     "-lotes_de": 0.9155,
+     "-lotes": 0.9155,
+     "+cada": 0.8125,
+     "+uno": 0.8125,
+     "-tamano": 0.8,
+     "-bloques": 0.8776,
+     "-cajas_de": 0.8723,
+     "-cajas": 0.8723,
+     "-entre": 0.8182,
+     "+bloque": 0.8983,
+     "-bloques_de": 0.8378,
+     "-equipos_de": 0.9048,
+     "-equipos": 0.9048,
+     "-capacidad": 0.8125,
+     "-paquetes_de": 0.8571,
+     "-paquetes": 0.8571,
+     "+caja": 0.8286,
+     "-undefined_de": 0.8125,
+     "+grupo": 0.8125,
+     "-admite": 0.8,
+     "-bloque": 0.6667
     }
    ]
   },
@@ -793,6 +980,7 @@
     "longitud",
     "capacidad"
    ],
+   "unidad": "unidades",
    "contexto": [
     "elementos"
    ],
@@ -804,27 +992,60 @@
    "supuesto": "Los bloques tienen capacidad fija y se llenan por completo antes de abrir el siguiente.",
    "indicios": [
     {
-     "+registros": 0.8537,
-     "-lista": 0.8636,
-     "+elementos": 0.5375,
-     "+archivos": 0.8462,
-     "+datos": 0.8636,
-     "+total": 0.8835,
-     "-total": 0.8,
-     "+objetos": 0.8,
-     "-longitud": 0.7931
+     "+piezas": 0.2881,
+     "+unidades": 0.4423,
+     "+total": 0.8667,
+     "-dispone_de": 0.85,
+     "-dispone": 0.85,
+     "+distribuir": 0.6129,
+     "-lista_de": 0.6471,
+     "-lista": 0.6471,
+     "-repartimos": 0.8065,
+     "-reparten": 0.8235,
+     "-longitud": 0.7778,
+     "+objetos": 0.8909,
+     "-distribuir": 0.7692,
+     "+fichas": 0.75,
+     "-formar": 0.7,
+     "-distribuyen": 0.7857,
+     "+registros": 0.8182,
+     "+datos": 0.7857,
+     "-agrupan": 0.8421,
+     "-dividir": 0.7931,
+     "-separar": 0.7692,
+     "-agrupar": 0.7857,
+     "+archivos": 0.7778,
+     "-repartir": 0.7391,
+     "-contiene": 0.8125,
+     "-total_de": 0.8182,
+     "-total": 0.8182,
+     "-reparte": 0.7143
     },
     {
-     "-paquetes": 0.8378,
-     "-capacidad": 0.8378,
-     "-tamano": 0.8776,
-     "-bloques": 0.8835,
-     "+bloque": 0.9104,
-     "-grupos": 0.8378,
-     "-admite": 0.8605,
-     "-bloque": 0.7551,
-     "+grupo": 0.8421,
-     "+paquete": 0.7143
+     "-tamano": 0.8286,
+     "-bloques": 0.8737,
+     "+paquete": 0.8868,
+     "+bloque": 0.9189,
+     "-lotes_de": 0.8947,
+     "-lotes": 0.8947,
+     "-entre": 0.7857,
+     "-paquetes_de": 0.7931,
+     "-paquetes": 0.7931,
+     "+cada": 0.8378,
+     "+uno": 0.8378,
+     "-grupos_de": 0.9469,
+     "-grupos": 0.6991,
+     "-undefined_de": 0.8235,
+     "+grupo": 0.8235,
+     "-equipos_de": 0.9077,
+     "-equipos": 0.9077,
+     "-bloques_de": 0.8182,
+     "-capacidad": 0.8333,
+     "-admite": 0.8286,
+     "-bloque": 0.7073,
+     "-cajas_de": 0.7778,
+     "-cajas": 0.7778,
+     "+caja": 0.8065
     }
    ]
   },
@@ -834,6 +1055,7 @@
     "salto",
     "longitud"
    ],
+   "unidad": "índice desde cero",
    "contexto": [
     "final"
    ],
@@ -846,27 +1068,29 @@
    "supuesto": "Anillo numerado desde cero, salto con signo en posiciones.",
    "indicios": [
     {
-     "-inicio": 0.9178,
-     "-inicial": 0.9167,
-     "-posicion": 0.9478,
-     "-parto": 0.9016,
-     "-actual": 0.9032,
-     "-indice": 0.8235
+     "-inicio": 0.9528,
+     "-actual": 0.9574,
+     "-indice": 0.9184,
+     "-parto_de": 0.9504,
+     "-parto": 0.9504,
+     "-posicion": 0.9716,
+     "-inicial": 0.9549
     },
     {
-     "-salto": 0.9104,
-     "-desplazamiento": 0.9118,
-     "-muevo": 0.8983,
-     "-avanzo": 0.9091,
-     "+pasos": 0.9333
+     "-muevo": 0.9549,
+     "-desplazamiento": 0.9496,
+     "-avanzo": 0.9562,
+     "+pasos": 0.9568,
+     "-salto": 0.9577
     },
     {
-     "+casillas": 0.9,
-     "-anillo": 0.9118,
-     "+posiciones": 0.5755,
-     "-longitud": 0.9091,
-     "+total": 0.8554,
-     "-tamano": 0.9241
+     "-tamano": 0.9535,
+     "-longitud": 0.9618,
+     "+casillas": 0.9542,
+     "-anillo_de": 0.9552,
+     "-anillo": 0.9552,
+     "+posiciones": 0.4615,
+     "+total": 0.904
     }
    ]
   },
@@ -875,6 +1099,7 @@
     "capacidad",
     "usados"
    ],
+   "unidad": "elementos restantes",
    "contexto": [],
    "unidades": [
     "",
@@ -884,22 +1109,35 @@
    "supuesto": "Capacidad fija, disponibilidad mínima de cero.",
    "indicios": [
     {
-     "+plazas": 0.4405,
-     "+total": 0.7273,
-     "-capacidad": 0.9241,
-     "-aforo": 0.8824,
-     "+sitios": 0.8723,
-     "-admite": 0.875,
-     "-caben": 0.8723
+     "-dispone_de": 0.8636,
+     "-dispone": 0.8636,
+     "-capacidad_de": 0.8846,
+     "-capacidad": 0.9302,
+     "+plazas": 0.5143,
+     "+capacidad": 0.8909,
+     "-entrar": 0.8846,
+     "-pueden": 0.7931,
+     "+total": 0.8095,
+     "+sitios": 0.8537,
+     "-admite": 0.94,
+     "+elementos": 0.3922,
+     "-caben": 0.8983,
+     "-limite": 0.9032,
+     "+asientos": 0.8868,
+     "-aforo": 0.8776
     },
     {
-     "+usados": 0.9016,
-     "-ocupa": 0.8286,
+     "-ocupa": 0.8868,
+     "-usan": 0.8846,
+     "+ocupados": 0.9375,
+     "+usados": 0.8974,
+     "+reservados": 0.8696,
+     "-ocuparon": 0.931,
+     "+consumidos": 0.8776,
      "-utilizan": 0.85,
-     "+ocupadas": 0.9008,
-     "-usan": 0.85,
-     "-ocuparon": 0.8605,
-     "+ocupados": 0.8605
+     "+ocupadas": 0.9385,
+     "-utilizados": 0.85,
+     "+utilizadas": 0.8846
     }
    ]
   },
@@ -908,7 +1146,10 @@
     "llegada",
     "inicio"
    ],
-   "contexto": [],
+   "unidad": "ms",
+   "contexto": [
+    "total"
+   ],
    "unidades": [
     "ms",
     "ms"
@@ -917,19 +1158,19 @@
    "supuesto": "Ambos instantes comparten reloj y la espera mínima es cero.",
    "indicios": [
     {
-     "-llega": 0.9032,
-     "-llegada": 0.9241,
-     "-solicitud": 0.9231,
-     "-entro": 0.9,
-     "-llego": 0.9155
+     "-solicitud": 0.9565,
+     "-llego": 0.9627,
+     "-llega": 0.945,
+     "-entro": 0.9556,
+     "-llegada": 0.9528
     },
     {
-     "-atiende": 0.8947,
-     "-inicia": 0.8868,
-     "-comienza": 0.913,
-     "-empieza": 0.8983,
-     "-atencion": 0.9032,
-     "-inicio": 0.8929
+     "-inicia": 0.9459,
+     "-comienza": 0.9492,
+     "-empieza": 0.945,
+     "-inicio": 0.9381,
+     "-atiende": 0.95,
+     "-atencion": 0.9504
     }
    ]
   },
@@ -939,7 +1180,10 @@
     "ramaB",
     "comun"
    ],
-   "contexto": [],
+   "unidad": "ms",
+   "contexto": [
+    "total"
+   ],
    "unidades": [
     "ms",
     "ms",
@@ -952,26 +1196,26 @@
    "supuesto": "Dos ramas simultáneas y una etapa común en serie.",
    "indicios": [
     {
-     "-rama": 0.5,
-     "-primer": 0.8737,
-     "+primera": 0.94
+     "-rama": 0.5421,
+     "+primera": 0.9634,
+     "-primer": 0.9306
     },
     {
-     "-tarea": 0.3301,
-     "-otra": 0.8899,
-     "+segunda": 0.9259,
-     "-b": 0.925,
-     "-segundo": 0.8605
+     "+segunda": 0.9641,
+     "-otra": 0.9341,
+     "-segundo": 0.9294,
+     "-b": 0.9618
     },
     {
-     "-comun": 0.9104,
-     "-parte": 0.8356,
-     "+comunes": 0.9189,
-     "-final": 0.9091,
-     "-etapa": 0.8333,
-     "+extra": 0.9259,
-     "-serial": 0.9032,
-     "-tramo": 0.8235
+     "-comun": 0.9627,
+     "-parte": 0.9281,
+     "-serial_de": 0.9508,
+     "-serial": 0.9508,
+     "-tramo": 0.9063,
+     "+comunes": 0.9531,
+     "-final": 0.9552,
+     "-etapa": 0.9143,
+     "+extra": 0.952
     }
    ]
   },
@@ -981,7 +1225,10 @@
     "bytesPorRegistro",
     "cabecera"
    ],
-   "contexto": [],
+   "unidad": "bytes",
+   "contexto": [
+    "total"
+   ],
    "unidades": [
     "",
     "bytes",
@@ -991,22 +1238,41 @@
    "supuesto": "Registros de longitud fija y una sola cabecera.",
    "indicios": [
     {
-     "+registros": 0.9627,
-     "+filas": 0.9341,
-     "+entradas": 0.9302
+     "+elementos": 0.8868,
+     "+registros": 0.9524,
+     "+paquetes": 0.9,
+     "+muestras": 0.875,
+     "+datos": 0.8929,
+     "+filas": 0.9,
+     "+entradas": 0.8889,
+     "+paginas": 0.8889,
+     "+objetos": 0.9189,
+     "+mensajes": 0.8929,
+     "+archivos": 0.9077
     },
     {
-     "+uno": 0.9333,
-     "+registro": 0.9368,
-     "-pesa": 0.9318,
-     "-fila": 0.8723,
-     "+fila": 0.9155
+     "+muestra": 0.9118,
+     "+elemento": 0.9032,
+     "+longitud": 0.9,
+     "+registro": 0.8909,
+     "-pesa": 0.9063,
+     "-fila": 0.8286,
+     "+entrada": 0.9077,
+     "+dato": 0.9104,
+     "+cada": 0.9542,
+     "+fila": 0.9032,
+     "+unidad": 0.9091,
+     "+uno": 0.9091
     },
     {
-     "+cabecera": 0.9417,
-     "-encabezado": 0.9211,
-     "+adicionales": 0.9341,
-     "-cabecera": 0.9189
+     "-encabezado": 0.9294,
+     "-anaden": 0.9189,
+     "+extra": 0.9241,
+     "+adicionales": 0.9394,
+     "-cabecera_de": 0.9333,
+     "-cabecera": 0.9639,
+     "+encabezado": 0.9268,
+     "+cabecera": 0.9381
     }
    ]
   },
@@ -1015,6 +1281,7 @@
     "fin",
     "inicio"
    ],
+   "unidad": "registros",
    "contexto": [
     "registros"
    ],
@@ -1026,18 +1293,19 @@
    "supuesto": "Diferencia con signo entre dos instantes de la misma colección.",
    "indicios": [
     {
-     "-final": 0.9032,
-     "-ahora": 0.9221,
-     "-termina": 0.8723,
-     "+finales": 0.8235,
-     "-fin": 0.9032
+     "-termina": 0.9483,
+     "-fin": 0.952,
+     "-final": 0.9423,
+     "+finales": 0.9024,
+     "-ahora": 0.9487
     },
     {
-     "-inicio": 0.9528,
-     "+iniciales": 0.831,
-     "-habia": 0.8966,
-     "-antes": 0.8125,
-     "-comienza": 0.8983
+     "-inicio": 0.9721,
+     "-comienza": 0.9512,
+     "-pasa_de": 0.9318,
+     "-habia": 0.95,
+     "-antes": 0.9048,
+     "+iniciales": 0.9077
     }
    ]
   },
@@ -1046,6 +1314,7 @@
     "total",
     "procesados"
    ],
+   "unidad": "registros",
    "contexto": [
     "registros"
    ],
@@ -1057,1003 +1326,1682 @@
    "supuesto": "Lote fijo, pendientes con mínimo de cero.",
    "indicios": [
     {
-     "+tareas": 0.88,
-     "+total": 0.9535,
-     "+registros": 0.5114,
-     "-total": 0.9032,
-     "-lote": 0.8605
+     "+registros": 0.7927,
+     "+total": 0.9753,
+     "-total": 0.9231,
+     "-lote_de": 0.9381,
+     "-lote": 0.9381,
+     "+tareas": 0.9469
     },
     {
-     "+completados": 0.8776,
-     "-leido": 0.8696,
-     "-han": 0.7692,
-     "-procesaron": 0.9318,
-     "+procesados": 0.8957,
-     "-procesados": 0.8868,
-     "-procese": 0.8636
+     "-procesaron": 0.9538,
+     "+procesados": 0.8966,
+     "+leidos": 0.8776,
+     "+terminadas": 0.8696,
+     "-atendieron": 0.8723,
+     "+completadas": 0.8929,
+     "-leido": 0.8421,
+     "-han": 0.7273,
+     "+completados": 0.88,
+     "-procese": 0.8723,
+     "+procesadas": 0.8571,
+     "-procesan": 0.8605,
+     "-procesados": 0.85,
+     "+atendidas": 0.8909
     }
    ]
   }
  },
  "vocabulario": {
+  "trayecto": {
+   "recorrido": 0.9429
+  },
   "distancia": {
-   "recorrido": 0.9688
-  },
-  "recorre": {
-   "recorrido": 0.9574
-  },
-  "distancia recorre": {
-   "recorrido": 1.2041
-  },
-  "metros": {
-   "recorrido": 0.5424,
-   "rectangulo": 0.5354,
-   "prisma": 0.5224
-  },
-  "viaja": {
-   "recorrido": 0.9
-  },
-  "metros viaja": {
-   "recorrido": 1.215
+   "recorrido": 0.9833
   },
   "recorrido": {
-   "recorrido": 0.9574
+   "recorrido": 0.963
   },
   "distancia recorrido": {
-   "recorrido": 1.2115
+   "recorrido": 1.2351
   },
-  "metros recorre": {
-   "recorrido": 1.17
-  },
-  "trayecto": {
-   "recorrido": 0.8571
-  },
-  "recorrida": {
-   "recorrido": 0.8621
-  },
-  "distancia recorrida": {
-   "recorrido": 1.1638
-  },
-  "espacio": {
-   "recorrido": 0.5149,
-   "libre": 0.5485,
-   "almacen": 0.5434
-  },
-  "espacio recorrido": {
-   "recorrido": 1.2041
+  "metros": {
+   "recorrido": 0.5565,
+   "rectangulo": 0.5522,
+   "prisma": 0.5594
   },
   "avanza": {
-   "recorrido": 0.8571
+   "recorrido": 0.9344
   },
-  "donde": {
-   "posicion": 0.687,
-   "anillo": 0.6428
+  "metros avanza": {
+   "recorrido": 1.1957
   },
-  "llega": {
-   "posicion": 0.8947
+  "viajado": {
+   "recorrido": 0.9091
   },
-  "donde llega": {
-   "posicion": 1.2079
+  "distancia viajado": {
+   "recorrido": 1.2273
   },
-  "coordenada": {
-   "posicion": 0.913
+  "desplazamiento": {
+   "recorrido": 0.6364,
+   "indice": 0.6694
   },
-  "final": {
-   "posicion": 0.474,
-   "energiainicial": 0.4844,
-   "poblacion": 0.488,
-   "anillo": 0.4832
+  "recorre": {
+   "recorrido": 0.9652
   },
-  "coordenada final": {
-   "posicion": 1.2326
+  "distancia recorre": {
+   "recorrido": 1.215
   },
-  "posicion": {
-   "posicion": 0.481,
-   "potencial": 0.4714,
-   "indice": 0.4706,
-   "anillo": 0.4888
+  "viaja": {
+   "recorrido": 0.9149
   },
-  "resultante": {
-   "posicion": 0.5181,
-   "ion": 0.5249,
-   "poblacion": 0.5224
+  "metros viaja": {
+   "recorrido": 1.2351
   },
-  "posicion resultante": {
-   "posicion": 1.2115
+  "camino": {
+   "recorrido": 0.871
   },
-  "posicion final": {
-   "posicion": 0.8455,
-   "anillo": 0.893
+  "hecho": {
+   "recorrido": 0.871
   },
-  "estara": {
-   "posicion": 0.8857
-  },
-  "donde estara": {
-   "posicion": 1.1957
-  },
-  "termina": {
-   "posicion": 0.9
-  },
-  "donde termina": {
-   "posicion": 1.215
-  },
-  "punto": {
-   "posicion": 0.9091
-  },
-  "queda": {
-   "posicion": 0.6428,
-   "anillo": 0.6428
-  },
-  "punto queda": {
-   "posicion": 1.2273
-  },
-  "acaba": {
-   "posicion": 0.9
-  },
-  "donde acaba": {
-   "posicion": 1.215
-  },
-  "impulso": {
-   "impulso": 0.9853
-  },
-  "total": {
-   "impulso": 0.2989,
-   "energiainicial": 0.2955,
-   "atomos": 0.3075,
-   "muestra": 0.2955,
-   "particulas": 0.2979,
-   "conteo": 0.3094,
-   "censo": 0.3054,
-   "espera": 0.2996,
-   "tiempoparalelo": 0.3062,
-   "almacen": 0.3084
-  },
-  "impulso total": {
-   "impulso": 1.276
-  },
-  "recibido": {
-   "impulso": 0.9403
-  },
-  "impulso recibido": {
-   "impulso": 1.2694
-  },
-  "variacion": {
-   "impulso": 0.5361,
-   "balance": 0.521,
-   "variacion": 0.5556
-  },
-  "cantidad": {
-   "impulso": 0.6566,
-   "momento": 0.6699
-  },
-  "variacion cantidad": {
-   "impulso": 1.2536
-  },
-  "movimiento": {
-   "impulso": 0.6566,
-   "momento": 0.6699
-  },
-  "cantidad movimiento": {
-   "impulso": 0.8864,
-   "momento": 0.9044
-  },
-  "mecanico": {
-   "impulso": 0.6661,
-   "trabajo": 0.6673
-  },
-  "impulso mecanico": {
-   "impulso": 1.2717
-  },
-  "trabajo": {
-   "trabajo": 0.9877
-  },
-  "realiza": {
-   "trabajo": 0.9487
-  },
-  "trabajo realiza": {
-   "trabajo": 1.2808
-  },
-  "trabajo mecanico": {
-   "trabajo": 1.2739
-  },
-  "fuerza": {
-   "trabajo": 0.9375
-  },
-  "trabajo fuerza": {
-   "trabajo": 1.2656
-  },
-  "realizado": {
-   "trabajo": 0.9322
-  },
-  "trabajo realizado": {
-   "trabajo": 1.2585
-  },
-  "energia": {
-   "potencial": 0.5682,
-   "energia": 0.5691,
-   "energiainicial": 0.5683
-  },
-  "potencial": {
-   "potencial": 0.6933,
-   "tension": 0.6537
-  },
-  "energia potencial": {
-   "potencial": 1.3097
-  },
-  "gravitacional": {
-   "potencial": 0.9298
-  },
-  "energia gravitacional": {
-   "potencial": 1.2553
-  },
-  "gravitatoria": {
-   "potencial": 0.9467
-  },
-  "potencial gravitatoria": {
-   "potencial": 1.278
-  },
-  "energia posicion": {
-   "potencial": 1.2729
-  },
-  "gravitatorio": {
-   "potencial": 0.9467
-  },
-  "potencial gravitatorio": {
-   "potencial": 1.278
-  },
-  "carga": {
-   "carga": 0.6966,
-   "ion": 0.6984
-  },
-  "transferida": {
-   "carga": 0.9385
-  },
-  "carga transferida": {
-   "carga": 1.2669
-  },
-  "electrica": {
-   "carga": 0.5389,
-   "energia": 0.5282,
-   "ion": 0.5249
-  },
-  "carga electrica": {
-   "carga": 0.891,
-   "ion": 0.8678
-  },
-  "transportada": {
-   "carga": 0.913
-  },
-  "carga transportada": {
-   "carga": 1.2326
-  },
-  "circula": {
-   "carga": 0.9259
-  },
-  "carga circula": {
-   "carga": 1.25
-  },
-  "culombios": {
-   "carga": 0.9322
-  },
-  "tension": {
-   "tension": 0.9672
-  },
-  "caida": {
-   "tension": 0.9365
-  },
-  "caida tension": {
-   "tension": 1.2643
-  },
-  "voltios": {
-   "tension": 0.9286
-  },
-  "voltaje": {
-   "tension": 0.9619
-  },
-  "diferencia": {
-   "tension": 0.9245
-  },
-  "diferencia potencial": {
-   "tension": 1.2481
-  },
-  "aplicado": {
-   "tension": 0.9273
-  },
-  "voltaje aplicado": {
-   "tension": 1.2518
-  },
-  "suministrada": {
-   "energia": 0.9167
-  },
-  "energia suministrada": {
-   "energia": 1.2375
-  },
-  "energia electrica": {
-   "energia": 1.2351
-  },
-  "consumo": {
-   "energia": 0.9111
-  },
-  "consumo energia": {
-   "energia": 1.23
-  },
-  "consumida": {
-   "energia": 0.9024
-  },
-  "energia consumida": {
-   "energia": 1.2183
-  },
-  "producida": {
-   "energia": 0.9091
-  },
-  "energia producida": {
-   "energia": 1.2273
-  },
-  "aportada": {
-   "energia": 0.8974
-  },
-  "energia aportada": {
-   "energia": 1.2115
-  },
-  "julios": {
-   "energia": 0.6469,
-   "energiainicial": 0.6689
-  },
-  "energia total": {
-   "energiainicial": 1.2615
-  },
-  "acumulada": {
-   "energiainicial": 0.9452
-  },
-  "energia acumulada": {
-   "energiainicial": 1.276
-  },
-  "energia final": {
-   "energiainicial": 1.276
-  },
-  "almacenada": {
-   "energiainicial": 0.9322
-  },
-  "energia almacenada": {
-   "energiainicial": 1.2585
-  },
-  "almacenada final": {
-   "energiainicial": 1.2585
-  },
-  "momento": {
-   "momento": 0.9786
-  },
-  "momentum": {
-   "momento": 0.942
-  },
-  "particula": {
-   "momento": 0.9467
-  },
-  "momento particula": {
-   "momento": 1.278
-  },
-  "lineal": {
-   "momento": 0.6655,
-   "indice": 0.6929
-  },
-  "momento lineal": {
-   "momento": 1.2706
-  },
-  "atomos": {
-   "atomos": 0.9877
-  },
-  "total atomos": {
-   "atomos": 1.277
-  },
-  "numero": {
-   "atomos": 0.6649,
-   "particulas": 0.6699
-  },
-  "numero atomos": {
-   "atomos": 1.2694
-  },
-  "atomos total": {
-   "atomos": 1.278
-  },
-  "masa": {
-   "muestra": 0.6967,
-   "particulas": 0.6708
-  },
-  "gramos": {
-   "muestra": 0.9649
-  },
-  "masa gramos": {
-   "muestra": 1.2643
-  },
-  "muestra": {
-   "muestra": 0.9298
-  },
-  "masa muestra": {
-   "muestra": 1.2553
-  },
-  "masa total": {
-   "muestra": 1.2615
-  },
-  "nucleones": {
-   "particulas": 0.9841
-  },
-  "total nucleones": {
-   "particulas": 1.2717
-  },
-  "nuclear": {
-   "particulas": 0.9487
-  },
-  "masa nuclear": {
-   "particulas": 1.2808
-  },
-  "nuclear nucleones": {
-   "particulas": 1.2808
-  },
-  "masico": {
-   "particulas": 0.9474
-  },
-  "numero masico": {
-   "particulas": 1.2789
-  },
-  "ionica": {
-   "ion": 0.9024
-  },
-  "carga ionica": {
-   "ion": 1.2183
-  },
-  "unidades": {
-   "ion": 0.6413,
-   "sobrante": 0.6557
-  },
-  "carga unidades": {
-   "ion": 1.2244
-  },
-  "elementales": {
-   "ion": 0.907
-  },
-  "unidades elementales": {
-   "ion": 1.2244
-  },
-  "ion": {
-   "ion": 0.9545
-  },
-  "electrica ion": {
-   "ion": 1.2273
-  },
-  "carga resultante": {
-   "ion": 1.2273
-  },
-  "neta": {
-   "ion": 0.6505,
-   "balance": 0.6381
-  },
-  "carga neta": {
-   "ion": 1.242
-  },
-  "carga ion": {
-   "ion": 1.2375
-  },
-  "atomo": {
-   "ion": 0.871
-  },
-  "carga atomo": {
-   "ion": 1.1758
-  },
-  "individuos": {
-   "poblacion": 0.5236,
-   "conteo": 0.5502,
-   "censo": 0.5368
-  },
-  "quedan": {
-   "poblacion": 0.4773,
-   "sobrante": 0.4636,
-   "libre": 0.4785,
-   "pendientes": 0.487
-  },
-  "individuos quedan": {
-   "poblacion": 1.2244
-  },
-  "poblacion": {
-   "poblacion": 0.6875,
-   "conteo": 0.6096
-  },
-  "poblacion final": {
-   "poblacion": 1.2079
-  },
-  "censo": {
-   "poblacion": 0.6482,
-   "censo": 0.66
-  },
-  "censo final": {
-   "poblacion": 1.2375
-  },
-  "tamano": {
-   "poblacion": 0.5149,
-   "conteo": 0.4977,
-   "almacen": 0.5573
-  },
-  "tamano final": {
-   "poblacion": 1.2041
-  },
-  "final poblacion": {
-   "poblacion": 1.2041
-  },
-  "poblacion resultante": {
-   "poblacion": 1.2214
-  },
-  "saldo": {
-   "balance": 0.9724
-  },
-  "neto": {
-   "balance": 0.6782,
-   "variacion": 0.6796
-  },
-  "saldo neto": {
-   "balance": 1.2553
-  },
-  "balance": {
-   "balance": 0.9619
-  },
-  "migratorio": {
-   "balance": 0.9604
-  },
-  "balance migratorio": {
-   "balance": 1.2585
-  },
-  "saldo migratorio": {
-   "balance": 1.2326
-  },
-  "variacion neta": {
-   "balance": 1.2183
-  },
-  "cambio": {
-   "balance": 0.6443,
-   "variacion": 0.6912
-  },
-  "cambio neto": {
-   "balance": 0.8697,
-   "variacion": 0.8899
-  },
-  "animales": {
-   "conteo": 0.9467
-  },
-  "animales total": {
-   "conteo": 1.2115
-  },
-  "total individuos": {
-   "conteo": 1.23
-  },
-  "conteo": {
-   "conteo": 0.8788
-  },
-  "conteo total": {
-   "conteo": 1.1864
-  },
-  "conjunto": {
-   "conteo": 0.9024
-  },
-  "tamano poblacion": {
-   "conteo": 1.1638
-  },
-  "ejemplares": {
-   "conteo": 0.8947
-  },
-  "ejemplares total": {
-   "conteo": 1.2079
-  },
-  "sin": {
-   "censo": 0.9769
-  },
-  "total sin": {
-   "censo": 1.3038
-  },
-  "repetir": {
-   "censo": 0.9333
-  },
-  "sin repetir": {
-   "censo": 1.26
-  },
-  "distintos": {
-   "censo": 0.9608
-  },
-  "individuos distintos": {
-   "censo": 1.2553
-  },
-  "union": {
-   "censo": 0.9298
-  },
-  "censos": {
-   "censo": 0.9298
-  },
-  "union censos": {
-   "censo": 1.2553
-  },
-  "duplicados": {
-   "censo": 0.9658
-  },
-  "sin duplicados": {
-   "censo": 1.3038
-  },
-  "censo sin": {
-   "censo": 1.26
-  },
-  "superficie": {
-   "rectangulo": 0.9615
-  },
-  "rectangular": {
-   "rectangulo": 0.5556,
-   "perimetro": 0.5312,
-   "prisma": 0.5522
-  },
-  "superficie rectangular": {
-   "rectangulo": 1.215
-  },
-  "cuadrados": {
-   "rectangulo": 0.9273
-  },
-  "metros cuadrados": {
-   "rectangulo": 1.2518
-  },
-  "area": {
-   "rectangulo": 0.9769
-  },
-  "rectangulo": {
-   "rectangulo": 0.6794,
-   "perimetro": 0.6823
-  },
-  "area rectangulo": {
-   "rectangulo": 1.2706
-  },
-  "area rectangular": {
-   "rectangulo": 1.1813
-  },
-  "terreno": {
-   "rectangulo": 0.9048
-  },
-  "area terreno": {
-   "rectangulo": 1.2214
-  },
-  "terreno rectangular": {
-   "rectangulo": 1.2214
-  },
-  "superficie rectangulo": {
-   "rectangulo": 1.2079
+  "camino hecho": {
+   "recorrido": 1.1758
   },
   "longitud": {
-   "perimetro": 0.9385
+   "recorrido": 0.6364,
+   "perimetro": 0.693
   },
-  "borde": {
-   "perimetro": 0.9385
+  "longitud trayecto": {
+   "recorrido": 1.215
   },
-  "longitud borde": {
-   "perimetro": 1.2669
+  "metros recorre": {
+   "recorrido": 1.2041
   },
-  "perimetro": {
-   "perimetro": 0.9735
+  "recorrida": {
+   "recorrido": 0.8824
   },
-  "perimetro rectangulo": {
-   "perimetro": 1.2585
+  "distancia recorrida": {
+   "recorrido": 1.1912
   },
-  "perimetro rectangular": {
+  "cubierta": {
+   "recorrido": 0.6537,
+   "rectangulo": 0.6456
+  },
+  "distancia cubierta": {
+   "recorrido": 1.2481
+  },
+  "desplaza": {
+   "recorrido": 0.9091
+  },
+  "espacio": {
+   "recorrido": 0.4429,
+   "prisma": 0.4649,
+   "libre": 0.4867,
+   "almacen": 0.4811
+  },
+  "espacio recorrido": {
+   "recorrido": 1.1957
+  },
+  "posicion": {
+   "posicion": 0.4924,
+   "potencial": 0.4744,
+   "indice": 0.478,
+   "anillo": 0.4937
+  },
+  "cabo": {
+   "posicion": 0.9322
+  },
+  "posicion cabo": {
+   "posicion": 1.2585
+  },
+  "tiempo": {
+   "posicion": 0.5382,
+   "espera": 0.5629,
+   "tiempoparalelo": 0.5716
+  },
+  "cabo tiempo": {
+   "posicion": 1.2585
+  },
+  "resultante": {
+   "posicion": 0.5389,
+   "ion": 0.5395,
+   "poblacion": 0.5094
+  },
+  "posicion resultante": {
+   "posicion": 1.26
+  },
+  "punto": {
+   "posicion": 0.963
+  },
+  "queda": {
+   "posicion": 0.5368,
+   "sobrante": 0.5474,
+   "anillo": 0.5571
+  },
+  "punto queda": {
+   "posicion": 1.2553
+  },
+  "final": {
+   "posicion": 0.4847,
+   "energiainicial": 0.4915,
+   "poblacion": 0.485,
+   "anillo": 0.4916
+  },
+  "punto final": {
+   "posicion": 1.2518
+  },
+  "donde": {
+   "posicion": 0.6956,
+   "anillo": 0.6823
+  },
+  "llega": {
+   "posicion": 0.9259
+  },
+  "donde llega": {
+   "posicion": 1.25
+  },
+  "posicion final": {
+   "posicion": 0.8678,
+   "anillo": 0.9233
+  },
+  "llegada": {
+   "posicion": 0.9385
+  },
+  "posicion llegada": {
+   "posicion": 1.2669
+  },
+  "coordenada": {
+   "posicion": 0.9
+  },
+  "coordenada final": {
+   "posicion": 1.215
+  },
+  "termina": {
+   "posicion": 0.9385
+  },
+  "donde termina": {
+   "posicion": 1.2669
+  },
+  "estara": {
+   "posicion": 0.9149
+  },
+  "donde estara": {
+   "posicion": 1.2351
+  },
+  "acaba": {
+   "posicion": 0.9149
+  },
+  "donde acaba": {
+   "posicion": 1.2351
+  },
+  "impulso": {
+   "impulso": 0.9905
+  },
+  "impartido": {
+   "impulso": 0.9518
+  },
+  "impulso impartido": {
+   "impulso": 1.2849
+  },
+  "variacion": {
+   "impulso": 0.5632,
+   "balance": 0.5382,
+   "variacion": 0.5671
+  },
+  "cantidad": {
+   "impulso": 0.4262,
+   "carga": 0.4201,
+   "momento": 0.4366,
+   "atomos": 0.429,
+   "sobrante": 0.3913
+  },
+  "variacion cantidad": {
+   "impulso": 1.2865
+  },
+  "movimiento": {
+   "impulso": 0.6738,
+   "momento": 0.6904
+  },
+  "cantidad movimiento": {
+   "impulso": 0.9097,
+   "momento": 0.932
+  },
+  "total": {
+   "impulso": 0.2465,
+   "carga": 0.2444,
+   "energia": 0.2347,
+   "energiainicial": 0.2466,
+   "atomos": 0.2514,
+   "muestra": 0.2441,
+   "particulas": 0.2459,
+   "ion": 0.243,
+   "poblacion": 0.2442,
+   "conteo": 0.2544,
+   "censo": 0.2534,
+   "perimetro": 0.2375,
+   "espera": 0.2465,
+   "tiempoparalelo": 0.2542,
+   "almacen": 0.2519
+  },
+  "impulso total": {
+   "impulso": 1.2886
+  },
+  "recibido": {
+   "impulso": 0.9333
+  },
+  "impulso recibido": {
+   "impulso": 1.26
+  },
+  "cambio": {
+   "impulso": 0.5439,
+   "balance": 0.5401,
+   "variacion": 0.5701
+  },
+  "momento": {
+   "impulso": 0.6879,
+   "momento": 0.7001
+  },
+  "cambio momento": {
+   "impulso": 1.2717
+  },
+  "neto": {
+   "impulso": 0.5429,
+   "balance": 0.5668,
+   "variacion": 0.5659
+  },
+  "impulso neto": {
+   "impulso": 1.2694
+  },
+  "mecanico": {
+   "impulso": 0.6689,
+   "trabajo": 0.6718
+  },
+  "impulso mecanico": {
+   "impulso": 1.277
+  },
+  "variacion momento": {
+   "impulso": 1.2841
+  },
+  "lineal": {
+   "impulso": 0.5492,
+   "momento": 0.5627,
+   "indice": 0.5699
+  },
+  "momento lineal": {
+   "impulso": 0.908,
+   "momento": 0.903
+  },
+  "trabajo": {
+   "trabajo": 0.9938
+  },
+  "efectuado": {
+   "trabajo": 0.954
+  },
+  "trabajo efectuado": {
+   "trabajo": 1.2879
+  },
+  "julios": {
+   "trabajo": 0.4787,
+   "potencial": 0.477,
+   "energia": 0.4759,
+   "energiainicial": 0.474
+  },
+  "julios trabajo": {
+   "trabajo": 1.2926
+  },
+  "trabajo mecanico": {
+   "trabajo": 1.2825
+  },
+  "fuerza": {
+   "trabajo": 0.9494
+  },
+  "trabajo fuerza": {
+   "trabajo": 1.2816
+  },
+  "desarrollado": {
+   "trabajo": 0.9512
+  },
+  "trabajo desarrollado": {
+   "trabajo": 1.2841
+  },
+  "realiza": {
+   "trabajo": 0.9529
+  },
+  "trabajo realiza": {
+   "trabajo": 1.2865
+  },
+  "realizado": {
+   "trabajo": 0.9459
+  },
+  "trabajo realizado": {
+   "trabajo": 1.277
+  },
+  "energia": {
+   "potencial": 0.5733,
+   "energia": 0.5727,
+   "energiainicial": 0.5733
+  },
+  "altura": {
+   "potencial": 0.9518
+  },
+  "energia altura": {
+   "potencial": 1.2849
+  },
+  "potencial": {
+   "potencial": 0.7001,
+   "tension": 0.6881
+  },
+  "gravitatorio": {
+   "potencial": 0.95
+  },
+  "potencial gravitatorio": {
+   "potencial": 1.2825
+  },
+  "gravitacional": {
+   "potencial": 0.9767
+  },
+  "energia gravitacional": {
+   "potencial": 1.2913
+  },
+  "energia potencial": {
+   "potencial": 1.3335
+  },
+  "gravitatoria": {
+   "potencial": 0.9592
+  },
+  "potencial gravitatoria": {
+   "potencial": 1.2949
+  },
+  "energia posicion": {
+   "potencial": 1.2808
+  },
+  "julios energia": {
+   "potencial": 1.2879
+  },
+  "potencial gravitacional": {
+   "potencial": 1.2857
+  },
+  "carga": {
+   "carga": 0.7014,
+   "ion": 0.7027
+  },
+  "carga total": {
+   "carga": 0.9037,
+   "ion": 0.8984
+  },
+  "pasa": {
+   "carga": 0.9467
+  },
+  "total pasa": {
+   "carga": 1.278
+  },
+  "culombios": {
+   "carga": 0.9481
+  },
+  "electrica": {
+   "carga": 0.5401,
+   "energia": 0.5132,
+   "ion": 0.5389
+  },
+  "carga electrica": {
+   "carga": 0.893,
+   "ion": 0.891
+  },
+  "circula": {
+   "carga": 0.9437
+  },
+  "carga circula": {
+   "carga": 1.2739
+  },
+  "cantidad carga": {
+   "carga": 1.2682
+  },
+  "coulombs": {
+   "carga": 0.9506
+  },
+  "transferida": {
+   "carga": 0.6738,
+   "energia": 0.6285
+  },
+  "carga transferida": {
+   "carga": 1.2865
+  },
+  "transportada": {
+   "carga": 0.95
+  },
+  "carga transportada": {
+   "carga": 1.2825
+  },
+  "voltios": {
+   "tension": 0.9394
+  },
+  "diferencia": {
+   "tension": 0.9813
+  },
+  "diferencia potencial": {
+   "tension": 1.3138
+  },
+  "voltaje": {
+   "tension": 0.9866
+  },
+  "aplicado": {
+   "tension": 0.956
+  },
+  "voltaje aplicado": {
+   "tension": 1.2907
+  },
+  "electrico": {
+   "tension": 0.6704,
+   "energia": 0.6096
+  },
+  "potencial electrico": {
+   "tension": 1.2799
+  },
+  "caida": {
+   "tension": 0.9452
+  },
+  "tension": {
+   "tension": 0.9718
+  },
+  "caida tension": {
+   "tension": 1.276
+  },
+  "diferencia voltaje": {
+   "tension": 1.2717
+  },
+  "entre": {
+   "tension": 0.9412
+  },
+  "voltaje entre": {
+   "tension": 1.2706
+  },
+  "extremos": {
+   "tension": 0.9412
+  },
+  "entre extremos": {
+   "tension": 1.2706
+  },
+  "producida": {
+   "energia": 0.9273
+  },
+  "energia producida": {
+   "energia": 1.2518
+  },
+  "suministrada": {
+   "energia": 0.8919
+  },
+  "energia suministrada": {
+   "energia": 1.2041
+  },
+  "termica": {
+   "energia": 0.92
+  },
+  "energia termica": {
+   "energia": 1.242
+  },
+  "consumo": {
+   "energia": 0.9385
+  },
+  "consumo energia": {
+   "energia": 1.215
+  },
+  "energia transferida": {
+   "energia": 1.2
+  },
+  "disipada": {
+   "energia": 0.9024
+  },
+  "energia disipada": {
+   "energia": 1.2183
+  },
+  "entregada": {
+   "energia": 0.9167
+  },
+  "energia entregada": {
+   "energia": 1.2375
+  },
+  "consumo electrico": {
+   "energia": 1.1638
+  },
+  "joules": {
+   "energia": 0.9149
+  },
+  "consumida": {
+   "energia": 0.9518
+  },
+  "energia consumida": {
+   "energia": 1.2244
+  },
+  "energia electrica": {
+   "energia": 1.2
+  },
+  "energia total": {
+   "energia": 0.8678,
+   "energiainicial": 0.9117
+  },
+  "total consumida": {
+   "energia": 1.2273
+  },
+  "gastada": {
+   "energia": 0.8919
+  },
+  "energia gastada": {
+   "energia": 1.2041
+  },
+  "consumidos": {
+   "energia": 0.8974
+  },
+  "julios consumidos": {
+   "energia": 1.2115
+  },
+  "aportada": {
+   "energia": 0.8889
+  },
+  "energia aportada": {
+   "energia": 1.2
+  },
+  "acumulado": {
+   "energiainicial": 0.9529
+  },
+  "energia acumulado": {
+   "energiainicial": 1.2865
+  },
+  "energia final": {
+   "energiainicial": 1.3147
+  },
+  "disponible": {
+   "energiainicial": 0.6713,
+   "libre": 0.6469
+  },
+  "energia disponible": {
+   "energiainicial": 1.2816
+  },
+  "terminar": {
+   "energiainicial": 0.6713,
+   "poblacion": 0.6187
+  },
+  "disponible terminar": {
+   "energiainicial": 1.2816
+  },
+  "almacenada": {
+   "energiainicial": 0.9535
+  },
+  "energia almacenada": {
+   "energiainicial": 1.2872
+  },
+  "almacenada final": {
+   "energiainicial": 1.2872
+  },
+  "acumulada": {
+   "energiainicial": 0.9596
+  },
+  "energia acumulada": {
+   "energiainicial": 1.2955
+  },
+  "objeto": {
+   "momento": 0.9604
+  },
+  "momento objeto": {
+   "momento": 1.2965
+  },
+  "particula": {
+   "momento": 0.9545
+  },
+  "momento particula": {
+   "momento": 1.2886
+  },
+  "movimiento lineal": {
+   "momento": 1.2886
+  },
+  "momentum": {
+   "momento": 0.9494
+  },
+  "traslacion": {
+   "momento": 0.954
+  },
+  "momento traslacion": {
+   "momento": 1.2879
+  },
+  "atomos": {
+   "atomos": 0.9938
+  },
+  "contiene": {
+   "atomos": 0.9494
+  },
+  "atomos contiene": {
+   "atomos": 1.2816
+  },
+  "cantidad atomos": {
+   "atomos": 1.2949
+  },
+  "recuento": {
+   "atomos": 0.6773,
+   "conteo": 0.6285
+  },
+  "recuento atomos": {
+   "atomos": 1.2932
+  },
+  "numero": {
+   "atomos": 0.4737,
+   "particulas": 0.4877,
+   "conteo": 0.4608,
+   "bloques": 0.4677
+  },
+  "numero atomos": {
+   "atomos": 1.2789
+  },
+  "atomos total": {
+   "atomos": 1.2729
+  },
+  "total atomos": {
+   "atomos": 1.2865
+  },
+  "masa": {
+   "muestra": 0.7006,
+   "particulas": 0.69
+  },
+  "pesa": {
+   "muestra": 0.956
+  },
+  "muestra": {
+   "muestra": 0.9733
+  },
+  "pesa muestra": {
+   "muestra": 1.2907
+  },
+  "gramos": {
+   "muestra": 0.9794
+  },
+  "compuesto": {
+   "muestra": 0.956
+  },
+  "masa compuesto": {
+   "muestra": 1.2907
+  },
+  "masa gramos": {
+   "muestra": 1.275
+  },
+  "peso": {
+   "muestra": 0.942
+  },
+  "peso gramos": {
+   "muestra": 1.2717
+  },
+  "masa muestra": {
+   "muestra": 1.2643
+  },
+  "masa total": {
+   "muestra": 1.276
+  },
+  "nuclear": {
+   "particulas": 0.9506
+  },
+  "masa nuclear": {
+   "particulas": 1.2833
+  },
+  "nucleones": {
+   "particulas": 0.9918
+  },
+  "nuclear nucleones": {
+   "particulas": 1.2833
+  },
+  "suma": {
+   "particulas": 0.6753,
+   "conteo": 0.6443
+  },
+  "suma nucleones": {
+   "particulas": 1.2893
+  },
+  "numero masa": {
+   "particulas": 1.2886
+  },
+  "masico": {
+   "particulas": 0.9494
+  },
+  "numero masico": {
+   "particulas": 1.2816
+  },
+  "total nucleones": {
+   "particulas": 1.2857
+  },
+  "unidades": {
+   "ion": 0.6718,
+   "sobrante": 0.6413
+  },
+  "carga unidades": {
+   "ion": 1.2825
+  },
+  "elementales": {
+   "ion": 0.95
+  },
+  "unidades elementales": {
+   "ion": 1.2825
+  },
+  "neta": {
+   "ion": 0.6868,
+   "balance": 0.6816
+  },
+  "carga neta": {
+   "ion": 1.2706
+  },
+  "ionica": {
+   "ion": 0.9375
+  },
+  "carga ionica": {
+   "ion": 1.2656
+  },
+  "carga resultante": {
+   "ion": 1.2615
+  },
+  "ion": {
+   "ion": 0.9778
+  },
+  "total ion": {
+   "ion": 1.2706
+  },
+  "carga ion": {
+   "ion": 1.26
+  },
+  "electrica ion": {
+   "ion": 1.26
+  },
+  "elemental": {
+   "ion": 0.9467
+  },
+  "carga elemental": {
+   "ion": 1.278
+  },
+  "elemental neta": {
+   "ion": 1.278
+  },
+  "atomo": {
+   "ion": 0.9467
+  },
+  "carga atomo": {
+   "ion": 1.278
+  },
+  "despues": {
+   "poblacion": 0.871
+  },
+  "quedan": {
+   "poblacion": 0.4864,
+   "sobrante": 0.4829,
+   "libre": 0.4923,
+   "pendientes": 0.492
+  },
+  "quedan terminar": {
+   "poblacion": 1.1813
+  },
+  "permanecen": {
+   "poblacion": 0.8824
+  },
+  "ahora": {
+   "poblacion": 0.9375
+  },
+  "quedan ahora": {
+   "poblacion": 1.17
+  },
+  "poblacion": {
+   "poblacion": 0.6782,
+   "conteo": 0.6566
+  },
+  "poblacion resultante": {
+   "poblacion": 1.1912
+  },
+  "habitan": {
+   "poblacion": 0.8667
+  },
+  "tamano": {
+   "poblacion": 0.5236,
+   "conteo": 0.5361,
+   "almacen": 0.5667
+  },
+  "colonia": {
+   "poblacion": 0.84
+  },
+  "tamano colonia": {
+   "poblacion": 1.134
+  },
+  "vivos": {
+   "poblacion": 0.875
+  },
+  "quedan vivos": {
+   "poblacion": 1.1813
+  },
+  "finalizar": {
+   "poblacion": 0.8519
+  },
+  "total finalizar": {
+   "poblacion": 1.15
+  },
+  "residen": {
+   "poblacion": 0.8889
+  },
+  "viven": {
+   "poblacion": 0.8261
+  },
+  "alli": {
+   "poblacion": 0.8261
+  },
+  "viven alli": {
+   "poblacion": 1.1152
+  },
+  "quedaron": {
+   "poblacion": 0.875
+  },
+  "tamano final": {
+   "poblacion": 1.1045
+  },
+  "final poblacion": {
+   "poblacion": 1.1045
+  },
+  "censo": {
+   "poblacion": 0.6263,
+   "censo": 0.6742
+  },
+  "censo final": {
+   "poblacion": 1.1957
+  },
+  "poblacion final": {
+   "poblacion": 1.1152
+  },
+  "seres": {
+   "poblacion": 0.8667
+  },
+  "seres final": {
+   "poblacion": 1.17
+  },
+  "sobreviven": {
+   "poblacion": 0.8571
+  },
+  "individuos": {
+   "poblacion": 0.4885,
+   "conteo": 0.5654,
+   "censo": 0.5604
+  },
+  "individuos quedan": {
+   "poblacion": 1.1423
+  },
+  "saldo": {
+   "balance": 0.9826
+  },
+  "movimientos": {
+   "balance": 0.9245
+  },
+  "saldo movimientos": {
+   "balance": 1.2481
+  },
+  "balance": {
+   "balance": 0.9742
+  },
+  "entradas": {
+   "balance": 0.9
+  },
+  "balance entradas": {
+   "balance": 1.215
+  },
+  "aumento": {
+   "balance": 0.6629,
+   "variacion": 0.6807
+  },
+  "aumento neto": {
+   "balance": 0.8949,
+   "variacion": 0.9189
+  },
+  "migracion": {
+   "balance": 0.9286
+  },
+  "migracion neta": {
+   "balance": 1.2536
+  },
+  "migratorio": {
+   "balance": 0.9658
+  },
+  "balance migratorio": {
+   "balance": 1.2656
+  },
+  "cambio neto": {
+   "balance": 0.893,
+   "variacion": 0.9156
+  },
+  "saldo migratorio": {
+   "balance": 1.2553
+  },
+  "flujo": {
+   "balance": 0.9048
+  },
+  "flujo neto": {
+   "balance": 1.2214
+  },
+  "variacion neta": {
+   "balance": 1.2585
+  },
+  "saldo neto": {
+   "balance": 1.2629
+  },
+  "total individuos": {
+   "conteo": 0.8888,
+   "censo": 0.8967
+  },
+  "suma individuos": {
+   "conteo": 1.23
+  },
+  "ejemplares": {
+   "conteo": 0.9708
+  },
+  "numero individuos": {
+   "conteo": 1.2441
+  },
+  "conteo": {
+   "conteo": 0.92
+  },
+  "conteo total": {
+   "conteo": 1.242
+  },
+  "total ejemplares": {
+   "conteo": 1.2326
+  },
+  "animales": {
+   "conteo": 0.9706
+  },
+  "tamano poblacion": {
+   "conteo": 1.2536
+  },
+  "ejemplares total": {
+   "conteo": 1.2398
+  },
+  "conjunto": {
+   "conteo": 0.9375
+  },
+  "animales total": {
+   "conteo": 1.25
+  },
+  "recuento animales": {
+   "conteo": 1.2
+  },
+  "unicos": {
+   "censo": 0.9444
+  },
+  "distintos": {
+   "censo": 0.9733
+  },
+  "sin": {
+   "censo": 0.5697,
+   "sobrante": 0.5444,
+   "pendientes": 0.5622
+  },
+  "censo sin": {
+   "censo": 1.2872
+  },
+  "duplicados": {
+   "censo": 0.9745
+  },
+  "sin duplicados": {
+   "censo": 1.3156
+  },
+  "diferentes": {
+   "censo": 0.9394
+  },
+  "individuos diferentes": {
+   "censo": 1.2682
+  },
+  "total sin": {
+   "censo": 1.3149
+  },
+  "repetir": {
+   "censo": 0.9518
+  },
+  "sin repetir": {
+   "censo": 1.2849
+  },
+  "contar": {
+   "censo": 0.9429
+  },
+  "sin contar": {
+   "censo": 1.2729
+  },
+  "dos": {
+   "censo": 0.9429
+  },
+  "contar dos": {
+   "censo": 1.2729
+  },
+  "veces": {
+   "censo": 0.9429
+  },
+  "dos veces": {
+   "censo": 1.2729
+  },
+  "union": {
+   "censo": 0.9429
+  },
+  "censos": {
+   "censo": 0.9429
+  },
+  "union censos": {
+   "censo": 1.2729
+  },
+  "individuos distintos": {
+   "censo": 1.277
+  },
+  "centimetros": {
+   "rectangulo": 0.6537,
+   "prisma": 0.6655
+  },
+  "cuadrados": {
+   "rectangulo": 0.9716
+  },
+  "centimetros cuadrados": {
+   "rectangulo": 1.2481
+  },
+  "superficie": {
+   "rectangulo": 0.9846
+  },
+  "rectangular": {
+   "rectangulo": 0.5614,
+   "perimetro": 0.5375,
+   "prisma": 0.5545
+  },
+  "superficie rectangular": {
+   "rectangulo": 1.2481
+  },
+  "area": {
+   "rectangulo": 0.9862
+  },
+  "area rectangular": {
+   "rectangulo": 1.2481
+  },
+  "ocupada": {
+   "rectangulo": 0.9245
+  },
+  "superficie ocupada": {
+   "rectangulo": 1.2481
+  },
+  "metros cuadrados": {
+   "rectangulo": 1.2913
+  },
+  "area cubierta": {
+   "rectangulo": 1.2326
+  },
+  "rectangulo": {
+   "rectangulo": 0.6872,
+   "perimetro": 0.6788
+  },
+  "area rectangulo": {
+   "rectangulo": 1.2943
+  },
+  "cuadrados superficie": {
+   "rectangulo": 1.2244
+  },
+  "superficie rectangulo": {
+   "rectangulo": 1.2398
+  },
+  "terreno": {
+   "rectangulo": 0.9149
+  },
+  "area terreno": {
+   "rectangulo": 1.2351
+  },
+  "terreno rectangular": {
+   "rectangulo": 1.2351
+  },
+  "extension": {
+   "rectangulo": 0.9111
+  },
+  "extension superficie": {
+   "rectangulo": 1.23
+  },
+  "longitud total": {
    "perimetro": 1.242
   },
   "contorno": {
-   "perimetro": 0.9655
+   "perimetro": 0.971
   },
-  "contorno rectangulo": {
+  "total contorno": {
+   "perimetro": 1.242
+  },
+  "borde": {
+   "perimetro": 0.9643
+  },
+  "longitud borde": {
+   "perimetro": 1.2536
+  },
+  "necesita": {
+   "perimetro": 0.9273
+  },
+  "rodearlo": {
+   "perimetro": 0.9273
+  },
+  "necesita rodearlo": {
+   "perimetro": 1.2518
+  },
+  "perimetro": {
+   "perimetro": 0.9744
+  },
+  "perimetro rectangulo": {
+   "perimetro": 1.2518
+  },
+  "alrededor": {
+   "perimetro": 0.9298
+  },
+  "cerco": {
+   "perimetro": 0.9149
+  },
+  "longitud cerco": {
+   "perimetro": 1.2351
+  },
+  "cerca": {
+   "perimetro": 0.9322
+  },
+  "longitud cerca": {
    "perimetro": 1.2585
   },
+  "valla": {
+   "perimetro": 0.9167
+  },
+  "exterior": {
+   "perimetro": 0.9333
+  },
+  "borde exterior": {
+   "perimetro": 1.26
+  },
+  "perimetro rectangular": {
+   "perimetro": 1.2569
+  },
+  "contorno rectangulo": {
+   "perimetro": 1.2398
+  },
   "volumen": {
-   "prisma": 0.986
+   "prisma": 0.99
   },
   "prisma": {
-   "prisma": 0.9619
+   "prisma": 0.9652
   },
   "volumen prisma": {
-   "prisma": 1.2986
+   "prisma": 1.303
   },
-  "ortoedro": {
-   "prisma": 0.9298
+  "interior": {
+   "prisma": 0.9664
   },
-  "volumen ortoedro": {
+  "espacio interior": {
    "prisma": 1.2553
   },
   "caja": {
-   "prisma": 0.9487
+   "prisma": 0.9633
   },
   "volumen caja": {
-   "prisma": 1.2808
+   "prisma": 1.3005
   },
   "caja rectangular": {
-   "prisma": 1.2041
+   "prisma": 1.25
   },
-  "prisma rectangular": {
-   "prisma": 1.2585
+  "ortoedro": {
+   "prisma": 0.9385
+  },
+  "volumen ortoedro": {
+   "prisma": 1.2669
+  },
+  "volumen interior": {
+   "prisma": 1.2682
   },
   "cubicos": {
-   "prisma": 0.9048
+   "prisma": 0.9793
   },
   "metros cubicos": {
-   "prisma": 1.2214
+   "prisma": 1.3081
+  },
+  "capacidad": {
+   "prisma": 0.6629,
+   "libre": 0.6516
+  },
+  "capacidad metros": {
+   "prisma": 1.2656
+  },
+  "prisma rectangular": {
+   "prisma": 1.2441
+  },
+  "centimetros cubicos": {
+   "prisma": 1.2706
   },
   "indice": {
-   "indice": 0.6923,
-   "anillo": 0.6812
+   "indice": 0.7003,
+   "anillo": 0.6942
   },
-  "indice lineal": {
-   "indice": 1.2682
+  "absoluto": {
+   "indice": 0.9535
   },
-  "posicion lineal": {
-   "indice": 1.2706
+  "indice absoluto": {
+   "indice": 1.2872
   },
-  "desplazamiento": {
-   "indice": 0.9452
+  "offset": {
+   "indice": 0.9467
   },
-  "desplazamiento lineal": {
-   "indice": 1.276
+  "offset lineal": {
+   "indice": 1.278
   },
   "plano": {
-   "indice": 0.9452
+   "indice": 0.954
   },
   "indice plano": {
-   "indice": 1.276
+   "indice": 1.2879
+  },
+  "posicion lineal": {
+   "indice": 1.2907
   },
   "memoria": {
-   "indice": 0.9333
+   "indice": 0.6746,
+   "almacen": 0.6796
   },
   "indice memoria": {
-   "indice": 1.26
+   "indice": 1.2879
   },
-  "grupos": {
-   "bloques": 0.9556
+  "indice lineal": {
+   "indice": 1.2833
   },
-  "completos": {
-   "bloques": 0.9758
+  "elemento": {
+   "indice": 0.9556
   },
-  "grupos completos": {
-   "bloques": 1.23
+  "indice elemento": {
+   "indice": 1.29
   },
-  "enteros": {
-   "bloques": 0.9604
-  },
-  "grupos enteros": {
-   "bloques": 1.2398
+  "desplazamiento lineal": {
+   "indice": 1.278
   },
   "bloques": {
-   "bloques": 0.9793
+   "bloques": 0.9866
+  },
+  "completos": {
+   "bloques": 0.9879
   },
   "bloques completos": {
-   "bloques": 1.2816
+   "bloques": 1.3009
+  },
+  "llenos": {
+   "bloques": 0.9437
+  },
+  "bloques llenos": {
+   "bloques": 1.2739
+  },
+  "grupos": {
+   "bloques": 0.9661
+  },
+  "grupos completos": {
+   "bloques": 1.26
+  },
+  "enteros": {
+   "bloques": 0.9788
+  },
+  "grupos enteros": {
+   "bloques": 1.2629
   },
   "bloques enteros": {
-   "bloques": 1.2536
+   "bloques": 1.2656
   },
-  "llenan": {
-   "bloques": 0.9394
+  "equipos": {
+   "bloques": 0.9333
   },
-  "bloques llenan": {
-   "bloques": 1.2682
+  "equipos completos": {
+   "bloques": 1.26
+  },
+  "conjuntos": {
+   "bloques": 0.9437
+  },
+  "conjuntos enteros": {
+   "bloques": 1.2739
   },
   "paquetes": {
-   "bloques": 0.9184
+   "bloques": 0.9273
   },
   "paquetes completos": {
-   "bloques": 1.2398
+   "bloques": 1.2518
   },
-  "sobra": {
-   "sobrante": 0.9273
+  "llenan": {
+   "bloques": 0.9385
   },
-  "unidades quedan": {
-   "sobrante": 1.2518
+  "bloques llenan": {
+   "bloques": 1.2669
   },
-  "fuera": {
-   "sobrante": 0.9273
+  "lotes": {
+   "bloques": 0.9355
   },
-  "quedan fuera": {
-   "sobrante": 1.2518
+  "numero lotes": {
+   "bloques": 1.2629
+  },
+  "lotes completos": {
+   "bloques": 1.2629
+  },
+  "sobrante": {
+   "sobrante": 0.9167
+  },
+  "quedan sin": {
+   "sobrante": 0.8637,
+   "pendientes": 0.9044
+  },
+  "agrupar": {
+   "sobrante": 0.9048
+  },
+  "sin agrupar": {
+   "sobrante": 1.2214
+  },
+  "resto": {
+   "sobrante": 0.9596
+  },
+  "remanente": {
+   "sobrante": 0.92
   },
   "elementos": {
-   "sobrante": 0.8947
+   "sobrante": 0.9231
   },
   "sobran": {
-   "sobrante": 0.95
+   "sobrante": 0.9704
   },
   "elementos sobran": {
-   "sobrante": 1.2079
+   "sobrante": 1.2462
+  },
+  "no": {
+   "sobrante": 0.9
+  },
+  "caben": {
+   "sobrante": 0.6364,
+   "libre": 0.6547
+  },
+  "no caben": {
+   "sobrante": 1.215
+  },
+  "cantidad queda": {
+   "sobrante": 1.1813
+  },
+  "queda sin": {
+   "sobrante": 1.1813
+  },
+  "repartir": {
+   "sobrante": 0.9403
+  },
+  "sin repartir": {
+   "sobrante": 1.1813
+  },
+  "queda resto": {
+   "sobrante": 1.2398
+  },
+  "sobra": {
+   "sobrante": 0.8788
+  },
+  "unidades quedan": {
+   "sobrante": 1.2244
+  },
+  "fuera": {
+   "sobrante": 0.907
+  },
+  "quedan fuera": {
+   "sobrante": 1.2244
+  },
+  "sueltos": {
+   "sobrante": 0.9
+  },
+  "quedan sueltos": {
+   "sobrante": 1.215
+  },
+  "restantes": {
+   "sobrante": 0.8974
+  },
+  "restantes repartir": {
+   "sobrante": 1.2115
+  },
+  "sobrantes": {
+   "sobrante": 0.913
   },
   "residuo": {
    "sobrante": 0.9111
   },
-  "sobrante": {
-   "sobrante": 0.9231
-  },
-  "resto": {
-   "sobrante": 0.9298
-  },
-  "circular": {
-   "anillo": 0.9649
-  },
-  "posicion circular": {
-   "anillo": 1.2682
-  },
-  "indice circular": {
-   "anillo": 1.2462
-  },
   "anillo": {
-   "anillo": 0.9745
+   "anillo": 0.988
   },
   "final anillo": {
-   "anillo": 1.2629
+   "anillo": 1.3057
+  },
+  "circular": {
+   "anillo": 0.9799
+  },
+  "indice circular": {
+   "anillo": 1.2981
+  },
+  "posicion circular": {
+   "anillo": 1.2955
   },
   "posicion anillo": {
-   "anillo": 1.2585
+   "anillo": 1.2991
   },
   "indice final": {
-   "anillo": 1.2615
+   "anillo": 1.3046
   },
   "donde queda": {
-   "anillo": 1.2273
+   "anillo": 1.3026
   },
   "queda anillo": {
-   "anillo": 1.2273
+   "anillo": 1.3026
   },
-  "libre": {
-   "libre": 0.9444
+  "vacios": {
+   "libre": 0.9286
   },
-  "espacio libre": {
-   "libre": 1.215
+  "quedan vacios": {
+   "libre": 1.2536
   },
-  "plazas": {
-   "libre": 0.92
-  },
-  "libres": {
-   "libre": 0.954
-  },
-  "plazas libres": {
-   "libre": 1.242
-  },
-  "capacidad": {
-   "libre": 0.8889
-  },
-  "capacidad libre": {
-   "libre": 1.2
-  },
-  "quedan libres": {
-   "libre": 1.2183
-  },
-  "caben": {
-   "libre": 0.907
+  "vacantes": {
+   "libre": 0.913
   },
   "todavia": {
-   "libre": 0.907
+   "libre": 0.9259
   },
   "caben todavia": {
-   "libre": 1.2244
-  },
-  "disponible": {
-   "libre": 0.9091
+   "libre": 1.25
   },
   "espacio disponible": {
-   "libre": 1.2273
+   "libre": 1.2351
   },
-  "sitios": {
-   "libre": 0.9048
+  "libre": {
+   "libre": 0.9643
+  },
+  "capacidad libre": {
+   "libre": 1.2441
+  },
+  "restante": {
+   "libre": 0.913
+  },
+  "espacio restante": {
+   "libre": 1.2326
   },
   "disponibles": {
-   "libre": 0.9048
+   "libre": 0.9626
+  },
+  "quedan disponibles": {
+   "libre": 1.2615
+  },
+  "plazas": {
+   "libre": 0.9286
+  },
+  "libres": {
+   "libre": 0.9608
+  },
+  "plazas libres": {
+   "libre": 1.2536
+  },
+  "quedan libres": {
+   "libre": 1.242
+  },
+  "espacio libre": {
+   "libre": 1.2669
+  },
+  "sitios": {
+   "libre": 0.92
   },
   "sitios disponibles": {
-   "libre": 1.2214
+   "libre": 1.242
   },
-  "espera": {
-   "espera": 0.9841
+  "huecos": {
+   "libre": 0.9231
   },
-  "espera total": {
-   "espera": 1.2789
-  },
-  "tiempo": {
-   "espera": 0.6678,
-   "tiempoparalelo": 0.6931
-  },
-  "tiempo espera": {
-   "espera": 1.275
+  "huecos quedan": {
+   "libre": 1.2462
   },
   "esperar": {
-   "espera": 0.9474
+   "espera": 0.9506
+  },
+  "espera": {
+   "espera": 0.9906
+  },
+  "cola": {
+   "espera": 0.9487
+  },
+  "tiempo cola": {
+   "espera": 1.2808
   },
   "milisegundos": {
-   "espera": 0.9286
+   "espera": 0.9574
   },
   "milisegundos espera": {
-   "espera": 1.2536
+   "espera": 1.2926
   },
-  "tiempo total": {
-   "tiempoparalelo": 1.2694
+  "espero": {
+   "espera": 0.9437
   },
-  "paralelo": {
-   "tiempoparalelo": 0.9799
+  "tiempo espera": {
+   "espera": 1.2872
   },
-  "total paralelo": {
-   "tiempoparalelo": 1.2694
-  },
-  "ejecucion": {
-   "tiempoparalelo": 0.9429
-  },
-  "tiempo ejecucion": {
-   "tiempoparalelo": 1.2729
+  "espera total": {
+   "espera": 1.2886
   },
   "duracion": {
-   "tiempoparalelo": 0.9365
+   "tiempoparalelo": 0.9767
   },
   "duracion total": {
-   "tiempoparalelo": 1.2643
+   "tiempoparalelo": 1.2886
+  },
+  "ejecucion": {
+   "tiempoparalelo": 0.9474
+  },
+  "tiempo ejecucion": {
+   "tiempoparalelo": 1.2789
+  },
+  "paralelo": {
+   "tiempoparalelo": 0.9835
   },
   "tiempo paralelo": {
-   "tiempoparalelo": 1.276
+   "tiempoparalelo": 1.2789
+  },
+  "finalizacion": {
+   "tiempoparalelo": 0.954
+  },
+  "tiempo finalizacion": {
+   "tiempoparalelo": 1.2879
+  },
+  "tiempo total": {
+   "tiempoparalelo": 1.3195
+  },
+  "total paralelo": {
+   "tiempoparalelo": 1.2949
+  },
+  "proceso": {
+   "tiempoparalelo": 0.9545
+  },
+  "duracion proceso": {
+   "tiempoparalelo": 1.2886
   },
   "tarda": {
-   "tiempoparalelo": 0.9403
+   "tiempoparalelo": 0.9474
   },
   "tarda paralelo": {
-   "tiempoparalelo": 1.2694
-  },
-  "tamano total": {
-   "almacen": 1.2536
-  },
-  "bytes": {
-   "almacen": 0.9385
+   "tiempoparalelo": 1.2789
   },
   "ocupa": {
-   "almacen": 0.9149
+   "almacen": 0.977
   },
-  "espacio total": {
-   "almacen": 1.2706
+  "ocupa memoria": {
+   "almacen": 1.25
   },
-  "almacenamiento": {
-   "almacen": 0.9111
+  "necesaria": {
+   "almacen": 0.9245
   },
-  "almacenamiento total": {
-   "almacen": 1.23
+  "memoria necesaria": {
+   "almacen": 1.2481
+  },
+  "ocupado": {
+   "almacen": 0.9286
+  },
+  "espacio ocupado": {
+   "almacen": 1.2536
+  },
+  "fichero": {
+   "almacen": 0.9231
+  },
+  "tamano fichero": {
+   "almacen": 1.2462
+  },
+  "bytes": {
+   "almacen": 0.9742
+  },
+  "bytes ocupa": {
+   "almacen": 1.2481
   },
   "archivo": {
-   "almacen": 0.9365
+   "almacen": 0.9355
   },
   "tamano archivo": {
-   "almacen": 1.2643
+   "almacen": 1.2629
+  },
+  "espacio total": {
+   "almacen": 1.25
+  },
+  "almacenamiento": {
+   "almacen": 0.9322
+  },
+  "almacenamiento total": {
+   "almacen": 1.2585
+  },
+  "tamano bytes": {
+   "almacen": 1.2518
+  },
+  "tamano total": {
+   "almacen": 1.26
   },
   "registros": {
-   "variacion": 0.6814,
-   "pendientes": 0.6802
-  },
-  "variacion registros": {
-   "variacion": 1.2585
-  },
-  "aumento": {
-   "variacion": 0.9167
-  },
-  "aumento neto": {
-   "variacion": 1.2375
+   "variacion": 0.695,
+   "pendientes": 0.6821
   },
   "cambio registros": {
-   "variacion": 1.2518
+   "variacion": 1.3018
+  },
+  "variacion registros": {
+   "variacion": 1.3071
   },
   "registros quedan": {
-   "pendientes": 1.2585
+   "pendientes": 1.2536
+  },
+  "atender": {
+   "pendientes": 0.95
+  },
+  "sin atender": {
+   "pendientes": 1.2825
   },
   "pendientes": {
-   "pendientes": 0.9669
-  },
-  "registros pendientes": {
-   "pendientes": 1.242
-  },
-  "procesar": {
-   "pendientes": 0.9333
-  },
-  "quedan procesar": {
-   "pendientes": 1.26
+   "pendientes": 0.9792
   },
   "faltan": {
-   "pendientes": 0.9298
+   "pendientes": 0.9704
+  },
+  "procesar": {
+   "pendientes": 0.9814
+  },
+  "sin procesar": {
+   "pendientes": 1.2789
+  },
+  "quedan procesar": {
+   "pendientes": 1.2669
+  },
+  "faltan procesar": {
+   "pendientes": 1.2841
+  },
+  "registros pendientes": {
+   "pendientes": 1.2615
   }
  },
  "exclusiones": [
@@ -2074,8 +3022,6 @@
   "circunferencia",
   "elipse",
   "cinetica",
-  "calorica",
-  "termica",
   "angular",
   "acelerado",
   "acelerada",

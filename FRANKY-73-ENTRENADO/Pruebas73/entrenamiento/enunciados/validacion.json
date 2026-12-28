@@ -1,15 +1,15 @@
 {
  "resumen": {
   "preguntas": 31,
-  "correctas": 29,
-  "abstencionesEnPreguntas": 2,
+  "correctas": 31,
+  "abstencionesEnPreguntas": 0,
   "controles": 25,
   "abstencionesCorrectas": 25,
-  "predicciones": 29,
+  "predicciones": 31,
   "prediccionesErroneas": 0
  },
- "shaModelo": "7b494700bd7044bf80108d37e3fe4a87bb766279e2f5e5be4721f135dd7d4074",
- "shaLector": "e0c32b20ca7621be78ea1e8dfe2e766ec5d40e24e1369b5b288d4ac4c4e90bde",
+ "shaModelo": "423c061aeabd49fc063ed045e234a13cc9ac677745281fb75b05a8fe83ef0f8a",
+ "shaLector": "0bb8c475d3356b8caa4d3e72af07d1aa5ae2002328ad7f1e84131957eeb19969",
  "shaCasos": "cb369d935dbd4d90758900e2ce73b9563c14befe09de678394ecd5bb5fd1e86a",
  "filas": [
   {
@@ -297,7 +297,7 @@
      "nacimientos": 11,
      "bajas": 7
     },
-    "frase": "Hipótesis para poblacion → 103 individuos. Población cerrada salvo los nacimientos y las bajas indicadas."
+    "frase": "Hipótesis para poblacion → 103 individuos. Las altas y bajas indicadas son los únicos cambios de la población."
    },
    "correcta": true
   },
@@ -328,13 +328,17 @@
     "unidad": "individuos"
    },
    "real": {
-    "tema": null,
-    "valor": null,
-    "unidad": null,
-    "entradas": null,
-    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+    "tema": "conteo",
+    "valor": 47,
+    "unidad": "individuos",
+    "entradas": {
+     "grupos": 5,
+     "individuosPorGrupo": 9,
+     "sueltos": 2
+    },
+    "frase": "Hipótesis para conteo → 47 individuos. Grupos disjuntos del mismo tamaño y ejemplares sueltos adicionales."
    },
-   "correcta": false
+   "correcta": true
   },
   {
    "texto": "El recuento registra 46 en el primer sector, 12 comunes y 41 en el segundo sector. ¿Cuántos individuos distintos hay?",
@@ -461,13 +465,16 @@
     "unidad": "unidades"
    },
    "real": {
-    "tema": null,
-    "valor": null,
-    "unidad": null,
-    "entradas": null,
-    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+    "tema": "sobrante",
+    "valor": 7,
+    "unidad": "unidades",
+    "entradas": {
+     "longitud": 67,
+     "capacidad": 12
+    },
+    "frase": "Hipótesis para sobrante → 7 unidades. Los bloques tienen capacidad fija y se llenan por completo antes de abrir el siguiente."
    },
-   "correcta": false
+   "correcta": true
   },
   {
    "texto": "Tengo un anillo de 12 posiciones. Parto de 3 y doy un salto -7. ¿Cuál es mi índice circular?",
@@ -953,7 +960,7 @@
     "valor": null,
     "unidad": null,
     "entradas": null,
-    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
+    "frase": "La magnitud que preguntas no es una salida directa compatible."
    },
    "correcta": true
   },
@@ -981,11 +988,11 @@
     "unidad": null
    },
    "real": {
-    "tema": "recorrido",
+    "tema": null,
     "valor": null,
     "unidad": null,
     "entradas": null,
-    "frase": "Revisa las unidades. No convierto medidas entre escalas."
+    "frase": "Indica qué deseas calcular, los datos de cada magnitud y sus unidades. No puedo asignarlos con seguridad."
    },
    "correcta": true
   },

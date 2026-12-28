@@ -26,12 +26,13 @@ export function restaurar73(corte='final'){
   }
   const base=join(raiz,'Pruebas73/entrenamiento/base')
   deshacer(base,original)
-  if(['entrenado','primerEntrenado'].includes(corte)){
+  if(['entrenado','primerEntrenado','segundoEntrenado'].includes(corte)){
    const primero=corte==='primerEntrenado'
+   if(corte!=='entrenado')deshacer(join(raiz,'Pruebas73/entrenamiento/corte2'),actual)
    if(primero)cpSync(join(raiz,'Pruebas73/entrenamiento/corte1/extraccionAprendida73.txt'),join(actual,'codigo37/app/extraccionAprendida73.mjs'))
    function verificar(){
     revisar(original,join(raiz,'Pruebas73/sello73.sha256'))
-    revisar(actual,join(raiz,'Pruebas73/entrenamiento',primero?'corte1':'','sello.sha256'))
+    revisar(actual,join(raiz,'Pruebas73/entrenamiento',primero?'corte1':corte==='segundoEntrenado'?'corte2':'','sello.sha256'))
    }
    verificar()
    return {dir,original,actual,verificar,limpiar:()=>rmSync(dir,{recursive:true,force:true})}

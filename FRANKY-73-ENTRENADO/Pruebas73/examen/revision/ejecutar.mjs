@@ -1,0 +1,12 @@
+import {correr} from '../../../Laboratorio60/lotes.mjs';
+import {casos} from './historias.mjs';
+import {fileURLToPath} from 'node:url';
+import {isAbsolute} from 'node:path';
+import {writeFile} from 'node:fs/promises';
+const [v,r]=process.argv.slice(2);
+if(!(v==='B'||v==='A'&&r&&isAbsolute(r))) throw Error('Uso: node ejecutar.mjs B | A rutaAbsoluta');
+const ruta=v==='B'?fileURLToPath(new URL('../../../codigo37/app/reverse.mjs',import.meta.url)):r;
+const respuesta=await correr(ruta,casos.map(c=>c.turnos),{lote:40,paralelo:1});
+if(respuesta.length!==56||respuesta.some((a,i)=>!Array.isArray(a)||a.length!==casos[i].turnos.length)) throw Error('Matriz incompleta');
+await writeFile(new URL(v+'.json',import.meta.url),JSON.stringify(respuesta,null,2)+'\n');
+console.log(v,respuesta.length);
