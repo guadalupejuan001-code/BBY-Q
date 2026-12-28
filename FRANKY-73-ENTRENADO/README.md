@@ -1,8 +1,8 @@
-# FRANKY IA 73 · Contexto y descubrimiento de reglas
+# FRANKY IA 73 · Contexto, razonamiento e incertidumbre
 
-Esta entrega continúa [el commit 1801c9c](https://github.com/guadalupejuan001-code/BBY-Q/tree/1801c9c837598acea72888e3ac7d3ec06738bdf5/FRANKY-73-ENTRENADO). Funciona localmente. Se ha ampliado la lectura de relatos, el reconocimiento de peticiones indirectas y el aprendizaje de reglas a partir de pocos ejemplos. La conversación libre sigue siendo experimental y puede producir respuestas falsas.
+Esta edición parte de [`b05da5c`](https://github.com/guadalupejuan001-code/BBY-Q/tree/b05da5cd0301c6a63c12c0de39bb282899d95587/FRANKY-73-ENTRENADO). Usa el motor local de FRANKY. Integra lectura de eventos y referencias, relaciones encadenadas, límites de evidencia y aclaraciones breves. La conversación sigue siendo experimental.
 
-[Informe actual](PROFUNDIZACION.md) · [Versión HTML](Pruebas73/profundizacion/informe.html) · [Inventario de 1.065 etiquetas](Pruebas73/entrenamiento/habilidades.csv) · [Reproducción y continuación](Laboratorio73/profundizacion/LEEME.md) · [Primera ronda](Pruebas73/examen2/) · [Segunda ronda](Pruebas73/examen3/) · [Informe anterior](ENTRENAMIENTO.md)
+[Informe actual](CONTEXTO.md) · [Versión HTML](Pruebas73/contexto/informe.html) · [Inventario](Pruebas73/entrenamiento/habilidades.csv) · [Reproducción y continuación](Laboratorio73/contexto/LEEME.md) · [Ronda inicial](Pruebas73/examen4/) · [Ronda final](Pruebas73/examen5/) · [Informe anterior](PROFUNDIZACION.md)
 
 ## Instalar o actualizar
 
@@ -27,6 +27,28 @@ bash FRANKY-73-ENTRENADO.sh --fuentes
 ```
 
 Con el programa cerrado, conserva una copia privada de `~/REVERSE` antes de actualizar. Al migrar desde una edición menor, la primera escritura respalda su contenido en `~/REVERSE/memoria/antes-de-73.json` o una variante con sufijo. El perfil activo se llama `aprendizaje.json`. Las versiones del ejecutable están en `~/REVERSE/versiones`. Para volver a una versión anterior aparta la carpeta nueva y recupera tu copia completa. El respaldo de migración no incluye lo que aprendas después. Evita publicar los perfiles o introducir información sensible.
+
+## Probar una aclaración y una cadena
+
+Escribe cada línea como un turno. La primera pregunta debería pedir el día nuevo. Tras tu respuesta, consulta el dato otra vez. En el segundo ejemplo, la respuesta depende de dos relaciones.
+
+```text
+/nuevo
+El taller era el lunes.
+Cambiaron el día del taller.
+¿Qué día es el taller?
+El viernes.
+¿Y ahora?
+/evidencia72
+/nuevo
+La inventora del reloj Ler es Elsa.
+La tutora de Elsa es Ana.
+La tutora de Mir es Carmen.
+¿Quién es la tutora de la inventora del reloj Ler?
+/evidencia72
+```
+
+El viernes y Ana son las respuestas que deben aparecer. El seguimiento de aclaraciones es temporal, admite un único hueco sencillo y conserva una ventana de hasta 12 turnos declarativos y 24 cláusulas. `/nuevo` la vacía. Las explicaciones de saldos están disponibles con `/criterio58`. Puedes enseñar patrones persistentes mediante los comandos de los siguientes apartados.
 
 ## Aprender en la conversación
 

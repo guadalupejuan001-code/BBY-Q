@@ -2,9 +2,9 @@
 
 ## FRANKY IA 73 · Genesis entrenado
 
-[Instalador para Termux y Linux](FRANKY-73-ENTRENADO.sh) · [Código y pruebas](FRANKY-73-ENTRENADO.zip) · [Guía](FRANKY-73-ENTRENADO/README.md) · [Informe](FRANKY-73-ENTRENADO/PROFUNDIZACION.md) · [Inventario](FRANKY-73-ENTRENADO/Pruebas73/entrenamiento/habilidades.csv) · [SHA-256](FRANKY-73-ENTRENADO.sha256)
+[Instalador para Termux y Linux](FRANKY-73-ENTRENADO.sh) · [Código y pruebas](FRANKY-73-ENTRENADO.zip) · [Guía](FRANKY-73-ENTRENADO/README.md) · [Informe](FRANKY-73-ENTRENADO/CONTEXTO.md) · [Inventario](FRANKY-73-ENTRENADO/Pruebas73/entrenamiento/habilidades.csv) · [SHA-256](FRANKY-73-ENTRENADO.sha256)
 
-La revisión de FRANKY 73 sobre `1801c9c` incorpora peticiones indirectas, relaciones entre alternativas, correcciones por fuente y descubrimiento local de programas numéricos y de texto. [Reproduce las campañas](FRANKY-73-ENTRENADO/Laboratorio73/profundizacion/LEEME.md) y consulta los [exámenes independientes](FRANKY-73-ENTRENADO/Pruebas73/examen3/) del motor congelado en `23f49cb`.
+Esta actualización continúa `b05da5c` en la misma carpeta. Incorpora un selector de atributos entrenado en local, seguimiento de aclaraciones, composición de relaciones y transiciones en relatos. El [informe](FRANKY-73-ENTRENADO/CONTEXTO.md) distingue las pruebas abiertas de la [primera ronda independiente](FRANKY-73-ENTRENADO/Pruebas73/examen4/) y la [evaluación final](FRANKY-73-ENTRENADO/Pruebas73/examen5/). Incluye [instrucciones para reproducir los resultados](FRANKY-73-ENTRENADO/Laboratorio73/contexto/LEEME.md). La conversación libre aún produce conclusiones sin evidencia.
 
 ## FRANKY IA 73 · Genesis
 
