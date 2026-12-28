@@ -1,8 +1,8 @@
-# FRANKY IA 73 · Genesis entrenado
+# FRANKY IA 73 · Contexto y descubrimiento de reglas
 
-Esta variante continúa [FRANKY 73 en 54a7ee3](https://github.com/guadalupejuan001-code/BBY-Q/tree/54a7ee3c9b9cf550138a32518a3004edb0f92434/FRANKY-73). Incluye nueve archivos de parámetros locales y conserva la memoria y las herramientas anteriores. La conversación libre sigue siendo experimental. Si falta información, pide una aclaración o devuelve un valor nulo. También puede equivocarse.
+Esta entrega continúa [el commit 1801c9c](https://github.com/guadalupejuan001-code/BBY-Q/tree/1801c9c837598acea72888e3ac7d3ec06738bdf5/FRANKY-73-ENTRENADO). Funciona localmente. Se ha ampliado la lectura de relatos, el reconocimiento de peticiones indirectas y el aprendizaje de reglas a partir de pocos ejemplos. La conversación libre sigue siendo experimental y puede producir respuestas falsas.
 
-[Informe actual](ENTRENAMIENTO.md) · [Versión HTML](Pruebas73/entrenamiento/informe.html) · [Inventario de 1.065 etiquetas](Pruebas73/entrenamiento/habilidades.csv) · [Reproducción y continuación](Laboratorio73/entrenamiento/LEEME.md) · [Exámenes independientes](Pruebas73/examen/)
+[Informe actual](PROFUNDIZACION.md) · [Versión HTML](Pruebas73/profundizacion/informe.html) · [Inventario de 1.065 etiquetas](Pruebas73/entrenamiento/habilidades.csv) · [Reproducción y continuación](Laboratorio73/profundizacion/LEEME.md) · [Primera ronda](Pruebas73/examen2/) · [Segunda ronda](Pruebas73/examen3/) · [Informe anterior](ENTRENAMIENTO.md)
 
 ## Instalar o actualizar
 
@@ -27,6 +27,57 @@ bash FRANKY-73-ENTRENADO.sh --fuentes
 ```
 
 Con el programa cerrado, conserva una copia privada de `~/REVERSE` antes de actualizar. Al migrar desde una edición menor, la primera escritura respalda su contenido en `~/REVERSE/memoria/antes-de-73.json` o una variante con sufijo. El perfil activo se llama `aprendizaje.json`. Las versiones del ejecutable están en `~/REVERSE/versiones`. Para volver a una versión anterior aparta la carpeta nueva y recupera tu copia completa. El respaldo de migración no incluye lo que aprendas después. Evita publicar los perfiles o introducir información sensible.
+
+## Aprender en la conversación
+
+Escribe cada línea como un turno. En una conversación ordinaria se pueden contrastar dos asignaciones, rastrear quién dio una versión y distinguir una pregunta indirecta de una declaración.
+
+```text
+/nuevo
+Cada mora recibe cobre y cada nuez recibe zinc.
+Tengo una nuez.
+¿Qué voy a recibir?
+/evidencia72
+/nuevo
+«7 4» da «18»
+«3 5» da «11»
+«1 2» da «4»
+«6 3» da «15»
+«0 8» da «8»
+«-1 9» da «7»
+¿Y «9 4»?
+/evidencia72
+```
+
+Se esperan zinc y 22. Para enseñar transformaciones de texto en el hilo se pueden usar las mismas comillas y el nexo `da` o `→`. El buscador lee ejemplos contiguos y una consulta aparte. Las demostraciones quedan en el hilo de esta sesión. Usa `/nuevo` entre tareas. Para conservar una regla usa los comandos explícitos que siguen.
+
+## Inducir patrones de texto persistentes
+
+```text
+/patron73 orla [["a b","b a"],["c d","d c"],["ola sal","sal ola"]]
+/aplica73 orla "roble oro pez nube"
+/sondea73 orla ["río sal","roble oro pez nube"]
+/patron73 orla [["roble oro pez nube","nube pez oro roble"]]
+/aplica73 orla "norte oeste agua tierra aire"
+/plan72 {"datos":{"x":"sol lluvia bosque"},"pasos":[{"id":"&orla","usa":["x"],"da":"y"}],"meta":"y"}
+```
+
+Los tres pares iniciales admiten varias explicaciones. La primera consulta distingue las hipótesis. El cuarto ejemplo permite predecir `aire tierra agua oeste norte` y usar el patrón en un plan. La consulta de un texto nuevo devuelve una hipótesis. Si hay desacuerdo entre programas conservados, el valor es nulo.
+
+`/corrigepatron73 orla [["c d","d c"]]` sustituye una entrada ya observada. `/borrar73 orla confirmar` elimina los datos de esta tarea del aprendizaje 73. Se admiten de 3 a 20 pares y hasta 56 unidades por lado. Si algún ejemplo contiene espacios, se trabaja con palabras. En otro caso se trabaja con puntos de código Unicode normalizados. Los patrones y los esquemas comparten los 24 lugares del perfil. La versión anterior del programa puede rechazar un perfil con los patrones nuevos. Para volver atrás usa también la copia anterior de la memoria.
+
+## Aprender y refutar una regla numérica
+
+```text
+/ejemplos73 senda [[-8,5],[-7,6],[-2,11],[0,13],[4,17],[6,19],[9,22],[15,28]]
+/deduce73 senda [38]
+/control73 senda [[1,15],[-3,11],[8,22]]
+/deduce73 senda [38]
+/rectifica73 senda [[-8,6],[-7,7],[-2,12],[0,14],[4,18],[6,20],[9,23],[15,29]]
+/deduce73 senda [99]
+```
+
+Primero predice 51. Los controles refutan esa regla. La nueva observación corregida para cada entrada permite deducir 113 en la consulta final sin usar el 99 en el ajuste. Para saber qué otras fórmulas compiten puedes consultar `/criterio73 senda`. En [la prueba de migración](Pruebas73/profundizacion/procesos.json) los ejemplos se repartieron entre procesos diferentes.
 
 ## Usar las capacidades entrenadas
 
@@ -125,4 +176,4 @@ La conversación ordinaria conserva hasta 24 frases recientes de 12 turnos decla
 
 Se comparan cuatro estrategias sobre 9 a 32 filas distintas, dejando tres controles finales. Las experiencias de otras tareas influyen en decisiones posteriores. Las señales de curiosidad, propósito y ritmo intervienen en el presupuesto de investigación. La investigación termina al agotar el presupuesto o las mediciones. Los comandos nuevos funcionan con datos locales suministrados o medidos en la aplicación. La calidad de los controles depende de su procedencia. No se activan trabajos en segundo plano.
 
-Los límites actuales son 24 tareas y 24 esquemas, 96 filas por tabla, 96 sesiones de práctica y 128 entradas de diario. El perfil nuevo admite hasta 200 000 bytes en esta sección. La biblioteca acota la búsqueda a programas enteros de baja complejidad. [El informe](RESULTADOS.md) distingue aprendizaje, recuperación, simulación, resultados en desarrollo y generalización observada.
+Los límites actuales son 24 tareas y 24 esquemas, 96 filas por tabla, 96 sesiones de práctica y 128 entradas de diario. El perfil nuevo admite hasta 200 000 bytes en esta sección. La biblioteca acota la búsqueda a programas enteros de baja complejidad. [El informe de la primera edición 73](RESULTADOS.md) distingue aprendizaje, recuperación, simulación, resultados en desarrollo y generalización observada.

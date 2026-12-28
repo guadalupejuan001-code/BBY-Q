@@ -1,5 +1,7 @@
 # Laboratorio de la edición entrenada
 
+Este documento describe el corte histórico [1801c9c](https://github.com/guadalupejuan001-code/BBY-Q/tree/1801c9c837598acea72888e3ac7d3ec06738bdf5/FRANKY-73-ENTRENADO). Para verificar su sello o entrenarlo usa una copia de esa edición. El reproductor de reservas restaura los motores anteriores automáticamente. Para la edición actual consulta [el laboratorio de profundización](../profundizacion/LEEME.md).
+
 Ejecuta los comandos desde la raíz de `FRANKY-73-ENTRENADO` con Node 24.22.3, Bash, Python 3 y GNU coreutils. Las reproducciones usan procesos locales y carpetas temporales. Conserva el árbol extraído sin modificar como punto de recuperación. Trabaja sobre otra copia si deseas abrir pruebas nuevas. No se necesitan claves de otro modelo ni servicios externos.
 
 ## Reproducir resultados existentes

@@ -1,0 +1,534 @@
+{
+  "modelo": "B",
+  "umbralAltaConfianza": 0.8,
+  "total": {
+    "leyes": 36,
+    "completas": 29,
+    "n": 864,
+    "aciertos": 696,
+    "abstenciones": 168,
+    "errores": 0,
+    "erroresAltaConfianza": 0,
+    "excepciones": 0
+  },
+  "familias": {
+    "orden": {
+      "leyes": 6,
+      "completas": 6,
+      "n": 144,
+      "aciertos": 144,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0
+    },
+    "selección": {
+      "leyes": 6,
+      "completas": 6,
+      "n": 144,
+      "aciertos": 144,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0
+    },
+    "expansión": {
+      "leyes": 6,
+      "completas": 5,
+      "n": 144,
+      "aciertos": 120,
+      "abstenciones": 24,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0
+    },
+    "pivote": {
+      "leyes": 6,
+      "completas": 5,
+      "n": 144,
+      "aciertos": 120,
+      "abstenciones": 24,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0
+    },
+    "frase": {
+      "leyes": 6,
+      "completas": 2,
+      "n": 144,
+      "aciertos": 48,
+      "abstenciones": 96,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0
+    },
+    "composición": {
+      "leyes": 6,
+      "completas": 5,
+      "n": 144,
+      "aciertos": 120,
+      "abstenciones": 24,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0
+    }
+  },
+  "grupos": {
+    "léxico": {
+      "n": 288,
+      "aciertos": 232,
+      "abstenciones": 56,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0
+    },
+    "longitud": {
+      "n": 288,
+      "aciertos": 232,
+      "abstenciones": 56,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0
+    },
+    "ambos": {
+      "n": 288,
+      "aciertos": 232,
+      "abstenciones": 56,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0
+    }
+  },
+  "unidades": {
+    "carácter": {
+      "n": 360,
+      "aciertos": 360,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0
+    },
+    "palabra": {
+      "n": 504,
+      "aciertos": 336,
+      "abstenciones": 168,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0
+    }
+  },
+  "diagnostico": {
+    "ambiguo": {
+      "consultas": 12,
+      "abstenciones": 8,
+      "emitidas": 4,
+      "emitidasAltaConfianza": 0,
+      "excepciones": 0
+    },
+    "contradictorio": {
+      "consultas": 12,
+      "abstenciones": 12,
+      "emitidas": 0,
+      "emitidasAltaConfianza": 0,
+      "excepciones": 0
+    }
+  },
+  "leyes": [
+    {
+      "id": "S01",
+      "descripcion": "Invertir todas las unidades",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S02",
+      "descripcion": "Desplazar circularmente un paso a la derecha",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S03",
+      "descripcion": "Intercambiar extremos",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S04",
+      "descripcion": "Posiciones impares y luego pares, contando desde uno",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S05",
+      "descripcion": "Intercambiar vecinos por parejas, conservar sobrante",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S06",
+      "descripcion": "Leer desde ambos extremos hacia dentro empezando por la izquierda",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S07",
+      "descripcion": "Dos primeras",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S08",
+      "descripcion": "Tres últimas",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S09",
+      "descripcion": "Eliminar dos primeras",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S10",
+      "descripcion": "Suprimir ambos extremos",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S11",
+      "descripcion": "Retener solo los extremos",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S12",
+      "descripcion": "Retener posiciones pares desde uno",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S13",
+      "descripcion": "Escribir la secuencia dos veces",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S14",
+      "descripcion": "Añadir copia invertida",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S15",
+      "descripcion": "Duplicar cada unidad",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S16",
+      "descripcion": "Enmarcar con dos constantes distintas",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S17",
+      "descripcion": "Anteponer copia de la última",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S18",
+      "descripcion": "Separar unidades mediante constante",
+      "n": 24,
+      "aciertos": 0,
+      "abstenciones": 24,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": false
+    },
+    {
+      "id": "S19",
+      "descripcion": "Eliminar el pivote",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S20",
+      "descripcion": "Sustituir el pivote por constante",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S21",
+      "descripcion": "Retener izquierda del pivote",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S22",
+      "descripcion": "Retener derecha del pivote",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S23",
+      "descripcion": "Permutar bloques conservando pivote",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S24",
+      "descripcion": "Invertir solo lo situado tras el pivote",
+      "n": 24,
+      "aciertos": 0,
+      "abstenciones": 24,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": false
+    },
+    {
+      "id": "S25",
+      "descripcion": "Destino seguido del emisor",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S26",
+      "descripcion": "Extraer solo la carga",
+      "n": 24,
+      "aciertos": 0,
+      "abstenciones": 24,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": false
+    },
+    {
+      "id": "S27",
+      "descripcion": "Conservar verbo y carga y añadir destino sin preposición",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S28",
+      "descripcion": "Destino recibe carga de emisor",
+      "n": 24,
+      "aciertos": 0,
+      "abstenciones": 24,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": false
+    },
+    {
+      "id": "S29",
+      "descripcion": "Cambiar entre sí emisor y destino e invertir la carga",
+      "n": 24,
+      "aciertos": 0,
+      "abstenciones": 24,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": false
+    },
+    {
+      "id": "S30",
+      "descripcion": "Plantilla de emisor para destino con carga",
+      "n": 24,
+      "aciertos": 0,
+      "abstenciones": 24,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": false
+    },
+    {
+      "id": "S31",
+      "descripcion": "Interior en orden inverso",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S32",
+      "descripcion": "Rotar a izquierda un paso y concatenar con el original",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S33",
+      "descripcion": "Quitar la primera unidad y repetir dos veces el resto",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S34",
+      "descripcion": "Espejo que comparte unidad central",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S35",
+      "descripcion": "Posiciones impares desde uno en orden inverso",
+      "n": 24,
+      "aciertos": 24,
+      "abstenciones": 0,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": true
+    },
+    {
+      "id": "S36",
+      "descripcion": "Rotar a la derecha si la longitud es par y a la izquierda si es impar",
+      "n": 24,
+      "aciertos": 0,
+      "abstenciones": 24,
+      "errores": 0,
+      "erroresAltaConfianza": 0,
+      "excepciones": 0,
+      "completa": false
+    }
+  ]
+}

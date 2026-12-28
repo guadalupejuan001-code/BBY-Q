@@ -2,9 +2,9 @@
 
 ## FRANKY IA 73 · Genesis entrenado
 
-[Instalador para Termux y Linux](FRANKY-73-ENTRENADO.sh) · [Código y pruebas](FRANKY-73-ENTRENADO.zip) · [Guía](FRANKY-73-ENTRENADO/README.md) · [Informe](FRANKY-73-ENTRENADO/ENTRENAMIENTO.md) · [Inventario](FRANKY-73-ENTRENADO/Pruebas73/entrenamiento/habilidades.csv) · [SHA-256](FRANKY-73-ENTRENADO.sha256)
+[Instalador para Termux y Linux](FRANKY-73-ENTRENADO.sh) · [Código y pruebas](FRANKY-73-ENTRENADO.zip) · [Guía](FRANKY-73-ENTRENADO/README.md) · [Informe](FRANKY-73-ENTRENADO/PROFUNDIZACION.md) · [Inventario](FRANKY-73-ENTRENADO/Pruebas73/entrenamiento/habilidades.csv) · [SHA-256](FRANKY-73-ENTRENADO.sha256)
 
-Esta variante conserva FRANKY 73 y añade entrenamiento local de comprensión, selección, contraste de habilidades, síntesis, series y planificación de experimentos. El informe separa el ajuste de los exámenes de caja negra, incluidos errores y abstenciones.
+La revisión de FRANKY 73 sobre `1801c9c` incorpora peticiones indirectas, relaciones entre alternativas, correcciones por fuente y descubrimiento local de programas numéricos y de texto. [Reproduce las campañas](FRANKY-73-ENTRENADO/Laboratorio73/profundizacion/LEEME.md) y consulta los [exámenes independientes](FRANKY-73-ENTRENADO/Pruebas73/examen3/) del motor congelado en `23f49cb`.
 
 ## FRANKY IA 73 · Genesis
 
