@@ -1,0 +1,96 @@
+{
+ "procesos": 8,
+ "camposHeredados": 87,
+ "mismoArchivo": true,
+ "instalacion": {
+  "zipIdentico": true,
+  "archivos": 586,
+  "zip": "0d514394e865a30f41ab4731c42481cae52d558d62104103f45f88255f92875f",
+  "instalador": "1b7b50f7463f7e4e3652882a39855352245980958e0f8e557a97a0f3f3bb74f9"
+ },
+ "registro": [
+  {
+   "version": "A",
+   "perfil": "principal",
+   "turnos": [
+    "/aprende72 pista [[2,7],[3,9],[4,11],[6,15],[10,23]]",
+    "/hecho72 [\"olmo\",\"en\",\"patio\"]",
+    "/guardar72 patio",
+    "/ejemplos73 pendiente [[2,2,4],[7,7,14]]",
+    "/esquema73 eco [[\"¿Quién releva a Luz?\",\"Luz toma el relevo\"],[\"¿Quién releva a Ada?\",\"Ada toma el relevo\"]]"
+   ],
+   "respuestas": "pista · 5 observaciones · candidata · 2·x+3\nAnotado. olmo en patio.\nGuardé patio con 1 hechos.\n{\"nombre\":\"pendiente\",\"estado\":\"hipotesis\",\"entradas\":2,\"alternativas\":3,\"programa\":[\"doble\",0],\"aciertos\":0,\"controles\":0}\n{\"n\":6,\"fijas\":[[0,\"¿\"],[1,\"quién\"],[2,\"releva\"],[3,\"a\"],[5,\"?\"]],\"iguales\":[],\"salida\":[4,\"toma\",\"el\",\"relevo\"]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/calcula73 trayectoria [[-2,3],[3,-1],4]",
+    "/verifica73 VI-08 {\"entrada\":[13,3,2]}",
+    "/problema73 Un motor de 125 W funciona durante 8 segundos. ¿Cuánta energía usa?"
+   ],
+   "respuestas": "{\"valor\":[10,-1],\"estado\":\"hipotesis\",\"confianza\":0.6,\"evidencia\":{\"area\":\"simulacion\",\"tipo\":\"vector\",\"entradas\":[\"origen\",\"velocidad\",\"tiempo\"],\"reglas\":[[\"suma\",[\"producto\",1,2],0]],\"unidad\":\"m\",\"componente\":\"posicion\"}}\n{\"estado\":\"coincidencia numérica\",\"entrada\":[],\"salida\":[],\"coincidencias\":[\"salida\"],\"observaciones\":11,\"alcance\":\"Comparación empírica. La compatibilidad por sí sola no demuestra que la respuesta sea correcta.\",\"valor\":41}\n{\"estado\":\"hipotesis\",\"valor\":1000,\"tema\":\"energia\",\"unidad\":\"J\",\"supuestos\":[\"Potencia constante durante todo el intervalo.\"],\"entradas\":{\"potencia\":125,\"tiempo\":8},\"evidencia\":{\"datos\":[{\"valor\":125,\"unidad\":\"W\"},{\"valor\":8,\"unidad\":\"s\"}],\"solicitadas\":[],\"modelo\":\"enunciados73-v2\",\"candidatos\":[{\"tema\":\"potencial\",\"indicios\":[\"energia\"],\"apoyo\":0.573,\"compatible\":false},{\"tema\":\"energia\",\"indicios\":[\"energia\"],\"apoyo\":0.573,\"compatible\":true},{\"tema\":\"energiainicial\",\"indicios\":[\"energia\"],\"apoyo\":0.573,\"compatible\":false}],\"asignacion\":[{\"entrada\":\"potencia\",\"dato\":1,\"valor\":125,\"unidad\":\"W\",\"indicios\":[],\"apoyo\":0},{\"entrada\":\"tiempo\",\"dato\":2,\"valor\":8,\"unidad\":\"s\",\"indicios\":[],\"apoyo\":0}],\"curso\":{\"area\":\"fisica\",\"tipo\":\"entero\",\"entradas\":[\"potencia\",\"tiempo\"],\"reglas\":[[\"producto\",0,1]],\"ajuste\":18,\"control\":192,\"unidad\":\"J\"}},\"confianza\":0.6,\"frase\":\"Hipótesis para energia → 1000 J. Potencia constante durante todo el intervalo.\"}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/predice72 pista 27",
+    "/usar72 patio",
+    "/consulta72 [\"olmo\",\"en\"]",
+    "¿Quién releva a Inés?",
+    "/investiga73 pendiente [[7,5,12],[-3,8,5],[4,1,5],[2,-1,1]]",
+    "/ejemplos73 vientos [[1,4,2,8,20],[3,7,4,9,57],[6,2,-4,3,0],[2,5,3,-2,4],[-2,7,4,-1,-18],[12,3,2,1,38]]"
+   ],
+   "respuestas": "hipotesis · pista(27) = 57 Extrapolación fuera del intervalo medido. Puede haber cambios aún sin observar. Confianza orientativa 19 %. ¿Qué salida observas para x = 18?\nRecuperé patio.\nolmo · en · patio.\nInés toma el relevo\n{\"nombre\":\"pendiente\",\"tipo\":\"investiga\",\"limite\":3,\"afinidad\":false,\"inestable\":false,\"historial\":[{\"x\":[-3,8],\"y\":5,\"antes\":null,\"resultado\":\"abstencion\",\"metodo\":\"separar\",\"previas\":3,\"restantes\":1},{\"x\":[2,-1],\"y\":1,\"antes\":1,\"resultado\":\"confirmacion\",\"metodo\":\"contraste\",\"previas\":1,\"restantes\":1},{\"x\":[4,1],\"y\":5,\"antes\":5,\"resultado\":\"confirmacion\",\"metodo\":\"contraste\",\"previas\":1,\"restantes\":1}],\"estado\":\"hipotesis\",\"validada\":false}\n{\"nombre\":\"vientos\",\"estado\":\"hipotesis\",\"entradas\":4,\"alternativas\":1,\"programa\":[\"suma\",[\"producto\",0,1],[\"producto\",2,3]],\"aciertos\":0,\"controles\":0,\"origenes\":[]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/deduce73 pendiente [22,53]",
+    "/deduce73 vientos [13,8,-3,5]",
+    "/control73 vientos [[7,9,4,-8,31],[3,5,7,2,29],[4,-5,1,8,-12]]"
+   ],
+   "respuestas": "{\"estado\":\"hipotesis\",\"valor\":75,\"confianza\":0.3125,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",0,1]],\"origenes\":[],\"observaciones\":5,\"aciertos\":0,\"controles\":0,\"validada\":false}}\n{\"estado\":\"hipotesis\",\"valor\":89,\"confianza\":0.25,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",[\"producto\",0,1],[\"producto\",2,3]]],\"origenes\":[],\"observaciones\":6,\"aciertos\":0,\"controles\":0,\"validada\":false}}\n{\"nombre\":\"vientos\",\"estado\":\"contrastada\",\"entradas\":4,\"alternativas\":1,\"programa\":[\"suma\",[\"producto\",0,1],[\"producto\",2,3]],\"aciertos\":3,\"controles\":3,\"origenes\":[]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/control73 vientos [[8,8,4,5,85]]",
+    "/deduce73 vientos [5,7,11,9]"
+   ],
+   "respuestas": "{\"nombre\":\"vientos\",\"estado\":\"refutada\",\"entradas\":4,\"alternativas\":1,\"programa\":[\"suma\",[\"producto\",0,1],[\"producto\",2,3]],\"aciertos\":3,\"controles\":4,\"origenes\":[]}\n{\"estado\":\"refutada\",\"valor\":null,\"confianza\":0,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",[\"producto\",0,1],[\"producto\",2,3]]],\"origenes\":[],\"observaciones\":6,\"aciertos\":3,\"controles\":4,\"validada\":false}}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/rectifica73 vientos [[8,8,4,5,84]]",
+    "/pausa",
+    "/ejemplos73 omitida [[1,3],[2,6]]",
+    "/reanuda"
+   ],
+   "respuestas": "{\"nombre\":\"vientos\",\"estado\":\"contrastada\",\"entradas\":4,\"alternativas\":1,\"programa\":[\"suma\",[\"producto\",0,1],[\"producto\",2,3]],\"aciertos\":3,\"controles\":3,\"origenes\":[]}\nPausé el repaso y las nuevas conexiones. Las anteriores siguen disponibles.\nAprendizaje en pausa.\nRetomé el aprendizaje local."
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/deduce73 vientos [5,7,11,9]",
+    "/plan72 {\"datos\":{\"a\":3,\"b\":7,\"c\":5,\"d\":9,\"t\":11},\"pasos\":[{\"id\":\"@vientos\",\"usa\":[\"a\",\"b\",\"c\",\"d\"],\"da\":\"potencia\"},{\"id\":\"%energia\",\"usa\":[\"potencia\",\"t\"],\"da\":\"fin\"}],\"meta\":\"fin\"}"
+   ],
+   "respuestas": "{\"estado\":\"hipotesis\",\"valor\":134,\"confianza\":0.25,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",[\"producto\",0,1],[\"producto\",2,3]]],\"origenes\":[],\"observaciones\":7,\"aciertos\":3,\"controles\":3,\"validada\":true}}\n{\"estado\":\"resuelto\",\"valor\":726,\"confianza\":0.25,\"prueba\":[{\"id\":\"@vientos\",\"usa\":[\"a\",\"b\",\"c\",\"d\"],\"da\":\"potencia\",\"valor\":66,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",[\"producto\",0,1],[\"producto\",2,3]]],\"origenes\":[],\"observaciones\":7,\"aciertos\":3,\"controles\":3,\"validada\":true}},{\"id\":\"%energia\",\"usa\":[\"potencia\",\"t\"],\"da\":\"fin\",\"valor\":726,\"evidencia\":{\"area\":\"fisica\",\"tipo\":\"entero\",\"entradas\":[\"potencia\",\"tiempo\"],\"reglas\":[[\"producto\",0,1]],\"ajuste\":18,\"control\":192,\"unidad\":\"J\"}}],\"fallos\":[]}"
+  },
+  {
+   "version": "B",
+   "perfil": "vacío",
+   "turnos": [
+    "/deduce73 vientos [5,7,11,9]",
+    "/calcula73 energia [66,11]"
+   ],
+   "respuestas": "FRANKY · No hay una tarea con ese nombre.\n{\"valor\":726,\"estado\":\"hipotesis\",\"confianza\":0.6,\"evidencia\":{\"area\":\"fisica\",\"tipo\":\"entero\",\"entradas\":[\"potencia\",\"tiempo\"],\"reglas\":[[\"producto\",0,1]],\"ajuste\":18,\"control\":192,\"unidad\":\"J\"}}"
+  }
+ ]
+}
