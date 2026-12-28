@@ -6,6 +6,8 @@ import {normal59} from './indice59.mjs'
 const interrogativo=grupo('que quien quienes cual cuales donde cuando como cuantos cuantas cuanto adonde')
 const huecos=grupo('saber averiguar recordar confirmar conocer decirme recordarme olvidado olvide ignoro desconozco')
 const memoria=grupo('recuerdo acuerdo se encuentro conozco')
+const pedir=grupo('dime pasame dame cuentame aclarame indicame recuerdame confirmame apuntame mencioname')
+const atributos=grupo('nombre lugar ciudad persona dia mes hora sitio titulo palabra apellido numero pais destino valor color direccion cantidad material opcion fecha origen')
 const duda=grupo('faltaria falta querria necesito quisiera busco interesa preguntaba pregunto')
 const posesivo=grupo('mi mis mio mia mios mias')
 const enlace=grupo('de del al en con para a por me le un una se ha he los las al la el que su tus mi solo')
@@ -21,7 +23,7 @@ export function indirecta73(s){
  const xs=palabras(s.slice(inicio)),ks=xs.map(normal59)
  if(ks.length<2||ks.includes('si')||ks.includes('que')&&ks.includes('dijo'))return null
  const y=ks.lastIndexOf('y'),desde=y>0&&ks.length-y>2?y+1:0
- const i=ks.findIndex((k,j)=>j>=desde&&(huecos.has(k)&&j>0||huecos.has(k)&&!k.endsWith('r')||
+ const i=ks.findIndex((k,j)=>j>=desde&&(pedir.has(k)||huecos.has(k)&&j>0||huecos.has(k)&&!k.endsWith('r')||
   duda.has(k)&&(ks[j-1]==='me'||k!=='falta'&&k!=='faltaria')||memoria.has(k)&&ks[j-1]==='no'))
  if(i<0||ks[i-1]==='para'||ks.slice(desde,i).some(k=>['dice','dicen','cree','afirma','cuando','quieres','puedes'].includes(k)))return null
  let j=i+1
@@ -29,8 +31,9 @@ export function indirecta73(s){
  if(j>=ks.length||['si','que'].includes(ks[j])&&xs[j]==='que'&&ks.length-j>5)return null
  const formal=interrogativo.has(ks[j])
  if(!formal&&!articulo.has(ks[j])&&!posesivo.has(ks[j]))return null
- if(!formal&&['necesito','busco','quisiera','interesa','querria'].includes(ks[i]))return null
- const pregunta='¿'+(formal?'':'Cuál es ')+xs.slice(j).join(' ')+'?'
+ if(!formal&&['necesito','busco','quisiera','interesa','querria'].includes(ks[i])&&!atributos.has(ks[j+1]))return null
+ const fin=['anda','porfa','favor','gracias'].includes(ks.at(-1))?ks.at(-1)==='favor'?-2:-1:undefined
+ const pregunta='¿'+(formal?'':'Cuál es ')+xs.slice(j,fin).join(' ')+'?'
  return {pregunta,entrada:s.slice(0,inicio)+(desde?xs.slice(0,y).join(' '):'')}
 }
 function respuesta(datos,valor,metodo){

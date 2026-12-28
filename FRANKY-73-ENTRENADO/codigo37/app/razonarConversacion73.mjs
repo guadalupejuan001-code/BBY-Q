@@ -1,3 +1,7 @@
+import {eleccionDialogo73} from './eleccionDialogo73.mjs'
+import {discordancia73} from './discordancia73.mjs'
+import {ordenContexto73} from './ordenContexto73.mjs'
+import {enlacesMundo73} from './enlacesMundo73.mjs'
 import {indirecta73,peticion73,ejemplosNumericos73} from './peticiones73.mjs'
 import {vigencia73} from './razonarVigencia73.mjs'
 import {cotidiano73} from './lectorCotidiano73.mjs'
@@ -74,10 +78,20 @@ export function crearConversacion73({integrar=false}={}){
    filas=filas.filter(f=>f.i>i-12).slice(-24)
   }
   if(corte<0||!filas.length||corte>0&&/[,]\s*$/.test(entrada))return null
-  const pregunta=implicita?.pregunta??s.slice(corte)
+  const interrogacion=s.indexOf('?',corte)
+  const pregunta=implicita?.pregunta??s.slice(corte,profundo&&interrogacion>=0?interrogacion+1:undefined)
   const seguimiento=frases.length?null:anteriorTexto
   ultima=pregunta
-  if(!profundo||especial||reservar(normal59(pregunta).split(' '),filas))return legado(pregunta,frases,previa,local,grafo)
+  if(!profundo||reservar(normal59(pregunta).split(' '),filas))return legado(pregunta,frases,previa,local,grafo)
+  if(especial){
+   // Si un turno mezcla reglas y su propia pregunta se protege el
+   // planificador e inventario, conservando la inferencia de relaciones.
+   if(frases.length>=2&&sigueRegla(pregunta,entrada)){
+    const r=discordancia73(pregunta,filas)??relaciones(pregunta,filas)??contrastes73(pregunta,filas)
+    if(r?.decisivo)return {...r,conversacion:true}
+   }
+   return legado(pregunta,frases,previa,local,grafo)
+  }
   const nuevo=acordar(pregunta,filas,seguimiento,local,grafo,legado(pregunta,frases,previa,local,grafo),!!implicita)
   return nuevo?Object.freeze({...nuevo,conversacion:true}):null
  }
@@ -111,20 +125,40 @@ function reservar(xs,filas){
   return ks.includes('para')&&ks.some(k=>['necesito','debo','quiero'].includes(k))
  })
 }
+function sigueRegla(q,entrada){
+ const ks=normal59(q).split(' ')
+ return !ks.some(k=>['significa','significan','cantidad','cuantos','cuantas','total','motivo'].includes(k))&&
+  normal59(entrada).split(' ').some(k=>['cada','todos','todas','cuando','si','ningun','cualquier'].includes(k))
+}
+function relaciones(q,filas){
+ return ordenContexto73(q,filas)??enlacesMundo73(q,filas)
+}
 function acordar(q,filas,previa,local,grafo,antigua,implicita){
  const demostracion=ejemplosNumericos73(q,filas)??porDemostracion73(q,filas)
  if(demostracion)return demostracion
+ const desacuerdo=discordancia73(q,filas)
+ if(desacuerdo?.decisivo)return desacuerdo
  const anteriores=[local,grafo,antigua].filter(Boolean)
  const fuertes=anteriores.filter(r=>r.estado==='conocido'||r.decisivo)
  if(grafo?.estado==='conocido'&&grafo.evidencia?.some(e=>e.corregir)&&!antigua?.revisado&&!normal59(q).split(' ').includes('segun'))return antigua
+ const eleccion=eleccionDialogo73(q,filas)
+ if(eleccion?.decisivo&&eleccion.valor!=null&&!anteriores.some(r=>r.estado==='contradiccion'))return eleccion
  const version=process.env.FRANKY_SIN_VIGENCIA==='1'?null:vigencia73(q,filas)
  if(version?.decisivo){
   if(version.valor!=null&&anteriores.some(x=>x.decisivo&&x.valor===version.valor))return antigua
+  if(version.valor&&normal59(q).split(' ').includes(normal59(version.valor))){
+   const inferida=relaciones(q,filas)
+   if(inferida?.decisivo)return inferida
+   if(eleccion?.decisivo)return eleccion
+  }
   return version
  }
+ if(eleccion?.decisivo&&!anteriores.some(r=>r.estado==='contradiccion'))return eleccion
  if(anteriores.some(x=>x.estado==='contradiccion'))return antigua
  const explicada=peticion73(q,filas,implicita)
  if(explicada)return explicada
+ const inferida=relaciones(q,filas)
+ if(inferida?.decisivo)return inferida
  const habitual=cotidiano73(q,filas,previa)
  if(habitual?.decisivo&&habitual.actualizado)return habitual
  const paralelo=process.env.FRANKY_SIN_CONTRASTES==='1'?null:contrastes73(q,filas)
@@ -136,5 +170,5 @@ function acordar(q,filas,previa,local,grafo,antigua,implicita){
  if(fuertes.some(r=>r.decisivo||r.estado==='conocido'&&r.valor!=null))return antigua
  if(habitual?.decisivo)return habitual
  if(antigua?.revisado)return antigua
- return version??paralelo??antigua??habitual
+ return version??eleccion??paralelo??antigua??habitual??inferida
 }

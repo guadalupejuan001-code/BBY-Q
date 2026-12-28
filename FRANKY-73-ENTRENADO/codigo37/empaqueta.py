@@ -4,7 +4,7 @@ here=Path(__file__).resolve().parent
 src=here/'app'
 f={str(p.relative_to(src)):p.read_text() for p in sorted(src.rglob('*')) if p.is_file() and not p.is_symlink() and '__pycache__' not in p.parts and p.suffix!='.pyc' and not p.name.endswith('.test.mjs')}
 f['inicio.sh']=(here/'inicio.sh').read_text().replace('/*GUARDIA32*/',f['guardia32.cjs'])
-assert 'inventario32.json' not in f and len(f) <= 600 and 'reverse.mjs' in f
+assert 'inventario32.json' not in f and len(f) <= 640 and 'reverse.mjs' in f
 tabla={k:[len(v.encode()),hashlib.sha256(v.encode()).hexdigest()] for k,v in f.items()}
 f['inventario32.json']=json.dumps(tabla,separators=(',',':'))
 buf=gzip.compress(json.dumps(f,ensure_ascii=False,separators=(',',':')).encode(),compresslevel=9,mtime=0)

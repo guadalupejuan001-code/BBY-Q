@@ -24,12 +24,15 @@ export function restaurar73(corte='final'){
     else writeFileSync(p,Buffer.from(b,'base64'))
    }
   }
+  const uno=join(raiz,'Pruebas73/profundizacion/corte1')
+  deshacer(uno,original)
+  if(corte!=='profundo')deshacer(uno,actual)
   const inicio=join(raiz,'Pruebas73/profundizacion/base')
   deshacer(inicio,original)
-  if(corte==='profundo'){
+  if(corte==='profundo'||corte==='contexto1'){
    function verificar(){
     revisar(original,join(raiz,'Pruebas73/entrenamiento/sello.sha256'))
-    revisar(actual,join(raiz,'Pruebas73/profundizacion/sello.sha256'))
+    revisar(actual,corte==='contexto1'?join(uno,'sello.sha256'):join(raiz,'Pruebas73/profundizacion/sello.sha256'))
    }
    verificar()
    return {dir,original,actual,verificar,limpiar:()=>rmSync(dir,{recursive:true,force:true})}
