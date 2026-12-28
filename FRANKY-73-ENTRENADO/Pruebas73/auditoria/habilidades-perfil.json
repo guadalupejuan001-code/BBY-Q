@@ -1,0 +1,416 @@
+{
+  "modelos": [
+    {
+      "nombre": "cuarzo",
+      "filas": [
+        [
+          0,
+          8,
+          "ajuste"
+        ],
+        [
+          1,
+          13,
+          "ajuste"
+        ],
+        [
+          2,
+          18,
+          "ajuste"
+        ],
+        [
+          3,
+          23,
+          "ajuste"
+        ],
+        [
+          4,
+          28,
+          "ajuste"
+        ],
+        [
+          5,
+          33,
+          "prueba"
+        ],
+        [
+          6,
+          38,
+          "prueba"
+        ],
+        [
+          7,
+          43,
+          "prueba"
+        ]
+      ],
+      "orden": "/entrena cuarzo 0,8 1,13 2,18 3,23 4,28 | 5,33 6,38 7,43",
+      "contraste": "/entrena cuarzob 0,8 1,13 2,18 3,23 4,28 | 5,33 6,39 7,43",
+      "pasos": [
+        {
+          "id": "IR-011",
+          "estado": "answer",
+          "resultado": {
+            "pendiente": 5,
+            "pronostico": 33
+          }
+        },
+        {
+          "id": "IR-410",
+          "estado": "answer",
+          "resultado": 5000
+        },
+        {
+          "id": "IR-026",
+          "estado": "answer",
+          "resultado": []
+        }
+      ],
+      "prueba": [
+        {
+          "x": 11,
+          "y": 63,
+          "orden": "/predice cuarzo 11",
+          "conPerfil": "y = 5x + 8 · Para x = 11 predigo 63. Es una extrapolación.",
+          "sinPerfil": "FRANKY · Modelo desconocido. Usa /leyes.",
+          "acierto": true
+        },
+        {
+          "x": 31,
+          "y": 163,
+          "orden": "/predice cuarzo 31",
+          "conPerfil": "y = 5x + 8 · Para x = 31 predigo 163. Es una extrapolación.",
+          "sinPerfil": "FRANKY · Modelo desconocido. Usa /leyes.",
+          "acierto": true
+        },
+        {
+          "x": 48,
+          "y": 248,
+          "orden": "/predice cuarzo 48",
+          "conPerfil": "y = 5x + 8 · Para x = 48 predigo 248. Es una extrapolación.",
+          "sinPerfil": "FRANKY · Modelo desconocido. Usa /leyes.",
+          "acierto": true
+        }
+      ],
+      "entrenamiento": "y = 5x + 8 · 3/3 predicciones exactas en reserva. Es una hipótesis dentro de los modelos ensayados. Guardé cuarzo. Prueba /predice cuarzo 12.",
+      "refutacion": "y = 5x + 8 falla en x = 6. Observé 39 y esperaba 38. No guardé el modelo.",
+      "guardado": {
+        "modelo": {
+          "a": 5,
+          "b": 8
+        },
+        "formula": "y = 5x + 8",
+        "dominio": [
+          0,
+          4
+        ],
+        "ajuste": 5,
+        "prueba": 3
+      },
+      "rechaza": true,
+      "superado": true
+    },
+    {
+      "nombre": "azul",
+      "filas": [
+        [
+          0,
+          17,
+          "ajuste"
+        ],
+        [
+          1,
+          16,
+          "ajuste"
+        ],
+        [
+          2,
+          19,
+          "ajuste"
+        ],
+        [
+          3,
+          26,
+          "ajuste"
+        ],
+        [
+          4,
+          37,
+          "ajuste"
+        ],
+        [
+          5,
+          52,
+          "prueba"
+        ],
+        [
+          6,
+          71,
+          "prueba"
+        ],
+        [
+          7,
+          94,
+          "prueba"
+        ]
+      ],
+      "orden": "/entrena azul 0,17 1,16 2,19 3,26 4,37 | 5,52 6,71 7,94",
+      "contraste": "/entrena azulb 0,17 1,16 2,19 3,26 4,37 | 5,52 6,72 7,94",
+      "pasos": [
+        {
+          "id": "IR-026",
+          "estado": "answer",
+          "resultado": []
+        }
+      ],
+      "prueba": [
+        {
+          "x": 11,
+          "y": 226,
+          "orden": "/predice azul 11",
+          "conPerfil": "y = 2x² − 3x + 17 · Para x = 11 predigo 226. Es una extrapolación.",
+          "sinPerfil": "FRANKY · Modelo desconocido. Usa /leyes.",
+          "acierto": true
+        },
+        {
+          "x": 31,
+          "y": 1846,
+          "orden": "/predice azul 31",
+          "conPerfil": "y = 2x² − 3x + 17 · Para x = 31 predigo 1846. Es una extrapolación.",
+          "sinPerfil": "FRANKY · Modelo desconocido. Usa /leyes.",
+          "acierto": true
+        },
+        {
+          "x": 48,
+          "y": 4481,
+          "orden": "/predice azul 48",
+          "conPerfil": "y = 2x² − 3x + 17 · Para x = 48 predigo 4481. Es una extrapolación.",
+          "sinPerfil": "FRANKY · Modelo desconocido. Usa /leyes.",
+          "acierto": true
+        }
+      ],
+      "entrenamiento": "y = 2x² − 3x + 17 · 3/3 predicciones exactas en reserva. Es una hipótesis dentro de los modelos ensayados. Guardé azul. Prueba /predice azul 12.",
+      "refutacion": "y = 2x² − 3x + 17 falla en x = 6. Observé 72 y esperaba 71. No guardé el modelo.",
+      "guardado": {
+        "modelo": {
+          "a": -3,
+          "b": 17,
+          "c": 2
+        },
+        "formula": "y = 2x² − 3x + 17",
+        "dominio": [
+          0,
+          4
+        ],
+        "ajuste": 5,
+        "prueba": 3
+      },
+      "rechaza": true,
+      "superado": true
+    },
+    {
+      "nombre": "cobre",
+      "filas": [
+        [
+          0,
+          10,
+          "ajuste"
+        ],
+        [
+          1,
+          18,
+          "ajuste"
+        ],
+        [
+          2,
+          26,
+          "ajuste"
+        ],
+        [
+          3,
+          27,
+          "ajuste"
+        ],
+        [
+          4,
+          27,
+          "ajuste"
+        ],
+        [
+          5,
+          27,
+          "prueba"
+        ],
+        [
+          6,
+          27,
+          "prueba"
+        ],
+        [
+          7,
+          27,
+          "prueba"
+        ]
+      ],
+      "orden": "/entrena cobre 0,10 1,18 2,26 3,27 4,27 | 5,27 6,27 7,27",
+      "contraste": "/entrena cobreb 0,10 1,18 2,26 3,27 4,27 | 5,27 6,28 7,27",
+      "pasos": [
+        {
+          "id": "IR-026",
+          "estado": "answer",
+          "resultado": []
+        }
+      ],
+      "prueba": [
+        {
+          "x": 11,
+          "y": 27,
+          "orden": "/predice cobre 11",
+          "conPerfil": "y = mín(8x + 10, 27) · Para x = 11 predigo 27. Es una extrapolación.",
+          "sinPerfil": "FRANKY · Modelo desconocido. Usa /leyes.",
+          "acierto": true
+        },
+        {
+          "x": 31,
+          "y": 27,
+          "orden": "/predice cobre 31",
+          "conPerfil": "y = mín(8x + 10, 27) · Para x = 31 predigo 27. Es una extrapolación.",
+          "sinPerfil": "FRANKY · Modelo desconocido. Usa /leyes.",
+          "acierto": true
+        },
+        {
+          "x": 48,
+          "y": 27,
+          "orden": "/predice cobre 48",
+          "conPerfil": "y = mín(8x + 10, 27) · Para x = 48 predigo 27. Es una extrapolación.",
+          "sinPerfil": "FRANKY · Modelo desconocido. Usa /leyes.",
+          "acierto": true
+        }
+      ],
+      "entrenamiento": "y = mín(8x + 10, 27) · 3/3 predicciones exactas en reserva. Es una hipótesis dentro de los modelos ensayados. Guardé cobre. Prueba /predice cobre 12.",
+      "refutacion": "y = mín(8x + 10, 27) falla en x = 6. Observé 28 y esperaba 27. No guardé el modelo.",
+      "guardado": {
+        "modelo": {
+          "a": 8,
+          "b": 10,
+          "tope": 27
+        },
+        "formula": "y = mín(8x + 10, 27)",
+        "dominio": [
+          0,
+          4
+        ],
+        "ajuste": 5,
+        "prueba": 3
+      },
+      "rechaza": true,
+      "superado": true
+    },
+    {
+      "nombre": "marfil",
+      "filas": [
+        [
+          0,
+          1,
+          "ajuste"
+        ],
+        [
+          1,
+          5,
+          "ajuste"
+        ],
+        [
+          2,
+          2,
+          "ajuste"
+        ],
+        [
+          3,
+          6,
+          "ajuste"
+        ],
+        [
+          4,
+          3,
+          "ajuste"
+        ],
+        [
+          5,
+          0,
+          "prueba"
+        ],
+        [
+          6,
+          4,
+          "prueba"
+        ],
+        [
+          7,
+          1,
+          "prueba"
+        ]
+      ],
+      "orden": "/entrena marfil 0,1 1,5 2,2 3,6 4,3 | 5,0 6,4 7,1",
+      "contraste": "/entrena marfilb 0,1 1,5 2,2 3,6 4,3 | 5,0 6,5 7,1",
+      "pasos": [
+        {
+          "id": "IR-026",
+          "estado": "answer",
+          "resultado": []
+        }
+      ],
+      "prueba": [
+        {
+          "x": 11,
+          "y": 3,
+          "orden": "/predice marfil 11",
+          "conPerfil": "y = (4x + 1) mod 7 · Para x = 11 predigo 3. Es una extrapolación.",
+          "sinPerfil": "FRANKY · Modelo desconocido. Usa /leyes.",
+          "acierto": true
+        },
+        {
+          "x": 31,
+          "y": 6,
+          "orden": "/predice marfil 31",
+          "conPerfil": "y = (4x + 1) mod 7 · Para x = 31 predigo 6. Es una extrapolación.",
+          "sinPerfil": "FRANKY · Modelo desconocido. Usa /leyes.",
+          "acierto": true
+        },
+        {
+          "x": 48,
+          "y": 4,
+          "orden": "/predice marfil 48",
+          "conPerfil": "y = (4x + 1) mod 7 · Para x = 48 predigo 4. Es una extrapolación.",
+          "sinPerfil": "FRANKY · Modelo desconocido. Usa /leyes.",
+          "acierto": true
+        }
+      ],
+      "entrenamiento": "y = (4x + 1) mod 7 · 3/3 predicciones exactas en reserva. Es una hipótesis dentro de los modelos ensayados. Guardé marfil. Prueba /predice marfil 12.",
+      "refutacion": "y = (4x + 1) mod 7 falla en x = 6. Observé 5 y esperaba 4. No guardé el modelo.",
+      "guardado": {
+        "modelo": {
+          "a": 4,
+          "b": 1,
+          "modulo": 7
+        },
+        "formula": "y = (4x + 1) mod 7",
+        "dominio": [
+          0,
+          4
+        ],
+        "ajuste": 5,
+        "prueba": 3
+      },
+      "rechaza": true,
+      "superado": true
+    }
+  ],
+  "cadena": {
+    "receta": "I-07 a b c d | IR-146 @1 divisor",
+    "orden": "/aplica caja a=24 b=13 c=0 d=0 divisor=7",
+    "formacion": "Guardé la secuencia caja. Está pendiente de probar con datos. Cada paso conserva sus límites.\n/aplica caja a=? b=? c=? d=? divisor=?",
+    "conPerfil": "Combinación · caja\n  Paso 1 · i2:sum → 37\n  Paso 2 · ir:IR-146 → [5,2]\nResultado · [5,2]\nPrueba /cambia campo=valor o /limite campo.",
+    "sinPerfil": "No encuentro una habilidad aprendida con ese nombre.",
+    "recuperada": true
+  }
+}

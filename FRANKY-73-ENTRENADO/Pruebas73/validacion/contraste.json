@@ -1,0 +1,363 @@
+{
+  "res": {
+    "anomalia/71": {
+      "n": 10000,
+      "exactas": 0,
+      "yaVistas": 0,
+      "abstenciones": 1380,
+      "incorrectas": 8620,
+      "incorrectasAlta": 0,
+      "solicitaControl": 0
+    },
+    "anomalia/72": {
+      "n": 10000,
+      "exactas": 1380,
+      "yaVistas": 1380,
+      "abstenciones": 0,
+      "incorrectas": 8620,
+      "incorrectasAlta": 0,
+      "solicitaControl": 8965
+    },
+    "anomalia/72 ampliado": {
+      "n": 10000,
+      "exactas": 1380,
+      "yaVistas": 1380,
+      "abstenciones": 0,
+      "incorrectas": 8620,
+      "incorrectasAlta": 0,
+      "solicitaControl": 10000
+    },
+    "salto/71": {
+      "n": 10000,
+      "exactas": 0,
+      "yaVistas": 0,
+      "abstenciones": 0,
+      "incorrectas": 10000,
+      "incorrectasAlta": 0,
+      "solicitaControl": 0
+    },
+    "salto/72": {
+      "n": 10000,
+      "exactas": 0,
+      "yaVistas": 0,
+      "abstenciones": 0,
+      "incorrectas": 10000,
+      "incorrectasAlta": 0,
+      "solicitaControl": 10000
+    },
+    "salto/72 ampliado": {
+      "n": 10000,
+      "exactas": 10000,
+      "yaVistas": 0,
+      "abstenciones": 0,
+      "incorrectas": 0,
+      "incorrectasAlta": 0,
+      "solicitaControl": 10000
+    }
+  },
+  "distintos": {
+    "anomalia": 3857,
+    "salto": 133
+  },
+  "localizacion": {
+    "aciertos": 10000,
+    "falsos": 0,
+    "n": 10000
+  },
+  "ejemplos": [
+    {
+      "k": "anomalia/71",
+      "datos": [
+        [
+          -10,
+          21
+        ],
+        [
+          1,
+          -12
+        ],
+        [
+          0,
+          -9
+        ],
+        [
+          3,
+          -18
+        ],
+        [
+          -23,
+          60
+        ],
+        [
+          21,
+          -72
+        ]
+      ],
+      "objetivo": 34,
+      "p": {
+        "valor": 33
+      }
+    },
+    {
+      "k": "anomalia/72",
+      "datos": [
+        [
+          -10,
+          21
+        ],
+        [
+          1,
+          -12
+        ],
+        [
+          0,
+          -9
+        ],
+        [
+          3,
+          -18
+        ],
+        [
+          -23,
+          60
+        ],
+        [
+          21,
+          -72
+        ]
+      ],
+      "objetivo": 34,
+      "p": {
+        "estado": "hipotesis",
+        "valor": 33,
+        "confianza": 0.384,
+        "evidencia": [
+          {
+            "formula": "−3·x−9",
+            "soporte": 6,
+            "errores": [],
+            "x": -14,
+            "pronostico": 33
+          }
+        ],
+        "pregunta": "¿Qué salida observas para x = 23?",
+        "motivo": "Predicción de una regla compatible dentro del intervalo observado."
+      }
+    },
+    {
+      "k": "anomalia/72 ampliado",
+      "datos": [
+        [
+          -10,
+          21
+        ],
+        [
+          1,
+          -12
+        ],
+        [
+          0,
+          -9
+        ],
+        [
+          3,
+          -18
+        ],
+        [
+          -23,
+          60
+        ],
+        [
+          21,
+          -72
+        ],
+        [
+          -29,
+          78
+        ],
+        [
+          -18,
+          45
+        ],
+        [
+          17,
+          -60
+        ],
+        [
+          19,
+          -66
+        ],
+        [
+          20,
+          -69
+        ],
+        [
+          26,
+          -87
+        ]
+      ],
+      "objetivo": 34,
+      "p": {
+        "estado": "hipotesis",
+        "valor": 33,
+        "confianza": 0.563,
+        "evidencia": [
+          {
+            "formula": "−3·x−9",
+            "soporte": 12,
+            "errores": [],
+            "x": -14,
+            "pronostico": 33
+          }
+        ],
+        "pregunta": "¿Qué salida observas para x = 29?",
+        "motivo": "Predicción de una regla compatible dentro del intervalo observado."
+      }
+    },
+    {
+      "k": "salto/71",
+      "datos": [
+        [
+          -10,
+          21
+        ],
+        [
+          1,
+          -12
+        ],
+        [
+          0,
+          -9
+        ],
+        [
+          3,
+          -18
+        ],
+        [
+          -23,
+          60
+        ],
+        [
+          21,
+          -72
+        ]
+      ],
+      "objetivo": -209,
+      "p": {
+        "valor": -309
+      }
+    },
+    {
+      "k": "salto/72",
+      "datos": [
+        [
+          -10,
+          21
+        ],
+        [
+          1,
+          -12
+        ],
+        [
+          0,
+          -9
+        ],
+        [
+          3,
+          -18
+        ],
+        [
+          -23,
+          60
+        ],
+        [
+          21,
+          -72
+        ]
+      ],
+      "objetivo": -209,
+      "p": {
+        "estado": "hipotesis",
+        "valor": -309,
+        "confianza": 0.202,
+        "evidencia": [
+          {
+            "formula": "−3·x−9",
+            "soporte": 6,
+            "errores": [],
+            "x": 100,
+            "pronostico": -309
+          }
+        ],
+        "pregunta": "¿Qué salida observas para x = 60?",
+        "motivo": "Extrapolación fuera del intervalo medido. Puede haber cambios aún sin observar."
+      }
+    },
+    {
+      "k": "salto/72 ampliado",
+      "datos": [
+        [
+          -10,
+          21
+        ],
+        [
+          1,
+          -12
+        ],
+        [
+          0,
+          -9
+        ],
+        [
+          3,
+          -18
+        ],
+        [
+          -23,
+          60
+        ],
+        [
+          21,
+          -72
+        ],
+        [
+          40,
+          -29
+        ],
+        [
+          59,
+          -86
+        ],
+        [
+          86,
+          -167
+        ],
+        [
+          91,
+          -182
+        ],
+        [
+          98,
+          -203
+        ]
+      ],
+      "objetivo": -209,
+      "p": {
+        "estado": "hipotesis",
+        "valor": -209,
+        "confianza": 0.473,
+        "evidencia": [
+          {
+            "formula": "−3·x−9 si x ≤ 21, −3·x+91 si x ≥ 40",
+            "soporte": 11,
+            "errores": [],
+            "x": 100,
+            "pronostico": -209
+          }
+        ],
+        "pregunta": "¿Qué salida observas para x = 99?",
+        "motivo": "Extrapolación fuera del intervalo medido. Puede haber cambios aún sin observar."
+      }
+    }
+  ]
+}

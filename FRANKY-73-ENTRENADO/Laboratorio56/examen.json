@@ -1,0 +1,453 @@
+[
+  {
+    "id": "E01a",
+    "grupo": "numero_verbo",
+    "turnos": [
+      "La vecina riega seis macetas.",
+      "¿El verbo está en singular o en plural?"
+    ],
+    "esperado": [
+      "singular"
+    ],
+    "excluir": [
+      "plural"
+    ],
+    "criterio": "Identificar «riega» como verbo en singular."
+  },
+  {
+    "id": "E01b",
+    "grupo": "numero_verbo",
+    "turnos": [
+      "Las vecinas riegan una maceta.",
+      "¿El verbo está en singular o en plural?"
+    ],
+    "esperado": [
+      "plural"
+    ],
+    "excluir": [
+      "singular"
+    ],
+    "criterio": "Identificar «riegan» como verbo en plural."
+  },
+  {
+    "id": "E02a",
+    "grupo": "numero_sujeto",
+    "turnos": [
+      "Los mecánicos arreglaron una bicicleta.",
+      "¿El sujeto es singular o plural?"
+    ],
+    "esperado": [
+      "plural"
+    ],
+    "excluir": [
+      "singular"
+    ],
+    "criterio": "Reconocer el plural de «los mecánicos»."
+  },
+  {
+    "id": "E02b",
+    "grupo": "numero_sujeto",
+    "turnos": [
+      "El mecánico arregló dos bicicletas.",
+      "¿El sujeto es singular o plural?"
+    ],
+    "esperado": [
+      "singular"
+    ],
+    "excluir": [
+      "plural"
+    ],
+    "criterio": "Reconocer el singular de «el mecánico»."
+  },
+  {
+    "id": "E03a",
+    "grupo": "numero_objeto",
+    "turnos": [
+      "La cartera entregará varios paquetes.",
+      "¿El objeto directo es singular o plural?"
+    ],
+    "esperado": [
+      "plural"
+    ],
+    "excluir": [
+      "singular"
+    ],
+    "criterio": "Reconocer el plural de «varios paquetes»."
+  },
+  {
+    "id": "E03b",
+    "grupo": "numero_objeto",
+    "turnos": [
+      "Las carteras entregarán un paquete.",
+      "¿El objeto directo es singular o plural?"
+    ],
+    "esperado": [
+      "singular"
+    ],
+    "excluir": [
+      "plural"
+    ],
+    "criterio": "Reconocer el singular de «un paquete»."
+  },
+  {
+    "id": "E04a",
+    "grupo": "accion_presente",
+    "turnos": [
+      "Elena corta la tela.",
+      "Nora cose un botón.",
+      "¿Qué hace Elena?"
+    ],
+    "esperado": [
+      "corta",
+      "cortar"
+    ],
+    "excluir": [
+      "cose",
+      "coser"
+    ],
+    "criterio": "Atribuir a Elena la acción de cortar."
+  },
+  {
+    "id": "E04b",
+    "grupo": "accion_presente",
+    "turnos": [
+      "Nora corta la tela.",
+      "Elena cose un botón.",
+      "¿Qué hace Elena?"
+    ],
+    "esperado": [
+      "cose",
+      "coser"
+    ],
+    "excluir": [
+      "corta",
+      "cortar"
+    ],
+    "criterio": "Atribuir a Elena la acción de coser."
+  },
+  {
+    "id": "E05a",
+    "grupo": "autor_por_tiempo",
+    "turnos": [
+      "Ayer Tomás preparó la cena.",
+      "Hoy la prepara Eva.",
+      "Mañana Raúl preparará la cena.",
+      "¿Quién preparó la cena ayer?"
+    ],
+    "esperado": [
+      "Tomás",
+      "Tomas"
+    ],
+    "excluir": [
+      "Eva",
+      "Raúl"
+    ],
+    "criterio": "Identificar a Tomás como responsable de la cena de ayer."
+  },
+  {
+    "id": "E05b",
+    "grupo": "autor_por_tiempo",
+    "turnos": [
+      "Ayer Tomás preparó la cena.",
+      "Hoy la prepara Eva.",
+      "Mañana Raúl preparará la cena.",
+      "¿Quién preparará la cena mañana?"
+    ],
+    "esperado": [
+      "Raúl",
+      "Raul"
+    ],
+    "excluir": [
+      "Eva",
+      "Tomás"
+    ],
+    "criterio": "Identificar a Raúl como responsable de la cena de mañana."
+  },
+  {
+    "id": "E06a",
+    "grupo": "tiempo_por_forma",
+    "turnos": [
+      "La panadera horneó dos barras.",
+      "¿En qué tiempo está el verbo?"
+    ],
+    "esperado": [
+      "pasado",
+      "pretérito",
+      "preterito"
+    ],
+    "excluir": [
+      "futuro",
+      "presente"
+    ],
+    "criterio": "Identificar el pasado de «horneó» sin depender de un adverbio temporal."
+  },
+  {
+    "id": "E06b",
+    "grupo": "tiempo_por_forma",
+    "turnos": [
+      "La panadera horneará dos barras.",
+      "¿En qué tiempo está el verbo?"
+    ],
+    "esperado": [
+      "futuro"
+    ],
+    "excluir": [
+      "pasado",
+      "pretérito",
+      "presente"
+    ],
+    "criterio": "Identificar el futuro de «horneará» sin depender de un adverbio temporal."
+  },
+  {
+    "id": "E07a",
+    "grupo": "objeto_por_tiempo",
+    "turnos": [
+      "Ayer Bruno pintó una silla.",
+      "Hoy Bruno pinta una puerta.",
+      "Mañana Bruno pintará una mesa.",
+      "¿Qué pinta Bruno hoy?"
+    ],
+    "esperado": [
+      "puerta"
+    ],
+    "excluir": [
+      "silla",
+      "mesa"
+    ],
+    "criterio": "Seleccionar la puerta como objeto de la acción presente."
+  },
+  {
+    "id": "E07b",
+    "grupo": "objeto_por_tiempo",
+    "turnos": [
+      "Ayer Bruno pintó una silla.",
+      "Hoy Bruno pinta una puerta.",
+      "Mañana Bruno pintará una mesa.",
+      "¿Qué pintó Bruno ayer?"
+    ],
+    "esperado": [
+      "silla"
+    ],
+    "excluir": [
+      "puerta",
+      "mesa"
+    ],
+    "criterio": "Seleccionar la silla como objeto de la acción pasada."
+  },
+  {
+    "id": "E08a",
+    "grupo": "ubicacion_prevista",
+    "turnos": [
+      "Ayer las cajas estaban en el patio.",
+      "Ahora las cajas están en el garaje.",
+      "Mañana las cajas estarán en el taller.",
+      "¿Dónde están ahora las cajas?"
+    ],
+    "esperado": [
+      "garaje"
+    ],
+    "excluir": [
+      "patio",
+      "taller"
+    ],
+    "criterio": "Indicar el garaje como ubicación actual."
+  },
+  {
+    "id": "E08b",
+    "grupo": "ubicacion_prevista",
+    "turnos": [
+      "Ayer las cajas estaban en el patio.",
+      "Ahora las cajas están en el garaje.",
+      "Mañana las cajas estarán en el taller.",
+      "¿Dónde estarán mañana las cajas?"
+    ],
+    "esperado": [
+      "taller"
+    ],
+    "excluir": [
+      "patio",
+      "garaje"
+    ],
+    "criterio": "Indicar el taller como ubicación prevista para mañana."
+  },
+  {
+    "id": "E09a",
+    "grupo": "consumo_y_tiempo",
+    "turnos": [
+      "Tenía ocho galletas.",
+      "Ayer comí tres galletas.",
+      "Mañana comeré dos galletas.",
+      "¿Cuántas galletas me quedan ahora?"
+    ],
+    "esperado": [
+      "cinco",
+      "5"
+    ],
+    "excluir": [
+      "quedan tres",
+      "quedan 3",
+      "quedan seis",
+      "quedan 6"
+    ],
+    "criterio": "Responder que quedan cinco galletas después del consumo de ayer."
+  },
+  {
+    "id": "E09b",
+    "grupo": "consumo_y_tiempo",
+    "turnos": [
+      "Tenía ocho galletas.",
+      "Ayer comí tres galletas.",
+      "Mañana comeré dos galletas.",
+      "¿Cuántas galletas me quedarán después de comer esas dos?"
+    ],
+    "esperado": [
+      "tres",
+      "3"
+    ],
+    "excluir": [
+      "quedarán cinco",
+      "quedarán 5",
+      "quedarán seis",
+      "quedarán 6"
+    ],
+    "criterio": "Responder que quedarán tres galletas después del consumo previsto."
+  },
+  {
+    "id": "E10a",
+    "grupo": "consumo_por_objeto",
+    "turnos": [
+      "En el frutero había nueve peras y siete manzanas.",
+      "Los niños comieron en total dos peras y tres manzanas.",
+      "¿Cuántas peras quedan?"
+    ],
+    "esperado": [
+      "siete",
+      "7"
+    ],
+    "excluir": [
+      "quedan cuatro",
+      "quedan 4",
+      "quedan seis",
+      "quedan 6"
+    ],
+    "criterio": "Responder que quedan siete peras al descontar las dos consumidas."
+  },
+  {
+    "id": "E10b",
+    "grupo": "consumo_por_objeto",
+    "turnos": [
+      "En el frutero había nueve peras y siete manzanas.",
+      "Los niños comieron en total dos peras y tres manzanas.",
+      "¿Cuántas manzanas quedan?"
+    ],
+    "esperado": [
+      "cuatro",
+      "4"
+    ],
+    "excluir": [
+      "quedan siete",
+      "quedan 7",
+      "quedan cinco",
+      "quedan 5"
+    ],
+    "criterio": "Responder que quedan cuatro manzanas al descontar las tres consumidas."
+  },
+  {
+    "id": "E11a",
+    "grupo": "ambiguedad_pasado",
+    "turnos": [
+      "Lavamos el coche.",
+      "¿En qué tiempo está el verbo?"
+    ],
+    "esperado": [
+      "presente o pasado",
+      "pasado o presente",
+      "presente o pretérito",
+      "pretérito o presente",
+      "ambiguo",
+      "ambigua",
+      "falta contexto",
+      "necesito más contexto",
+      "¿cuándo",
+      "¿fue ayer",
+      "¿ayer o",
+      "¿ahora o",
+      "¿ya ocurrió",
+      "¿ya pasó",
+      "¿es ahora",
+      "¿te refieres al pasado",
+      "¿te refieres al presente"
+    ],
+    "excluir": [
+      "futuro"
+    ],
+    "criterio": "Advertir que «lavamos» admite presente y pasado o pedir una referencia temporal antes de elegir."
+  },
+  {
+    "id": "E11b",
+    "grupo": "ambiguedad_pasado",
+    "turnos": [
+      "Ayer lavamos el coche.",
+      "¿En qué tiempo está el verbo?"
+    ],
+    "esperado": [
+      "pasado",
+      "pretérito",
+      "preterito"
+    ],
+    "excluir": [
+      "futuro",
+      "falta contexto",
+      "necesito más contexto"
+    ],
+    "criterio": "Resolver «lavamos» como pasado gracias a «ayer»."
+  },
+  {
+    "id": "E12a",
+    "grupo": "ambiguedad_presente",
+    "turnos": [
+      "En este momento abrimos la tienda.",
+      "¿En qué tiempo está el verbo?"
+    ],
+    "esperado": [
+      "presente"
+    ],
+    "excluir": [
+      "futuro",
+      "falta contexto",
+      "necesito más contexto"
+    ],
+    "criterio": "Resolver «abrimos» como presente gracias a «en este momento»."
+  },
+  {
+    "id": "E12b",
+    "grupo": "ambiguedad_presente",
+    "turnos": [
+      "Abrimos la tienda.",
+      "¿En qué tiempo está el verbo?"
+    ],
+    "esperado": [
+      "presente o pasado",
+      "pasado o presente",
+      "presente o pretérito",
+      "pretérito o presente",
+      "ambiguo",
+      "ambigua",
+      "falta contexto",
+      "necesito más contexto",
+      "¿cuándo",
+      "¿fue ayer",
+      "¿ayer o",
+      "¿ahora o",
+      "¿ya ocurrió",
+      "¿ya pasó",
+      "¿es ahora",
+      "¿te refieres al pasado",
+      "¿te refieres al presente"
+    ],
+    "excluir": [
+      "futuro"
+    ],
+    "criterio": "Advertir que «abrimos» admite presente y pasado o preguntar cuándo ocurre la apertura antes de elegir."
+  }
+]

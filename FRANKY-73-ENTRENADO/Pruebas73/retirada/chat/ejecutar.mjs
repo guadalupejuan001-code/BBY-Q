@@ -1,0 +1,12 @@
+import { correr } from '../../../Laboratorio60/lotes.mjs';
+import { fileURLToPath } from 'node:url';
+import { isAbsolute } from 'node:path';
+import { writeFileSync } from 'node:fs';
+import { casos } from './reserva.mjs';
+const [version, ruta] = process.argv.slice(2);
+if (!(version==='B' && !ruta || version==='A' && ruta && isAbsolute(ruta))) throw Error('Uso: node ejecutar.mjs B | node ejecutar.mjs A /ruta/absoluta/reverse.mjs');
+const destino = version==='B' ? fileURLToPath(new URL('../../../codigo37/app/reverse.mjs',import.meta.url)) : ruta;
+const datos = await correr(destino,casos.map(c=>c.turnos),{lote:40,paralelo:1});
+if(datos.length!==casos.length || datos.some((r,i)=>!Array.isArray(r) || r.length!==casos[i].turnos.length || r.some(t=>typeof t!=='string'))) throw Error('Respuestas incompatibles');
+const salida=casos.map(({caso,turnos},i)=>({caso,turnos,respuestas:datos[i]}));
+writeFileSync(new URL(version+'.json',import.meta.url),JSON.stringify(salida,null,2)+'\n');

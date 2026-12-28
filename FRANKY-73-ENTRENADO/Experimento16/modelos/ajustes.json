@@ -1,0 +1,62 @@
+[
+  {
+    "estado": "ajuste único en la gramática",
+    "candidatos": 126,
+    "compatibles": 1,
+    "expr": "x + y * 256"
+  },
+  {
+    "estado": "ajuste único en la gramática",
+    "candidatos": 127,
+    "compatibles": 1,
+    "expr": "x >= 4278190080LL && x < 4280287232LL"
+  },
+  {
+    "estado": "ajuste único en la gramática",
+    "candidatos": 146,
+    "compatibles": 1,
+    "expr": "y > 0 && x < 4280287232LL && (x >= 4278190080LL || y > 4278190080LL - x)"
+  },
+  {
+    "estado": "ajuste único en la gramática",
+    "candidatos": 127,
+    "compatibles": 1,
+    "expr": "x >= 3758096384LL && x < 3791646721LL"
+  },
+  {
+    "estado": "ajuste único en la gramática",
+    "candidatos": 126,
+    "compatibles": 1,
+    "expr": "y ? (x + y - 1) / 512 - x / 512 + 1 : 0"
+  },
+  {
+    "estado": "ajuste único en la gramática",
+    "candidatos": 126,
+    "compatibles": 1,
+    "expr": "y ? (x + y - 1) / 128 - x / 128 + 1 : 0"
+  },
+  {
+    "estado": "ajuste único en la gramática",
+    "candidatos": 146,
+    "compatibles": 1,
+    "expr": "x >= 128 && x < 180 && y > 0 && y <= 4 && (y & (y - 1)) == 0 && y <= 180 - x && x % 4 + y <= 4"
+  },
+  {
+    "estado": "ajuste único en la gramática",
+    "candidatos": 841,
+    "compatibles": 1,
+    "expr": "x > 0 && x <= 1920 && y > 0 && y <= 1080 && z >= 4 * x && z % 4 == 0 && std::uint64_t(z) * y <= 16777216ULL"
+  },
+  {
+    "estado": "ajuste único en la gramática",
+    "candidatos": 126,
+    "compatibles": 1,
+    "expr": "static_cast<std::uint8_t>(std::clamp<I>(x, -256, 255))"
+  },
+  {
+    "estado": "ajuste único en la gramática",
+    "candidatos": 126,
+    "compatibles": 1,
+    "expr": "static_cast<std::uint8_t>(std::clamp<I>(y, -256, 255))"
+  }
+]

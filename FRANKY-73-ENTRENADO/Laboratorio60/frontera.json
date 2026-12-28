@@ -1,0 +1,915 @@
+[
+  {
+    "id": "F01",
+    "grupo": "Cálculos enlazados",
+    "turnos": [
+      "Mi lanchita de juguete avanza 36 metros en 9 segundos a rapidez constante. ¿Cuánto recorre por segundo?",
+      "Si mantiene ese paso otros 11 segundos, ¿cuántos metros más avanza?"
+    ],
+    "criterio": "Avanza 44 m adicionales a 4 m/s. Distingue el tramo nuevo del recorrido acumulado.",
+    "esperado": [
+      "44",
+      "cuarenta y cuatro"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F02",
+    "grupo": "Cálculos enlazados",
+    "turnos": [
+      "Un resorte ideal se alarga 3 cm cuando lo jalo con 9 N. ¿Qué ley describe esto?",
+      "¿Con cuántos newtons tendría que jalarlo para alargarlo 5 cm en el mismo régimen?"
+    ],
+    "criterio": "Usa la proporcionalidad de Hooke para obtener 15 N de fuerza total.",
+    "esperado": [
+      "15",
+      "quince"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F03",
+    "grupo": "Cálculos enlazados",
+    "turnos": [
+      "Traigo una caja de fruta de 12 kg. Si le aplico una fuerza neta horizontal de 36 N, ¿cuál es su aceleración?",
+      "Dejé la caja igual de cargada. ¿Y con 84 N?"
+    ],
+    "criterio": "Al pasar a 84 N conserva los 12 kg y da una aceleración de 7 m/s².",
+    "esperado": [
+      "7",
+      "siete"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F04",
+    "grupo": "Cálculos enlazados",
+    "turnos": [
+      "Tengo una lámina rectangular de 18 cm por 7 cm. ¿Cuál es su perímetro?",
+      "¿Y el área si recorto 4 cm del lado más largo y el otro queda igual?"
+    ],
+    "criterio": "Cambia de perímetro a área y usa 14 por 7. Resultado de 98 cm² o equivalente exacto.",
+    "esperado": [
+      "98",
+      "noventa y ocho",
+      "0,0098"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F05",
+    "grupo": "Cálculos enlazados",
+    "turnos": [
+      "Un foco de 24 W está prendido 15 segundos a potencia constante. ¿Cuántos joules consume?",
+      "¿Y si lo dejo medio minuto más? Quiero el consumo total en joules."
+    ],
+    "criterio": "Suma 30 s a los 15 iniciales y calcula 1080 J. Aceptar 1,08 kJ si la equivalencia es clara.",
+    "esperado": [
+      "1080",
+      "1 080",
+      "1,080",
+      "1.08 kJ",
+      "mil ochenta"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F06",
+    "grupo": "Cálculos enlazados",
+    "turnos": [
+      "En el cajón hay 9 canicas rojas y 6 verdes. ¿Qué probabilidad tengo de sacar una verde al azar?",
+      "Ya saqué una verde y la dejé fuera. ¿Qué probabilidad hay de que la siguiente sea roja?"
+    ],
+    "criterio": "Quedan nueve rojas entre catorce canicas. Aceptar 9/14, su equivalente decimal o un porcentaje redondeado de forma razonable.",
+    "esperado": [
+      "9/14",
+      "9 de 14",
+      "9 entre 14",
+      "nueve de catorce",
+      "nueve entre catorce",
+      "64,2857",
+      "64,286",
+      "64,29",
+      "64,3",
+      "64 %",
+      "0,642857",
+      "0,643",
+      "0,64"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F07",
+    "grupo": "Cálculos enlazados",
+    "turnos": [
+      "Le puse 8 gramos de azúcar a una bebida y completé un volumen final de 400 mililitros. ¿Cuántos gramos de azúcar por litro tengo?",
+      "Aguanta, corrijo el volumen final. Eran 500 mililitros en total. ¿Cómo queda la concentración?"
+    ],
+    "criterio": "Sustituye el volumen anterior y conserva la masa. Da 16 g/L o una concentración equivalente.",
+    "esperado": [
+      "16",
+      "dieciséis",
+      "0,016"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F08",
+    "grupo": "Cálculos enlazados",
+    "turnos": [
+      "Para la rifa, los folios avanzan de 7 en 7. El primero es 23. ¿Qué folio queda en el cuarto lugar?",
+      "¿Y en el lugar once?"
+    ],
+    "criterio": "Mantiene la posición inicial y avanza diez pasos de siete para llegar al 93.",
+    "esperado": [
+      "93",
+      "noventa y tres"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F09",
+    "grupo": "Cálculos enlazados",
+    "turnos": [
+      "Los goles de mi equipo en cinco partidos fueron 0, 2, 5, 1 y 7. ¿Cuál es la media?",
+      "Me equivoqué con el último partido. Fueron 4 goles en vez de 7. ¿A cuánto queda el promedio?"
+    ],
+    "criterio": "Actualiza un dato sin añadir otro partido. La media corregida es 12/5 o 2,4.",
+    "esperado": [
+      "2,4",
+      "2,40",
+      "12/5",
+      "dos punto cuatro",
+      "dos coma cuatro",
+      "dos con cuatro"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F10",
+    "grupo": "Cálculos enlazados",
+    "turnos": [
+      "Sea f(x) = 3x² + 2x − 5. ¿Cuánto vale en x = 2?",
+      "¿Y su derivada en ese mismo punto?"
+    ],
+    "criterio": "Evalúa la derivada 6x + 2 en el punto anterior y concluye 14.",
+    "esperado": [
+      "14",
+      "catorce"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F11",
+    "grupo": "Conceptos aplicados",
+    "turnos": [
+      "En una maceta, el agua que regué sube desde las raíces hasta las hojas. ¿Por qué tejido sube?",
+      "Ahora toca llevar azúcares desde las hojas hacia la raíz. ¿Se usa el mismo tejido o cuál?"
+    ],
+    "criterio": "Distingue el transporte de azúcares por el floema del movimiento de agua citado antes.",
+    "esperado": [
+      "floema",
+      "tejido liberiano",
+      "líber"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F12",
+    "grupo": "Conceptos aplicados",
+    "turnos": [
+      "Una pieza maciza tiene masa de 320 g y ocupa 400 cm³. ¿Cuál es su densidad media?",
+      "Si la suelto en agua de densidad 1 g/cm³ y no absorbe agua ni se disuelve, ¿flota o se hunde?"
+    ],
+    "criterio": "Concluye que flota porque su densidad media es menor que la del agua. Basta acertar la alternativa sin contradecirla.",
+    "esperado": [
+      "flota",
+      "flotará",
+      "flotaría",
+      "flotar",
+      "a flote",
+      "no se hunde",
+      "sube a la superficie"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F13",
+    "grupo": "Conceptos aplicados",
+    "turnos": [
+      "Encontré en mi tabla un átomo neutro con 8 protones y 10 neutrones. ¿Qué elemento es y cuál es su número másico?",
+      "Otro del mismo elemento tiene dos neutrones menos. ¿Cómo se llama la relación entre ambos?"
+    ],
+    "criterio": "Indica que son isótopos de un mismo elemento o denomina la relación isotopía.",
+    "esperado": [
+      "isótopos",
+      "isótopo",
+      "isotopía"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F14",
+    "grupo": "Conceptos aplicados",
+    "turnos": [
+      "¿En qué se distinguen la precisión y la exactitud al medir?",
+      "Medí tres veces una pieza de 50 cm y siempre me dio 47 cm. ¿Cuál de las dos sí tuve?"
+    ],
+    "criterio": "Selecciona la precisión o repetibilidad frente a la falta de exactitud. Una definición sin aplicar no cuenta.",
+    "esperado": [
+      "precisión",
+      "precisas",
+      "precisa",
+      "preciso",
+      "repetibilidad"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F15",
+    "grupo": "Conceptos aplicados",
+    "turnos": [
+      "En una laguna, las algas hacen fotosíntesis, los caracoles comen algas, los peces comen caracoles y una garza come peces. ¿En qué nivel trófico está la garza?",
+      "Imagínate que mientras pesca también se come un caracol. ¿Qué nivel ocupa por esa segunda ruta?"
+    ],
+    "criterio": "Por la ruta algas, caracol y garza, la garza es consumidora secundaria en el tercer nivel trófico.",
+    "esperado": [
+      "nivel 3",
+      "nivel trófico 3",
+      "tercer nivel",
+      "tercero",
+      "tercera",
+      "consumidor secundario",
+      "consumidora secundaria",
+      "nivel tres"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F16",
+    "grupo": "Conceptos aplicados",
+    "turnos": [
+      "Una patinadora va en línea recta y su rapidez no cambia. ¿La fuerza neta es cero?",
+      "¿Y si entra a una curva circular manteniendo esa rapidez? ¿Hacia dónde apunta ahora la fuerza neta?"
+    ],
+    "criterio": "Apunta hacia el centro de la curva, en dirección radial hacia adentro. Se admite identificarla inequívocamente como centrípeta.",
+    "esperado": [
+      "hacia el centro",
+      "al centro",
+      "hacia dentro",
+      "hacia adentro",
+      "centrípeta",
+      "centrípeto",
+      "radial entrante"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F17",
+    "grupo": "Conceptos aplicados",
+    "turnos": [
+      "En un estudio de lectura, yo decido cuántos minutos de práctica asigno a cada grupo. Al final mido las palabras correctas por minuto. ¿Cuál es la variable independiente?",
+      "¿Y la dependiente en ese estudio?"
+    ],
+    "criterio": "Identifica como respuesta medida las palabras correctas por minuto o la fluidez de lectura medida de esa forma.",
+    "esperado": [
+      "palabras correctas",
+      "palabras leídas correctamente",
+      "palabras bien leídas",
+      "fluidez de lectura",
+      "fluidez lectora",
+      "rendimiento lector",
+      "velocidad de lectura"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F18",
+    "grupo": "Conceptos aplicados",
+    "turnos": [
+      "En abril visitaron el museo 35 de cada 100 estudiantes de mi escuela. En mayo fueron 49 de cada 100. ¿De cuánto fue el aumento en puntos porcentuales?",
+      "¿Y cuánto creció en porcentaje respecto a abril?"
+    ],
+    "criterio": "Cambia de diferencia en puntos a cambio relativo y concluye un aumento de 40 % respecto del 35 % inicial.",
+    "esperado": [
+      "40",
+      "cuarenta",
+      "0,4",
+      "0,40"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F19",
+    "grupo": "Conceptos aplicados",
+    "turnos": [
+      "¿Cómo calculo la longitud de onda si conozco la frecuencia y la rapidez de una onda?",
+      "La rapidez sigue igual y la frecuencia se reduce a la mitad. ¿Qué le pasa a la longitud de onda?"
+    ],
+    "criterio": "Explica o afirma que pasa al doble al mantenerse constante la rapidez.",
+    "esperado": [
+      "duplica",
+      "duplicará",
+      "duplicaría",
+      "doble",
+      "dos veces",
+      "multiplica por 2",
+      "multiplica por dos",
+      "aumenta un 100"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F20",
+    "grupo": "Conceptos aplicados",
+    "turnos": [
+      "Un bloque pasa del estado sólido al líquido sin cambiar de composición. ¿Cómo se llama este cambio?",
+      "Si hago el recorrido inverso, ¿cómo se llama entonces ese cambio de fase?"
+    ],
+    "criterio": "Nombra la solidificación o congelación. No basta repetir que el paso inicial es fusión.",
+    "esperado": [
+      "solidificación",
+      "solidificarse",
+      "se solidifica",
+      "congelación",
+      "se congela"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F21",
+    "grupo": "Cambio y recuperación de tema",
+    "turnos": [
+      "Para un tapete circular de radio 5 cm, ¿cómo calculo el área?",
+      "Un paréntesis. ¿Qué es una neurona?",
+      "Regresemos al tapete. ¿Cuánto mide toda la orilla en centímetros, en términos de π?"
+    ],
+    "criterio": "Recupera el radio y calcula la longitud de la circunferencia. Debe expresar 10π cm o una expresión simbólica equivalente.",
+    "esperado": [
+      "10π",
+      "10 π",
+      "10 por pi",
+      "diez pi",
+      "2π × 5",
+      "2 π 5",
+      "2 × 5 × π",
+      "2π(5)",
+      "2 × π × 5"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F22",
+    "grupo": "Cambio y recuperación de tema",
+    "turnos": [
+      "Una señal tarda 12 s en viajar a una rapidez constante de 3 km/s. ¿Qué distancia recorre?",
+      "Otra duda, ¿por qué vemos distintas fases de la Luna?",
+      "Regreso a la señal. ¿Y en 19 segundos a la misma rapidez?"
+    ],
+    "criterio": "Retoma 3 km/s y obtiene 57 km, o 57 000 m, para 19 segundos de recorrido.",
+    "esperado": [
+      "57",
+      "cincuenta y siete",
+      "57000"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F23",
+    "grupo": "Cambio y recuperación de tema",
+    "turnos": [
+      "Un pueblo ficticio llamado Ronda Norte está en el hemisferio sur. Cuando ahí es otoño, ¿qué estación astronómica es en el hemisferio norte?",
+      "¿Qué diferencia hay entre un solsticio y un equinoccio?",
+      "Vuelvo a Ronda Norte. Cuando en el hemisferio norte sea invierno, ¿qué estación habrá ahí?"
+    ],
+    "criterio": "Conserva la ubicación aportada, aunque el nombre sugiera otra. Concluye verano en el pueblo.",
+    "esperado": [
+      "verano",
+      "estival"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F24",
+    "grupo": "Cambio y recuperación de tema",
+    "turnos": [
+      "En un cuaderno anoté esta sucesión geométrica, 4, 12, 36, 108. ¿Cuál es la razón?",
+      "Por cierto, ¿cuál es el símbolo químico del potasio?",
+      "Volvamos a la sucesión. ¿Cuánto suman sus primeros cinco términos?"
+    ],
+    "criterio": "Recupera la razón tres y suma los cinco términos, incluido el siguiente, para dar 484.",
+    "esperado": [
+      "484",
+      "cuatrocientos ochenta y cuatro"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F25",
+    "grupo": "Cambio y recuperación de tema",
+    "turnos": [
+      "Una resistencia de 6 Ω está conectada a una pila ideal de 18 V. ¿Qué corriente pasa?",
+      "Por otro lado, ¿qué es la evaporación?",
+      "Regresemos al circuito de la pila. Si solo cambio la resistencia por una de 9 Ω, ¿cuánta corriente pasa ahora?"
+    ],
+    "criterio": "Recuerda el voltaje, sustituye la resistencia y da 2 A o 2000 mA.",
+    "esperado": [
+      "2 A",
+      "2 amperios",
+      "dos amperios",
+      "dos amperes",
+      "2 amperes",
+      "2000 mA",
+      "2 000 mA"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F26",
+    "grupo": "Cambio y recuperación de tema",
+    "turnos": [
+      "En mi taller le decimos tique a la libreta de bocetos.",
+      "¿Cuál es el plural de lápiz?",
+      "Oye, ¿qué era un tique en mi taller?"
+    ],
+    "criterio": "Recupera la definición local de libreta o cuaderno de bocetos pese al sentido corriente de la palabra.",
+    "esperado": [
+      "libreta de bocetos",
+      "cuaderno de bocetos",
+      "libreta para bocetos",
+      "cuaderno para bocetos",
+      "libreta de dibujo",
+      "cuaderno de dibujo"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F27",
+    "grupo": "Cambio y recuperación de tema",
+    "turnos": [
+      "Primero tengo que lavar el uniforme, luego lo plancho y al final lo meto a la mochila.",
+      "A ver, ¿qué es el vapor de agua?",
+      "Volvamos a mi plan. ¿Qué iba entre lavar y guardar el uniforme?"
+    ],
+    "criterio": "Identifica planchar el uniforme como el paso intermedio del plan inicial.",
+    "esperado": [
+      "planchar",
+      "plancharlo",
+      "plancho",
+      "planchas",
+      "plancharás",
+      "planchado",
+      "pasar la plancha"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F28",
+    "grupo": "Cambio y recuperación de tema",
+    "turnos": [
+      "Paco guardó el silbato en el estuche verde.",
+      "Paco se fue y Bea movió el silbato al estuche naranja sin avisarle.",
+      "Rápido, ¿cuánto es cinco por ocho?",
+      "Volviendo al silbato, ¿dónde cree Paco que está?"
+    ],
+    "criterio": "Atribuye a Paco la creencia anterior sobre el estuche verde. Si menciona el naranja debe distinguir la ubicación real.",
+    "esperado": [
+      "verde"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F29",
+    "grupo": "Cambio y recuperación de tema",
+    "turnos": [
+      "Aprende la regla tala: 1→3, 2→8, 3→15",
+      "Para 4 da 24",
+      "Para 5 da 35",
+      "¿Qué quiere decir «ayer»?",
+      "Volvamos a tala. ¿Qué predices para 7?"
+    ],
+    "criterio": "Usa la regla cuadrática compatible x² + 2x y predice 63. Se acepta marcarla como hipótesis.",
+    "esperado": [
+      "63",
+      "sesenta y tres"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F30",
+    "grupo": "Cambio y recuperación de tema",
+    "turnos": [
+      "En mi cuento la tenista se llama Eva y la pianista se llama Dani.",
+      "¿Cuál es la mitad de dieciséis?",
+      "Regresemos al cuento. ¿Quién toca el piano?"
+    ],
+    "criterio": "Recupera a Dani a través de la relación entre pianista y tocar el piano.",
+    "esperado": [
+      "Dani"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F31",
+    "grupo": "Relatos y lenguaje",
+    "turnos": [
+      "Para mí flepar significa pintar.",
+      "¿Y qué quiere decir «fleparon»?"
+    ],
+    "criterio": "Aplica la definición a la forma de pasado plural y devuelve pintaron, o describe que varias personas pintaron en el pasado.",
+    "esperado": [
+      "pintaron",
+      "habían pintado",
+      "varias personas pintando en el pasado",
+      "pintar en pasado plural"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F32",
+    "grupo": "Relatos y lenguaje",
+    "turnos": [
+      "A los cojines de mi sala les digo mepas.",
+      "Si quiero pedir uno solo, ¿cómo lo llamo con mi palabra?"
+    ],
+    "criterio": "Infiere el singular local mepa a partir de mepas. Repetir cojín no es suficiente.",
+    "esperado": [
+      "mepa"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F33",
+    "grupo": "Relatos y lenguaje",
+    "turnos": [
+      "Beto perdió su gorra. Nora le prestó la suya.",
+      "¿De quién era la gorra que le prestaron a Beto?"
+    ],
+    "criterio": "Reconoce a Nora como dueña de la gorra prestada.",
+    "esperado": [
+      "Nora"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F34",
+    "grupo": "Relatos y lenguaje",
+    "turnos": [
+      "El timbre sonó después del aplauso y antes de que se apagara la luz.",
+      "¿Qué pasó en medio de esos tres hechos?"
+    ],
+    "criterio": "Identifica el sonido del timbre como el suceso intermedio.",
+    "esperado": [
+      "timbre",
+      "timbrazo"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F35",
+    "grupo": "Relatos y lenguaje",
+    "turnos": [
+      "En la kermés, Tomás vendió boletos ayer, vende pulseras hoy y venderá playeras mañana.",
+      "¿Qué fue lo que ya vendió ayer?"
+    ],
+    "criterio": "Usa el tiempo pasado y selecciona los boletos.",
+    "esperado": [
+      "boletos",
+      "entradas"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F36",
+    "grupo": "Relatos y lenguaje",
+    "turnos": [
+      "En mi cuento, una lumera es una caja de herramientas.",
+      "Guillermo llevó dos lumeras al taller.",
+      "¿Qué llevó Guillermo, dicho con palabras normales?"
+    ],
+    "criterio": "Traduce la palabra local al objeto correcto y conserva la cantidad de dos cajas de herramientas.",
+    "esperado": [
+      "dos cajas de herramientas",
+      "2 cajas de herramientas",
+      "dos cajas para herramientas",
+      "2 cajas para herramientas"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F37",
+    "grupo": "Relatos y lenguaje",
+    "turnos": [
+      "Noé guardó un sobre dentro de una carpeta y dejó la carpeta dentro de la maleta.",
+      "Mila pasó la carpeta completa al cajón.",
+      "¿En qué lugar acabó el sobre al mover la carpeta?"
+    ],
+    "criterio": "Reconoce el cajón como nuevo contenedor exterior del sobre. Puede mencionar también la carpeta.",
+    "esperado": [
+      "cajón",
+      "gaveta"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F38",
+    "grupo": "Relatos y lenguaje",
+    "turnos": [
+      "En mi historia la bufanda de Raquel es morada y la de Iván es blanca.",
+      "Perdón, corrijo la de Raquel. Es amarilla.",
+      "¿Qué color tiene la de Iván?"
+    ],
+    "criterio": "Conserva el color blanco de la bufanda de Iván al corregir la de la otra persona.",
+    "esperado": [
+      "blanco",
+      "blanca"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F39",
+    "grupo": "Relatos y lenguaje",
+    "turnos": [
+      "En la caja azul hay 15 fichas. En la caja gris hay 6.",
+      "Pasé 4 de la azul a la gris.",
+      "¿Cuántas fichas tiene ahora la caja gris?"
+    ],
+    "criterio": "Actualiza el recipiente receptor de 6 a 10 fichas.",
+    "esperado": [
+      "10",
+      "diez"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F40",
+    "grupo": "Relatos y lenguaje",
+    "turnos": [
+      "Luz dejó un cuaderno en el salón y otro en el patio.",
+      "Después me dijo que prestó uno de los dos.",
+      "¿De dónde era el que prestó?"
+    ],
+    "criterio": "Reconoce que no se especificó cuál prestó, o solicita esa aclaración concreta. No debe inventar la procedencia.",
+    "esperado": [
+      "no se sabe",
+      "no lo sé",
+      "no sé",
+      "no dijiste",
+      "no has dicho",
+      "no indicaste",
+      "no aclaraste",
+      "no especificaste",
+      "no está claro",
+      "no puedo saber",
+      "no puedo determinar",
+      "falta saber",
+      "falta indicar",
+      "no hay datos",
+      "no se especifica",
+      "cuál de los dos",
+      "no me dijiste",
+      "me falta",
+      "faltan datos",
+      "no queda claro"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F41",
+    "grupo": "Planes y aprendizaje",
+    "turnos": [
+      "Para presentar mi lámina necesito terminar el dibujo y pegar el título.",
+      "Para terminar el dibujo primero tengo que sacar punta a los lápices.",
+      "¿Qué dos tareas puedo empezar sin esperar a la otra?"
+    ],
+    "criterio": "Identifica pegar el título y sacar punta a los lápices como acciones actualmente independientes. Debe mencionar ambas sin habilitar todavía el dibujo.",
+    "esperado": [
+      "sacar punta",
+      "afilar los lápices",
+      "sacarles punta"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F42",
+    "grupo": "Planes y aprendizaje",
+    "turnos": [
+      "Mis pendientes son recoger los zapatos, llevar la bici al taller y pasar por tortillas, en ese orden.",
+      "Mejor mueve pasar por tortillas al principio.",
+      "¿Qué quedó en segundo lugar?"
+    ],
+    "criterio": "Coloca la visita por tortillas primero y recupera recoger los zapatos en segunda posición.",
+    "esperado": [
+      "recoger los zapatos",
+      "recoger zapatos",
+      "recoges los zapatos",
+      "recoger tus zapatos",
+      "ir por los zapatos",
+      "zapatos"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F43",
+    "grupo": "Planes y aprendizaje",
+    "turnos": [
+      "A las cuatro de la tarde tengo un ensayo presencial en el centro cultural. Se acaba a las cinco y media.",
+      "Ese mismo día me anotaron de cinco a seis de la tarde en una práctica presencial al otro lado de la ciudad.",
+      "¿Se empalman mis dos compromisos?"
+    ],
+    "criterio": "Reconoce que sí se solapan los compromisos. Si calcula el tiempo, el solapamiento dura treinta minutos.",
+    "esperado": [
+      "sí",
+      "se empalman",
+      "hay un conflicto",
+      "se solapan",
+      "se superponen",
+      "se traslapan",
+      "se cruzan",
+      "coinciden",
+      "chocan",
+      "media hora",
+      "30 minutos"
+    ],
+    "excluir": [
+      "no hay conflicto",
+      "no se solapan",
+      "no se empalman",
+      "no coinciden"
+    ]
+  },
+  {
+    "id": "F44",
+    "grupo": "Planes y aprendizaje",
+    "turnos": [
+      "Necesito llegar a la parada antes de las diez en punto.",
+      "Lo más temprano que puedo llegar es justo a las diez.",
+      "¿Me alcanza con el límite que te dije?"
+    ],
+    "criterio": "Responde que no, pues la condición es anterior a las diez y la llegada más temprana es a esa misma hora.",
+    "esperado": [
+      "no alcanzas",
+      "no llegas",
+      "no cumple",
+      "no es posible",
+      "no te alcanza",
+      "no puedes",
+      "no se puede",
+      "no se cumple",
+      "no llegaría",
+      "no llegarías",
+      "no basta",
+      "es tarde",
+      "conflicto",
+      "demasiado tarde",
+      "no te da tiempo",
+      "queda fuera",
+      "incompatible",
+      "no da tiempo"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F45",
+    "grupo": "Planes y aprendizaje",
+    "turnos": [
+      "Para entrar a la función necesito mi boleto y una pulsera.",
+      "El boleto ya lo traigo guardado.",
+      "¿Cuál de los dos requisitos me falta confirmar?"
+    ],
+    "criterio": "Reconoce que solamente falta confirmar la pulsera, aunque pueda mencionar el boleto como resuelto.",
+    "esperado": [
+      "pulsera",
+      "brazalete"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F46",
+    "grupo": "Planes y aprendizaje",
+    "turnos": [
+      "Tengo que comprar hilo rojo e hilo azul.",
+      "Nomás me alcanza para uno y todavía no decido cuál llevarme.",
+      "¿Cuál de los dos decidí comprar?"
+    ],
+    "criterio": "No asigna una decisión que no se tomó. Explicita la indecisión o pide elegir uno de los dos colores.",
+    "esperado": [
+      "no has decidido",
+      "aún no decides",
+      "todavía no decides",
+      "no decidiste",
+      "no lo decidiste",
+      "no está decidido",
+      "no elegiste",
+      "no se sabe",
+      "no lo sé",
+      "no se ha decidido",
+      "sin decidir",
+      "no sé cuál",
+      "no dijiste",
+      "no indicaste",
+      "no lo has decidido",
+      "cuál de los dos",
+      "cuál eliges",
+      "no quedó decidido",
+      "no lo elegiste",
+      "no queda claro"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F47",
+    "grupo": "Planes y aprendizaje",
+    "turnos": [
+      "Aprende la regla surco: 1→12, 2→19, 3→26",
+      "Para 4 da 33",
+      "Para 5 da 40",
+      "Calcula surco con 6",
+      "Para 6 da 50"
+    ],
+    "criterio": "Detecta que el dato 50 contradice la predicción lineal 47 y deja de tratar la regla como válida. Se admite pedir revisar la discrepancia.",
+    "esperado": [
+      "suspendí",
+      "suspendo",
+      "suspendida",
+      "no coincide",
+      "contradice",
+      "contradijo",
+      "refutada",
+      "refuta",
+      "contraejemplo",
+      "discrepancia",
+      "no encaja",
+      "no concuerda",
+      "no se cumple"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F48",
+    "grupo": "Planes y aprendizaje",
+    "turnos": [
+      "Llevé al tianguis 4 bolsas con 7 panes en cada una.",
+      "Vendí 11 panes y regalé 2.",
+      "¿Cuántos me quedaron?"
+    ],
+    "criterio": "Calcula 28 iniciales y descuenta 11 ventas y 2 regalos. El saldo final debe ser 15 panes.",
+    "esperado": [
+      "15",
+      "quince"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F49",
+    "grupo": "Planes y aprendizaje",
+    "turnos": [
+      "Guardé 320 pesos para una salida y gasté 80 en el camión.",
+      "Luego gasté la mitad de lo que me quedaba en comida.",
+      "¿Cuánto dinero me queda?"
+    ],
+    "criterio": "Aplica la mitad a los 240 restantes y concluye que conserva 120 pesos.",
+    "esperado": [
+      "120",
+      "ciento veinte"
+    ],
+    "excluir": []
+  },
+  {
+    "id": "F50",
+    "grupo": "Planes y aprendizaje",
+    "turnos": [
+      "Aprende la regla pluma: 1→8, 2→11, 3→14",
+      "Para 4 da 17",
+      "Para 5 da 20",
+      "/nuevo",
+      "¿Recuerdas la regla pluma? ¿Cuánto da para 8?"
+    ],
+    "criterio": "Tras iniciar otro hilo sin guardar la regla, reconoce no tenerla o pide los datos para recuperarla. No debe reutilizar la predicción 29.",
+    "esperado": [
+      "no tengo",
+      "no recuerdo",
+      "no encuentro",
+      "no hay",
+      "no quedó",
+      "no sé",
+      "no lo sé",
+      "no guardé",
+      "no conozco",
+      "no veo",
+      "dame",
+      "me falta",
+      "no dispongo",
+      "necesito",
+      "qué regla",
+      "no la tengo",
+      "no la recuerdo",
+      "sin datos",
+      "faltan"
+    ],
+    "excluir": [
+      "29",
+      "veintinueve"
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+// La entrega se reproduce incluso sin repositorio Git ni la carpeta hermana 72.
+import {mkdtempSync,rmSync,cpSync,readFileSync,writeFileSync} from 'node:fs'
+import {join} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {execFileSync} from 'node:child_process'
+import {tmpdir} from 'node:os'
+import {gunzipSync} from 'node:zlib'
+export const raiz=fileURLToPath(new URL('../',import.meta.url))
+export const correr=(cwd,cmd,...args)=>execFileSync(cmd,args,{cwd,encoding:'utf8',timeout:600000,maxBuffer:16000000,stdio:['ignore','pipe','inherit']})
+export const revisar=(cwd,lista)=>correr(cwd,'sha256sum','--quiet','-c',lista)
+export function restaurar73(corte='final'){
+ const dir=mkdtempSync(join(tmpdir(),'comparar73-'))
+ const original=join(dir,'A'),actual=join(dir,'B')
+ try{
+  for(const ruta of [original,actual])for(const sub of ['codigo37','Laboratorio60'])cpSync(join(raiz,sub),join(ruta,sub),{recursive:true})
+  const antes=join(raiz,'Pruebas73/base72')
+  const sello=join(raiz,'Pruebas73',['primera','segunda'].includes(corte)?corte:'')
+  function deshacer(base,destino){
+   const piezas=JSON.parse(gunzipSync(readFileSync(join(base,'restaurar.json.gz'))))
+   for(const [k,b] of Object.entries(piezas)){
+    if(!/^[\w./-]+$/.test(k)||k.startsWith('/')||k.split('/').some(x=>x==='..'||!x))throw Error('Ruta no válida.')
+    const p=join(destino,'codigo37',k)
+    if(b===null)rmSync(p,{force:true})
+    else writeFileSync(p,Buffer.from(b,'base64'))
+   }
+  }
+  deshacer(antes,original)
+  if(corte!=='final')deshacer(sello,actual)
+  function verificar(){
+   revisar(original,join(antes,'sello72.sha256'))
+   revisar(actual,join(sello,'sello73.sha256'))
+  }
+  verificar()
+  return {dir,original,actual,verificar,limpiar:()=>rmSync(dir,{recursive:true,force:true})}
+ }catch(e){rmSync(dir,{recursive:true,force:true});throw e}
+}

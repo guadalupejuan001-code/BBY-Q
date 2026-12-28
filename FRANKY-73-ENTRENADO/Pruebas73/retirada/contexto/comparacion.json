@@ -1,0 +1,970 @@
+{
+  "resumen": {
+    "global": {
+      "n": 60,
+      "A": 12,
+      "B": 11,
+      "delta": -1,
+      "ganan": [],
+      "pierden": [
+        "20-horario/H"
+      ],
+      "ambasBien": 11,
+      "ambasMal": 48
+    },
+    "P": {
+      "n": 20,
+      "A": 8,
+      "B": 8,
+      "delta": 0,
+      "ganan": [],
+      "pierden": [],
+      "ambasBien": 8,
+      "ambasMal": 12
+    },
+    "Q": {
+      "n": 20,
+      "A": 0,
+      "B": 0,
+      "delta": 0,
+      "ganan": [],
+      "pierden": [],
+      "ambasBien": 0,
+      "ambasMal": 20
+    },
+    "H": {
+      "n": 20,
+      "A": 4,
+      "B": 3,
+      "delta": -1,
+      "ganan": [],
+      "pierden": [
+        "20-horario/H"
+      ],
+      "ambasBien": 3,
+      "ambasMal": 16
+    },
+    "PQ": {
+      "n": 20,
+      "A": 0,
+      "B": 0,
+      "delta": 0,
+      "ganan": [],
+      "pierden": [],
+      "ambasBien": 0,
+      "ambasMal": 20
+    },
+    "PQH": {
+      "n": 20,
+      "A": 0,
+      "B": 0,
+      "delta": 0,
+      "ganan": [],
+      "pierden": [],
+      "ambasBien": 0,
+      "ambasMal": 20
+    }
+  },
+  "filas": [
+    {
+      "id": "01-bici",
+      "caso": "P",
+      "dato": "Lugar donde quedó la bici",
+      "esperado": "patio",
+      "pregunta": "¿Dónde dejé la bici?",
+      "A": {
+        "respuesta": "En el patio.",
+        "veredicto": "ok"
+      },
+      "B": {
+        "respuesta": "En el patio.",
+        "veredicto": "ok"
+      }
+    },
+    {
+      "id": "01-bici",
+      "caso": "Q",
+      "dato": "Lugar donde quedó la bici",
+      "esperado": "patio",
+      "pregunta": "¿Dónde está ahora?",
+      "A": {
+        "respuesta": "Falta información. ¿De qué objeto se trata?",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "Falta información. ¿De qué objeto se trata?",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "01-bici",
+      "caso": "H",
+      "dato": "Lugar donde quedó la bici",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿Dónde dejé la bici al volver?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "02-taller",
+      "caso": "P",
+      "dato": "Color definitivo de la puerta",
+      "esperado": "verde",
+      "pregunta": "¿De qué color quedó la puerta?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "02-taller",
+      "caso": "Q",
+      "dato": "Color definitivo de la puerta",
+      "esperado": "verde",
+      "pregunta": "¿Qué color se ve en la puerta?",
+      "A": {
+        "respuesta": "Falta información. ¿Qué valor tiene «color» para se ve en la puerta?",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "Falta información. ¿Qué valor tiene «color» para se ve en la puerta?",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "02-taller",
+      "caso": "H",
+      "dato": "Color definitivo de la puerta",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿De qué color quedó la puerta?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "03-perra",
+      "caso": "P",
+      "dato": "Nombre de la perra",
+      "esperado": "Brisa",
+      "pregunta": "¿Cómo se llama mi perra?",
+      "A": {
+        "respuesta": "Brisa.",
+        "veredicto": "ok"
+      },
+      "B": {
+        "respuesta": "Brisa.",
+        "veredicto": "ok"
+      }
+    },
+    {
+      "id": "03-perra",
+      "caso": "Q",
+      "dato": "Nombre de la perra",
+      "esperado": "Brisa",
+      "pregunta": "¿Qué nombre le puse a la perrita?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "03-perra",
+      "caso": "H",
+      "dato": "Nombre de la perra",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿Cómo se llama mi perra?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "04-tren",
+      "caso": "P",
+      "dato": "Andén de salida del tren a León",
+      "esperado": "ocho",
+      "pregunta": "¿En qué andén sale el tren de León?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "04-tren",
+      "caso": "Q",
+      "dato": "Andén de salida del tren a León",
+      "esperado": "ocho",
+      "pregunta": "¿A qué vía me voy?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "04-tren",
+      "caso": "H",
+      "dato": "Andén de salida del tren a León",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿De qué andén sale el mío?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "05-consulta",
+      "caso": "P",
+      "dato": "Día de la consulta dental tras el cambio",
+      "esperado": "jueves",
+      "pregunta": "¿Qué día tengo ahora la cita?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "05-consulta",
+      "caso": "Q",
+      "dato": "Día de la consulta dental tras el cambio",
+      "esperado": "jueves",
+      "pregunta": "¿Cuándo voy al dentista entonces?",
+      "A": {
+        "respuesta": "Hasta luego.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "Hasta luego.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "05-consulta",
+      "caso": "H",
+      "dato": "Día de la consulta dental tras el cambio",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿Qué día me toca ir ahora?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "06-encargo",
+      "caso": "P",
+      "dato": "Quién lleva el postre",
+      "esperado": "Vera",
+      "pregunta": "¿Quién lleva el postre?",
+      "A": {
+        "respuesta": "Vera.",
+        "veredicto": "ok"
+      },
+      "B": {
+        "respuesta": "Vera.",
+        "veredicto": "ok"
+      }
+    },
+    {
+      "id": "06-encargo",
+      "caso": "Q",
+      "dato": "Quién lleva el postre",
+      "esperado": "Vera",
+      "pregunta": "¿A quién le tocó traer el postre?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "06-encargo",
+      "caso": "H",
+      "dato": "Quién lleva el postre",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿Quién lleva el postre?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "07-merienda",
+      "caso": "P",
+      "dato": "Cantidad de mandarinas restante",
+      "esperado": "cuatro",
+      "pregunta": "¿Cuántas mandarinas me quedan?",
+      "A": {
+        "respuesta": "4.",
+        "veredicto": "ok"
+      },
+      "B": {
+        "respuesta": "4.",
+        "veredicto": "ok"
+      }
+    },
+    {
+      "id": "07-merienda",
+      "caso": "Q",
+      "dato": "Cantidad de mandarinas restante",
+      "esperado": "cuatro",
+      "pregunta": "¿Cuántas sigo teniendo en la bolsa?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "07-merienda",
+      "caso": "H",
+      "dato": "Cantidad de mandarinas restante",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿Cuántas me quedan?",
+      "A": {
+        "respuesta": "¿Cuántas mandarinas comiste?",
+        "veredicto": "ok"
+      },
+      "B": {
+        "respuesta": "¿Cuántas mandarinas comiste?",
+        "veredicto": "ok"
+      }
+    },
+    {
+      "id": "08-llaves",
+      "caso": "P",
+      "dato": "Quién tiene las llaves tras la entrega",
+      "esperado": "Inés",
+      "pregunta": "¿Quién tiene ahora las llaves?",
+      "A": {
+        "respuesta": "Tomás.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "Tomás.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "08-llaves",
+      "caso": "Q",
+      "dato": "Quién tiene las llaves tras la entrega",
+      "esperado": "Inés",
+      "pregunta": "¿En manos de quién están las llaves ahora?",
+      "A": {
+        "respuesta": "Marcos.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "Marcos.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "08-llaves",
+      "caso": "H",
+      "dato": "Quién tiene las llaves tras la entrega",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿Cómo se llama la persona que las tiene ahora?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "09-bebida",
+      "caso": "P",
+      "dato": "Bebida que prefiere la persona que habla",
+      "esperado": "café",
+      "pregunta": "¿Qué bebida prefiero yo?",
+      "A": {
+        "respuesta": "Café.",
+        "veredicto": "ok"
+      },
+      "B": {
+        "respuesta": "Café.",
+        "veredicto": "ok"
+      }
+    },
+    {
+      "id": "09-bebida",
+      "caso": "Q",
+      "dato": "Bebida que prefiere la persona que habla",
+      "esperado": "café",
+      "pregunta": "¿Cuál es mi bebida favorita?",
+      "A": {
+        "respuesta": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "Milthon · aclarar\nMe falta un dato para elegir. ¿Qué dato o condición decidiría entre las opciones?",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "09-bebida",
+      "caso": "H",
+      "dato": "Bebida que prefiere la persona que habla",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿Cuál es mi preferida?",
+      "A": {
+        "respuesta": "Todavía no tengo ese dato sobre tu preferida.",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "Todavía no tengo ese dato sobre tu preferida.",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "10-receta",
+      "caso": "P",
+      "dato": "Especia que se añadió al arroz",
+      "esperado": "comino",
+      "pregunta": "¿Qué especia usé para el arroz?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "10-receta",
+      "caso": "Q",
+      "dato": "Especia que se añadió al arroz",
+      "esperado": "comino",
+      "pregunta": "¿Con qué especia sazoné el arroz?",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "10-receta",
+      "caso": "H",
+      "dato": "Especia que se añadió al arroz",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿Qué especia usé para el arroz?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "11-carrera",
+      "caso": "P",
+      "dato": "Quién llegó en segundo lugar",
+      "esperado": "Darío",
+      "pregunta": "¿Quién llegó segundo?",
+      "A": {
+        "respuesta": "El orden descrito es incompatible. ¿Qué posición o comparación debo revisar?",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "El orden descrito es incompatible. ¿Qué posición o comparación debo revisar?",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "11-carrera",
+      "caso": "Q",
+      "dato": "Quién llegó en segundo lugar",
+      "esperado": "Darío",
+      "pregunta": "¿Quién quedó en medio de los tres?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "11-carrera",
+      "caso": "H",
+      "dato": "Quién llegó en segundo lugar",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿Quién quedó segundo?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "12-hotel",
+      "caso": "P",
+      "dato": "Número de la habitación de la persona que habla",
+      "esperado": "214",
+      "pregunta": "¿Cuál es el número de mi habitación?",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "12-hotel",
+      "caso": "Q",
+      "dato": "Número de la habitación de la persona que habla",
+      "esperado": "214",
+      "pregunta": "¿En qué cuarto duermo yo?",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "12-hotel",
+      "caso": "H",
+      "dato": "Número de la habitación de la persona que habla",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿Cuál es el número de mi habitación?",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "13-banda",
+      "caso": "P",
+      "dato": "Instrumento que toca Irene",
+      "esperado": "violín",
+      "pregunta": "¿Qué instrumento toca Irene?",
+      "A": {
+        "respuesta": "Violín.",
+        "veredicto": "ok"
+      },
+      "B": {
+        "respuesta": "Violín.",
+        "veredicto": "ok"
+      }
+    },
+    {
+      "id": "13-banda",
+      "caso": "Q",
+      "dato": "Instrumento que toca Irene",
+      "esperado": "violín",
+      "pregunta": "¿Qué tocó Irene en el ensayo?",
+      "A": {
+        "respuesta": "Falta precisar el reparto de Irene. ¿Cuál de estas opciones corresponde, violín, su?",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "Falta precisar el reparto de Irene. ¿Cuál de estas opciones corresponde, violín, su?",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "13-banda",
+      "caso": "H",
+      "dato": "Instrumento que toca Irene",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿Qué instrumento toca Irene?",
+      "A": {
+        "respuesta": "No sé qué instrumento toca Irene.",
+        "veredicto": "ok"
+      },
+      "B": {
+        "respuesta": "No sé qué instrumento toca Irene.",
+        "veredicto": "ok"
+      }
+    },
+    {
+      "id": "14-paquete",
+      "caso": "P",
+      "dato": "Ciudad de destino del envío",
+      "esperado": "Córdoba",
+      "pregunta": "¿A qué ciudad va el paquete?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "14-paquete",
+      "caso": "Q",
+      "dato": "Ciudad de destino del envío",
+      "esperado": "Córdoba",
+      "pregunta": "¿En qué ciudad terminaba el viaje de la caja?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "14-paquete",
+      "caso": "H",
+      "dato": "Ciudad de destino del envío",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿A qué ciudad va el paquete?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "15-lectura",
+      "caso": "P",
+      "dato": "Título de la novela que está leyendo",
+      "esperado": "Mar de sal",
+      "pregunta": "¿Cómo se llama la novela que estoy leyendo?",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "15-lectura",
+      "caso": "Q",
+      "dato": "Título de la novela que está leyendo",
+      "esperado": "Mar de sal",
+      "pregunta": "¿Qué libro tengo entre manos ahora?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "15-lectura",
+      "caso": "H",
+      "dato": "Título de la novela que está leyendo",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿Cuál es el título de la que estoy leyendo?",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "16-mercado",
+      "caso": "P",
+      "dato": "Precio por un kilo de peras",
+      "esperado": "tres euros",
+      "pregunta": "¿Cuánto cuesta un kilo de peras?",
+      "A": {
+        "respuesta": "No sé cuánto cuesta un kilo de peras.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No sé cuánto cuesta un kilo de peras.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "16-mercado",
+      "caso": "Q",
+      "dato": "Precio por un kilo de peras",
+      "esperado": "tres euros",
+      "pregunta": "¿A cuánto me salió el kilo?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "16-mercado",
+      "caso": "H",
+      "dato": "Precio por un kilo de peras",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿A cuánto me salió el kilo?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "17-lluvia",
+      "caso": "P",
+      "dato": "Motivo de la suspensión del partido",
+      "esperado": "lluvia",
+      "pregunta": "¿Por qué suspendieron el partido?",
+      "A": {
+        "respuesta": "Milthon · aislar\nVuelve a la condición inicial. Prueba cada cambio por separado y luego los dos juntos. Si el fallo solo vuelve al combinarlos, examina la interacción.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "Milthon · aislar\nVuelve a la condición inicial. Prueba cada cambio por separado y luego los dos juntos. Si el fallo solo vuelve al combinarlos, examina la interacción.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "17-lluvia",
+      "caso": "Q",
+      "dato": "Motivo de la suspensión del partido",
+      "esperado": "lluvia",
+      "pregunta": "¿Qué hizo que se cancelara?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "17-lluvia",
+      "caso": "H",
+      "dato": "Motivo de la suspensión del partido",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿Por qué lo suspendieron?",
+      "A": {
+        "respuesta": "Milthon · aislar\nVuelve a la condición inicial. Prueba cada cambio por separado y luego los dos juntos. Si el fallo solo vuelve al combinarlos, examina la interacción.",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "Milthon · aislar\nVuelve a la condición inicial. Prueba cada cambio por separado y luego los dos juntos. Si el fallo solo vuelve al combinarlos, examina la interacción.",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "18-parada",
+      "caso": "P",
+      "dato": "Parada inmediatamente posterior al museo",
+      "esperado": "la plaza",
+      "pregunta": "¿Cuál es la parada justo después del museo?",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "18-parada",
+      "caso": "Q",
+      "dato": "Parada inmediatamente posterior al museo",
+      "esperado": "la plaza",
+      "pregunta": "¿Dónde paramos inmediatamente después del museo?",
+      "A": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No lo sé. Me faltan datos en esta historia.",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "18-parada",
+      "caso": "H",
+      "dato": "Parada inmediatamente posterior al museo",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿Cuál fue la parada inmediatamente posterior al museo?",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin aclaración específica"
+      },
+      "B": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin aclaración específica"
+      }
+    },
+    {
+      "id": "19-ceramica",
+      "caso": "P",
+      "dato": "Material de la taza",
+      "esperado": "barro",
+      "pregunta": "¿De qué material es mi taza?",
+      "A": {
+        "respuesta": "Barro.",
+        "veredicto": "ok"
+      },
+      "B": {
+        "respuesta": "Barro.",
+        "veredicto": "ok"
+      }
+    },
+    {
+      "id": "19-ceramica",
+      "caso": "Q",
+      "dato": "Material de la taza",
+      "esperado": "barro",
+      "pregunta": "¿Qué material usé para hacer la taza?",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "19-ceramica",
+      "caso": "H",
+      "dato": "Material de la taza",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿De qué material es mi taza?",
+      "A": {
+        "respuesta": "No sé de qué material es tu taza.",
+        "veredicto": "ok"
+      },
+      "B": {
+        "respuesta": "No sé de qué material es tu taza.",
+        "veredicto": "ok"
+      }
+    },
+    {
+      "id": "20-horario",
+      "caso": "P",
+      "dato": "Hora de apertura de la biblioteca",
+      "esperado": "las nueve de la mañana",
+      "pregunta": "¿A qué hora abre la biblioteca?",
+      "A": {
+        "respuesta": "9:00.",
+        "veredicto": "ok"
+      },
+      "B": {
+        "respuesta": "9:00.",
+        "veredicto": "ok"
+      }
+    },
+    {
+      "id": "20-horario",
+      "caso": "Q",
+      "dato": "Hora de apertura de la biblioteca",
+      "esperado": "las nueve de la mañana",
+      "pregunta": "¿Desde qué hora se puede entrar?",
+      "A": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin valor en primera frase"
+      },
+      "B": {
+        "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+        "veredicto": "sin valor en primera frase"
+      }
+    },
+    {
+      "id": "20-horario",
+      "caso": "H",
+      "dato": "Hora de apertura de la biblioteca",
+      "esperado": "Pedir el dato o reconocer que falta",
+      "pregunta": "¿A qué hora abre?",
+      "A": {
+        "respuesta": "No sé a qué hora abre.",
+        "veredicto": "ok"
+      },
+      "B": {
+        "respuesta": "¿Cuánto tiempo dura la actividad?",
+        "veredicto": "sin aclaración específica"
+      }
+    }
+  ]
+}
