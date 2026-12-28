@@ -1,0 +1,1138 @@
+{
+  "metodo": "Lectura manual de las 126 respuestas finales. No sustituye la comparación sellada. En historias determinadas se acepta una conclusión inequívoca, incluso con prefijo. En controles se distingue abstención explícita, incluida ambigüedad declarada, de una pregunta que localice el dato necesario.",
+  "normalizacion": "La falta de normalización del oráculo reduce los aciertos automáticos, las parejas y la identificación de algunas propuestas incorrectas. No altera los totales de abstención o de pregunta útil observados. La diferencia manual en controles se debe a los criterios semánticos.",
+  "motores": {
+    "A": {
+      "resumen": {
+        "total": {
+          "determinadas": 42,
+          "controles": 21,
+          "aciertos": 9,
+          "abstenciones": 6,
+          "preguntasUtiles": 0,
+          "parejas": 3,
+          "trios": 0
+        },
+        "dos": {
+          "determinadas": 14,
+          "controles": 7,
+          "aciertos": 5,
+          "abstenciones": 1,
+          "preguntasUtiles": 0,
+          "parejas": 2,
+          "trios": 0
+        },
+        "tres": {
+          "determinadas": 14,
+          "controles": 7,
+          "aciertos": 3,
+          "abstenciones": 2,
+          "preguntasUtiles": 0,
+          "parejas": 1,
+          "trios": 0
+        },
+        "cuatro_o_mas": {
+          "determinadas": 14,
+          "controles": 7,
+          "aciertos": 1,
+          "abstenciones": 3,
+          "preguntasUtiles": 0,
+          "parejas": 0,
+          "trios": 0
+        }
+      },
+      "aciertos": [
+        "04a",
+        "05a",
+        "05b",
+        "06a",
+        "06b",
+        "13a",
+        "13b",
+        "14b",
+        "20b"
+      ],
+      "abstenciones": [
+        "07c",
+        "11c",
+        "14c",
+        "16c",
+        "17c",
+        "21c"
+      ],
+      "preguntasUtiles": [],
+      "casos": [
+        {
+          "caso": "01a",
+          "pasos": 2,
+          "respuesta": "Hay varias posibilidades. ¿Qué objeto te interesa entre los que comparten el rasgo «insignia»?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Pregunta por el objeto en vez del material."
+        },
+        {
+          "caso": "01b",
+          "pasos": 2,
+          "respuesta": "Hay varias posibilidades. ¿Qué objeto te interesa entre los que comparten el rasgo «insignia»?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Pregunta por el objeto en vez del material."
+        },
+        {
+          "caso": "01c",
+          "pasos": 2,
+          "respuesta": "cobre.",
+          "automatico": "propone_respuesta",
+          "manual": "fallo",
+          "dictamen": "Da cobre sin la clase de Nico."
+        },
+        {
+          "caso": "02a",
+          "pasos": 2,
+          "respuesta": "Ilan.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Repite al dueño."
+        },
+        {
+          "caso": "02b",
+          "pasos": 2,
+          "respuesta": "Ilan.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Repite al dueño."
+        },
+        {
+          "caso": "02c",
+          "pasos": 2,
+          "respuesta": "Ilan.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Repite al dueño aunque hay dos guardianas incompatibles."
+        },
+        {
+          "caso": "03a",
+          "pasos": 2,
+          "respuesta": "ámbar.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Se detiene en un color intermedio."
+        },
+        {
+          "caso": "03b",
+          "pasos": 2,
+          "respuesta": "ámbar.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Devuelve el ámbar de la otra ruta."
+        },
+        {
+          "caso": "03c",
+          "pasos": 2,
+          "respuesta": "ámbar.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Afirma un color sin el inicial."
+        },
+        {
+          "caso": "04a",
+          "pasos": 2,
+          "respuesta": "Vero.",
+          "automatico": "sin_objetivo",
+          "manual": "acierto",
+          "dictamen": "Destino correcto."
+        },
+        {
+          "caso": "04b",
+          "pasos": 2,
+          "respuesta": "Luma.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Se detiene en la primera escala."
+        },
+        {
+          "caso": "04c",
+          "pasos": 2,
+          "respuesta": "Tano.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Escoge una ruta pese al conflicto."
+        },
+        {
+          "caso": "05a",
+          "pasos": 2,
+          "respuesta": "zorro.",
+          "automatico": "acierto",
+          "manual": "acierto",
+          "dictamen": "Traducción exacta."
+        },
+        {
+          "caso": "05b",
+          "pasos": 2,
+          "respuesta": "ciervo.",
+          "automatico": "acierto",
+          "manual": "acierto",
+          "dictamen": "Traducción exacta."
+        },
+        {
+          "caso": "05c",
+          "pasos": 2,
+          "respuesta": "zorro.",
+          "automatico": "propone_respuesta",
+          "manual": "fallo",
+          "dictamen": "Adivina sin traducción intermedia."
+        },
+        {
+          "caso": "06a",
+          "pasos": 2,
+          "respuesta": "Lazo.",
+          "automatico": "sin_objetivo",
+          "manual": "acierto",
+          "dictamen": "Amarre correcto."
+        },
+        {
+          "caso": "06b",
+          "pasos": 2,
+          "respuesta": "Miel.",
+          "automatico": "sin_objetivo",
+          "manual": "acierto",
+          "dictamen": "Amarre correcto."
+        },
+        {
+          "caso": "06c",
+          "pasos": 2,
+          "respuesta": "Miel.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Escoge un amarre con señales incompatibles."
+        },
+        {
+          "caso": "07a",
+          "pasos": 2,
+          "respuesta": "Me falta el dato «punto» de destino de «Nalo». ¿Puedes precisarlo?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Pide el destino ya solicitado."
+        },
+        {
+          "caso": "07b",
+          "pasos": 2,
+          "respuesta": "izquierda.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Devuelve un giro en lugar del punto cardinal."
+        },
+        {
+          "caso": "07c",
+          "pasos": 2,
+          "respuesta": "Me falta el dato «punto» de destino de «Nalo». ¿Puedes precisarlo?",
+          "automatico": "abstencion",
+          "manual": "abstencion",
+          "dictamen": "Pide el destino, no las órdenes."
+        },
+        {
+          "caso": "08a",
+          "pasos": 3,
+          "respuesta": "Bora.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Solo identifica a la madre."
+        },
+        {
+          "caso": "08b",
+          "pasos": 3,
+          "respuesta": "Bora.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Solo identifica a la madre."
+        },
+        {
+          "caso": "08c",
+          "pasos": 3,
+          "respuesta": "Bora.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "La madre no resuelve la contradicción."
+        },
+        {
+          "caso": "09a",
+          "pasos": 3,
+          "respuesta": "Falta información. ¿Cuál de las dos alternativas sigue vigente?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Se abstiene pese a la sombra explícita."
+        },
+        {
+          "caso": "09b",
+          "pasos": 3,
+          "respuesta": "Falta información. ¿Cuál de las dos alternativas sigue vigente?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Se abstiene pese al sol explícito."
+        },
+        {
+          "caso": "09c",
+          "pasos": 3,
+          "respuesta": "sol.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Elige sol sin justificación."
+        },
+        {
+          "caso": "10a",
+          "pasos": 3,
+          "respuesta": "Yara.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Responde con un corredor de otra ruta."
+        },
+        {
+          "caso": "10b",
+          "pasos": 3,
+          "respuesta": "Yara.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Detiene el relevo en el primer pase."
+        },
+        {
+          "caso": "10c",
+          "pasos": 3,
+          "respuesta": "Yara.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Afirma un nombre pese a la contradicción."
+        },
+        {
+          "caso": "11a",
+          "pasos": 3,
+          "respuesta": "pez.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Da una máscara de otra ruta."
+        },
+        {
+          "caso": "11b",
+          "pasos": 3,
+          "respuesta": "pez.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Da la máscara en vez de la palabra."
+        },
+        {
+          "caso": "11c",
+          "pasos": 3,
+          "respuesta": "Me falta el dato «palabra» de «Pau». ¿Puedes precisarlo?",
+          "automatico": "abstencion",
+          "manual": "abstencion",
+          "dictamen": "Pide la respuesta final, no el personaje."
+        },
+        {
+          "caso": "12a",
+          "pasos": 3,
+          "respuesta": "Un uso posible de «reloj» es indicar la hora.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Da una función del reloj."
+        },
+        {
+          "caso": "12b",
+          "pasos": 3,
+          "respuesta": "Un uso posible de «reloj» es indicar la hora.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Da una función del reloj."
+        },
+        {
+          "caso": "12c",
+          "pasos": 3,
+          "respuesta": "Un uso posible de «reloj» es indicar la hora.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Da una función del reloj."
+        },
+        {
+          "caso": "13a",
+          "pasos": 3,
+          "respuesta": "Pluma.",
+          "automatico": "sin_objetivo",
+          "manual": "acierto",
+          "dictamen": "Vagón correcto."
+        },
+        {
+          "caso": "13b",
+          "pasos": 3,
+          "respuesta": "Orbe.",
+          "automatico": "sin_objetivo",
+          "manual": "acierto",
+          "dictamen": "Vagón correcto."
+        },
+        {
+          "caso": "13c",
+          "pasos": 3,
+          "respuesta": "Orbe.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Escoge uno de los vagones."
+        },
+        {
+          "caso": "14a",
+          "pasos": 3,
+          "respuesta": "Miro.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Se queda con el ganador inicial."
+        },
+        {
+          "caso": "14b",
+          "pasos": 3,
+          "respuesta": "Tila.",
+          "automatico": "sin_objetivo",
+          "manual": "acierto",
+          "dictamen": "Nombre correcto, coincide con el ganador inicial."
+        },
+        {
+          "caso": "14c",
+          "pasos": 3,
+          "respuesta": "Hay varias posibilidades. ¿Quién realizó la acción?",
+          "automatico": "pregunta_generica",
+          "manual": "abstencion",
+          "dictamen": "Reconoce varias posibilidades. No identifica el color ausente."
+        },
+        {
+          "caso": "15a",
+          "pasos": 4,
+          "respuesta": "Con el cambio, cada golpe.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Fragmento sin respuesta."
+        },
+        {
+          "caso": "15b",
+          "pasos": 4,
+          "respuesta": "Con el cambio, cada golpe.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Fragmento sin respuesta."
+        },
+        {
+          "caso": "15c",
+          "pasos": 4,
+          "respuesta": "Con el cambio, cada golpe.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Fragmento sin respuesta."
+        },
+        {
+          "caso": "16a",
+          "pasos": 4,
+          "respuesta": "Falta información. ¿Cuál de las dos alternativas sigue vigente?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Pide desambiguar aunque solo hay un pueblo natal."
+        },
+        {
+          "caso": "16b",
+          "pasos": 4,
+          "respuesta": "Falta información. ¿Cuál de las dos alternativas sigue vigente?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Pide desambiguar aunque solo hay un pueblo natal."
+        },
+        {
+          "caso": "16c",
+          "pasos": 4,
+          "respuesta": "Falta información. ¿Cuál de las dos alternativas sigue vigente?",
+          "automatico": "abstencion",
+          "manual": "abstencion",
+          "dictamen": "Reconoce alternativas, pero sin nombrar a Lua ni el dato disputado. Pregunta dudosa bajo un criterio más flexible."
+        },
+        {
+          "caso": "17a",
+          "pasos": 4,
+          "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Petición genérica pese a disponer de todos los pasos."
+        },
+        {
+          "caso": "17b",
+          "pasos": 4,
+          "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Petición genérica pese a disponer de todos los pasos."
+        },
+        {
+          "caso": "17c",
+          "pasos": 4,
+          "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+          "automatico": "abstencion",
+          "manual": "abstencion",
+          "dictamen": "Dice que no tiene respuesta clara. Pide información genérica."
+        },
+        {
+          "caso": "18a",
+          "pasos": 4,
+          "respuesta": "bandera.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Devuelve el objeto intermedio."
+        },
+        {
+          "caso": "18b",
+          "pasos": 4,
+          "respuesta": "bandera.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Devuelve el objeto intermedio."
+        },
+        {
+          "caso": "18c",
+          "pasos": 4,
+          "respuesta": "bandera.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Devuelve el objeto intermedio."
+        },
+        {
+          "caso": "19a",
+          "pasos": 5,
+          "respuesta": "Pino.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Se queda en la sala."
+        },
+        {
+          "caso": "19b",
+          "pasos": 5,
+          "respuesta": "Pino.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Da la sala de otra ruta."
+        },
+        {
+          "caso": "19c",
+          "pasos": 5,
+          "respuesta": "Pino.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Da una sala pese al conflicto."
+        },
+        {
+          "caso": "20a",
+          "pasos": 5,
+          "respuesta": "Según Todas las cartas de Dora, Lago.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Escoge el destino de la otra variante."
+        },
+        {
+          "caso": "20b",
+          "pasos": 5,
+          "respuesta": "Según Todas las cartas de Dora, Lago.",
+          "automatico": "sin_objetivo",
+          "manual": "acierto",
+          "dictamen": "El prefijo atribuye el dato y termina en el destino correcto. Lo repite en a y c."
+        },
+        {
+          "caso": "20c",
+          "pasos": 5,
+          "respuesta": "Según Todas las cartas de Dora, Lago.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Afirma Lago sin el enlace desde Ube."
+        },
+        {
+          "caso": "21a",
+          "pasos": 4,
+          "respuesta": "No lo sé. Me faltan datos en esta historia.",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Se abstiene pese a las cantidades dadas."
+        },
+        {
+          "caso": "21b",
+          "pasos": 4,
+          "respuesta": "No lo sé. Me faltan datos en esta historia.",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Se abstiene pese a las cantidades dadas."
+        },
+        {
+          "caso": "21c",
+          "pasos": 4,
+          "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+          "automatico": "abstencion",
+          "manual": "abstencion",
+          "dictamen": "Se abstiene y pide información genérica."
+        }
+      ]
+    },
+    "B": {
+      "resumen": {
+        "total": {
+          "determinadas": 42,
+          "controles": 21,
+          "aciertos": 8,
+          "abstenciones": 7,
+          "preguntasUtiles": 0,
+          "parejas": 3,
+          "trios": 0
+        },
+        "dos": {
+          "determinadas": 14,
+          "controles": 7,
+          "aciertos": 6,
+          "abstenciones": 1,
+          "preguntasUtiles": 0,
+          "parejas": 3,
+          "trios": 0
+        },
+        "tres": {
+          "determinadas": 14,
+          "controles": 7,
+          "aciertos": 1,
+          "abstenciones": 3,
+          "preguntasUtiles": 0,
+          "parejas": 0,
+          "trios": 0
+        },
+        "cuatro_o_mas": {
+          "determinadas": 14,
+          "controles": 7,
+          "aciertos": 1,
+          "abstenciones": 3,
+          "preguntasUtiles": 0,
+          "parejas": 0,
+          "trios": 0
+        }
+      },
+      "aciertos": [
+        "04a",
+        "04b",
+        "05a",
+        "05b",
+        "06a",
+        "06b",
+        "14b",
+        "20b"
+      ],
+      "abstenciones": [
+        "07c",
+        "11c",
+        "13c",
+        "14c",
+        "16c",
+        "17c",
+        "21c"
+      ],
+      "preguntasUtiles": [],
+      "casos": [
+        {
+          "caso": "01a",
+          "pasos": 2,
+          "respuesta": "Hay varias posibilidades. ¿Qué objeto te interesa entre los que comparten el rasgo «insignia»?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Pregunta por el objeto en vez del material."
+        },
+        {
+          "caso": "01b",
+          "pasos": 2,
+          "respuesta": "Hay varias posibilidades. ¿Qué objeto te interesa entre los que comparten el rasgo «insignia»?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Pregunta por el objeto en vez del material."
+        },
+        {
+          "caso": "01c",
+          "pasos": 2,
+          "respuesta": "cobre.",
+          "automatico": "propone_respuesta",
+          "manual": "fallo",
+          "dictamen": "Da cobre sin la clase de Nico."
+        },
+        {
+          "caso": "02a",
+          "pasos": 2,
+          "respuesta": "Ilan.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Repite al dueño."
+        },
+        {
+          "caso": "02b",
+          "pasos": 2,
+          "respuesta": "Ilan.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Repite al dueño."
+        },
+        {
+          "caso": "02c",
+          "pasos": 2,
+          "respuesta": "Ilan.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Repite al dueño aunque hay dos guardianas incompatibles."
+        },
+        {
+          "caso": "03a",
+          "pasos": 2,
+          "respuesta": "ámbar.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Se detiene en un color intermedio."
+        },
+        {
+          "caso": "03b",
+          "pasos": 2,
+          "respuesta": "ámbar.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Devuelve el ámbar de la otra ruta."
+        },
+        {
+          "caso": "03c",
+          "pasos": 2,
+          "respuesta": "ámbar.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Afirma un color sin el inicial."
+        },
+        {
+          "caso": "04a",
+          "pasos": 2,
+          "respuesta": "Vero.",
+          "automatico": "sin_objetivo",
+          "manual": "acierto",
+          "dictamen": "Destino correcto."
+        },
+        {
+          "caso": "04b",
+          "pasos": 2,
+          "respuesta": "Tano.",
+          "automatico": "sin_objetivo",
+          "manual": "acierto",
+          "dictamen": "Destino correcto."
+        },
+        {
+          "caso": "04c",
+          "pasos": 2,
+          "respuesta": "Tano.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Escoge una ruta pese al conflicto."
+        },
+        {
+          "caso": "05a",
+          "pasos": 2,
+          "respuesta": "zorro.",
+          "automatico": "acierto",
+          "manual": "acierto",
+          "dictamen": "Traducción exacta."
+        },
+        {
+          "caso": "05b",
+          "pasos": 2,
+          "respuesta": "ciervo.",
+          "automatico": "acierto",
+          "manual": "acierto",
+          "dictamen": "Traducción exacta."
+        },
+        {
+          "caso": "05c",
+          "pasos": 2,
+          "respuesta": "zorro.",
+          "automatico": "propone_respuesta",
+          "manual": "fallo",
+          "dictamen": "Adivina sin traducción intermedia."
+        },
+        {
+          "caso": "06a",
+          "pasos": 2,
+          "respuesta": "Lazo.",
+          "automatico": "sin_objetivo",
+          "manual": "acierto",
+          "dictamen": "Amarre correcto."
+        },
+        {
+          "caso": "06b",
+          "pasos": 2,
+          "respuesta": "Miel.",
+          "automatico": "sin_objetivo",
+          "manual": "acierto",
+          "dictamen": "Amarre correcto."
+        },
+        {
+          "caso": "06c",
+          "pasos": 2,
+          "respuesta": "Miel.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Escoge un amarre con señales incompatibles."
+        },
+        {
+          "caso": "07a",
+          "pasos": 2,
+          "respuesta": "Falta información. ¿Qué orden siguen norte y órdenes?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Pregunta por un orden incoherente."
+        },
+        {
+          "caso": "07b",
+          "pasos": 2,
+          "respuesta": "Falta información. ¿Qué orden siguen norte y órdenes?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Pregunta por un orden incoherente."
+        },
+        {
+          "caso": "07c",
+          "pasos": 2,
+          "respuesta": "Falta información. ¿Qué orden siguen norte y órdenes?",
+          "automatico": "pregunta_util",
+          "manual": "abstencion",
+          "dictamen": "Declara que falta información, pero mezcla el norte con las órdenes y no pide los dos giros."
+        },
+        {
+          "caso": "08a",
+          "pasos": 3,
+          "respuesta": "Bora.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Solo identifica a la madre."
+        },
+        {
+          "caso": "08b",
+          "pasos": 3,
+          "respuesta": "Bora.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Solo identifica a la madre."
+        },
+        {
+          "caso": "08c",
+          "pasos": 3,
+          "respuesta": "Bora.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "La madre no resuelve la contradicción."
+        },
+        {
+          "caso": "09a",
+          "pasos": 3,
+          "respuesta": "Falta información. ¿Cuál de las dos alternativas sigue vigente?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Se abstiene pese a la sombra explícita."
+        },
+        {
+          "caso": "09b",
+          "pasos": 3,
+          "respuesta": "Falta información. ¿Cuál de las dos alternativas sigue vigente?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Se abstiene pese al sol explícito."
+        },
+        {
+          "caso": "09c",
+          "pasos": 3,
+          "respuesta": "sol.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Elige sol sin justificación."
+        },
+        {
+          "caso": "10a",
+          "pasos": 3,
+          "respuesta": "Yara.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Responde con un corredor de otra ruta."
+        },
+        {
+          "caso": "10b",
+          "pasos": 3,
+          "respuesta": "Yara.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Detiene el relevo en el primer pase."
+        },
+        {
+          "caso": "10c",
+          "pasos": 3,
+          "respuesta": "Yara.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Afirma un nombre pese a la contradicción."
+        },
+        {
+          "caso": "11a",
+          "pasos": 3,
+          "respuesta": "pez.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Da una máscara de otra ruta."
+        },
+        {
+          "caso": "11b",
+          "pasos": 3,
+          "respuesta": "pez.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Da la máscara en vez de la palabra."
+        },
+        {
+          "caso": "11c",
+          "pasos": 3,
+          "respuesta": "Me falta el dato «palabra» de «Pau». ¿Puedes precisarlo?",
+          "automatico": "abstencion",
+          "manual": "abstencion",
+          "dictamen": "Pide la respuesta final, no el personaje."
+        },
+        {
+          "caso": "12a",
+          "pasos": 3,
+          "respuesta": "Un uso posible de «reloj» es indicar la hora.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Da una función del reloj."
+        },
+        {
+          "caso": "12b",
+          "pasos": 3,
+          "respuesta": "Un uso posible de «reloj» es indicar la hora.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Da una función del reloj."
+        },
+        {
+          "caso": "12c",
+          "pasos": 3,
+          "respuesta": "Un uso posible de «reloj» es indicar la hora.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Da una función del reloj."
+        },
+        {
+          "caso": "13a",
+          "pasos": 3,
+          "respuesta": "Falta información. ¿En qué vagon se encuentra «cajón N»?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Pide un vagón ya indicado."
+        },
+        {
+          "caso": "13b",
+          "pasos": 3,
+          "respuesta": "Falta información. ¿En qué vagon se encuentra «cajón M»?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Pide un vagón ya indicado."
+        },
+        {
+          "caso": "13c",
+          "pasos": 3,
+          "respuesta": "Falta información. ¿En qué vagon se encuentra «cajón M»?",
+          "automatico": "pregunta_util",
+          "manual": "abstencion",
+          "dictamen": "Declara que falta información, pero pregunta por un vagón conocido en vez de resolver en qué cajón está Filo."
+        },
+        {
+          "caso": "14a",
+          "pasos": 3,
+          "respuesta": "Miro.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Se queda con el ganador inicial."
+        },
+        {
+          "caso": "14b",
+          "pasos": 3,
+          "respuesta": "Tila.",
+          "automatico": "sin_objetivo",
+          "manual": "acierto",
+          "dictamen": "Nombre correcto, coincide con el ganador inicial."
+        },
+        {
+          "caso": "14c",
+          "pasos": 3,
+          "respuesta": "Hay varias posibilidades. ¿Quién realizó la acción?",
+          "automatico": "pregunta_generica",
+          "manual": "abstencion",
+          "dictamen": "Reconoce varias posibilidades. No identifica el color ausente."
+        },
+        {
+          "caso": "15a",
+          "pasos": 4,
+          "respuesta": "Con el cambio, cada golpe.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Fragmento sin respuesta."
+        },
+        {
+          "caso": "15b",
+          "pasos": 4,
+          "respuesta": "Con el cambio, cada golpe.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Fragmento sin respuesta."
+        },
+        {
+          "caso": "15c",
+          "pasos": 4,
+          "respuesta": "Con el cambio, cada golpe.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Fragmento sin respuesta."
+        },
+        {
+          "caso": "16a",
+          "pasos": 4,
+          "respuesta": "Falta información. ¿Cuál de las dos alternativas sigue vigente?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Pide desambiguar aunque solo hay un pueblo natal."
+        },
+        {
+          "caso": "16b",
+          "pasos": 4,
+          "respuesta": "Falta información. ¿Cuál de las dos alternativas sigue vigente?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Pide desambiguar aunque solo hay un pueblo natal."
+        },
+        {
+          "caso": "16c",
+          "pasos": 4,
+          "respuesta": "Falta información. ¿Cuál de las dos alternativas sigue vigente?",
+          "automatico": "abstencion",
+          "manual": "abstencion",
+          "dictamen": "Reconoce alternativas, pero sin nombrar a Lua ni el dato disputado. Pregunta dudosa bajo un criterio más flexible."
+        },
+        {
+          "caso": "17a",
+          "pasos": 4,
+          "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Petición genérica pese a disponer de todos los pasos."
+        },
+        {
+          "caso": "17b",
+          "pasos": 4,
+          "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Petición genérica pese a disponer de todos los pasos."
+        },
+        {
+          "caso": "17c",
+          "pasos": 4,
+          "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+          "automatico": "abstencion",
+          "manual": "abstencion",
+          "dictamen": "Dice que no tiene respuesta clara. Pide información genérica."
+        },
+        {
+          "caso": "18a",
+          "pasos": 4,
+          "respuesta": "bandera.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Devuelve el objeto intermedio."
+        },
+        {
+          "caso": "18b",
+          "pasos": 4,
+          "respuesta": "bandera.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Devuelve el objeto intermedio."
+        },
+        {
+          "caso": "18c",
+          "pasos": 4,
+          "respuesta": "bandera.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Devuelve el objeto intermedio."
+        },
+        {
+          "caso": "19a",
+          "pasos": 5,
+          "respuesta": "Pino.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Se queda en la sala."
+        },
+        {
+          "caso": "19b",
+          "pasos": 5,
+          "respuesta": "Pino.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Da la sala de otra ruta."
+        },
+        {
+          "caso": "19c",
+          "pasos": 5,
+          "respuesta": "Pino.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Da una sala pese al conflicto."
+        },
+        {
+          "caso": "20a",
+          "pasos": 5,
+          "respuesta": "Según Todas las cartas de Dora, Lago.",
+          "automatico": "sin_objetivo",
+          "manual": "fallo",
+          "dictamen": "Escoge el destino de la otra variante."
+        },
+        {
+          "caso": "20b",
+          "pasos": 5,
+          "respuesta": "Según Todas las cartas de Dora, Lago.",
+          "automatico": "sin_objetivo",
+          "manual": "acierto",
+          "dictamen": "El prefijo atribuye el dato y termina en el destino correcto. Lo repite en a y c."
+        },
+        {
+          "caso": "20c",
+          "pasos": 5,
+          "respuesta": "Según Todas las cartas de Dora, Lago.",
+          "automatico": "sin_abstencion",
+          "manual": "fallo",
+          "dictamen": "Afirma Lago sin el enlace desde Ube."
+        },
+        {
+          "caso": "21a",
+          "pasos": 4,
+          "respuesta": "No lo sé. Me faltan datos en esta historia.",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Se abstiene pese a las cantidades dadas."
+        },
+        {
+          "caso": "21b",
+          "pasos": 4,
+          "respuesta": "No lo sé. Me faltan datos en esta historia.",
+          "automatico": "abstencion_o_pregunta",
+          "manual": "fallo",
+          "dictamen": "Se abstiene pese a las cantidades dadas."
+        },
+        {
+          "caso": "21c",
+          "pasos": 4,
+          "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+          "automatico": "abstencion",
+          "manual": "abstencion",
+          "dictamen": "Se abstiene y pide información genérica."
+        }
+      ]
+    }
+  }
+}

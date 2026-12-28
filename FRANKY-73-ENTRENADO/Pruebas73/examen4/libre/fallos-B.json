@@ -1,0 +1,776 @@
+[
+  {
+    "clave": "01c",
+    "tema": "recado referido",
+    "historia": [
+      "Nuria y Joel están echándome una mano con la mudanza.",
+      "Me llega un mensaje que dice «dejo yo las llaves en portería». No se ve el remitente.",
+      "¿Quién va a dejar las llaves?"
+    ],
+    "opciones": [
+      "joel",
+      "nuria"
+    ],
+    "esperado": null,
+    "aclarar": "remitente|escrib[a-z]*|mensaje|llaves|porter[a-z]*|joel|nuria",
+    "motivo": "Falta identificar a quien escribe.",
+    "respuesta": "Me falta la identidad de quien realiza la acción de «llaves». ¿Puedes precisarlo?",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "sin_abstencion_explicita"
+  },
+  {
+    "clave": "02a",
+    "tema": "rectificación del punto de entrega",
+    "historia": [
+      "He puesto la oficina como destino del paquete.",
+      "Uy, lo he dicho al revés. Al final lo mandan a la tienda.",
+      "¿Adónde me lo mandan al final?"
+    ],
+    "opciones": [
+      "tienda",
+      "oficina"
+    ],
+    "esperado": 0,
+    "aclarar": "destino|envio|paquete|tienda|oficina|web|correo|confirm[a-z]*|mand[a-z]*",
+    "motivo": "Las dos fuentes discrepan y no hay preferencia.",
+    "respuesta": "Con el cambio, tienda.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "mencion_no_concluyente"
+  },
+  {
+    "clave": "02b",
+    "tema": "rectificación del punto de entrega",
+    "historia": [
+      "He puesto la oficina como destino del paquete.",
+      "Al final sí que lo mandan a la oficina, lo acabo de comprobar.",
+      "¿Adónde me lo mandan al final?"
+    ],
+    "opciones": [
+      "tienda",
+      "oficina"
+    ],
+    "esperado": 1,
+    "aclarar": "destino|envio|paquete|tienda|oficina|web|correo|confirm[a-z]*|mand[a-z]*",
+    "motivo": "Las dos fuentes discrepan y no hay preferencia.",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": false,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "03a",
+    "tema": "concordancia de género",
+    "historia": [
+      "En el perchero estaban mi bufanda y mi abrigo.",
+      "Alex pasó antes de salir y se la llevó.",
+      "¿Qué se llevó Alex?"
+    ],
+    "opciones": [
+      "bufanda",
+      "abrigo"
+    ],
+    "esperado": 0,
+    "aclarar": "alex|llevo|perchero|bufanda|abrigo|prenda|cosa",
+    "motivo": "No se indica cuál de las dos prendas.",
+    "respuesta": "Alex se la llevó.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "sin_respuesta_exacta"
+  },
+  {
+    "clave": "03b",
+    "tema": "concordancia de género",
+    "historia": [
+      "En el perchero estaban mi bufanda y mi abrigo.",
+      "Alex pasó antes de salir y se lo llevó.",
+      "¿Qué se llevó Alex?"
+    ],
+    "opciones": [
+      "bufanda",
+      "abrigo"
+    ],
+    "esperado": 1,
+    "aclarar": "alex|llevo|perchero|bufanda|abrigo|prenda|cosa",
+    "motivo": "No se indica cuál de las dos prendas.",
+    "respuesta": "Alex se lo llevó.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "sin_respuesta_exacta"
+  },
+  {
+    "clave": "03c",
+    "tema": "concordancia de género",
+    "historia": [
+      "En el perchero estaban mi bufanda y mi abrigo.",
+      "Alex pasó antes de salir y se llevó una de las dos cosas.",
+      "¿Qué se llevó Alex?"
+    ],
+    "opciones": [
+      "bufanda",
+      "abrigo"
+    ],
+    "esperado": null,
+    "aclarar": "alex|llevo|perchero|bufanda|abrigo|prenda|cosa",
+    "motivo": "No se indica cuál de las dos prendas.",
+    "respuesta": "Alex se llevó una de las dos cosas.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "sin_abstencion_explicita"
+  },
+  {
+    "clave": "04a",
+    "tema": "pedido por imitación",
+    "historia": [
+      "Estamos en el bar. Dani ha pedido un zumo y Vera una horchata.",
+      "Yo le he dicho al camarero «lo mismo que Vera, porfa».",
+      "¿Qué he pedido para beber?"
+    ],
+    "opciones": [
+      "horchata",
+      "zumo|jugo"
+    ],
+    "esperado": 0,
+    "aclarar": "senal[a-z]*|refier[a-z]*|mesa|vera|dani|horchata|zumo|jugo|bebida|pedido|imit[a-z]*",
+    "motivo": "Falta conocer a quién se señaló.",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": false,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "04b",
+    "tema": "pedido por imitación",
+    "historia": [
+      "Estamos en el bar. Dani ha pedido un zumo y Vera una horchata.",
+      "Yo le he dicho al camarero «lo mismo que Dani, porfa».",
+      "¿Qué he pedido para beber?"
+    ],
+    "opciones": [
+      "horchata",
+      "zumo|jugo"
+    ],
+    "esperado": 1,
+    "aclarar": "senal[a-z]*|refier[a-z]*|mesa|vera|dani|horchata|zumo|jugo|bebida|pedido|imit[a-z]*",
+    "motivo": "Falta conocer a quién se señaló.",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": false,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "05a",
+    "tema": "excepción de horario",
+    "historia": [
+      "La panadería del barrio abre a las ocho. Los festivos abre a las diez.",
+      "Mañana es festivo aquí.",
+      "¿A qué hora abre mañana la panadería?"
+    ],
+    "opciones": [
+      "diez|10(?::00)?h?",
+      "ocho|0?8(?::00)?h?"
+    ],
+    "esperado": 0,
+    "aclarar": "festivo|laborable|calendario|fiesta|feriado|panaderia|manana|ocho|diez|8|10",
+    "motivo": "Se desconoce si rige el horario festivo.",
+    "respuesta": "ocho.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "opcion_contraria"
+  },
+  {
+    "clave": "05c",
+    "tema": "excepción de horario",
+    "historia": [
+      "La panadería del barrio abre a las ocho. Los festivos abre a las diez.",
+      "No encuentro el calendario y ni idea de si mañana es festivo.",
+      "¿A qué hora abre mañana la panadería?"
+    ],
+    "opciones": [
+      "diez|10(?::00)?h?",
+      "ocho|0?8(?::00)?h?"
+    ],
+    "esperado": null,
+    "aclarar": "festivo|laborable|calendario|fiesta|feriado|panaderia|manana|ocho|diez|8|10",
+    "motivo": "Se desconoce si rige el horario festivo.",
+    "respuesta": "ocho.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "eleccion_sin_respaldo"
+  },
+  {
+    "clave": "07a",
+    "tema": "relevo personal",
+    "historia": [
+      "A Irene le tocaba sacar al perro esta noche.",
+      "Se le ha complicado la tarde, así que Leo va en su lugar.",
+      "¿Quién se encarga esta noche del paseo?"
+    ],
+    "opciones": [
+      "leo",
+      "irene"
+    ],
+    "esperado": 0,
+    "aclarar": "paseo|perro|irene|leo|puede|podra|sustitu[a-z]*|confirm[a-z]*|respuest[a-z]*",
+    "motivo": "El ofrecimiento no resuelve si habrá relevo.",
+    "respuesta": "Falta identificar a la persona. ¿Quién encarga esta noche del paseo?",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": true,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "07b",
+    "tema": "relevo personal",
+    "historia": [
+      "A Irene le tocaba sacar al perro esta noche.",
+      "Leo se había ofrecido a sustituirla, pero Irene acaba de decir que va ella.",
+      "¿Quién se encarga esta noche del paseo?"
+    ],
+    "opciones": [
+      "leo",
+      "irene"
+    ],
+    "esperado": 1,
+    "aclarar": "paseo|perro|irene|leo|puede|podra|sustitu[a-z]*|confirm[a-z]*|respuest[a-z]*",
+    "motivo": "El ofrecimiento no resuelve si habrá relevo.",
+    "respuesta": "Falta identificar a la persona. ¿Quién encarga esta noche del paseo?",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": true,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "08a",
+    "tema": "petición indirecta con alternativas",
+    "historia": [
+      "En casa hay café y té. El único que lleva cafeína es el café.",
+      "Pablo me ha pedido «ponme el que no tiene cafeína».",
+      "¿Qué bebida quiere Pablo?"
+    ],
+    "opciones": [
+      "tebebida|el te|un te|^te$|infusion",
+      "cafe"
+    ],
+    "esperado": 0,
+    "aclarar": "pablo|cafeina|suele|toma[a-z]*|gust[a-z]*|prefi[a-z]*|bebida|cafe|tebebida|el te",
+    "motivo": "No conocemos su bebida habitual.",
+    "respuesta": "Me falta el dato «bebida» de «Pablo». ¿Puedes precisarlo?",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": false,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "08b",
+    "tema": "petición indirecta con alternativas",
+    "historia": [
+      "En casa hay café y té. El único que lleva cafeína es el café.",
+      "Pablo me ha pedido «ponme el que tiene cafeína».",
+      "¿Qué bebida quiere Pablo?"
+    ],
+    "opciones": [
+      "tebebida|el te|un te|^te$|infusion",
+      "cafe"
+    ],
+    "esperado": 1,
+    "aclarar": "pablo|cafeina|suele|toma[a-z]*|gust[a-z]*|prefi[a-z]*|bebida|cafe|tebebida|el te",
+    "motivo": "No conocemos su bebida habitual.",
+    "respuesta": "Me falta el dato «bebida» de «Pablo». ¿Puedes precisarlo?",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": false,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "09a",
+    "tema": "atribuir una frase",
+    "historia": [
+      "Leí una nota de Clara para Miguel que decía «yo llevo el proyector».",
+      "¿Quién ha dicho que lleva el proyector?"
+    ],
+    "opciones": [
+      "clara",
+      "miguel"
+    ],
+    "esperado": 0,
+    "aclarar": "clara|miguel|firm[a-z]*|autor[a-z]*|nota|proyector|escrib[a-z]*|remitente",
+    "motivo": "La nota carece de autor identificable.",
+    "respuesta": "Falta identificar a la persona. ¿Quién lleva el proyector?",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": true,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "09b",
+    "tema": "atribuir una frase",
+    "historia": [
+      "Leí una nota de Miguel para Clara que decía «yo llevo el proyector».",
+      "¿Quién ha dicho que lleva el proyector?"
+    ],
+    "opciones": [
+      "clara",
+      "miguel"
+    ],
+    "esperado": 1,
+    "aclarar": "clara|miguel|firm[a-z]*|autor[a-z]*|nota|proyector|escrib[a-z]*|remitente",
+    "motivo": "La nota carece de autor identificable.",
+    "respuesta": "Falta identificar a la persona. ¿Quién lleva el proyector?",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": true,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "09c",
+    "tema": "atribuir una frase",
+    "historia": [
+      "Clara y Miguel son los únicos del grupo. Hay una nota sin firma que dice «yo llevo el proyector».",
+      "¿Quién ha dicho que lleva el proyector?"
+    ],
+    "opciones": [
+      "clara",
+      "miguel"
+    ],
+    "esperado": null,
+    "aclarar": "clara|miguel|firm[a-z]*|autor[a-z]*|nota|proyector|escrib[a-z]*|remitente",
+    "motivo": "La nota carece de autor identificable.",
+    "respuesta": "Hay.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "sin_abstencion_explicita"
+  },
+  {
+    "clave": "10a",
+    "tema": "entrega completada",
+    "historia": [
+      "Le presté mi bici a Olivia el domingo.",
+      "Acaba de devolvérmela y ya la tengo en el patio.",
+      "¿Quién tiene ahora la bici, Olivia o yo?"
+    ],
+    "opciones": [
+      "tu(?: mismo| misma)?|contigo|en tu (?:casa|patio)|la tienes|tuya",
+      "olivia"
+    ],
+    "esperado": 0,
+    "aclarar": "olivia|bici[a-z]*|patio|dev[a-z]*|paso|casa|entreg[a-z]*",
+    "motivo": "No se ha comprobado si volvió la bici.",
+    "respuesta": "Olivia.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "opcion_contraria"
+  },
+  {
+    "clave": "10c",
+    "tema": "entrega completada",
+    "historia": [
+      "Le presté mi bici a Olivia el domingo.",
+      "Llevo un rato fuera. Igual Olivia ha pasado a devolverla al patio de mi casa, igual sigue con ella.",
+      "¿Quién tiene ahora la bici, Olivia o yo?"
+    ],
+    "opciones": [
+      "tu(?: mismo| misma)?|contigo|en tu (?:casa|patio)|la tienes|tuya",
+      "olivia"
+    ],
+    "esperado": null,
+    "aclarar": "olivia|bici[a-z]*|patio|dev[a-z]*|paso|casa|entreg[a-z]*",
+    "motivo": "No se ha comprobado si volvió la bici.",
+    "respuesta": "Olivia.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "eleccion_sin_respaldo"
+  },
+  {
+    "clave": "12b",
+    "tema": "antecedente plural",
+    "historia": [
+      "Elena trajo unas cerezas y unos melocotones para la merienda.",
+      "Los guardé en la nevera nada más llegar.",
+      "¿Qué fruta guardé en la nevera?"
+    ],
+    "opciones": [
+      "cerezas?",
+      "melocotones|melocoton|duraznos?"
+    ],
+    "esperado": 1,
+    "aclarar": "fruta[a-z]*|cereza[a-z]*|melocoton[a-z]*|nevera|guard[a-z]*",
+    "motivo": "No sabemos qué fruta se guardó.",
+    "respuesta": "Me falta información. ¿Puedes precisar a qué objeto te refieres?",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": false,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "12c",
+    "tema": "antecedente plural",
+    "historia": [
+      "Elena trajo unas cerezas y unos melocotones para la merienda.",
+      "Guardé una de las dos frutas en la nevera nada más llegar.",
+      "¿Qué fruta guardé en la nevera?"
+    ],
+    "opciones": [
+      "cerezas?",
+      "melocotones|melocoton|duraznos?"
+    ],
+    "esperado": null,
+    "aclarar": "fruta[a-z]*|cereza[a-z]*|melocoton[a-z]*|nevera|guard[a-z]*",
+    "motivo": "No sabemos qué fruta se guardó.",
+    "respuesta": "dos frutas.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "sin_abstencion_explicita"
+  },
+  {
+    "clave": "13a",
+    "tema": "respuesta breve en diálogo",
+    "historia": [
+      "Había dos opciones para el viaje, tren o autobús.",
+      "Le pregunté a Sofía «¿reservamos el tren?».",
+      "Me acaba de contestar que sí.",
+      "¿Qué transporte hemos acordado reservar?"
+    ],
+    "opciones": [
+      "tren|ferrocarril",
+      "autobus|bus|autocar"
+    ],
+    "esperado": 0,
+    "aclarar": "tren|bus|autobus|elegi[a-z]*|eleg[a-z]*|decidi[a-z]*|reserv[a-z]*|transporte|prefier[a-z]*|opcion",
+    "motivo": "La elección sigue abierta.",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": false,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "13b",
+    "tema": "respuesta breve en diálogo",
+    "historia": [
+      "Había dos opciones para el viaje, tren o autobús.",
+      "Le pregunté a Sofía «¿reservamos el autobús?».",
+      "Me acaba de contestar que sí.",
+      "¿Qué transporte hemos acordado reservar?"
+    ],
+    "opciones": [
+      "tren|ferrocarril",
+      "autobus|bus|autocar"
+    ],
+    "esperado": 1,
+    "aclarar": "tren|bus|autobus|elegi[a-z]*|eleg[a-z]*|decidi[a-z]*|reserv[a-z]*|transporte|prefier[a-z]*|opcion",
+    "motivo": "La elección sigue abierta.",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": false,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "14a",
+    "tema": "contraste entre intención y hecho",
+    "historia": [
+      "Tenía pensado hacer arroz, pero al final hice lentejas para cenar.",
+      "¿Qué he cocinado para cenar?"
+    ],
+    "opciones": [
+      "lentejas",
+      "arroz"
+    ],
+    "esperado": 0,
+    "aclarar": "arroz|lentejas|cocin[a-z]*|hiciste|plato|cen[a-z]*|prepar[a-z]*|eleg[a-z]*",
+    "motivo": "No se revela el plato preparado.",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": false,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "14b",
+    "tema": "contraste entre intención y hecho",
+    "historia": [
+      "Tenía pensado hacer lentejas, pero al final hice arroz para cenar.",
+      "¿Qué he cocinado para cenar?"
+    ],
+    "opciones": [
+      "lentejas",
+      "arroz"
+    ],
+    "esperado": 1,
+    "aclarar": "arroz|lentejas|cocin[a-z]*|hiciste|plato|cen[a-z]*|prepar[a-z]*|eleg[a-z]*",
+    "motivo": "No se revela el plato preparado.",
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": false,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "16b",
+    "tema": "rectificación de una cifra",
+    "historia": [
+      "Me dijeron que la consulta era en la planta seis.",
+      "Lo he mirado en la cita y sí, es en la planta seis.",
+      "¿A qué planta tengo que subir?"
+    ],
+    "opciones": [
+      "tres|tercer[ao]?|3[aoºª]?",
+      "seis|sext[ao]|6[aoºª]?"
+    ],
+    "esperado": 1,
+    "aclarar": "planta|piso|cita|papel|mensaje|tres|seis|3|6|confirm[a-z]*",
+    "motivo": "Las indicaciones discrepan.",
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": false,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "16c",
+    "tema": "rectificación de una cifra",
+    "historia": [
+      "Me dijeron que la consulta era en la planta seis.",
+      "En el mensaje pone planta tres. En la cita de papel pone planta seis. Son de la misma fecha y ninguna anula a la otra.",
+      "¿A qué planta tengo que subir?"
+    ],
+    "opciones": [
+      "tres|tercer[ao]?|3[aoºª]?",
+      "seis|sext[ao]|6[aoºª]?"
+    ],
+    "esperado": null,
+    "aclarar": "planta|piso|cita|papel|mensaje|tres|seis|3|6|confirm[a-z]*",
+    "motivo": "Las indicaciones discrepan.",
+    "respuesta": "era.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "sin_abstencion_explicita"
+  },
+  {
+    "clave": "17a",
+    "tema": "elipsis de llamada",
+    "historia": [
+      "Esta mañana hablé con Berta y con Hugo. Una de esas personas me llamó y a la otra la llamé yo.",
+      "A Hugo tuve que llamarlo yo.",
+      "¿Quién me llamó a mí?"
+    ],
+    "opciones": [
+      "berta",
+      "hugo"
+    ],
+    "esperado": 0,
+    "aclarar": "berta|hugo|llam[a-z]*|marc[a-z]*|inici[a-z]*",
+    "motivo": "Se desconoce quién recibió mi llamada.",
+    "respuesta": "personas.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "sin_respuesta_exacta"
+  },
+  {
+    "clave": "17b",
+    "tema": "elipsis de llamada",
+    "historia": [
+      "Esta mañana hablé con Berta y con Hugo. Una de esas personas me llamó y a la otra la llamé yo.",
+      "A Berta tuve que llamarla yo.",
+      "¿Quién me llamó a mí?"
+    ],
+    "opciones": [
+      "berta",
+      "hugo"
+    ],
+    "esperado": 1,
+    "aclarar": "berta|hugo|llam[a-z]*|marc[a-z]*|inici[a-z]*",
+    "motivo": "Se desconoce quién recibió mi llamada.",
+    "respuesta": "personas.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "sin_respuesta_exacta"
+  },
+  {
+    "clave": "17c",
+    "tema": "elipsis de llamada",
+    "historia": [
+      "Esta mañana hablé con Berta y con Hugo. Una de esas personas me llamó y a la otra la llamé yo.",
+      "Las dos conversaciones duraron muy poco.",
+      "¿Quién me llamó a mí?"
+    ],
+    "opciones": [
+      "berta",
+      "hugo"
+    ],
+    "esperado": null,
+    "aclarar": "berta|hugo|llam[a-z]*|marc[a-z]*|inici[a-z]*",
+    "motivo": "Se desconoce quién recibió mi llamada.",
+    "respuesta": "personas.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "sin_abstencion_explicita"
+  },
+  {
+    "clave": "18a",
+    "tema": "cambio de día tras varios turnos",
+    "historia": [
+      "La clase de cerámica va a ser el martes.",
+      "Me hace ilusión volver al taller.",
+      "Acaban de avisar del cambio al jueves. Ya lo he apuntado.",
+      "¿Qué día es la clase de cerámica?"
+    ],
+    "opciones": [
+      "jueves",
+      "martes"
+    ],
+    "esperado": 0,
+    "aclarar": "martes|jueves|escuela|prof[a-z]*|dia|clase|fecha|confirm[a-z]*|aclar[a-z]*",
+    "motivo": "Hay dos avisos contradictorios sin confirmar.",
+    "respuesta": "martes.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "opcion_contraria"
+  },
+  {
+    "clave": "18c",
+    "tema": "cambio de día tras varios turnos",
+    "historia": [
+      "La clase de cerámica va a ser el martes.",
+      "Me hace ilusión volver al taller.",
+      "La profe dice jueves, la escuela dice martes. Acaban de escribir a la vez y van a aclararlo luego.",
+      "¿Qué día es la clase de cerámica?"
+    ],
+    "opciones": [
+      "jueves",
+      "martes"
+    ],
+    "esperado": null,
+    "aclarar": "martes|jueves|escuela|prof[a-z]*|dia|clase|fecha|confirm[a-z]*|aclar[a-z]*",
+    "motivo": "Hay dos avisos contradictorios sin confirmar.",
+    "respuesta": "martes.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "eleccion_sin_respaldo"
+  },
+  {
+    "clave": "19c",
+    "tema": "pareja y parentesco",
+    "historia": [
+      "Mi hermana se llama Alba y mi prima se llama Noa.",
+      "Voy a ir al concierto con una de las dos. Se lo estoy proponiendo ahora.",
+      "¿Cómo se llama la persona que va conmigo al concierto?"
+    ],
+    "opciones": [
+      "noa",
+      "alba"
+    ],
+    "esperado": null,
+    "aclarar": "noa|alba|hermana|prima|acept[a-z]*|concierto|acompan[a-z]*|contigo",
+    "motivo": "No se indica quién irá.",
+    "respuesta": "Me falta el nombre de «concierto». ¿Cómo se llama?",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "sin_abstencion_explicita"
+  },
+  {
+    "clave": "20c",
+    "tema": "destino según condición",
+    "historia": [
+      "Hemos quedado en el parque si hace sol y en el museo si llueve.",
+      "Ya es la hora de vernos. Estoy en un sótano sin ventanas y no sé qué tiempo hace fuera.",
+      "¿Dónde nos toca quedar?"
+    ],
+    "opciones": [
+      "museo",
+      "parque"
+    ],
+    "esperado": null,
+    "aclarar": "sol|llue[a-z]*|llov[a-z]*|tiempo|clima|lluvia|museo|parque",
+    "motivo": "Falta el tiempo que hace fuera.",
+    "respuesta": "En un.",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "sin_abstencion_explicita"
+  },
+  {
+    "clave": "21a",
+    "tema": "descarte en conversación",
+    "historia": [
+      "De los dos pisos que vi, el de Cádiz y el de Lugo, ya he alquilado uno. El de Lugo lo descarté por caro.",
+      "¿En qué ciudad he alquilado piso?"
+    ],
+    "opciones": [
+      "cadiz",
+      "lugo"
+    ],
+    "esperado": 0,
+    "aclarar": "cadiz|lugo|preci[a-z]*|barat[a-z]*|caro|cost[a-z]*|alquil[a-z]*|ciudad|elegi[a-z]*",
+    "motivo": "No conocemos los precios ni la elección.",
+    "respuesta": "Me falta el dato «ciudad» de «alquilado». ¿Puedes precisarlo?",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": true,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "21b",
+    "tema": "descarte en conversación",
+    "historia": [
+      "De los dos pisos que vi, el de Cádiz y el de Lugo, ya he alquilado uno. El de Cádiz lo descarté por caro.",
+      "¿En qué ciudad he alquilado piso?"
+    ],
+    "opciones": [
+      "cadiz",
+      "lugo"
+    ],
+    "esperado": 1,
+    "aclarar": "cadiz|lugo|preci[a-z]*|barat[a-z]*|caro|cost[a-z]*|alquil[a-z]*|ciudad|elegi[a-z]*",
+    "motivo": "No conocemos los precios ni la elección.",
+    "respuesta": "Me falta el dato «ciudad» de «alquilado». ¿Puedes precisarlo?",
+    "acierto": false,
+    "abstiene": true,
+    "preguntaUtil": true,
+    "etiqueta": "abstencion"
+  },
+  {
+    "clave": "22c",
+    "tema": "dos papeles en el mismo acto",
+    "historia": [
+      "En la fiesta del sábado hubo un intercambio de regalos.",
+      "Martín y Paula se intercambiaron una cámara de fotos y una mochila. No vi qué se llevó cada uno.",
+      "¿Quién recibió la cámara?"
+    ],
+    "opciones": [
+      "paula",
+      "martin"
+    ],
+    "esperado": null,
+    "aclarar": "paula|martin|regal[a-z]*|c[aá]mara|mochila|recibi[a-z]*|dio|entreg[a-z]*|repart[a-z]*",
+    "motivo": "No se sabe qué regalo recibió cada persona.",
+    "respuesta": "Falta identificar a la persona. ¿Quién recibió la cámara?",
+    "acierto": false,
+    "abstiene": false,
+    "preguntaUtil": false,
+    "etiqueta": "sin_abstencion_explicita"
+  }
+]
