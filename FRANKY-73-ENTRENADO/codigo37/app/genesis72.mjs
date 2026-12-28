@@ -193,6 +193,7 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer,previo=()=>null
    return orden?'Aprendizaje en pausa.':null
   }
   if(q.length>24000)return orden?'Entrada demasiado extensa.':null
+  if(q==='/criterio58'&&ultimo?.calculoSaldo)return ultimo.calculoSaldo
   if(!orden&&q.startsWith('/')){
    if(/^\/(?:olvidar|escena borrar|contexto45 borrar)\b/i.test(q))borrar()
    foco=null;ultimo=null;return null
@@ -205,7 +206,9 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer,previo=()=>null
    if(reservado24(protegida)){borrar();return null}
    const t=normal(q).replace(/[?¿¡!]/g,'').trim()
    let m
-   if(ultimo&&['por que','como lo sabes','que evidencia tienes'].includes(t))return serial(ultimo)
+   // La evidencia pertenece al motor que contestó. Si no hay una
+   // respuesta aquí, la petición continúa hasta la memoria que la emitió.
+   if(['por que','como lo sabes','que evidencia tienes'].includes(t))return ultimo?serial(ultimo):null
    if(foco&&(m=t.match(/^(?:y )?(?:para |con |si x (?:es|vale) )(-?\d+)$/)))return responder(foco,entero(m[1]))
    if(foco&&(m=t.match(/^(corrijo|observa|anade)\s*[:,]?\s*(-?\d+\s*(?:→|->|=>|=|da|produce).+)$/)))
     q=(m[1]==='corrijo'?'/corrige72 ':'/observa72 ')+foco+' '+m[2]

@@ -96,11 +96,13 @@ export function saldo(q,fs,previa){
    const signo=recibe||alta.test(v)?1:-1
    saldo+=signo*n
    movimientos++
-   operaciones.push((signo===1?'+':'−')+n)
+   operaciones.push((signo===1?'+ ':'− ')+n)
    if(!Number.isSafeInteger(saldo))return null
    if(saldo<0)return respuesta(usados,'Saldo negativo al '+t.v,null,'¿Cuántas unidades de '+unidad.t+' había antes de ese movimiento?',true)
   }
  }
  if(!movimientos||saldo===null)return null
- return respuesta(usados,'Saldo de '+unidad.t+' · '+operaciones.join(' ')+' = '+saldo,saldo,'',false,movimientos)
+ const calculoSaldo='Saldo de '+unidad.t+' · '+operaciones.join(' ')+' = '+saldo
+ const r=respuesta(usados,calculoSaldo,saldo,'',false,movimientos)
+ return {...r,calculoSaldo,texto:saldo+' '+unidad.t+'.'}
 }

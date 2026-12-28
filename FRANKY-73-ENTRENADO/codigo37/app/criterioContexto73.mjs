@@ -1,3 +1,6 @@
+import {referenciaGramatical73} from './referenciaGramatical73.mjs'
+import {vinculosRelato73} from './vinculosRelato73.mjs'
+import {transicionesRelato73} from './transicionesRelato73.mjs'
 import {cambioEje73} from './marcoPragmatico73.mjs'
 import {readFileSync} from 'node:fs'
 import {normal59,terminos59} from './indice59.mjs'
@@ -103,10 +106,13 @@ function elegir(q,filas,anterior,legado,respaldo,especial){
   !alguno(xs.filter(x=>x!=='antes'),atribucion,mental)
  if(!temporal&&alguno(xs,atribucion,mental)||legado?.estado==='validada'||legado?.programa)return legado
  const viejo=legado??respaldo
+ const eventos=transicionesRelato73(q,filas)??vinculosRelato73(q,filas)
+ if(eventos?.decisivo)return eventos
  const e=eventoContextual73(q,filas,anterior)
  if(temporal&&!e)return legado
  const c=cadenaContextual73(q,filas,anterior)
  if(especial)return e??(c?.decisivo?c:legado)
+ const gramatica=referenciaGramatical73(q,filas)
  const f=foco73(q)
  const dato=abierto(q,f,filas)
  const l=escenaLibre73(q,filas,anterior)
@@ -123,6 +129,8 @@ function elegir(q,filas,anterior,legado,respaldo,especial){
  if(eje==='ajeno'&&l?.valor&&viejo?.estado==='desconocido')return l
  if(vigente(e??dato??l??c))return legado
  if(e)return e
+ if(gramatica&&!dato&&!xs.includes('mas')&&!xs.includes('menos')&&
+  (gramatica.valor!=null||!viejo?.decisivo&&!l?.valor)&&viejo?.estado!=='contradiccion')return gramatica
  if(l?.estado==='contradiccion'&&c?.estado!=='contradiccion')return l
  if(l?.valor&&c?.estado==='desconocido'&&l.evidencia.length>1)return l
  if(c?.decisivo&&(c.pasos>1||c.estado==='contradiccion')&&!dato&&!l?.evidencia?.some(p=>p.turno>1&&p.relacion==='lugar'))return c
@@ -191,7 +199,23 @@ export function criterioContexto73(){
   }
   const respaldo=local?.decisivo?local:grafo??local
   let respuesta=elegir(q,filas,previa,legado,respaldo,especial)
+  // El grafo conserva el enunciado completo y la procedencia de una
+  // rectificación. Si hay acuerdo, dejarlos en su formato original.
+  if(grafo?.estado==='conocido'&&grafo.evidencia?.some(e=>e.corregir)&&
+    respuesta?.valor!=null&&normal59(respuesta.valor)===normal59(grafo.valor))return null
   const r=respuesta??respaldo
+  if(!especial&&r?.valor!=null&&r.estado!=='contradiccion'&&!alguno(xs,atribucion,mental)&&
+     ks(q).some(k=>['quien','cual','que','donde'].includes(k))&&r.evidencia?.length){
+   // No convertir una expresión partitiva en una identificación.
+   const v=ks(r.valor),alguna=grupo('ellos ellas ambos ambas dos alguien cualquiera varios varias alguna alguno')
+   const partitiva=v.some(t=>alguna.has(t)&&t!=='dos')&&v.every(t=>alguna.has(t)||articulo.has(t)||['de','del','a','en'].includes(t))
+   const indeterminada=filas.some(f=>{
+    const a=ks(f.s)
+    return a.some((t,j)=>['uno','una','alguno','alguna'].includes(t)&&a[j+1]==='de'&&
+     a.slice(j+2,j+6).some(k=>alguna.has(k)))&&v.includes('dos')&&r.evidencia.some(e=>e.contenido===f.s)
+   })
+   if(partitiva||indeterminada)respuesta=duda(q,foco73(q),r.evidencia)
+  }
   if(!especial&&r?.estado==='desconocido'&&r.evidencia?.length&&(tipo(q)||foco73(q))&&
    r.evidencia.some(e=>['versión pendiente','sustitución del valor comunicado'].includes(e.metodo))){
    respuesta=duda(q,foco73(q),r.evidencia)
