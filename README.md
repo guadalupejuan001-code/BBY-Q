@@ -1,5 +1,11 @@
 # BBY Q — inteligencia artificial progresiva en tecnología propia
 
+## FRANKY IA 73 · Genesis entrenado
+
+[Instalador para Termux y Linux](FRANKY-73-ENTRENADO.sh) · [Código y pruebas](FRANKY-73-ENTRENADO.zip) · [Guía](FRANKY-73-ENTRENADO/README.md) · [Informe](FRANKY-73-ENTRENADO/ENTRENAMIENTO.md) · [Inventario](FRANKY-73-ENTRENADO/Pruebas73/entrenamiento/habilidades.csv) · [SHA-256](FRANKY-73-ENTRENADO.sha256)
+
+Esta variante conserva FRANKY 73 y añade entrenamiento local de comprensión, selección, contraste de habilidades, síntesis, series y planificación de experimentos. El informe separa el ajuste de los exámenes de caja negra, incluidos errores y abstenciones.
+
 ## FRANKY IA 73 · Genesis
 
 [Instalación y ejemplos](FRANKY-73/README.md) · [Instalador para Termux y Linux](FRANKY-73.sh) · [Fuentes completas y pruebas](FRANKY-73.zip) · [Informe comparativo](FRANKY-73/RESULTADOS.md) · [Inventario ampliado](FRANKY-73/Pruebas73/auditoria/habilidades73.csv) · [Sumas SHA-256](FRANKY-73.sha256) · [Verificación de la instalación](FRANKY-73-instalacion.json)

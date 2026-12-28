@@ -20,7 +20,7 @@ node Laboratorio73/entrenamiento/reserva.mjs
 |---|---|---|
 | Primer corte entrenado | `chat`, `revision`, `sintesis` | Conversaciones y síntesis con 1 a 4 entradas |
 | Segundo corte | `dialogo`, `series`, `problemas` | Tríos contrastivos, transferencia y lector de problemas |
-| Último corte | `aplicacion` | Prueba de problemas posterior al último ajuste |
+| Último corte | `aplicacion`, `integracion` | Problemas nuevos frente al segundo corte, persistencia y composición |
 
 La carpeta `Pruebas73/inedita` corresponde al desarrollo anterior y se usa aquí como regresión. Las carpetas `corte1` y `corte2` de `Pruebas73/entrenamiento` y las diferencias de `base` hacen posible reconstruir los cortes. `Laboratorio73/reserva.mjs` sin el segmento `entrenamiento` sigue reproduciendo la campaña histórica de la 73 original.
 

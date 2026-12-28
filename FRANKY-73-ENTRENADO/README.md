@@ -1,32 +1,62 @@
-# FRANKY IA 73 · Genesis
+# FRANKY IA 73 · Genesis entrenado
 
-Esta edición parte de [FRANKY 72 en 730acc3](https://github.com/guadalupejuan001-code/BBY-Q/tree/730acc33c6099048c5428219a3b1fc0d30abbf17/FRANKY-72). El chat y la investigación por ejemplos se ejecutan localmente en Node. El motor conserva la estructura histórica de `codigo37`. La aplicación no usa otra IA para resolver estas tareas.
+Esta variante continúa [FRANKY 73 en 54a7ee3](https://github.com/guadalupejuan001-code/BBY-Q/tree/54a7ee3c9b9cf550138a32518a3004edb0f92434/FRANKY-73). Incluye nueve archivos de parámetros locales y conserva la memoria y las herramientas anteriores. La conversación libre sigue siendo experimental. Si falta información, pide una aclaración o devuelve un valor nulo. También puede equivocarse.
 
-[Informe y límites](RESULTADOS.md) · [Informe HTML](Pruebas73/informe.html) · [Inventario de habilidades](Pruebas73/auditoria/habilidades73.csv) · [Cómo repetir las campañas](Laboratorio73/LEEME.md) · [Exámenes independientes](Pruebas73/inedita/)
+[Informe actual](ENTRENAMIENTO.md) · [Versión HTML](Pruebas73/entrenamiento/informe.html) · [Inventario de 1.065 etiquetas](Pruebas73/entrenamiento/habilidades.csv) · [Reproducción y continuación](Laboratorio73/entrenamiento/LEEME.md) · [Exámenes independientes](Pruebas73/examen/)
 
 ## Instalar o actualizar
 
-Descarga [FRANKY-73.sh](https://github.com/guadalupejuan001-code/BBY-Q/raw/refs/heads/franky/entrega-claude/FRANKY-73.sh) y ejecútalo en la carpeta de descarga. Usa Bash y Node 18 o posterior. Para reproducir las pruebas recomendamos Node 24.22.3, GNU coreutils y Python 3.10 o posterior. Se ensayó en Linux. Falta la comprobación en un dispositivo Android físico.
+Descarga [FRANKY-73-ENTRENADO.sh](https://github.com/guadalupejuan001-code/BBY-Q/raw/refs/heads/franky/entrega-claude/FRANKY-73-ENTRENADO.sh) y ejecútalo en la carpeta de descarga. Usa Bash y Node 18 o posterior. Para reproducir las pruebas recomendamos Node 24.22.3, GNU coreutils y Python 3.10 o posterior. Se ensayó en Linux. Falta la comprobación en un dispositivo Android físico.
 
 En Termux, si faltan dependencias, usa `pkg install bash coreutils nodejs-lts python`. Inicia la instalación con una sola de estas opciones.
 
 ```bash
 # Termux
-bash FRANKY-73.sh --termux --chat
+bash FRANKY-73-ENTRENADO.sh --termux --chat
 # Linux en el entorno actual
-bash FRANKY-73.sh --aqui --chat
+bash FRANKY-73-ENTRENADO.sh --aqui --chat
 ```
 
-Al omitir la elección de entorno, el instalador heredado busca el perfil local o bajo proot. Puede descargar Node en Linux si hace falta. Para probar sin tocar el perfil habitual usa `HOME="$(mktemp -d)" bash FRANKY-73.sh --aqui --chat`.
+Al omitir la elección de entorno, el instalador heredado busca el perfil local o bajo proot. Puede descargar Node en Linux si hace falta. Para probar sin tocar el perfil habitual usa `HOME="$(mktemp -d)" bash FRANKY-73-ENTRENADO.sh --aqui --chat`.
 
 ```bash
 # Volver a entrar, comprobar archivos o extraer las fuentes
 bash "$HOME/REVERSE/iniciar" --chat
 bash "$HOME/REVERSE/iniciar" --integridad
-bash FRANKY-73.sh --fuentes
+bash FRANKY-73-ENTRENADO.sh --fuentes
 ```
 
-Con el programa cerrado, conserva una copia privada de `~/REVERSE` antes de actualizar. La primera escritura de un perfil anterior respalda su contenido en `~/REVERSE/memoria/antes-de-73.json` o una variante con sufijo. El perfil activo se llama `aprendizaje.json`. Las versiones del ejecutable están en `~/REVERSE/versiones`. Para volver a una versión anterior aparta la carpeta nueva y recupera tu copia completa. El respaldo de migración no incluye lo que aprendas después. Evita publicar los perfiles o introducir información sensible.
+Con el programa cerrado, conserva una copia privada de `~/REVERSE` antes de actualizar. Al migrar desde una edición menor, la primera escritura respalda su contenido en `~/REVERSE/memoria/antes-de-73.json` o una variante con sufijo. El perfil activo se llama `aprendizaje.json`. Las versiones del ejecutable están en `~/REVERSE/versiones`. Para volver a una versión anterior aparta la carpeta nueva y recupera tu copia completa. El respaldo de migración no incluye lo que aprendas después. Evita publicar los perfiles o introducir información sensible.
+
+## Usar las capacidades entrenadas
+
+Las consultas siguientes no cambian tu perfil. Escribe una línea por turno.
+
+```text
+/ayuda73
+/problema73 Un motor de 125 W funciona durante 8 segundos. ¿Cuánta energía usa?
+/evidencia73
+/recomienda73 derivada del polinomio
+/verifica73 VI-08 {"entrada":[13,3,2],"salida":42}
+/curso73
+/curso73 posicion
+/calcula73 posicion {"tiempo":7,"velocidad":2,"inicial":-4}
+/calcula73 trayectoria [[-2,3],[3,-1],4]
+/experimento73 {"datos":[[0,0,0],[1,1,1]],"consulta":[0,1]}
+/experimento73 {"datos":[[0,0,0],[1,1,1],[0,1,1]],"consulta":[0,1],"hacer":[-2]}
+```
+
+El motor supone potencia constante y calcula 1.000 J. El selector ordena hasta cinco habilidades sin ejecutarlas. El verificador detecta que 42 discrepa de la relación aprendida. Omite `salida` si quieres ejecutar y contrastar la propia habilidad. Una forma compatible solo verifica los rasgos contrastados.
+
+El primer experimento binario tiene varias soluciones. El campo `repetir` sugiere qué entrada observar. En el segundo, la tercera observación discrimina el mecanismo y la intervención apaga la segunda entrada. `hacer` contiene los números de las entradas, con signo positivo para activarlas y negativo para desactivarlas. La intervención presupone que puedes manipularlas y que el mecanismo se mantiene. Estas consultas son temporales.
+
+Para combinar reglas, usa `%tema` para un modelo del curso y `@nombre` para una regla que hayas enseñado en tu perfil. El siguiente plan calcula primero el desplazamiento y después el trabajo con una fuerza paralela de 2 N. Las unidades de los enlaces son responsabilidad de quien propone el plan.
+
+```text
+/plan72 {"datos":{"v":4,"t":7,"f":2},"meta":"e","pasos":[{"id":"%recorrido","usa":["v","t"],"da":"d"},{"id":"%trabajo","usa":["f","d"],"da":"e"}]}
+```
+
+El resultado esperado es 56 J. `/evidencia72` permite consultar el respaldo de un turno de relato y `/evidencia73` conserva la última consulta del laboratorio. Para hablar libremente escribe en español en el chat. Para explorar problemas numéricos con unidades usa `/problema73`. Para aprender con ejemplos usa las órdenes siguientes.
 
 ## Aprender una regla sin darle la fórmula
 
