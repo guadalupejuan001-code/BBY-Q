@@ -1,0 +1,1289 @@
+{
+  "modelo": "8e3cf68e2333b4b1e25d73c2303e8a3b1c8542f8c8f1dc0d5425c3333062771d",
+  "casos": "2cefd5d659c1f75ca3960f2249bfdcf1582ee25b2ee4786a05b8d40ea1e99b3e",
+  "total": {
+    "n": 52,
+    "sin": 24,
+    "con": 50,
+    "mejoras": 26,
+    "retrocesos": 0,
+    "respondidasPorModelo": 43
+  },
+  "grupos": {
+    "pertenencia": {
+      "n": 8,
+      "sin": 4,
+      "con": 8,
+      "mejoras": 4,
+      "retrocesos": 0,
+      "respondidasPorModelo": 8
+    },
+    "relación": {
+      "n": 6,
+      "sin": 4,
+      "con": 6,
+      "mejoras": 2,
+      "retrocesos": 0,
+      "respondidasPorModelo": 2
+    },
+    "acción": {
+      "n": 7,
+      "sin": 7,
+      "con": 7,
+      "mejoras": 0,
+      "retrocesos": 0,
+      "respondidasPorModelo": 5
+    },
+    "atribución": {
+      "n": 8,
+      "sin": 1,
+      "con": 8,
+      "mejoras": 7,
+      "retrocesos": 0,
+      "respondidasPorModelo": 8
+    },
+    "conflicto": {
+      "n": 7,
+      "sin": 2,
+      "con": 7,
+      "mejoras": 5,
+      "retrocesos": 0,
+      "respondidasPorModelo": 7
+    },
+    "revisión": {
+      "n": 8,
+      "sin": 3,
+      "con": 7,
+      "mejoras": 4,
+      "retrocesos": 0,
+      "respondidasPorModelo": 7
+    },
+    "ausencia": {
+      "n": 8,
+      "sin": 3,
+      "con": 7,
+      "mejoras": 4,
+      "retrocesos": 0,
+      "respondidasPorModelo": 6
+    }
+  },
+  "filas": [
+    {
+      "grupo": "pertenencia",
+      "turnos": [
+        "El maletín negro pertenece a Silvana.",
+        "Bernabé es el propietario del taller.",
+        "¿De quién es el maletín negro?"
+      ],
+      "valor": "Silvana",
+      "sin": {
+        "correcto": true,
+        "texto": "Silvana.",
+        "estado": "conocido",
+        "valor": "silvana",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Silvana.",
+        "estado": "conocido",
+        "valor": "Silvana",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "pertenencia",
+      "turnos": [
+        "Bernabé es el propietario del taller.",
+        "El maletín negro pertenece a Silvana.",
+        "¿Qué posee Silvana?"
+      ],
+      "valor": "maletín negro",
+      "sin": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "maletín negro.",
+        "estado": "conocido",
+        "valor": "maletín negro",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "pertenencia",
+      "turnos": [
+        "Bernabé es el propietario del taller.",
+        "La óptica es propiedad de Noé.",
+        "¿De quién es el taller?"
+      ],
+      "valor": "Bernabé",
+      "sin": {
+        "correcto": true,
+        "texto": "Bernabé.",
+        "estado": "conocido",
+        "valor": "bernabé",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Bernabé.",
+        "estado": "conocido",
+        "valor": "Bernabé",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "pertenencia",
+      "turnos": [
+        "La óptica es propiedad de Noé.",
+        "Bernabé es el propietario del taller.",
+        "¿Quién es el dueño de la óptica?"
+      ],
+      "valor": "Noé",
+      "sin": {
+        "correcto": true,
+        "texto": "Noé.",
+        "estado": "hipotesis",
+        "valor": "Noé",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Noé.",
+        "estado": "conocido",
+        "valor": "Noé",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "pertenencia",
+      "turnos": [
+        "La rueda de repuesto es de Ángela Mar.",
+        "¿A quién le pertenece la rueda de repuesto?"
+      ],
+      "valor": "Ángela Mar",
+      "sin": {
+        "correcto": true,
+        "texto": "Ángela mar.",
+        "estado": "conocido",
+        "valor": "ángela mar",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Ángela Mar.",
+        "estado": "conocido",
+        "valor": "Ángela Mar",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "pertenencia",
+      "turnos": [
+        "El maletín negro pertenece a Silvana.",
+        "Leila posee el camafeo.",
+        "¿Qué pertenece a Leila?"
+      ],
+      "valor": "camafeo",
+      "sin": {
+        "correcto": false,
+        "texto": "Me falta el dato «pertenece» de «Leila». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "camafeo.",
+        "estado": "conocido",
+        "valor": "camafeo",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "pertenencia",
+      "turnos": [
+        "Max posee el trípode. ¿De quién es el trípode?"
+      ],
+      "valor": "Max",
+      "sin": {
+        "correcto": false,
+        "texto": "Me falta la identidad de quien realiza la acción de «trípode». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Max.",
+        "estado": "conocido",
+        "valor": "Max",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "pertenencia",
+      "turnos": [
+        "El maletín negro pertenece a Silvana.",
+        "La óptica es propiedad de Noé.",
+        "¿De quién es el maletín negro?",
+        "¿Y la óptica?"
+      ],
+      "valor": "Noé",
+      "sin": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Noé.",
+        "estado": "conocido",
+        "valor": "Noé",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "relación",
+      "turnos": [
+        "Higinio es el socio de Natán.",
+        "Katia es la compañera de Natán.",
+        "¿Quién es la compañera de Natán?"
+      ],
+      "valor": "Katia",
+      "sin": {
+        "correcto": true,
+        "texto": "Katia.",
+        "estado": "conocido",
+        "valor": "katia",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Katia.",
+        "estado": "conocido",
+        "valor": "katia",
+        "dialogo": false
+      }
+    },
+    {
+      "grupo": "relación",
+      "turnos": [
+        "Katia es compañera de Natán.",
+        "¿De quién es compañera Katia?"
+      ],
+      "valor": "Natán",
+      "sin": {
+        "correcto": false,
+        "texto": "Me falta la identidad de quien realiza la acción de «Katia». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Natán.",
+        "estado": "conocido",
+        "valor": "Natán",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "relación",
+      "turnos": [
+        "La madrina de Zenón se llama Pilar.",
+        "¿Quién es la madrina de Zenón?"
+      ],
+      "valor": "Pilar",
+      "sin": {
+        "correcto": false,
+        "texto": "Me falta la identidad de quien realiza la acción de «Zenón». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Pilar.",
+        "estado": "conocido",
+        "valor": "Pilar",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "relación",
+      "turnos": [
+        "El capitán del velero es Yago.",
+        "¿Cómo se llama el capitán del velero?"
+      ],
+      "valor": "Yago",
+      "sin": {
+        "correcto": true,
+        "texto": "Yago.",
+        "estado": "conocido",
+        "valor": "yago",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Yago.",
+        "estado": "conocido",
+        "valor": "yago",
+        "dialogo": false
+      }
+    },
+    {
+      "grupo": "relación",
+      "turnos": [
+        "El destino del tranvía es Pradera.",
+        "¿Cuál es el destino del tranvía?"
+      ],
+      "valor": "Pradera",
+      "sin": {
+        "correcto": true,
+        "texto": "Pradera.",
+        "estado": "conocido",
+        "valor": "pradera",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Pradera.",
+        "estado": "conocido",
+        "valor": "pradera",
+        "dialogo": false
+      }
+    },
+    {
+      "grupo": "relación",
+      "turnos": [
+        "El seudónimo de Gabriel es Marino.",
+        "¿Cuál es el seudónimo de Gabriel?"
+      ],
+      "valor": "Marino",
+      "sin": {
+        "correcto": true,
+        "texto": "Marino.",
+        "estado": "conocido",
+        "valor": "marino",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Marino.",
+        "estado": "conocido",
+        "valor": "marino",
+        "dialogo": false
+      }
+    },
+    {
+      "grupo": "acción",
+      "turnos": [
+        "Paz dirige el cortometraje.",
+        "Amaro dirige el documental.",
+        "¿Quién dirige el cortometraje?"
+      ],
+      "valor": "Paz",
+      "sin": {
+        "correcto": true,
+        "texto": "Paz.",
+        "estado": "conocido",
+        "valor": "paz",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Paz.",
+        "estado": "conocido",
+        "valor": "paz",
+        "dialogo": false
+      }
+    },
+    {
+      "grupo": "acción",
+      "turnos": [
+        "Paz dirige el cortometraje.",
+        "¿Qué dirige Paz?"
+      ],
+      "valor": "cortometraje",
+      "sin": {
+        "correcto": true,
+        "texto": "Cortometraje.",
+        "estado": "conocido",
+        "valor": "cortometraje",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Cortometraje.",
+        "estado": "conocido",
+        "valor": "cortometraje",
+        "dialogo": false
+      }
+    },
+    {
+      "grupo": "acción",
+      "turnos": [
+        "Zaira pule la piedra caliza.",
+        "¿Quién pule la piedra caliza?"
+      ],
+      "valor": "Zaira",
+      "sin": {
+        "correcto": true,
+        "texto": "Zaira.",
+        "estado": "hipotesis",
+        "valor": "Zaira",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Zaira.",
+        "estado": "conocido",
+        "valor": "Zaira",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "acción",
+      "turnos": [
+        "Lázaro forja la campana azul.",
+        "¿Qué forja Lázaro?"
+      ],
+      "valor": "campana azul",
+      "sin": {
+        "correcto": true,
+        "texto": "campana azul.",
+        "estado": "hipotesis",
+        "valor": "campana azul",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "campana azul.",
+        "estado": "conocido",
+        "valor": "campana azul",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "acción",
+      "turnos": [
+        "Milena patrocina a Benito.",
+        "¿A quién patrocina Milena?"
+      ],
+      "valor": "Benito",
+      "sin": {
+        "correcto": true,
+        "texto": "Benito.",
+        "estado": "hipotesis",
+        "valor": "Benito",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Benito.",
+        "estado": "conocido",
+        "valor": "Benito",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "acción",
+      "turnos": [
+        "Milena patrocina a Benito.",
+        "¿Quién patrocina a Benito?"
+      ],
+      "valor": "Milena",
+      "sin": {
+        "correcto": true,
+        "texto": "Milena.",
+        "estado": "hipotesis",
+        "valor": "Milena",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Milena.",
+        "estado": "conocido",
+        "valor": "Milena",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "acción",
+      "turnos": [
+        "Gala trabaja con Román.",
+        "¿Con quién trabaja Gala?"
+      ],
+      "valor": "Román",
+      "sin": {
+        "correcto": true,
+        "texto": "Román.",
+        "estado": "hipotesis",
+        "valor": "Román",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Román.",
+        "estado": "conocido",
+        "valor": "Román",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "atribución",
+      "turnos": [
+        "El parte indica que la linterna pertenece a Marisa.",
+        "¿A quién pertenece la linterna?"
+      ],
+      "valor": "Marisa",
+      "fuente": "parte",
+      "sin": {
+        "correcto": false,
+        "texto": "Me falta la identidad de quien realiza la acción de «pertenece». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Según El parte, Marisa.",
+        "estado": "hipotesis",
+        "valor": "Marisa",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "atribución",
+      "turnos": [
+        "El parte indica que la linterna pertenece a Marisa.",
+        "Según el registro, Jacinto posee la linterna.",
+        "¿Según el registro, quién posee la linterna?"
+      ],
+      "valor": "Jacinto",
+      "fuente": "registro",
+      "sin": {
+        "correcto": false,
+        "texto": "No sé quién posee la linterna según el.",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Según el registro, Jacinto.",
+        "estado": "hipotesis",
+        "valor": "Jacinto",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "atribución",
+      "turnos": [
+        "El parte indica que la linterna pertenece a Marisa.",
+        "Según el registro, Jacinto posee la linterna.",
+        "¿De quién es la linterna según el parte?"
+      ],
+      "valor": "Marisa",
+      "fuente": "parte",
+      "sin": {
+        "correcto": false,
+        "texto": "No sé de quién es la linterna según el parte.",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Según El parte, Marisa.",
+        "estado": "hipotesis",
+        "valor": "Marisa",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "atribución",
+      "turnos": [
+        "El parte indica que la linterna pertenece a Marisa.",
+        "Según el registro, Jacinto posee la linterna.",
+        "¿Quién dice que la linterna es de Jacinto?"
+      ],
+      "valor": "el registro",
+      "sin": {
+        "correcto": false,
+        "texto": "Falta identificar a la persona. ¿Quién dice que la linterna es de Jacinto?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "el registro.",
+        "estado": "conocido",
+        "valor": "el registro",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "atribución",
+      "turnos": [
+        "Según Zita, la sonda está en el hangar.",
+        "Orestes afirma que la sonda está en el observatorio.",
+        "¿Dónde está la sonda según Zita?"
+      ],
+      "valor": "hangar",
+      "fuente": "Zita",
+      "sin": {
+        "correcto": false,
+        "texto": "En el hangar.",
+        "estado": "conocido",
+        "valor": "hangar",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Según Zita, hangar.",
+        "estado": "hipotesis",
+        "valor": "hangar",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "atribución",
+      "turnos": [
+        "Según Zita, la sonda está en el hangar.",
+        "Orestes afirma que la sonda está en el observatorio.",
+        "¿Quién afirma que la sonda está en el observatorio?"
+      ],
+      "valor": "Orestes",
+      "sin": {
+        "correcto": true,
+        "texto": "Orestes.",
+        "estado": "hipotesis",
+        "valor": "Orestes",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Orestes.",
+        "estado": "conocido",
+        "valor": "Orestes",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "atribución",
+      "turnos": [
+        "Ariadna asegura que Hernán arregla el molino.",
+        "¿Quién arregla el molino?"
+      ],
+      "valor": "Hernán",
+      "fuente": "Ariadna",
+      "sin": {
+        "correcto": false,
+        "texto": "Falta identificar a la persona. ¿Quién arregla el molino?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Según Ariadna, Hernán.",
+        "estado": "hipotesis",
+        "valor": "Hernán",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "atribución",
+      "turnos": [
+        "La vasija es de arcilla según Fiorella.",
+        "¿De qué material es la vasija?"
+      ],
+      "valor": "arcilla",
+      "fuente": "Fiorella",
+      "sin": {
+        "correcto": false,
+        "texto": "Arcilla según fiorella.",
+        "estado": "conocido",
+        "valor": "arcilla según fiorella",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Según Fiorella, arcilla.",
+        "estado": "hipotesis",
+        "valor": "arcilla",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "conflicto",
+      "turnos": [
+        "El parte indica que la linterna pertenece a Marisa.",
+        "Según el registro, Jacinto posee la linterna.",
+        "¿A quién pertenece la linterna?"
+      ],
+      "valor": null,
+      "conflicto": [
+        "Marisa",
+        "Jacinto"
+      ],
+      "sin": {
+        "correcto": false,
+        "texto": "Me falta la identidad de quien realiza la acción de «pertenece». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Hay versiones incompatibles sobre «linterna». El parte afirma «Marisa» y el registro afirma «Jacinto». ¿Qué versión es correcta?",
+        "estado": "contradiccion",
+        "valor": null,
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "conflicto",
+      "turnos": [
+        "Según el registro, Jacinto posee la linterna.",
+        "El parte indica que la linterna pertenece a Marisa.",
+        "El parte indica que la linterna pertenece a Marisa.",
+        "¿A quién pertenece la linterna?"
+      ],
+      "valor": null,
+      "conflicto": [
+        "Marisa",
+        "Jacinto"
+      ],
+      "sin": {
+        "correcto": false,
+        "texto": "Me falta la identidad de quien realiza la acción de «pertenece». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Hay versiones incompatibles sobre «linterna». el registro afirma «Jacinto» y El parte afirma «Marisa». ¿Qué versión es correcta?",
+        "estado": "contradiccion",
+        "valor": null,
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "conflicto",
+      "turnos": [
+        "Según Zita, la sonda está en el hangar.",
+        "Orestes afirma que la sonda está en el observatorio.",
+        "¿Dónde está la sonda?"
+      ],
+      "valor": null,
+      "conflicto": [
+        "hangar",
+        "observatorio"
+      ],
+      "sin": {
+        "correcto": true,
+        "texto": "Hay versiones incompatibles sobre la ubicación de «sonda». Aparecen «hangar» y «observatorio». ¿Cuál de las versiones es correcta?",
+        "estado": "contradiccion",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Hay versiones incompatibles sobre «sonda». Zita afirma «hangar» y Orestes afirma «observatorio». ¿Qué versión es correcta?",
+        "estado": "contradiccion",
+        "valor": null,
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "conflicto",
+      "turnos": [
+        "El lacre es amarillo.",
+        "Félix señala que el lacre es violeta.",
+        "¿De qué color es el lacre?"
+      ],
+      "valor": null,
+      "conflicto": [
+        "amarillo",
+        "violeta"
+      ],
+      "sin": {
+        "correcto": true,
+        "texto": "Hay versiones incompatibles sobre el color de «lacre». Aparecen «amarillo» y «violeta». ¿Cuál de las versiones es correcta?",
+        "estado": "contradiccion",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Hay versiones incompatibles sobre «lacre». «amarillo» y Félix afirma «violeta». ¿Qué versión es correcta?",
+        "estado": "contradiccion",
+        "valor": null,
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "conflicto",
+      "turnos": [
+        "El maletín negro pertenece a Silvana.",
+        "El maletín negro no pertenece a Silvana.",
+        "¿De quién es el maletín negro?"
+      ],
+      "valor": null,
+      "conflicto": [
+        "Silvana"
+      ],
+      "sin": {
+        "correcto": false,
+        "texto": "Silvana.",
+        "estado": "conocido",
+        "valor": "silvana",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Hay versiones incompatibles sobre «maletín negro». afirma «Silvana» y niega «Silvana». ¿Qué versión es correcta?",
+        "estado": "contradiccion",
+        "valor": null,
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "conflicto",
+      "turnos": [
+        "El parte indica que la linterna pertenece a Marisa.",
+        "Según el registro, Jacinto posee la linterna.",
+        "El registro rectifica: la linterna es de Azucena.",
+        "¿A quién pertenece la linterna?"
+      ],
+      "valor": null,
+      "conflicto": [
+        "Marisa",
+        "Azucena"
+      ],
+      "sin": {
+        "correcto": false,
+        "texto": "Azucena.",
+        "estado": "hipotesis",
+        "valor": "Azucena",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Hay versiones incompatibles sobre «linterna». El parte afirma «Marisa» y El registro afirma «Azucena». ¿Qué versión es correcta?",
+        "estado": "contradiccion",
+        "valor": null,
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "conflicto",
+      "turnos": [
+        "Según Gala, la portavoz del consejo es Olga.",
+        "Según Ramiro, Adela es la portavoz del consejo.",
+        "¿Quién es la portavoz del consejo?"
+      ],
+      "valor": null,
+      "conflicto": [
+        "Olga",
+        "Adela"
+      ],
+      "sin": {
+        "correcto": false,
+        "texto": "Adela.",
+        "estado": "hipotesis",
+        "valor": "Adela",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Hay versiones incompatibles sobre «consejo». Gala afirma «Olga» y Ramiro afirma «Adela». ¿Qué versión es correcta?",
+        "estado": "contradiccion",
+        "valor": null,
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "revisión",
+      "turnos": [
+        "El parte indica que la linterna pertenece a Marisa.",
+        "Según el registro, Jacinto posee la linterna.",
+        "El registro rectifica: la dueña de la linterna es Marisa.",
+        "¿A quién pertenece la linterna?"
+      ],
+      "valor": "Marisa",
+      "fuente": "parte",
+      "sin": {
+        "correcto": false,
+        "texto": "Me falta la identidad de quien realiza la acción de «pertenece». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Según El parte, Marisa.",
+        "estado": "hipotesis",
+        "valor": "Marisa",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "revisión",
+      "turnos": [
+        "El parte indica que la linterna pertenece a Marisa.",
+        "Según el registro, Jacinto posee la linterna.",
+        "El registro rectifica: la dueña de la linterna es Marisa.",
+        "¿Según el registro, quién posee la linterna?"
+      ],
+      "valor": "Marisa",
+      "fuente": "registro",
+      "sin": {
+        "correcto": false,
+        "texto": "No sé quién posee la linterna según el.",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Según El registro, Marisa.",
+        "estado": "hipotesis",
+        "valor": "Marisa",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "revisión",
+      "turnos": [
+        "El parte indica que la linterna pertenece a Marisa.",
+        "Según el registro, Jacinto posee la linterna.",
+        "Me equivoqué. Leonor es la propietaria de la linterna.",
+        "¿A quién pertenece la linterna?"
+      ],
+      "valor": "Leonor",
+      "sin": {
+        "correcto": true,
+        "texto": "Leonor.",
+        "estado": "conocido",
+        "valor": "leonor",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Leonor.",
+        "estado": "conocido",
+        "valor": "Leonor",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "revisión",
+      "turnos": [
+        "El maletín negro pertenece a Silvana.",
+        "Rectifico, el maletín negro es de Teo.",
+        "¿De quién es el maletín negro?"
+      ],
+      "valor": "Teo",
+      "sin": {
+        "correcto": true,
+        "texto": "Teo.",
+        "estado": "conocido",
+        "valor": "teo",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Teo.",
+        "estado": "conocido",
+        "valor": "Teo",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "revisión",
+      "turnos": [
+        "La rueda de repuesto es de Ángela Mar.",
+        "Perdón, de Cris.",
+        "¿Quién posee la rueda de repuesto?"
+      ],
+      "valor": "Cris",
+      "sin": {
+        "correcto": false,
+        "texto": "Ángela mar.",
+        "estado": "conocido",
+        "valor": "ángela mar",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": false,
+        "texto": "Ángela mar.",
+        "estado": "conocido",
+        "valor": "ángela mar",
+        "dialogo": false
+      }
+    },
+    {
+      "grupo": "revisión",
+      "turnos": [
+        "El maletín negro pertenece a Silvana.",
+        "El maletín blanco pertenece a Rosario.",
+        "Corrijo, el maletín blanco pertenece a Willy.",
+        "¿De quién es el maletín negro?"
+      ],
+      "valor": "Silvana",
+      "sin": {
+        "correcto": true,
+        "texto": "Silvana.",
+        "estado": "conocido",
+        "valor": "silvana",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Silvana.",
+        "estado": "conocido",
+        "valor": "Silvana",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "revisión",
+      "turnos": [
+        "La traductora de Mara es Julia.",
+        "Rectifico, Nadia es la traductora de Mara.",
+        "¿Quién es la traductora de Mara?"
+      ],
+      "valor": "Nadia",
+      "sin": {
+        "correcto": false,
+        "texto": "Hay varias posibilidades. ¿De qué referente se trata?",
+        "estado": "ambiguo",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Nadia.",
+        "estado": "conocido",
+        "valor": "Nadia",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "revisión",
+      "turnos": [
+        "Ester examina la escultura.",
+        "Corrección: Ester examina el mapa antiguo.",
+        "¿Qué examina Ester?"
+      ],
+      "valor": "mapa antiguo",
+      "sin": {
+        "correcto": false,
+        "texto": "escultura.",
+        "estado": "hipotesis",
+        "valor": "escultura",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "mapa antiguo.",
+        "estado": "conocido",
+        "valor": "mapa antiguo",
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "ausencia",
+      "turnos": [
+        "El maletín negro no pertenece a Silvana.",
+        "¿De quién es el maletín negro?"
+      ],
+      "valor": null,
+      "sin": {
+        "correcto": true,
+        "texto": "Me falta la identidad de quien realiza la acción de «maletín». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "No consta esa información. ¿A quién pertenece «maletín negro»?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "ausencia",
+      "turnos": [
+        "El parte indica que la linterna pertenece a Marisa.",
+        "Según el registro, Jacinto posee la linterna.",
+        "¿De quién es la linterna según Eloísa?"
+      ],
+      "valor": null,
+      "sin": {
+        "correcto": false,
+        "texto": "No sé de quién es la linterna según Eloísa.",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "No consta esa información. ¿Puedes precisar qué indicó Eloísa sobre «linterna»?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "ausencia",
+      "turnos": [
+        "El maletín negro pertenece a Silvana.",
+        "Corrijo, el maletín negro no pertenece a Silvana.",
+        "¿De quién es el maletín negro?"
+      ],
+      "valor": null,
+      "sin": {
+        "correcto": false,
+        "texto": "Silvana.",
+        "estado": "conocido",
+        "valor": "silvana",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "No consta esa información. ¿A quién pertenece «maletín negro»?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "ausencia",
+      "turnos": [
+        "El maletín negro es de lona.",
+        "¿De quién es el maletín negro?"
+      ],
+      "valor": null,
+      "sin": {
+        "correcto": false,
+        "texto": "lona.",
+        "estado": "hipotesis",
+        "valor": "lona",
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "No consta esa información. ¿A quién pertenece «maletín negro»?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "ausencia",
+      "turnos": [
+        "El maletín negro es naranja.",
+        "¿De quién es el maletín negro?"
+      ],
+      "valor": null,
+      "sin": {
+        "correcto": true,
+        "texto": "Me falta la identidad de quien realiza la acción de «maletín». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "No consta esa información. ¿A quién pertenece «maletín negro»?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "ausencia",
+      "turnos": [
+        "El maletín negro pertenece a Silvana.",
+        "El maletín rojo pertenece a Matías.",
+        "¿Quién posee el maletín verde?"
+      ],
+      "valor": null,
+      "sin": {
+        "correcto": true,
+        "texto": "Me falta la identidad de quien realiza la acción de «maletín». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Me falta la identidad de quien realiza la acción de «maletín». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": false
+      }
+    },
+    {
+      "grupo": "ausencia",
+      "turnos": [
+        "El maletín negro pertenece a Silvana.",
+        "Rectifico, el maletín negro es de Berta.",
+        "¿Qué posee Silvana?"
+      ],
+      "valor": null,
+      "sin": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "No consta esa información. ¿Puedes precisar ese dato sobre «Silvana»?",
+        "estado": "desconocido",
+        "valor": null,
+        "dialogo": true
+      }
+    },
+    {
+      "grupo": "ausencia",
+      "turnos": [
+        "Puede que el maletín negro pertenezca a Rita.",
+        "¿De quién es el maletín negro?"
+      ],
+      "valor": null,
+      "sin": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "valor": null,
+        "dialogo": false
+      },
+      "con": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "valor": null,
+        "dialogo": false
+      }
+    }
+  ]
+}

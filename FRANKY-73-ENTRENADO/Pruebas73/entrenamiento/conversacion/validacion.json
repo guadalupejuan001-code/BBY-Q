@@ -1,0 +1,822 @@
+{
+  "total": {
+    "n": 36,
+    "sin": 16,
+    "con": 32,
+    "mejoras": 16,
+    "retrocesos": 0,
+    "intervenciones": 17
+  },
+  "grupos": {
+    "acción": {
+      "n": 8,
+      "sin": 2,
+      "con": 6,
+      "mejoras": 4,
+      "retrocesos": 0,
+      "intervenciones": 4
+    },
+    "agenda": {
+      "n": 6,
+      "sin": 4,
+      "con": 4,
+      "mejoras": 0,
+      "retrocesos": 0,
+      "intervenciones": 0
+    },
+    "revisión": {
+      "n": 6,
+      "sin": 0,
+      "con": 6,
+      "mejoras": 6,
+      "retrocesos": 0,
+      "intervenciones": 6
+    },
+    "fuentes": {
+      "n": 4,
+      "sin": 0,
+      "con": 4,
+      "mejoras": 4,
+      "retrocesos": 0,
+      "intervenciones": 4
+    },
+    "seguimiento": {
+      "n": 4,
+      "sin": 2,
+      "con": 4,
+      "mejoras": 2,
+      "retrocesos": 0,
+      "intervenciones": 2
+    },
+    "sin apoyo": {
+      "n": 8,
+      "sin": 8,
+      "con": 8,
+      "mejoras": 0,
+      "retrocesos": 0,
+      "intervenciones": 1
+    }
+  },
+  "filas": [
+    {
+      "grupo": "acción",
+      "turnos": [
+        "Leonor sembró trigo en otoño.",
+        "Pedro sembró patatas.",
+        "¿Qué cultivo sembró Leonor?"
+      ],
+      "valor": "trigo",
+      "sin": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      },
+      "con": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "acción",
+      "turnos": [
+        "Leonor sembró centeno en otoño.",
+        "Pedro sembró patatas.",
+        "¿Qué cultivo sembró Leonor?"
+      ],
+      "valor": "centeno",
+      "sin": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      },
+      "con": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "acción",
+      "turnos": [
+        "Mi abuela conduce una motocicleta.",
+        "Mi abuelo conduce un camión.",
+        "¿Qué vehículo conduce mi abuela?"
+      ],
+      "valor": "motocicleta",
+      "sin": {
+        "correcto": false,
+        "texto": "Me falta el dato «vehículo» de «abuela». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Por el contexto, motocicleta.",
+        "estado": "hipotesis",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "acción",
+      "turnos": [
+        "Mi abuela conduce una furgoneta.",
+        "Mi abuelo conduce un camión.",
+        "¿Qué vehículo conduce mi abuela?"
+      ],
+      "valor": "furgoneta",
+      "sin": {
+        "correcto": false,
+        "texto": "Me falta el dato «vehículo» de «abuela». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Por el contexto, furgoneta.",
+        "estado": "hipotesis",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "acción",
+      "turnos": [
+        "En la terraza pedí una limonada.",
+        "En la barra pedí un café.",
+        "Dime qué bebida pedí en la terraza"
+      ],
+      "valor": "limonada",
+      "sin": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Por el contexto, limonada.",
+        "estado": "hipotesis",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "acción",
+      "turnos": [
+        "En la terraza pedí una horchata.",
+        "En la barra pedí un café.",
+        "Dime qué bebida pedí en la terraza"
+      ],
+      "valor": "horchata",
+      "sin": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Por el contexto, horchata.",
+        "estado": "hipotesis",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "acción",
+      "turnos": [
+        "La restauradora compró una espátula en la feria.",
+        "¿Qué herramienta compró la restauradora?"
+      ],
+      "valor": "espátula",
+      "sin": {
+        "correcto": true,
+        "texto": "Espátula.",
+        "estado": "conocido",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Espátula.",
+        "estado": "conocido",
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "acción",
+      "turnos": [
+        "La restauradora compró una lijadora en la feria.",
+        "¿Qué herramienta compró la restauradora?"
+      ],
+      "valor": "lijadora",
+      "sin": {
+        "correcto": true,
+        "texto": "Lijadora.",
+        "estado": "conocido",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Lijadora.",
+        "estado": "conocido",
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "agenda",
+      "turnos": [
+        "La orquesta debuta en marzo.",
+        "El coro debuta en junio.",
+        "¿En qué mes debuta la orquesta?"
+      ],
+      "valor": "marzo",
+      "sin": {
+        "correcto": true,
+        "texto": "marzo.",
+        "estado": "hipotesis",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "marzo.",
+        "estado": "hipotesis",
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "agenda",
+      "turnos": [
+        "La orquesta debuta en septiembre.",
+        "El coro debuta en junio.",
+        "¿En qué mes debuta la orquesta?"
+      ],
+      "valor": "septiembre",
+      "sin": {
+        "correcto": true,
+        "texto": "septiembre.",
+        "estado": "hipotesis",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "septiembre.",
+        "estado": "hipotesis",
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "agenda",
+      "turnos": [
+        "El mercado abre el lunes.",
+        "La piscina abre el viernes.",
+        "¿Qué día abre el mercado?"
+      ],
+      "valor": "lunes",
+      "sin": {
+        "correcto": true,
+        "texto": "Lunes.",
+        "estado": "conocido",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Lunes.",
+        "estado": "conocido",
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "agenda",
+      "turnos": [
+        "El mercado abre el miércoles.",
+        "La piscina abre el viernes.",
+        "¿Qué día abre el mercado?"
+      ],
+      "valor": "miércoles",
+      "sin": {
+        "correcto": true,
+        "texto": "Miércoles.",
+        "estado": "conocido",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Miércoles.",
+        "estado": "conocido",
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "agenda",
+      "turnos": [
+        "La asociación nació en 1948.",
+        "¿En qué año nació la asociación?"
+      ],
+      "valor": "1948",
+      "sin": {
+        "correcto": false,
+        "texto": "En 1948.",
+        "estado": "conocido",
+        "lectura": false
+      },
+      "con": {
+        "correcto": false,
+        "texto": "En 1948.",
+        "estado": "conocido",
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "agenda",
+      "turnos": [
+        "La asociación nació en 2007.",
+        "¿En qué año nació la asociación?"
+      ],
+      "valor": "2007",
+      "sin": {
+        "correcto": false,
+        "texto": "En 2007.",
+        "estado": "conocido",
+        "lectura": false
+      },
+      "con": {
+        "correcto": false,
+        "texto": "En 2007.",
+        "estado": "conocido",
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "revisión",
+      "turnos": [
+        "Raquel practica fútbol.",
+        "Lo dije mal. Raquel practica tenis.",
+        "¿Qué deporte practica Raquel?"
+      ],
+      "valor": "tenis",
+      "sin": {
+        "correcto": false,
+        "texto": "Hay varias posibilidades. ¿Cuál de estos valores interesa? fútbol, tenis.",
+        "estado": "ambiguo",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Por el contexto, tenis.",
+        "estado": "hipotesis",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "revisión",
+      "turnos": [
+        "Raquel practica fútbol.",
+        "Lo dije mal. Raquel practica voleibol.",
+        "¿Qué deporte practica Raquel?"
+      ],
+      "valor": "voleibol",
+      "sin": {
+        "correcto": false,
+        "texto": "Hay varias posibilidades. ¿Cuál de estos valores interesa? fútbol, voleibol.",
+        "estado": "ambiguo",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Por el contexto, voleibol.",
+        "estado": "hipotesis",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "revisión",
+      "turnos": [
+        "Hay seis palmeras en la avenida.",
+        "Me equivoqué al contarlas. Hay trece palmeras en la avenida.",
+        "¿Cuántas palmeras hay en la avenida?"
+      ],
+      "valor": "trece",
+      "sin": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "trece.",
+        "estado": "conocido",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "revisión",
+      "turnos": [
+        "Hay seis palmeras en la avenida.",
+        "Me equivoqué al contarlas. Hay doce palmeras en la avenida.",
+        "¿Cuántas palmeras hay en la avenida?"
+      ],
+      "valor": "doce",
+      "sin": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "doce.",
+        "estado": "conocido",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "revisión",
+      "turnos": [
+        "La fragata zarpa el domingo.",
+        "Perdón, es el martes.",
+        "¿Qué día zarpa la fragata?"
+      ],
+      "valor": "martes",
+      "sin": {
+        "correcto": false,
+        "texto": "Domingo.",
+        "estado": "conocido",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "martes.",
+        "estado": "conocido",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "revisión",
+      "turnos": [
+        "La fragata zarpa el domingo.",
+        "Perdón, es el sábado.",
+        "¿Qué día zarpa la fragata?"
+      ],
+      "valor": "sábado",
+      "sin": {
+        "correcto": false,
+        "texto": "Domingo.",
+        "estado": "conocido",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "sábado.",
+        "estado": "conocido",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "fuentes",
+      "valor": [
+        "marzo",
+        "junio"
+      ],
+      "turnos": [
+        "El folleto indica que el festival empieza en marzo.",
+        "La guía dice que el festival empieza en junio.",
+        "¿En qué mes empieza el festival?"
+      ],
+      "sin": {
+        "correcto": false,
+        "texto": "Me falta el dato «mes» de «festival». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Hay versiones incompatibles sobre «En qué mes empieza el festival». Aparecen «marzo» y «junio». ¿Cuál de las versiones es correcta?",
+        "estado": "contradiccion",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "fuentes",
+      "valor": [
+        "limonada",
+        "infusión"
+      ],
+      "turnos": [
+        "Según Nadia, el bar ofrece limonada.",
+        "El menú dice que el bar ofrece infusión.",
+        "¿Qué bebida ofrece el bar?"
+      ],
+      "sin": {
+        "correcto": false,
+        "texto": "Me falta el dato «bebida» de «bar». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Hay versiones incompatibles sobre «Qué bebida ofrece el bar». Aparecen «limonada» y «infusión». ¿Cuál de las versiones es correcta?",
+        "estado": "contradiccion",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "fuentes",
+      "valor": [
+        "quince",
+        "veinte"
+      ],
+      "turnos": [
+        "El registro dice que hay quince barcos en el canal.",
+        "La crónica indica que hay veinte barcos en el canal.",
+        "¿Cuántos barcos hay en el canal?"
+      ],
+      "sin": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Hay versiones incompatibles sobre «Cuántos barcos hay en el canal». Aparecen «quince» y «veinte». ¿Cuál de las versiones es correcta?",
+        "estado": "contradiccion",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "fuentes",
+      "valor": [
+        "Mónica",
+        "Rosa"
+      ],
+      "turnos": [
+        "El equipo dice que Mónica preside la asamblea.",
+        "La radio indica que Rosa preside la asamblea.",
+        "¿Quién preside la asamblea?"
+      ],
+      "sin": {
+        "correcto": false,
+        "texto": "¿Te refieres a «Mónica» o «Rosa»?",
+        "estado": "ambiguo",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Hay versiones incompatibles sobre «Quién preside la asamblea». Aparecen «Mónica» y «Rosa». ¿Cuál de las versiones es correcta?",
+        "estado": "contradiccion",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "seguimiento",
+      "valor": "avena",
+      "turnos": [
+        "En la granja siembran maíz.",
+        "En la finca siembran avena.",
+        "¿Qué cereal siembran en la granja?",
+        "¿Y en la finca?"
+      ],
+      "sin": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Por el contexto, avena.",
+        "estado": "hipotesis",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "seguimiento",
+      "valor": "junio",
+      "turnos": [
+        "El teatro cierra en diciembre.",
+        "La biblioteca cierra en junio.",
+        "¿En qué mes cierra el teatro?",
+        "¿Y la biblioteca?"
+      ],
+      "sin": {
+        "correcto": false,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "junio.",
+        "estado": "conocido",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "seguimiento",
+      "valor": "danés",
+      "turnos": [
+        "Lucas estudia ruso.",
+        "Aurora estudia danés.",
+        "¿Qué idioma estudia Lucas?",
+        "¿Y Aurora?"
+      ],
+      "sin": {
+        "correcto": true,
+        "texto": "danés.",
+        "estado": "hipotesis",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "danés.",
+        "estado": "hipotesis",
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "seguimiento",
+      "valor": "ciruelas",
+      "turnos": [
+        "Aída compra naranjas.",
+        "Sara compra ciruelas.",
+        "¿Qué fruta compra Aída?",
+        "¿Y Sara?"
+      ],
+      "sin": {
+        "correcto": true,
+        "texto": "ciruelas.",
+        "estado": "hipotesis",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "ciruelas.",
+        "estado": "hipotesis",
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "sin apoyo",
+      "valor": null,
+      "turnos": [
+        "Creo que mi prima cocina arroz.",
+        "¿Qué plato cocina mi prima?"
+      ],
+      "sin": {
+        "correcto": true,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "sin apoyo",
+      "valor": null,
+      "turnos": [
+        "El carnaval se celebra en febrero.",
+        "¿En qué mes se celebra la feria?"
+      ],
+      "sin": {
+        "correcto": true,
+        "texto": "No sé en qué mes se celebra la feria.",
+        "estado": "desconocido",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "No sé en qué mes se celebra la feria.",
+        "estado": "desconocido",
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "sin apoyo",
+      "valor": null,
+      "turnos": [
+        "Tengo tres carpetas y quince separadores.",
+        "¿Cuántos lápices tengo?"
+      ],
+      "sin": {
+        "correcto": true,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "sin apoyo",
+      "valor": null,
+      "turnos": [
+        "Si estudio, prepararé pasta.",
+        "¿Qué plato prepararé?"
+      ],
+      "sin": {
+        "correcto": true,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "sin apoyo",
+      "valor": null,
+      "turnos": [
+        "El estadio no abre el domingo.",
+        "¿Qué día abre el estadio?"
+      ],
+      "sin": {
+        "correcto": true,
+        "texto": "Me falta el dato «día» de «estadio». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "¿Puedes confirmar el dato sobre «Qué día abre el estadio»?",
+        "estado": "desconocido",
+        "lectura": true
+      }
+    },
+    {
+      "grupo": "sin apoyo",
+      "valor": null,
+      "turnos": [
+        "El guía habla francés.",
+        "¿Qué idioma habla mi vecino?"
+      ],
+      "sin": {
+        "correcto": true,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "sin apoyo",
+      "valor": null,
+      "turnos": [
+        "Mi tío compró un patinete.",
+        "¿Qué vehículo compré?"
+      ],
+      "sin": {
+        "correcto": true,
+        "texto": "Me falta el dato «vehículo». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": "Me falta el dato «vehículo». ¿Puedes precisarlo?",
+        "estado": "desconocido",
+        "lectura": false
+      }
+    },
+    {
+      "grupo": "sin apoyo",
+      "valor": null,
+      "turnos": [
+        "¿Qué ciudad visitó Rebeca en otoño?",
+        "¿En qué mes visitó Rebeca la ciudad?"
+      ],
+      "sin": {
+        "correcto": true,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      },
+      "con": {
+        "correcto": true,
+        "texto": null,
+        "estado": null,
+        "lectura": false
+      }
+    }
+  ]
+}

@@ -25,7 +25,7 @@ fail(){ printf '\nFRANKY · %s\n' "$*" >&2;exit 1; }
 if [[ "${1:-}" == --fuentes ]];then
   command -v sha256sum >/dev/null && command -v base64 >/dev/null || fail 'Necesito base64 y sha256sum para extraer las fuentes.'
   destino=$(mktemp -d "$HOME/FRANKY-fuentes.XXXXXXXX")
-  salida="$destino/FRANKY-73.zip"
+  salida="$destino/FRANKY-73-ENTRENADO.zip"
   sed -n 's/^#@73 //p' "$SELF" | base64 -d > "$salida"
   digest=$(sha256sum < "$salida")
   [[ "${digest%% *}" == '__ZIP_HASH__' ]] || fail 'Las fuentes no pasaron la verificación.'

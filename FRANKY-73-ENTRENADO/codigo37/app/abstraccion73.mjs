@@ -1,3 +1,4 @@
+import {columna73,formaSerie73} from './rasgosSeries73.mjs'
 // Síntesis de una tendencia y hasta dos columnas enteras. En cada columna se
 // permiten operaciones cerradas sobre una entrada. Ninguna fórmula se ejecuta.
 const modulo=(x,m)=>(x%m+m)%m
@@ -10,6 +11,7 @@ const MAX_PERIODO=64, MAX_RADIO=16, MAX_REGLAS=12
 const MAX_COLUMNAS=8192, MAX_PAREJAS=1024, MAX_AJUSTES=96
 
 function valor(t,x){
+  if(t.serie)return columna73(t.serie,x)
   const {op,m,h=0,k=1}=t
   if(op==='x')return x
   if(op==='piso')return Math.floor(x/m)
@@ -28,6 +30,7 @@ function valor(t,x){
   return op==='fase'?r:op==='distancia'?Math.min(r,m-r):Math.min(r,m-1-r)
 }
 function nombre(t){
+  if(t.serie)return formaSerie73(t.serie)
   const {op,m,h=0,k=1}=t
   const mas=h>0?'+'+h:h||''
   if(op==='x')return 'x'
@@ -134,7 +137,7 @@ function crear(cols,pesos,datos){
 // Ajuste exacto por eliminación. Tras eliminar 1 y x, dos columnas son
 // complementarias sólo si al proyectarlas a su vez fuera de la dirección
 // de y dan vectores proporcionales. La firma primitiva indexa esos pares.
-export function buscarAbstracciones73(datos,verificar,divisor){
+export function buscarAbstracciones73(datos,verificar,divisor,aprendidas=null){
   if(datos.length<14||datos.length>256)return []
   const interior=datos.slice(1,-1)
   const n=Math.min(12,interior.length)
@@ -200,7 +203,11 @@ export function buscarAbstracciones73(datos,verificar,divisor){
     if(saturada||++cuenta>MAX_COLUMNAS)return []
     probar(t,true)
   }
-  if(!lista.length)for(const t of periodicas(interior)){
+  if(aprendidas)for(const t of aprendidas){
+    if(saturada||++cuenta>MAX_COLUMNAS)return []
+    probar(t,true)
+  }
+  if(!aprendidas&&!lista.length)for(const t of periodicas(interior)){
     if(++cuenta>MAX_COLUMNAS)break
     if(saturada)return []
     probar(t,false)

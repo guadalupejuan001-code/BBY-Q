@@ -13,9 +13,18 @@ import {investigar73} from './investigar73.mjs'
 import {simular73} from './causas73.mjs'
 import {ritmo37,premioExperimento73} from './flujo35.mjs'
 import {activa35} from './proposito35.mjs'
-export const politica73=JSON.parse(readFileSync(new URL('./datos/politica73.json',import.meta.url)))
+import {problema73} from './resolverEnunciado73.mjs'
+import {verificar73} from './contratos73.mjs'
+import {recomendar73} from './usarSelector73.mjs'
+import {curso73,calcular73,experimento73} from './cursoEntrenado73.mjs'
+export const politica73=JSON.parse(readFileSync(new URL(process.env.FRANKY_SIN_POLITICA==='1'?'./datos/politica73.json':'./datos/decisiones73.json',import.meta.url)))
 const ayuda=[
  'FRANKY 73 · Laboratorio de ejemplos y experimentos. Guarda en tu perfil sólo datos que quieras conservar.',
+ '/verifica73 ID {"entrada":…} · añade "salida" para contrastar tu propuesta con ejemplos previos',
+ '/recomienda73 descripción [datos opcionales] · sugiere habilidades sin ejecutarlas',
+ '/problema73 enunciado · extrae cantidades y busca una regla del curso',
+ '/curso73 [tema] · /calcula73 tema [entradas] · usa %tema en /plan72',
+ '/experimento73 {"datos":[[0,0,0],[1,0,1],[0,1,0]],"consulta":[1,1],"hacer":[-1]} · mecanismos binarios',
  '/ejemplos73 nombre [[a,b,salida],…] · hasta cuatro entradas por fila',
  '/control73 nombre [[a,b,salida],…] · verifica sin usar controles para ajustar',
  '/rectifica73 nombre [[a,b,salida],…] · /deduce73 nombre [a,b]',
@@ -132,12 +141,18 @@ export function crearAprendiz73(p,guardar){
   exigir(q.length<=20000,'Entrada demasiado larga.')
   const op=orden[1].toLowerCase(),resto=q.slice(orden[0].length).trim()
   if(op==='ayuda')return ayuda
+  if(op==='problema')return serial(ultima=problema73(resto))
+  if(op==='recomienda')return serial(ultima=recomendar73(resto))
+  if(op==='curso')return serial(ultima=curso73(resto.toLowerCase()))
+  if(op==='experimento')return serial(ultima=experimento73(leer(resto)))
   if(op==='fin'){captura=null;return 'Captura detenida.'}
   if(op==='evidencia')return serial(ultima)
   const d=structuredClone(p.memoria73??vacia())
   if(op==='diario')return serial({tareas:d.tareas.map(t=>t.nombre),esquemas:d.esquemas.map(t=>t.nombre),experiencias:d.sesiones.length,ultimos:d.diario.slice(-12)})
   if(op==='simula')return serial(ultima=simular73(leer(resto)))
   const nombre=resto.split(/\s+/u)[0].toLowerCase(),s=resto.slice(nombre.length).trim()
+  if(op==='verifica')return serial(ultima=verificar73(nombre,leer(s)))
+  if(op==='calcula')return serial(ultima=calcular73(nombre,leer(s)))
   exigir(valida(nombre),'Indica un nombre breve, sin datos privados.')
   if(op==='borrar'){
    exigir(s==='confirmar','Para borrar una tarea, indica su nombre seguido de confirmar.')

@@ -1,8 +1,7 @@
 // Síntesis inductiva sobre entradas enteras. Los árboles sólo contienen
 // índices de argumentos y operaciones puras de una gramática local.
-const binarios=['suma','resta','producto','menor','mayor','distancia','cociente','resto']
-const unarios=['negativo','modulo','cuadrado','doble']
-const simetricos=new Set(['suma','producto','menor','mayor','distancia'])
+import {binarias73 as binarios,unarias73 as unarios,simetricas73 as simetricos} from './gramaticaSintesis73.mjs'
+import {modoSintesis73,buscarSintesis73} from './modeloSintesis73.mjs'
 const entero=(x,tope=1e12)=>Number.isSafeInteger(x)&&Math.abs(x)<=tope
 function aplicar(op,a,b){
  if(a===null||b===null)return null
@@ -109,6 +108,12 @@ export function inducir73(datos,biblioteca=[]){
   const id=JSON.stringify(p)
   if(!claves.has(id)){base.reglas.push(p);claves.add(id);usados.add(nombre)}
  }
+ // Sólo se amplía una búsqueda agotada. El aprendizaje explícito conserva
+ // la precedencia y una fuente revocada deja de producir derivaciones.
+ if(!base.reglas.length&&filas.length>=3&&modoSintesis73!=='inicial'){
+  const {reglas,estado,extra}=buscarSintesis73(n,pasa,24000-revisadas)
+  return {...base,reglas,estado,sintesis:modoSintesis73,revisadas:revisadas+extra,origenes:[]}
+ }
  return {...base,estado:base.reglas.length?'hipotesis':'sin ajuste',revisadas,origenes:[...usados]}
 }
 export function inferir73(m,x){
@@ -118,7 +123,7 @@ export function inferir73(m,x){
  if(m.fijo!==undefined)return {estado:'insuficiente',valor:null,confianza:0}
  const candidatos=[...new Set(m.reglas.map(p=>ejecutar73(p,x)))]
  if(candidatos.length!==1||candidatos[0]===null)return {estado:m.reglas.length?'ambiguo':m.estado,valor:null,confianza:0,candidatos:candidatos.slice(0,12)}
- return {estado:'hipotesis',valor:candidatos[0],confianza:Math.min(.7,m.filas.length/16)}
+ return {estado:'hipotesis',valor:candidatos[0],confianza:Math.min(m.sintesis ? .25 : .7,m.filas.length/16)}
 }
 // Los candidatos sólo aportan entradas. Nunca se leen sus etiquetas aquí.
 export function sondear73(m,entradas){

@@ -21,9 +21,20 @@ export function escoger73(m,entradas,politica='separar'){
  }
  return mejor
 }
+// Distinguir correlaciones accidentales de los primeros ejemplos.
+export function estrato73(m){
+ if(m.n<2||!m.filas.length)return 'otra'
+ const xs=m.filas.map(f=>f.slice(0,m.n))
+ const fijo=xs[0].some((_,j)=>xs.every(x=>x[j]===xs[0][j]))
+ const paralelo=xs[0].some((u,i)=>xs[0].some((v,j)=>j<i&&xs.every(x=>x[i]-x[j]===u-v)))
+ const lado=xs.every(x=>x.every(v=>v>=0))||xs.every(x=>x.every(v=>v<=0))
+ const orden=xs.every(x=>x.every((v,i)=>!i||v>=x[i-1]))||xs.every(x=>x.every((v,i)=>!i||v<=x[i-1]))
+ return fijo?'fijo':paralelo?'paralelo':lado?'signo':orden?'orden':'diverso'
+}
 export function estrategia73(m,base={},local={}){
  const grupo=categoria73(m)
- const totales=metodos73.map((_,i)=>(base[grupo]?.[i]??0)+(local[grupo]?.[i]??0))
+ const ajuste=base.estratos?.[grupo+'-'+estrato73(m)]??base[grupo]
+ const totales=metodos73.map((_,i)=>(ajuste?.[i]??0)+(local[grupo]?.[i]??0))
  return {grupo,totales,metodo:metodos73[totales.indexOf(Math.max(...totales))]}
 }
 export function registrar73(tabla,grupo,puntos){
@@ -55,5 +66,5 @@ export function estudiar73(filas,base={},local={},biblioteca=[]){
   }
   registros.push({metodo,...reuso.get(i)})
  }
- return {...eleccion,registros,control,elegido:registros.find(r=>r.metodo===eleccion.metodo),puntos:registros.map(r=>r.puntos)}
+ return {...eleccion,estrato:estrato73(m),registros,control,elegido:registros.find(r=>r.metodo===eleccion.metodo),puntos:registros.map(r=>r.puntos)}
 }

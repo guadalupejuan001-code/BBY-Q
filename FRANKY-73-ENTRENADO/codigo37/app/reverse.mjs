@@ -914,7 +914,7 @@ async function start(args){
       }},30000);
       reloj.unref()
      }
-     print('FRANKY 73 · Cuéntame una idea o retomemos una pregunta pendiente.\n/ayuda73 · /ayuda72 · /ayuda71 · /ayuda70 · /ayuda69 · /ayuda68 · /ayuda67 · /balance67 · /patron67 · /ayuda66 · /plan66 · /practica66 · /taller66 · /ayuda65 · /escritorio65 · /informe65 · /ayuda64 · /verifica64 · /fuzz64 · /ayuda63 · /fuzz63 · /ayuda62 · /encargo · /ayuda61 · Mira panel.png · /ayuda60 · /ciencias · /mapa60 · /hilo60 · /memoria59 · /ayuda · /nuevo · /salir\n'+(profile.dialogo23.find(v=>v.tipo==='nombre')?'Hola, '+profile.dialogo23.find(v=>v.tipo==='nombre').v+'. ¿Qué me cuentas?':'Hola, soy FRANKY. ¿Qué me cuentas?'));
+     print('FRANKY 73 · Cuéntame una idea o retomemos una pregunta pendiente.\n/ayuda73 · /curso73 · /recomienda73 · /ayuda72 · /ayuda71 · /ayuda70 · /ayuda69 · /ayuda68 · /ayuda67 · /balance67 · /patron67 · /ayuda66 · /plan66 · /practica66 · /taller66 · /ayuda65 · /escritorio65 · /informe65 · /ayuda64 · /verifica64 · /fuzz64 · /ayuda63 · /fuzz63 · /ayuda62 · /encargo · /ayuda61 · Mira panel.png · /ayuda60 · /ciencias · /mapa60 · /hilo60 · /memoria59 · /ayuda · /nuevo · /salir\n'+(profile.dialogo23.find(v=>v.tipo==='nombre')?'Hola, '+profile.dialogo23.find(v=>v.tipo==='nombre').v+'. ¿Qué me cuentas?':'Hola, soy FRANKY. ¿Qué me cuentas?'));
      await chat61();return
    }
    if(cmd==='--retomar'){

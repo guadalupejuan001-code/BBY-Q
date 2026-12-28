@@ -1,0 +1,1388 @@
+{
+ "recorrido": {
+  "area": "fisica",
+  "tipo": "entero",
+  "entradas": [
+   "rapidez",
+   "tiempo"
+  ],
+  "unidad": "m",
+  "naturales": [
+   0,
+   1
+  ],
+  "reglas": [
+   [
+    "producto",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "posicion": {
+  "area": "fisica",
+  "tipo": "entero",
+  "entradas": [
+   "inicial",
+   "velocidad",
+   "tiempo"
+  ],
+  "unidad": "m",
+  "naturales": [
+   2
+  ],
+  "reglas": [
+   [
+    "suma",
+    [
+     "producto",
+     1,
+     2
+    ],
+    0
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "impulso": {
+  "area": "fisica",
+  "tipo": "entero",
+  "entradas": [
+   "fuerza",
+   "tiempo"
+  ],
+  "unidad": "N·s",
+  "naturales": [
+   1
+  ],
+  "reglas": [
+   [
+    "producto",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "trabajo": {
+  "area": "fisica",
+  "tipo": "entero",
+  "entradas": [
+   "fuerzaParalela",
+   "desplazamiento"
+  ],
+  "unidad": "J",
+  "naturales": [],
+  "reglas": [
+   [
+    "producto",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "potencial": {
+  "area": "fisica",
+  "tipo": "entero",
+  "entradas": [
+   "masa",
+   "gravedad",
+   "altura"
+  ],
+  "unidad": "J",
+  "naturales": [
+   0,
+   1,
+   2
+  ],
+  "reglas": [
+   [
+    "producto",
+    [
+     "producto",
+     0,
+     1
+    ],
+    2
+   ],
+   [
+    "producto",
+    [
+     "producto",
+     0,
+     2
+    ],
+    1
+   ],
+   [
+    "producto",
+    [
+     "producto",
+     1,
+     2
+    ],
+    0
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "carga": {
+  "area": "fisica",
+  "tipo": "entero",
+  "entradas": [
+   "corriente",
+   "tiempo"
+  ],
+  "unidad": "C",
+  "naturales": [
+   1
+  ],
+  "reglas": [
+   [
+    "producto",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "tension": {
+  "area": "fisica",
+  "tipo": "entero",
+  "entradas": [
+   "corriente",
+   "resistencia"
+  ],
+  "unidad": "V",
+  "naturales": [
+   1
+  ],
+  "reglas": [
+   [
+    "producto",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "energia": {
+  "area": "fisica",
+  "tipo": "entero",
+  "entradas": [
+   "potencia",
+   "tiempo"
+  ],
+  "unidad": "J",
+  "naturales": [
+   0,
+   1
+  ],
+  "reglas": [
+   [
+    "producto",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "energiainicial": {
+  "area": "fisica",
+  "tipo": "entero",
+  "entradas": [
+   "acumulada",
+   "potencia",
+   "tiempo"
+  ],
+  "unidad": "J",
+  "naturales": [
+   0,
+   1,
+   2
+  ],
+  "reglas": [
+   [
+    "suma",
+    [
+     "producto",
+     1,
+     2
+    ],
+    0
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "momento": {
+  "area": "fisica",
+  "tipo": "entero",
+  "entradas": [
+   "masa",
+   "velocidad"
+  ],
+  "unidad": "kg·m/s",
+  "naturales": [
+   0
+  ],
+  "reglas": [
+   [
+    "producto",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "fuerzaneta": {
+  "area": "fisica",
+  "tipo": "entero",
+  "entradas": [
+   "masaA",
+   "aceleracionA",
+   "masaB",
+   "aceleracionB"
+  ],
+  "unidad": "N",
+  "naturales": [
+   0,
+   2
+  ],
+  "reglas": [
+   [
+    "suma",
+    [
+     "producto",
+     0,
+     1
+    ],
+    [
+     "producto",
+     2,
+     3
+    ]
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "atomos": {
+  "area": "quimica",
+  "tipo": "entero",
+  "entradas": [
+   "moleculas",
+   "porMolecula"
+  ],
+  "unidad": "átomos",
+  "naturales": [
+   0,
+   1
+  ],
+  "positivos": [
+   1
+  ],
+  "reglas": [
+   [
+    "producto",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "muestra": {
+  "area": "quimica",
+  "tipo": "entero",
+  "entradas": [
+   "moles",
+   "masaMolar"
+  ],
+  "unidad": "g",
+  "naturales": [
+   0,
+   1
+  ],
+  "positivos": [
+   1
+  ],
+  "reglas": [
+   [
+    "producto",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "masas": {
+  "area": "quimica",
+  "tipo": "entero",
+  "entradas": [
+   "masaA",
+   "unidadesA",
+   "masaB",
+   "unidadesB"
+  ],
+  "unidad": "g",
+  "naturales": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "reglas": [
+   [
+    "suma",
+    [
+     "producto",
+     0,
+     1
+    ],
+    [
+     "producto",
+     2,
+     3
+    ]
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "particulas": {
+  "area": "quimica",
+  "tipo": "entero",
+  "entradas": [
+   "protones",
+   "neutrones"
+  ],
+  "unidad": "nucleones",
+  "naturales": [
+   0,
+   1
+  ],
+  "reglas": [
+   [
+    "suma",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "ion": {
+  "area": "quimica",
+  "tipo": "entero",
+  "entradas": [
+   "protones",
+   "electrones"
+  ],
+  "unidad": "e",
+  "naturales": [
+   0,
+   1
+  ],
+  "reglas": [
+   [
+    "resta",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "poblacion": {
+  "area": "ecologia",
+  "tipo": "entero",
+  "entradas": [
+   "inicial",
+   "nacimientos",
+   "bajas"
+  ],
+  "unidad": "individuos",
+  "naturales": [
+   0,
+   1,
+   2
+  ],
+  "saldo": true,
+  "reglas": [
+   [
+    "resta",
+    [
+     "suma",
+     0,
+     1
+    ],
+    2
+   ],
+   [
+    "distancia",
+    [
+     "suma",
+     0,
+     1
+    ],
+    2
+   ],
+   [
+    "suma",
+    [
+     "resta",
+     0,
+     2
+    ],
+    1
+   ],
+   [
+    "suma",
+    [
+     "resta",
+     1,
+     2
+    ],
+    0
+   ],
+   [
+    "resta",
+    1,
+    [
+     "resta",
+     2,
+     0
+    ]
+   ],
+   [
+    "distancia",
+    [
+     "resta",
+     2,
+     0
+    ],
+    1
+   ],
+   [
+    "resta",
+    0,
+    [
+     "resta",
+     2,
+     1
+    ]
+   ],
+   [
+    "distancia",
+    [
+     "resta",
+     2,
+     1
+    ],
+    0
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "balance": {
+  "area": "ecologia",
+  "tipo": "entero",
+  "entradas": [
+   "llegadas",
+   "salidas"
+  ],
+  "unidad": "individuos",
+  "naturales": [
+   0,
+   1
+  ],
+  "reglas": [
+   [
+    "resta",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "conteo": {
+  "area": "ecologia",
+  "tipo": "entero",
+  "entradas": [
+   "grupos",
+   "individuosPorGrupo",
+   "sueltos"
+  ],
+  "unidad": "individuos",
+  "naturales": [
+   0,
+   1,
+   2
+  ],
+  "reglas": [
+   [
+    "suma",
+    [
+     "producto",
+     0,
+     1
+    ],
+    2
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "censo": {
+  "area": "ecologia",
+  "tipo": "entero",
+  "entradas": [
+   "sectorA",
+   "sectorB",
+   "comunes"
+  ],
+  "unidad": "individuos",
+  "naturales": [
+   0,
+   1,
+   2
+  ],
+  "comunes": true,
+  "reglas": [
+   [
+    "resta",
+    [
+     "suma",
+     0,
+     1
+    ],
+    2
+   ],
+   [
+    "distancia",
+    [
+     "suma",
+     0,
+     1
+    ],
+    2
+   ],
+   [
+    "suma",
+    [
+     "resta",
+     0,
+     2
+    ],
+    1
+   ],
+   [
+    "suma",
+    [
+     "distancia",
+     0,
+     2
+    ],
+    1
+   ],
+   [
+    "suma",
+    [
+     "resta",
+     1,
+     2
+    ],
+    0
+   ],
+   [
+    "suma",
+    [
+     "distancia",
+     1,
+     2
+    ],
+    0
+   ],
+   [
+    "resta",
+    1,
+    [
+     "resta",
+     2,
+     0
+    ]
+   ],
+   [
+    "distancia",
+    [
+     "resta",
+     2,
+     0
+    ],
+    1
+   ],
+   [
+    "resta",
+    0,
+    [
+     "resta",
+     2,
+     1
+    ]
+   ],
+   [
+    "distancia",
+    [
+     "resta",
+     2,
+     1
+    ],
+    0
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "rectangulo": {
+  "area": "matematica",
+  "tipo": "entero",
+  "entradas": [
+   "base",
+   "altura"
+  ],
+  "unidad": "u²",
+  "naturales": [
+   0,
+   1
+  ],
+  "reglas": [
+   [
+    "producto",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "perimetro": {
+  "area": "matematica",
+  "tipo": "entero",
+  "entradas": [
+   "base",
+   "altura"
+  ],
+  "unidad": "u",
+  "naturales": [
+   0,
+   1
+  ],
+  "reglas": [
+   [
+    "doble",
+    [
+     "suma",
+     0,
+     1
+    ]
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "prisma": {
+  "area": "matematica",
+  "tipo": "entero",
+  "entradas": [
+   "largo",
+   "ancho",
+   "alto"
+  ],
+  "unidad": "u³",
+  "naturales": [
+   0,
+   1,
+   2
+  ],
+  "reglas": [
+   [
+    "producto",
+    [
+     "producto",
+     0,
+     1
+    ],
+    2
+   ],
+   [
+    "producto",
+    [
+     "producto",
+     0,
+     2
+    ],
+    1
+   ],
+   [
+    "producto",
+    [
+     "producto",
+     1,
+     2
+    ],
+    0
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "normacuadrada": {
+  "area": "matematica",
+  "tipo": "entero",
+  "entradas": [
+   "x",
+   "y"
+  ],
+  "unidad": "u²",
+  "naturales": [],
+  "reglas": [
+   [
+    "suma",
+    [
+     "cuadrado",
+     0
+    ],
+    [
+     "cuadrado",
+     1
+    ]
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "escalar": {
+  "area": "matematica",
+  "tipo": "entero",
+  "entradas": [
+   "x",
+   "y",
+   "u",
+   "v"
+  ],
+  "unidad": "u²",
+  "naturales": [],
+  "reglas": [
+   [
+    "suma",
+    [
+     "producto",
+     0,
+     2
+    ],
+    [
+     "producto",
+     1,
+     3
+    ]
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "determinante": {
+  "area": "matematica",
+  "tipo": "entero",
+  "entradas": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ],
+  "unidad": "u²",
+  "naturales": [],
+  "reglas": [
+   [
+    "resta",
+    [
+     "producto",
+     0,
+     3
+    ],
+    [
+     "producto",
+     1,
+     2
+    ]
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "diferencia": {
+  "area": "matematica",
+  "tipo": "entero",
+  "entradas": [
+   "primero",
+   "segundo"
+  ],
+  "unidad": "u",
+  "naturales": [],
+  "reglas": [
+   [
+    "distancia",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "indice": {
+  "area": "programacion",
+  "tipo": "entero",
+  "entradas": [
+   "fila",
+   "ancho",
+   "columna"
+  ],
+  "unidad": "índice desde cero",
+  "naturales": [
+   0,
+   1,
+   2
+  ],
+  "positivos": [
+   1
+  ],
+  "indice": true,
+  "reglas": [
+   [
+    "suma",
+    [
+     "producto",
+     0,
+     1
+    ],
+    2
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "bloques": {
+  "area": "programacion",
+  "tipo": "entero",
+  "entradas": [
+   "longitud",
+   "capacidad"
+  ],
+  "unidad": "bloques completos",
+  "naturales": [
+   0,
+   1
+  ],
+  "positivos": [
+   1
+  ],
+  "reglas": [
+   [
+    "cociente",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "sobrante": {
+  "area": "programacion",
+  "tipo": "entero",
+  "entradas": [
+   "longitud",
+   "capacidad"
+  ],
+  "unidad": "unidades",
+  "naturales": [
+   0,
+   1
+  ],
+  "positivos": [
+   1
+  ],
+  "reglas": [
+   [
+    "resto",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "anillo": {
+  "area": "programacion",
+  "tipo": "entero",
+  "entradas": [
+   "actual",
+   "salto",
+   "longitud"
+  ],
+  "unidad": "índice desde cero",
+  "naturales": [
+   0,
+   2
+  ],
+  "positivos": [
+   2
+  ],
+  "anillo": true,
+  "reglas": [
+   [
+    "resto",
+    [
+     "suma",
+     0,
+     1
+    ],
+    2
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "libre": {
+  "area": "programacion",
+  "tipo": "entero",
+  "entradas": [
+   "capacidad",
+   "usados"
+  ],
+  "unidad": "elementos restantes",
+  "naturales": [
+   0,
+   1
+  ],
+  "reglas": [
+   [
+    "resta",
+    0,
+    [
+     "menor",
+     0,
+     1
+    ]
+   ],
+   [
+    "distancia",
+    [
+     "menor",
+     0,
+     1
+    ],
+    0
+   ],
+   [
+    "resta",
+    [
+     "mayor",
+     0,
+     1
+    ],
+    1
+   ],
+   [
+    "distancia",
+    [
+     "mayor",
+     0,
+     1
+    ],
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "tiempoparalelo": {
+  "area": "programacion",
+  "tipo": "entero",
+  "entradas": [
+   "ramaA",
+   "ramaB",
+   "comun"
+  ],
+  "unidad": "ms",
+  "naturales": [
+   0,
+   1,
+   2
+  ],
+  "reglas": [
+   [
+    "suma",
+    [
+     "mayor",
+     0,
+     1
+    ],
+    2
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "espera": {
+  "area": "programacion",
+  "tipo": "entero",
+  "entradas": [
+   "llegada",
+   "inicio"
+  ],
+  "unidad": "ms",
+  "naturales": [
+   0,
+   1
+  ],
+  "reglas": [
+   [
+    "resta",
+    1,
+    [
+     "menor",
+     0,
+     1
+    ]
+   ],
+   [
+    "distancia",
+    [
+     "menor",
+     0,
+     1
+    ],
+    1
+   ],
+   [
+    "resta",
+    [
+     "mayor",
+     0,
+     1
+    ],
+    0
+   ],
+   [
+    "distancia",
+    [
+     "mayor",
+     0,
+     1
+    ],
+    0
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "almacen": {
+  "area": "programacion",
+  "tipo": "entero",
+  "entradas": [
+   "registros",
+   "bytesPorRegistro",
+   "cabecera"
+  ],
+  "unidad": "bytes",
+  "naturales": [
+   0,
+   1,
+   2
+  ],
+  "reglas": [
+   [
+    "suma",
+    [
+     "producto",
+     0,
+     1
+    ],
+    2
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "variacion": {
+  "area": "memoria",
+  "tipo": "entero",
+  "entradas": [
+   "fin",
+   "inicio"
+  ],
+  "unidad": "registros",
+  "naturales": [
+   0,
+   1
+  ],
+  "reglas": [
+   [
+    "resta",
+    0,
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "pendientes": {
+  "area": "memoria",
+  "tipo": "entero",
+  "entradas": [
+   "total",
+   "procesados"
+  ],
+  "unidad": "registros",
+  "naturales": [
+   0,
+   1
+  ],
+  "reglas": [
+   [
+    "resta",
+    0,
+    [
+     "menor",
+     0,
+     1
+    ]
+   ],
+   [
+    "distancia",
+    [
+     "menor",
+     0,
+     1
+    ],
+    0
+   ],
+   [
+    "resta",
+    [
+     "mayor",
+     0,
+     1
+    ],
+    1
+   ],
+   [
+    "distancia",
+    [
+     "mayor",
+     0,
+     1
+    ],
+    1
+   ]
+  ],
+  "ajuste": 18,
+  "control": 192
+ },
+ "discordia": {
+  "area": "argumentacion",
+  "tipo": "binario",
+  "entradas": [
+   "afirmacion",
+   "negacion",
+   "otra",
+   "otraNegada",
+   "duda",
+   "silencio"
+  ],
+  "unidad": "bit",
+  "reglas": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  ],
+  "ajuste": 52,
+  "control": 12
+ },
+ "replica": {
+  "area": "investigacion",
+  "tipo": "binario",
+  "entradas": [
+   "discrepancia",
+   "costeViable",
+   "inestable",
+   "pendiente",
+   "cancelada",
+   "permitido"
+  ],
+  "unidad": "bit",
+  "reglas": [
+   [
+    [
+     1,
+     2,
+     -5,
+     6
+    ],
+    [
+     2,
+     3,
+     -5,
+     6
+    ],
+    [
+     2,
+     4,
+     -5,
+     6
+    ]
+   ]
+  ],
+  "ajuste": 52,
+  "control": 12
+ },
+ "coincidencia": {
+  "area": "logica",
+  "tipo": "binario",
+  "entradas": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ],
+  "unidad": "bit",
+  "reglas": [
+   [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     5,
+     6
+    ]
+   ]
+  ],
+  "ajuste": 52,
+  "control": 12
+ },
+ "revision": {
+  "area": "memoria",
+  "tipo": "binario",
+  "entradas": [
+   "error",
+   "refutacion",
+   "nuevoControl",
+   "validado",
+   "congelado",
+   "permiso"
+  ],
+  "unidad": "bit",
+  "reglas": [
+   [
+    [
+     1,
+     3,
+     4,
+     -5,
+     6
+    ],
+    [
+     2,
+     3,
+     4,
+     -5,
+     6
+    ]
+   ]
+  ],
+  "ajuste": 52,
+  "control": 12
+ },
+ "exclusion": {
+  "area": "logica",
+  "tipo": "binario",
+  "entradas": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ],
+  "unidad": "bit",
+  "reglas": [
+   [
+    [
+     1,
+     -2
+    ],
+    [
+     -1,
+     2
+    ],
+    [
+     3,
+     -4
+    ],
+    [
+     -3,
+     4
+    ],
+    [
+     5,
+     -6
+    ],
+    [
+     -5,
+     6
+    ]
+   ]
+  ],
+  "ajuste": 52,
+  "control": 12
+ },
+ "trayectoria": {
+  "area": "simulacion",
+  "tipo": "vector",
+  "entradas": [
+   "origen",
+   "velocidad",
+   "tiempo"
+  ],
+  "unidad": "m",
+  "componente": "posicion"
+ }
+}

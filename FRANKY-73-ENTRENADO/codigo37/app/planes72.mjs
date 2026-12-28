@@ -1,3 +1,4 @@
+import {calcular73} from './cursoEntrenado73.mjs'
 import {resolver73} from './biblioteca73.mjs'
 import {contrastar72,balance72} from './critica72.mjs'
 import {relacion72} from './relaciones72.mjs'
@@ -23,6 +24,11 @@ function simple(v,n=0){
  }else exigir(v===null||Number.isFinite(v)||['boolean','string'].includes(typeof v),'Valor no finito o inválido.')
 }
 function operar(p,g,id,a){
+ if(id.startsWith('%')){
+  const r=calcular73(id.slice(1),a)
+  exigir(r.valor!==null,r.estado)
+  return r
+ }
  if(id.startsWith('@')){
   const r=resolver73(p,id.slice(1),a)
   exigir(r.valor!==null,r.estado)

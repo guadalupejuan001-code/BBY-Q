@@ -1,5 +1,6 @@
 // Inducción escalar abierta a nuevos parámetros. Los perfiles conservan datos
 // y parámetros JSON. Nunca se interpreta como código el texto de una fórmula.
+import {rasgosSeries73} from './rasgosSeries73.mjs'
 import {buscarAbstracciones73,evaluarAbstraccion73} from './abstraccion73.mjs'
 import {indices72,evaluarIndice72,unirIndices72} from './indices72.mjs'
 import {discretas72,evaluarDiscreta72} from './discretas72.mjs'
@@ -347,6 +348,12 @@ function buscar(d){
   if(!lista.length&&n>=24)for(const propuesta of indices72(d)){
     const r=verificar(propuesta,d,0)
     if(r)lista.push(r)
+  }
+  // Un ajuste de este banco exige predicciones exactas en todos los
+  // controles, incluidos los extremos que no vio la regresión.
+  if(!lista.length&&n>=20){
+    const banco=rasgosSeries73()
+    if(banco.length)lista.push(...buscarAbstracciones73(d,verificar,mcd,banco))
   }
   if(!lista.length)return provisionales(d)
   return lista.sort((a,b)=>a.coste-b.coste || a.errores.length-b.errores.length ||

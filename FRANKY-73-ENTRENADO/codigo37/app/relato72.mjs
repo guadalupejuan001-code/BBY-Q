@@ -2,6 +2,7 @@ import {denominaciones73} from './denominaciones73.mjs'
 import {proyeccion73} from './proyeccion73.mjs'
 import {motivo73,laguna73} from './lagunas73.mjs'
 import {cantidades73} from './cantidades73.mjs'
+import {dialogoEntrenado73} from './dialogoEntrenado73.mjs'
 import {creencias73} from './creencias73.mjs'
 import {mundos73} from './mundos73.mjs'
 import {categorias72} from './categorias72.mjs'
@@ -345,6 +346,11 @@ export function crearRelato72(){
   const q=frases.length?literal:reponer(literal,previa,filas)
   const mundo=mundos73(filas,q,recursosRelato72)
   if(mundo)return mundo
+  const dialogo=dialogoEntrenado73(filas,q,recursosRelato72,frases.length?null:previa)
+  if(dialogo?.decisivo||dialogo&&literal[0]?.k==='y'){
+   if(q===literal&&contiene(q,interrogativos))anterior=q
+   return dialogo
+  }
   if(contiene(q,negaciones)||contiene(q,noAfirmar))return null
   if(!contiene(q,interrogativos))return conjuntos72(filas,q,recursosRelato72)
   if(q===literal)anterior=q
@@ -366,6 +372,7 @@ export function crearRelato72(){
        normal59(String(marco.valor)).startsWith(normal59(String(otra.valor))+' ')))marco=otra
   }
   if(marco?.evidencia.length)return Object.freeze({...marco,contextual:true})
+  if(dialogo?.valor!=null)return dialogo
   const causa=motivo73(filas,q,recursosRelato72)
   if(causa)return causa
   const accion=acciones72(filas,q,recursosRelato72)
@@ -385,6 +392,7 @@ export function crearRelato72(){
       denominaciones73(filas,q,recursosRelato72)??
       proyeccion73(filas,q,recursosRelato72)
   if(resuelta)return resuelta
+  if(dialogo)return dialogo
   const parcial=laguna73(filas,q,recursosRelato72)
   return parcial?Object.freeze({...parcial,secundaria:true}):null
  }
