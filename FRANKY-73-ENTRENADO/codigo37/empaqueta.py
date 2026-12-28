@@ -13,7 +13,7 @@ script=(here/'instalar.sh').read_text().replace('__CHECK__',hashlib.sha256(buf).
 import io,zipfile
 raiz=here.parent
 contenido=io.BytesIO()
-admitidos={'codigo37','Curso23','Curso26','Ejemplo35.json','Experimento16','Experimento17','Muestras14','Pruebas19','Pruebas20','Pruebas21','LEEME.md','Laboratorio54','Laboratorio55','Laboratorio56','Laboratorio57','Laboratorio58','Laboratorio59','Laboratorio60','Laboratorio61','Laboratorio62','Laboratorio63','Laboratorio64','Laboratorio65','Laboratorio66','Laboratorio67','Laboratorio68','Laboratorio69','Laboratorio70','Laboratorio71','Laboratorio72','Laboratorio73','Pruebas73','README.md','RESULTADOS.md','ENTRENAMIENTO.md'}
+admitidos={'codigo37','Curso23','Curso26','Ejemplo35.json','Experimento16','Experimento17','Muestras14','Pruebas19','Pruebas20','Pruebas21','LEEME.md','Laboratorio54','Laboratorio55','Laboratorio56','Laboratorio57','Laboratorio58','Laboratorio59','Laboratorio60','Laboratorio61','Laboratorio62','Laboratorio63','Laboratorio64','Laboratorio65','Laboratorio66','Laboratorio67','Laboratorio68','Laboratorio69','Laboratorio70','Laboratorio71','Laboratorio72','Laboratorio73','Pruebas73','README.md','RESULTADOS.md','ENTRENAMIENTO.md','PROFUNDIZACION.md'}
 with zipfile.ZipFile(contenido,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
  for archivo in sorted(raiz.rglob('*')):
   r=archivo.relative_to(raiz)

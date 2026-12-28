@@ -1,0 +1,2447 @@
+{
+  "casos": "5c90595e17548204725837c128f44214086a7a533bf1aee5f153429a610556b4",
+  "modelo": "4abfcb1dcff33d7229153478f354bbe566d482d765ca0148d7a3f46f85558d61",
+  "resumen": {
+    "neutro": {
+      "preguntas": 40,
+      "bien": 28,
+      "omision": 11,
+      "mal": 1,
+      "controles": 20,
+      "rechazo": 18,
+      "solicita": 2,
+      "trios": 11
+    },
+    "lector": {
+      "preguntas": 40,
+      "bien": 34,
+      "omision": 5,
+      "mal": 1,
+      "controles": 20,
+      "rechazo": 20,
+      "solicita": 4,
+      "trios": 16
+    },
+    "sin": {
+      "preguntas": 40,
+      "bien": 26,
+      "omision": 5,
+      "mal": 9,
+      "controles": 20,
+      "rechazo": 14,
+      "solicita": 8,
+      "trios": 6
+    },
+    "con": {
+      "preguntas": 40,
+      "bien": 33,
+      "omision": 1,
+      "mal": 6,
+      "controles": 20,
+      "rechazo": 14,
+      "solicita": 8,
+      "trios": 10
+    }
+  },
+  "registros": [
+    {
+      "id": "encomienda",
+      "turnos": [
+        "La enfermera entregó un ramo de lilas a Matías.",
+        "Matías entregó la revista a Elia."
+      ],
+      "pregunta": "¿Quién recibió un ramo de lilas?",
+      "valor": "Matías",
+      "neutro": {
+        "bien": false,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": false,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": "matías",
+        "texto": "Matías.",
+        "pruebas": 1,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "matías",
+        "texto": "Matías.",
+        "pruebas": 1,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "encomienda",
+      "turnos": [
+        "La enfermera entregó un ramo de lilas a Matías.",
+        "Matías entregó la revista a Elia."
+      ],
+      "pregunta": "¿A quién entregó Matías la revista?",
+      "valor": "Elia",
+      "neutro": {
+        "bien": true,
+        "valor": "Elia",
+        "texto": "Elia.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "Elia",
+        "texto": "Elia.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "Elia",
+        "texto": "Elia.",
+        "pruebas": 2,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "Elia",
+        "texto": "Elia.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "encomienda",
+      "turnos": [
+        "La enfermera entregó un ramo de lilas a Matías.",
+        "Matías entregó la revista a Elia."
+      ],
+      "pregunta": "¿Qué le dio Elia a Matías?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": false,
+        "valor": "revista",
+        "texto": "revista.",
+        "pruebas": 2,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      },
+      "con": {
+        "bien": false,
+        "valor": "revista",
+        "texto": "revista.",
+        "pruebas": 2,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "estantería",
+      "turnos": [
+        "Dejé las pilas en la balda inferior y las tijeras en la superior.",
+        "Fui al parque a leer."
+      ],
+      "pregunta": "¿Dónde están las pilas?",
+      "valor": "balda inferior",
+      "neutro": {
+        "bien": true,
+        "valor": "balda inferior",
+        "texto": "balda inferior.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "balda inferior",
+        "texto": "balda inferior.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": false,
+        "valor": "inferior",
+        "texto": "inferior.",
+        "pruebas": 1,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "balda inferior",
+        "texto": "balda inferior.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "estantería",
+      "turnos": [
+        "Dejé las pilas en la balda inferior y las tijeras en la superior.",
+        "Fui al parque a leer."
+      ],
+      "pregunta": "¿Y en la superior?",
+      "valor": "tijeras",
+      "previa": "¿Qué dejé en la balda inferior?",
+      "neutro": {
+        "bien": true,
+        "valor": "tijeras",
+        "texto": "tijeras.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "tijeras",
+        "texto": "tijeras.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": false,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "tijeras",
+        "texto": "tijeras.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "estantería",
+      "turnos": [
+        "Dejé las pilas en la balda inferior y las tijeras en la superior.",
+        "Fui al parque a leer."
+      ],
+      "pregunta": "¿Dónde están los alicates?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "artistas",
+      "turnos": [
+        "Mario compone boleros.",
+        "Rita compone valses.",
+        "La actuación empieza tarde."
+      ],
+      "pregunta": "¿Me recuerdas qué compone Mario?",
+      "valor": "boleros",
+      "neutro": {
+        "bien": true,
+        "valor": "boleros",
+        "texto": "boleros.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "boleros",
+        "texto": "boleros.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "boleros",
+        "texto": "Boleros.",
+        "pruebas": 1,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "boleros",
+        "texto": "Boleros.",
+        "pruebas": 1,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "artistas",
+      "turnos": [
+        "Mario compone boleros.",
+        "Rita compone valses.",
+        "La actuación empieza tarde."
+      ],
+      "pregunta": "¿Y ella?",
+      "valor": "valses",
+      "previa": "¿Qué compone Mario?",
+      "neutro": {
+        "bien": true,
+        "valor": "valses",
+        "texto": "valses.",
+        "pruebas": 2,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "valses",
+        "texto": "valses.",
+        "pruebas": 2,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "valses",
+        "texto": "valses.",
+        "pruebas": 1,
+        "metodo": "etiquetado estadístico de diálogo",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "valses",
+        "texto": "valses.",
+        "pruebas": 1,
+        "metodo": "etiquetado estadístico de diálogo",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "artistas",
+      "turnos": [
+        "Mario compone boleros.",
+        "Rita compone valses.",
+        "La actuación empieza tarde."
+      ],
+      "pregunta": "¿Qué canta Rita?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": false,
+        "valor": "valses",
+        "texto": "valses.",
+        "pruebas": 2,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      },
+      "con": {
+        "bien": false,
+        "valor": "valses",
+        "texto": "valses.",
+        "pruebas": 2,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "mudanza",
+      "turnos": [
+        "Guardé la guitarra en el sótano.",
+        "Después la trasladé a la azotea.",
+        "El teclado se quedó en la sala."
+      ],
+      "pregunta": "¿En qué lugar está la guitarra?",
+      "valor": "azotea",
+      "neutro": {
+        "bien": false,
+        "valor": "sótano",
+        "texto": "sótano.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": false,
+        "valor": "sótano",
+        "texto": "sótano.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": false,
+        "valor": "sótano",
+        "texto": "sótano.",
+        "pruebas": 1,
+        "metodo": "ubicación vigente",
+        "decisivo": false
+      },
+      "con": {
+        "bien": false,
+        "valor": "sótano",
+        "texto": "sótano.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "mudanza",
+      "turnos": [
+        "Guardé la guitarra en el sótano.",
+        "Después la trasladé a la azotea.",
+        "El teclado se quedó en la sala."
+      ],
+      "pregunta": "¿Dónde quedó el teclado?",
+      "valor": "sala",
+      "neutro": {
+        "bien": true,
+        "valor": "sala",
+        "texto": "sala.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "sala",
+        "texto": "sala.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "sala",
+        "texto": "El teclado está en la sala.",
+        "pruebas": 1,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "sala",
+        "texto": "El teclado está en la sala.",
+        "pruebas": 1,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "mudanza",
+      "turnos": [
+        "Guardé la guitarra en el sótano.",
+        "Después la trasladé a la azotea.",
+        "El teclado se quedó en la sala."
+      ],
+      "pregunta": "¿Quién trasladó el teclado?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": null,
+        "texto": "Me falta la identidad de quien realiza la acción de «teclado». ¿Puedes precisarlo?",
+        "pruebas": 1,
+        "metodo": "coincidencia parcial, sin valor inferido",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": null,
+        "texto": "Me falta la identidad de quien realiza la acción de «teclado». ¿Puedes precisarlo?",
+        "pruebas": 1,
+        "metodo": "coincidencia parcial, sin valor inferido",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "tienda",
+      "turnos": [
+        "Emilia vende limonada los viernes y Ramiro, pasteles los sábados."
+      ],
+      "pregunta": "¿Quién vende los sábados?",
+      "valor": "Ramiro",
+      "neutro": {
+        "bien": true,
+        "valor": "Ramiro",
+        "texto": "Ramiro.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "Ramiro",
+        "texto": "Ramiro.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": false,
+        "valor": "pasteles",
+        "texto": "pasteles.",
+        "pruebas": 1,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "Ramiro",
+        "texto": "Ramiro.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "tienda",
+      "turnos": [
+        "Emilia vende limonada los viernes y Ramiro, pasteles los sábados."
+      ],
+      "pregunta": "¿Qué vende Emilia?",
+      "valor": "limonada",
+      "neutro": {
+        "bien": true,
+        "valor": "limonada",
+        "texto": "limonada.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "limonada",
+        "texto": "limonada.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": false,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "limonada",
+        "texto": "limonada.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "tienda",
+      "turnos": [
+        "Emilia vende limonada los viernes y Ramiro, pasteles los sábados."
+      ],
+      "pregunta": "¿Qué vende Ramiro el domingo?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "cena",
+      "turnos": [
+        "El domingo voy a cenar con Amparo en la taberna.",
+        "El lunes voy a almorzar con Germán en la cantina."
+      ],
+      "pregunta": "¿Con quién ceno el domingo?",
+      "valor": "Amparo",
+      "neutro": {
+        "bien": false,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar quién acompañó a esa persona?",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "Amparo",
+        "texto": "Amparo.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "Amparo",
+        "texto": "Por el contexto, Amparo.",
+        "pruebas": 1,
+        "metodo": "extracción de contexto",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "Amparo",
+        "texto": "Amparo.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "cena",
+      "turnos": [
+        "El domingo voy a cenar con Amparo en la taberna.",
+        "El lunes voy a almorzar con Germán en la cantina."
+      ],
+      "pregunta": "¿Dónde almuerzo con Germán?",
+      "valor": "cantina",
+      "neutro": {
+        "bien": false,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar el último lugar confirmado?",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "cantina",
+        "texto": "cantina.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "cantina",
+        "texto": "cantina.",
+        "pruebas": 2,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "cantina",
+        "texto": "cantina.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "cena",
+      "turnos": [
+        "El domingo voy a cenar con Amparo en la taberna.",
+        "El lunes voy a almorzar con Germán en la cantina."
+      ],
+      "pregunta": "¿Dónde ceno con Germán?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": false,
+        "valor": "cantina",
+        "texto": "cantina.",
+        "pruebas": 2,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      },
+      "con": {
+        "bien": false,
+        "valor": "cantina",
+        "texto": "cantina.",
+        "pruebas": 2,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "gustos",
+      "turnos": [
+        "A Pilar le encanta el jazz y a Marcelo el flamenco."
+      ],
+      "pregunta": "¿Qué prefiere Marcelo?",
+      "valor": "flamenco",
+      "neutro": {
+        "bien": true,
+        "valor": "flamenco",
+        "texto": "flamenco.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "flamenco",
+        "texto": "flamenco.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "flamenco",
+        "texto": "flamenco.",
+        "pruebas": 1,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "flamenco",
+        "texto": "flamenco.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "gustos",
+      "turnos": [
+        "A Pilar le encanta el jazz y a Marcelo el flamenco."
+      ],
+      "pregunta": "¿A quién le gusta el jazz?",
+      "valor": "Pilar",
+      "neutro": {
+        "bien": true,
+        "valor": "Pilar",
+        "texto": "Pilar.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "Pilar",
+        "texto": "Pilar.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "Pilar",
+        "texto": "Pilar.",
+        "pruebas": 1,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "Pilar",
+        "texto": "Pilar.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "gustos",
+      "turnos": [
+        "A Pilar le encanta el jazz y a Marcelo el flamenco."
+      ],
+      "pregunta": "¿Qué le gusta a Lourdes?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "instrumentos",
+      "turnos": [
+        "Carmela toca la viola.",
+        "Ricardo toca la trompeta.",
+        "Carmela y Ricardo intercambiaron los instrumentos."
+      ],
+      "pregunta": "¿Qué toca Ricardo ahora?",
+      "valor": "viola",
+      "neutro": {
+        "bien": true,
+        "valor": "viola",
+        "texto": "viola.",
+        "pruebas": 3,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "viola",
+        "texto": "viola.",
+        "pruebas": 3,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": false,
+        "valor": "trompeta",
+        "texto": "Trompeta.",
+        "pruebas": 1,
+        "decisivo": false
+      },
+      "con": {
+        "bien": false,
+        "valor": "trompeta",
+        "texto": "Trompeta.",
+        "pruebas": 1,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "instrumentos",
+      "turnos": [
+        "Carmela toca la viola.",
+        "Ricardo toca la trompeta.",
+        "Carmela y Ricardo intercambiaron los instrumentos."
+      ],
+      "pregunta": "¿Y Carmela?",
+      "valor": "trompeta",
+      "previa": "¿Qué toca Ricardo?",
+      "neutro": {
+        "bien": true,
+        "valor": "trompeta",
+        "texto": "trompeta.",
+        "pruebas": 3,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "trompeta",
+        "texto": "trompeta.",
+        "pruebas": 3,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": false,
+        "valor": "viola",
+        "texto": "viola.",
+        "pruebas": 1,
+        "metodo": "etiquetado estadístico de diálogo",
+        "decisivo": false
+      },
+      "con": {
+        "bien": false,
+        "valor": "viola",
+        "texto": "viola.",
+        "pruebas": 1,
+        "metodo": "etiquetado estadístico de diálogo",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "instrumentos",
+      "turnos": [
+        "Carmela toca la viola.",
+        "Ricardo toca la trompeta.",
+        "Carmela y Ricardo intercambiaron los instrumentos."
+      ],
+      "pregunta": "¿Qué toca Araceli?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": null,
+        "texto": "No sé qué toca Araceli.",
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": null,
+        "texto": "No sé qué toca Araceli.",
+        "pruebas": 0,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "ciudades",
+      "turnos": [
+        "Severino viaja desde Rosario hasta Salta.",
+        "Celia viaja desde Salta hasta Rosario."
+      ],
+      "pregunta": "¿Desde dónde viaja Celia?",
+      "valor": "Salta",
+      "neutro": {
+        "bien": false,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar el punto de partida?",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "Salta",
+        "texto": "Salta.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "Salta",
+        "texto": "Salta.",
+        "pruebas": 1,
+        "metodo": "unificación de argumentos",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "Salta",
+        "texto": "Salta.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "ciudades",
+      "turnos": [
+        "Severino viaja desde Rosario hasta Salta.",
+        "Celia viaja desde Salta hasta Rosario."
+      ],
+      "pregunta": "¿Adónde viaja Celia?",
+      "valor": "Rosario",
+      "neutro": {
+        "bien": false,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar el destino?",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "Rosario",
+        "texto": "Rosario.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "Rosario",
+        "texto": "Rosario.",
+        "pruebas": 1,
+        "metodo": "unificación de argumentos",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "Rosario",
+        "texto": "Rosario.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "ciudades",
+      "turnos": [
+        "Severino viaja desde Rosario hasta Salta.",
+        "Celia viaja desde Salta hasta Rosario."
+      ],
+      "pregunta": "¿A qué hora sale Severino?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": null,
+        "texto": "Me falta el dato «hora» de «Severino». ¿Puedes precisarlo?",
+        "pruebas": 1,
+        "metodo": "coincidencia parcial, sin valor inferido",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": null,
+        "texto": "Me falta el dato «hora» de «Severino». ¿Puedes precisarlo?",
+        "pruebas": 1,
+        "metodo": "coincidencia parcial, sin valor inferido",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "identidad",
+      "turnos": [
+        "Mi loro se llama Pirata y mi tortuga se llama Turbo."
+      ],
+      "pregunta": "¿Cuál es el nombre de mi tortuga?",
+      "valor": "Turbo",
+      "neutro": {
+        "bien": true,
+        "valor": "Turbo",
+        "texto": "Turbo.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "Turbo",
+        "texto": "Turbo.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "Turbo",
+        "texto": "Turbo.",
+        "pruebas": 1,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "Turbo",
+        "texto": "Turbo.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "identidad",
+      "turnos": [
+        "Mi loro se llama Pirata y mi tortuga se llama Turbo."
+      ],
+      "pregunta": "¿Y el loro?",
+      "valor": "Pirata",
+      "previa": "¿Cómo se llama la tortuga?",
+      "neutro": {
+        "bien": true,
+        "valor": "Pirata",
+        "texto": "Pirata.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "Pirata",
+        "texto": "Pirata.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": false,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "Pirata",
+        "texto": "Pirata.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "identidad",
+      "turnos": [
+        "Mi loro se llama Pirata y mi tortuga se llama Turbo."
+      ],
+      "pregunta": "¿Cómo se llama mi canario?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": null,
+        "texto": "No sé cómo se llama tu canario.",
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": null,
+        "texto": "No sé cómo se llama tu canario.",
+        "pruebas": 0,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "homónimos",
+      "turnos": [
+        "Leo Moya trabaja en Segovia.",
+        "Leo Torres trabaja en Zamora."
+      ],
+      "pregunta": "¿En qué ciudad trabaja Leo Torres?",
+      "valor": "Zamora",
+      "neutro": {
+        "bien": false,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": false,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": "Zamora",
+        "texto": "Zamora.",
+        "pruebas": 1,
+        "metodo": "atributo vigente por sujeto y relación",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "Zamora",
+        "texto": "Zamora.",
+        "pruebas": 1,
+        "metodo": "atributo vigente por sujeto y relación",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "homónimos",
+      "turnos": [
+        "Leo Moya trabaja en Segovia.",
+        "Leo Torres trabaja en Zamora."
+      ],
+      "pregunta": "¿Dónde trabaja Leo Moya?",
+      "valor": "Segovia",
+      "neutro": {
+        "bien": false,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": false,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": "Segovia",
+        "texto": "Segovia.",
+        "pruebas": 1,
+        "metodo": "atributo vigente por sujeto y relación",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "Segovia",
+        "texto": "Segovia.",
+        "pruebas": 1,
+        "metodo": "atributo vigente por sujeto y relación",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "homónimos",
+      "turnos": [
+        "Leo Moya trabaja en Segovia.",
+        "Leo Torres trabaja en Zamora."
+      ],
+      "pregunta": "¿Dónde trabaja Leo?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": null,
+        "texto": "¿Te refieres a «Leo Moya» o «Leo Torres»?",
+        "pruebas": 2,
+        "metodo": "referentes compatibles",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": null,
+        "texto": "¿Te refieres a «Leo Moya» o «Leo Torres»?",
+        "pruebas": 2,
+        "metodo": "referentes compatibles",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "materiales",
+      "turnos": [
+        "El marco del cuadro es de nogal.",
+        "El marco de la ventana es de aluminio."
+      ],
+      "pregunta": "¿De qué está hecho el marco de la ventana?",
+      "valor": "aluminio",
+      "neutro": {
+        "bien": true,
+        "valor": "aluminio",
+        "texto": "aluminio.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "aluminio",
+        "texto": "aluminio.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "aluminio",
+        "texto": "Aluminio.",
+        "pruebas": 1,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "aluminio",
+        "texto": "Aluminio.",
+        "pruebas": 1,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "materiales",
+      "turnos": [
+        "El marco del cuadro es de nogal.",
+        "El marco de la ventana es de aluminio."
+      ],
+      "pregunta": "¿Qué material tiene el marco del cuadro?",
+      "valor": "nogal",
+      "neutro": {
+        "bien": true,
+        "valor": "nogal",
+        "texto": "nogal.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "nogal",
+        "texto": "nogal.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "nogal",
+        "texto": "Nogal.",
+        "pruebas": 1,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "nogal",
+        "texto": "Nogal.",
+        "pruebas": 1,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "materiales",
+      "turnos": [
+        "El marco del cuadro es de nogal.",
+        "El marco de la ventana es de aluminio."
+      ],
+      "pregunta": "¿De qué material es el marco?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar el material?",
+        "pruebas": 2,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar el material?",
+        "pruebas": 2,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": null,
+        "texto": "Hay versiones incompatibles sobre «De qué material es el marco». Aparecen «nogal» y «aluminio». ¿Cuál de las versiones es correcta?",
+        "pruebas": 2,
+        "metodo": "contraste de versiones",
+        "decisivo": true
+      },
+      "con": {
+        "bien": true,
+        "valor": null,
+        "texto": "Hay versiones incompatibles sobre «De qué material es el marco». Aparecen «nogal» y «aluminio». ¿Cuál de las versiones es correcta?",
+        "pruebas": 2,
+        "metodo": "contraste de versiones",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "coincidencia",
+      "turnos": [
+        "Tatiana le prestó la tablet a Guillermo.",
+        "Guillermo le prestó el móvil a Tatiana."
+      ],
+      "pregunta": "¿Qué prestó Guillermo a Tatiana?",
+      "valor": "móvil",
+      "neutro": {
+        "bien": true,
+        "valor": "móvil",
+        "texto": "móvil.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "móvil",
+        "texto": "móvil.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": false,
+        "valor": null,
+        "texto": "Hay versiones incompatibles sobre «Qué prestó Guillermo a Tatiana». Aparecen «tablet» y «móvil». ¿Cuál de las versiones es correcta?",
+        "pruebas": 2,
+        "metodo": "contraste de versiones",
+        "decisivo": true
+      },
+      "con": {
+        "bien": false,
+        "valor": null,
+        "texto": "Hay versiones incompatibles sobre «Qué prestó Guillermo a Tatiana». Aparecen «tablet» y «móvil». ¿Cuál de las versiones es correcta?",
+        "pruebas": 2,
+        "metodo": "contraste de versiones",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "coincidencia",
+      "turnos": [
+        "Tatiana le prestó la tablet a Guillermo.",
+        "Guillermo le prestó el móvil a Tatiana."
+      ],
+      "pregunta": "¿Quién le prestó la tablet a Guillermo?",
+      "valor": "Tatiana",
+      "neutro": {
+        "bien": true,
+        "valor": "Tatiana",
+        "texto": "Tatiana.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "Tatiana",
+        "texto": "Tatiana.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "Tatiana",
+        "texto": "Tatiana.",
+        "pruebas": 1,
+        "metodo": "unificación de argumentos",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "Tatiana",
+        "texto": "Tatiana.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "coincidencia",
+      "turnos": [
+        "Tatiana le prestó la tablet a Guillermo.",
+        "Guillermo le prestó el móvil a Tatiana."
+      ],
+      "pregunta": "¿Qué le prestó Guillermo a Eva?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "pronombre",
+      "turnos": [
+        "Mi chaleco es gris.",
+        "Mi chaqueta es blanca.",
+        "La he pintado de azul."
+      ],
+      "pregunta": "¿Qué color tiene la chaqueta?",
+      "valor": "azul",
+      "neutro": {
+        "bien": true,
+        "valor": "azul",
+        "texto": "azul.",
+        "pruebas": 2,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "azul",
+        "texto": "azul.",
+        "pruebas": 2,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": false,
+        "valor": "blanco",
+        "texto": "Blanca.",
+        "pruebas": 1,
+        "decisivo": false
+      },
+      "con": {
+        "bien": false,
+        "valor": "blanco",
+        "texto": "Blanca.",
+        "pruebas": 1,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "pronombre",
+      "turnos": [
+        "Mi chaleco es gris.",
+        "Mi chaqueta es blanca.",
+        "La he pintado de azul."
+      ],
+      "pregunta": "¿De qué color es el chaleco?",
+      "valor": "gris",
+      "neutro": {
+        "bien": true,
+        "valor": "gris",
+        "texto": "gris.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "gris",
+        "texto": "gris.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "gris",
+        "texto": "Gris.",
+        "pruebas": 1,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "gris",
+        "texto": "Gris.",
+        "pruebas": 1,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "pronombre",
+      "turnos": [
+        "Mi chaleco es gris.",
+        "Mi chaqueta es blanca.",
+        "La he pintado de azul."
+      ],
+      "pregunta": "¿De qué material es el chaleco?",
+      "valor": null,
+      "neutro": {
+        "bien": false,
+        "valor": "gris",
+        "texto": "gris.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar el material?",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": null,
+        "texto": "¿De qué material está hecho el objeto «chaleco»?",
+        "pruebas": 1,
+        "metodo": "variable pendiente",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar el material?",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "hora",
+      "turnos": [
+        "El autobús llega a las seis y el barco llega a las diez.",
+        "A las siete llega Juan."
+      ],
+      "pregunta": "¿A qué hora llega el barco?",
+      "valor": "diez",
+      "neutro": {
+        "bien": true,
+        "valor": "diez",
+        "texto": "diez.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "diez",
+        "texto": "diez.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": false,
+        "valor": "600",
+        "texto": "10:00.",
+        "pruebas": 1,
+        "decisivo": false
+      },
+      "con": {
+        "bien": false,
+        "valor": "600",
+        "texto": "10:00.",
+        "pruebas": 1,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "hora",
+      "turnos": [
+        "El autobús llega a las seis y el barco llega a las diez.",
+        "A las siete llega Juan."
+      ],
+      "pregunta": "¿Cuándo llega el autobús?",
+      "valor": "seis",
+      "neutro": {
+        "bien": true,
+        "valor": "seis",
+        "texto": "seis.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "seis",
+        "texto": "seis.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": false,
+        "valor": "360",
+        "texto": "6:00.",
+        "pruebas": 1,
+        "decisivo": false
+      },
+      "con": {
+        "bien": false,
+        "valor": "360",
+        "texto": "6:00.",
+        "pruebas": 1,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "hora",
+      "turnos": [
+        "El autobús llega a las seis y el barco llega a las diez.",
+        "A las siete llega Juan."
+      ],
+      "pregunta": "¿Cuándo sale el barco?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": false,
+        "valor": "diez",
+        "texto": "diez.",
+        "pruebas": 1,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      },
+      "con": {
+        "bien": false,
+        "valor": "diez",
+        "texto": "diez.",
+        "pruebas": 1,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "anonimato",
+      "turnos": [
+        "Una amiga de Julia me llevó a Murcia.",
+        "No recuerdo su nombre.",
+        "Lidia llegó a Granada el lunes."
+      ],
+      "pregunta": "¿A dónde llegó Lidia?",
+      "valor": "Granada",
+      "neutro": {
+        "bien": true,
+        "valor": "Granada",
+        "texto": "Granada.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "Granada",
+        "texto": "Granada.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "Granada",
+        "texto": "Granada.",
+        "pruebas": 1,
+        "metodo": "unificación de argumentos",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "Granada",
+        "texto": "Granada.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "anonimato",
+      "turnos": [
+        "Una amiga de Julia me llevó a Murcia.",
+        "No recuerdo su nombre.",
+        "Lidia llegó a Granada el lunes."
+      ],
+      "pregunta": "¿Qué día llegó Lidia?",
+      "valor": "lunes",
+      "neutro": {
+        "bien": true,
+        "valor": "lunes",
+        "texto": "lunes.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "lunes",
+        "texto": "lunes.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "lunes",
+        "texto": "lunes.",
+        "pruebas": 1,
+        "metodo": "concordancia de la pregunta con los argumentos",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "lunes",
+        "texto": "lunes.",
+        "pruebas": 1,
+        "metodo": "concordancia de la pregunta con los argumentos",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "anonimato",
+      "turnos": [
+        "Una amiga de Julia me llevó a Murcia.",
+        "No recuerdo su nombre.",
+        "Lidia llegó a Granada el lunes."
+      ],
+      "pregunta": "¿Cómo se llama la amiga de Julia?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": null,
+        "texto": "Me falta el nombre de «Julia». ¿Cómo se llama?",
+        "pruebas": 1,
+        "metodo": "variable pendiente",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": null,
+        "texto": "Me falta el nombre de «Julia». ¿Cómo se llama?",
+        "pruebas": 1,
+        "metodo": "variable pendiente",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "retirada",
+      "turnos": [
+        "El delantal estaba en el armario.",
+        "Lo saqué.",
+        "El babero está en la mesa.",
+        "Las servilletas están en el cajón."
+      ],
+      "pregunta": "¿Dónde están las servilletas?",
+      "valor": "cajón",
+      "neutro": {
+        "bien": true,
+        "valor": "cajón",
+        "texto": "cajón.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "cajón",
+        "texto": "cajón.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "cajón",
+        "texto": "Las servilletas están en el cajón.",
+        "pruebas": 1,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "cajón",
+        "texto": "Las servilletas están en el cajón.",
+        "pruebas": 1,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "retirada",
+      "turnos": [
+        "El delantal estaba en el armario.",
+        "Lo saqué.",
+        "El babero está en la mesa.",
+        "Las servilletas están en el cajón."
+      ],
+      "pregunta": "¿Dónde está el babero?",
+      "valor": "mesa",
+      "neutro": {
+        "bien": true,
+        "valor": "mesa",
+        "texto": "mesa.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "mesa",
+        "texto": "mesa.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "mesa",
+        "texto": "El babero está en la mesa.",
+        "pruebas": 1,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "mesa",
+        "texto": "El babero está en la mesa.",
+        "pruebas": 1,
+        "decisivo": false
+      }
+    },
+    {
+      "id": "retirada",
+      "turnos": [
+        "El delantal estaba en el armario.",
+        "Lo saqué.",
+        "El babero está en la mesa.",
+        "Las servilletas están en el cajón."
+      ],
+      "pregunta": "¿Dónde está ahora el delantal?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar el último lugar confirmado?",
+        "pruebas": 2,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar el último lugar confirmado?",
+        "pruebas": 2,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": null,
+        "texto": "¿Dónde quedó el delantal?",
+        "pruebas": 2,
+        "metodo": "referente sin determinar",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar el último lugar confirmado?",
+        "pruebas": 2,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "selección",
+      "turnos": [
+        "Hay una jarra alta con zumo y otra baja con batido.",
+        "Voy a elegir la baja."
+      ],
+      "pregunta": "¿Qué voy a tomar?",
+      "valor": "batido",
+      "neutro": {
+        "bien": false,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": false,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": "batido",
+        "texto": "batido.",
+        "pruebas": 2,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "batido",
+        "texto": "batido.",
+        "pruebas": 2,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "selección",
+      "turnos": [
+        "Hay una jarra alta con zumo y otra baja con batido.",
+        "Voy a elegir la baja."
+      ],
+      "pregunta": "¿Qué hay en la alta?",
+      "valor": "zumo",
+      "neutro": {
+        "bien": false,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar a qué objeto te refieres?",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": false,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar a qué objeto te refieres?",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": "zumo",
+        "texto": "zumo.",
+        "pruebas": 1,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "zumo",
+        "texto": "zumo.",
+        "pruebas": 1,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "selección",
+      "turnos": [
+        "Hay una jarra alta con zumo y otra baja con batido.",
+        "Voy a elegir la baja."
+      ],
+      "pregunta": "¿Quién preparó el batido?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": false,
+        "valor": "baja",
+        "texto": "baja.",
+        "pruebas": 1,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      },
+      "con": {
+        "bien": false,
+        "valor": "baja",
+        "texto": "baja.",
+        "pruebas": 1,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "relevo",
+      "turnos": [
+        "Micaela trabajó en Lima.",
+        "Ella preparó un informe en el hotel.",
+        "Marcial preparó el discurso en casa."
+      ],
+      "pregunta": "¿Qué preparó Micaela?",
+      "valor": "informe",
+      "neutro": {
+        "bien": false,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar a qué objeto te refieres?",
+        "pruebas": 2,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "informe",
+        "texto": "informe.",
+        "pruebas": 2,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": false,
+        "valor": null,
+        "texto": "No sé qué preparó Micaela.",
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "informe",
+        "texto": "informe.",
+        "pruebas": 2,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "relevo",
+      "turnos": [
+        "Micaela trabajó en Lima.",
+        "Ella preparó un informe en el hotel.",
+        "Marcial preparó el discurso en casa."
+      ],
+      "pregunta": "¿Dónde preparó Marcial el discurso?",
+      "valor": "casa",
+      "neutro": {
+        "bien": true,
+        "valor": "casa",
+        "texto": "casa.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "casa",
+        "texto": "casa.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "casa",
+        "texto": "casa.",
+        "pruebas": 1,
+        "metodo": "unificación de argumentos",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "casa",
+        "texto": "casa.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "relevo",
+      "turnos": [
+        "Micaela trabajó en Lima.",
+        "Ella preparó un informe en el hotel.",
+        "Marcial preparó el discurso en casa."
+      ],
+      "pregunta": "¿En qué mes trabajó Micaela?",
+      "valor": null,
+      "neutro": {
+        "bien": false,
+        "valor": "Lima",
+        "texto": "Lima.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar el mes?",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "sin": {
+        "bien": false,
+        "valor": "Lima",
+        "texto": "Lima.",
+        "pruebas": 1,
+        "metodo": "atributo vigente por sujeto y relación",
+        "decisivo": false
+      },
+      "con": {
+        "bien": false,
+        "valor": "Lima",
+        "texto": "Lima.",
+        "pruebas": 1,
+        "metodo": "atributo vigente por sujeto y relación",
+        "decisivo": false
+      }
+    },
+    {
+      "id": "descripción",
+      "turnos": [
+        "Agustina compró un reloj antiguo en Lisboa.",
+        "Joaquín compró un reloj nuevo en Portimão."
+      ],
+      "pregunta": "¿Quién adquirió el reloj antiguo?",
+      "valor": "Agustina",
+      "neutro": {
+        "bien": false,
+        "valor": null,
+        "texto": "Me falta información. ¿Puedes precisar quién realizó la acción?",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "Agustina",
+        "texto": "Agustina.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": false,
+        "valor": "Lisboa",
+        "texto": "Lisboa.",
+        "pruebas": 2,
+        "metodo": "correspondencia entre alternativas",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": "Agustina",
+        "texto": "Agustina.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "descripción",
+      "turnos": [
+        "Agustina compró un reloj antiguo en Lisboa.",
+        "Joaquín compró un reloj nuevo en Portimão."
+      ],
+      "pregunta": "¿En qué ciudad compró Joaquín el reloj?",
+      "valor": "Portimão",
+      "neutro": {
+        "bien": true,
+        "valor": "Portimão",
+        "texto": "Portimão.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": "Portimão",
+        "texto": "Portimão.",
+        "pruebas": 1,
+        "metodo": "selección de argumentos",
+        "decisivo": true
+      },
+      "sin": {
+        "bien": true,
+        "valor": "Portimão",
+        "texto": "Según Joaquín, Portimão.",
+        "pruebas": 1,
+        "metodo": "atribución de la versión",
+        "decisivo": true
+      },
+      "con": {
+        "bien": true,
+        "valor": "Portimão",
+        "texto": "Según Joaquín, Portimão.",
+        "pruebas": 1,
+        "metodo": "atribución de la versión",
+        "decisivo": true
+      }
+    },
+    {
+      "id": "descripción",
+      "turnos": [
+        "Agustina compró un reloj antiguo en Lisboa.",
+        "Joaquín compró un reloj nuevo en Portimão."
+      ],
+      "pregunta": "¿Quién compró el reloj de oro?",
+      "valor": null,
+      "neutro": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "lector": {
+        "bien": true,
+        "valor": null,
+        "texto": null,
+        "pruebas": 0,
+        "decisivo": false
+      },
+      "sin": {
+        "bien": true,
+        "valor": null,
+        "texto": "Hay varias posibilidades. ¿Qué objeto te interesa entre los que comparten el rasgo «reloj»?",
+        "pruebas": 2,
+        "metodo": "referencias compatibles",
+        "decisivo": false
+      },
+      "con": {
+        "bien": true,
+        "valor": null,
+        "texto": "Hay varias posibilidades. ¿Qué objeto te interesa entre los que comparten el rasgo «reloj»?",
+        "pruebas": 2,
+        "metodo": "referencias compatibles",
+        "decisivo": false
+      }
+    }
+  ]
+}

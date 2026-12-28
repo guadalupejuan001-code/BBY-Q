@@ -48,6 +48,7 @@ export function interpretar73(esquemas,texto){
  try{palabras=palabras73(texto)}catch{return null}
  const x=palabras.map(clave),alternativas=new Map()
  for(const e of esquemas){
+  if(e.tipo)continue
   const y=proyectar73(aprenderFrase73(e.pares),x,palabras)
   if(!y)continue
   const t=y.join(' ').replace(/ ([,.?!:])/gu,'$1')

@@ -13,7 +13,7 @@ try{
  const app=join(dir,'codigo37/app')
  cpSync(new URL('Pruebas73/inedita/aprendiz/',raiz),cwd,{recursive:true})
  mkdirSync(join(app,'datos'),{recursive:true})
- for(const archivo of ['programas73.mjs','modeloSintesis73.mjs','gramaticaSintesis73.mjs','datos/sintesis73.json'])
+ for(const archivo of ['programas73.mjs','modeloSintesis73.mjs','gramaticaSintesis73.mjs','datos/sintesis73.json','motorDescubrimiento73.mjs','datos/descubrimiento73.json'])
   cpSync(new URL('codigo37/app/'+archivo,raiz),join(app,archivo))
  const hash=archivo=>createHash('sha256').update(readFileSync(join(cwd,archivo))).digest('hex')
  const sello=hash('SELLO.sha256'),referencia=hash('RESULTADOS.sha256')
@@ -22,7 +22,7 @@ try{
  const verificar=lista=>execFileSync('sha256sum',['-c',lista],{cwd})
  verificar('SELLO.sha256');verificar('RESULTADOS.sha256')
  function medir(modo){
-  const env={...process.env,FRANKY_SIN_SINTESIS:modo==='sin'?'1':'0',FRANKY_SINTESIS_UNIFORME:modo==='uniforme'?'1':'0'}
+  const env={...process.env,FRANKY_SIN_DESCUBRIMIENTO:'1',FRANKY_SIN_SINTESIS:modo==='sin'?'1':'0',FRANKY_SINTESIS_UNIFORME:modo==='uniforme'?'1':'0'}
   execFileSync(process.execPath,['ejecutar.mjs','B'],{cwd,env})
   execFileSync(process.execPath,['comparar.mjs'],{cwd,env})
   verificar('RESULTADOS.sha256')

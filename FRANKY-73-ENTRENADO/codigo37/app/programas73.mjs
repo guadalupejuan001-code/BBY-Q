@@ -1,7 +1,8 @@
 // Síntesis inductiva sobre entradas enteras. Los árboles sólo contienen
-// índices de argumentos y operaciones puras de una gramática local.
+// índices de argumentos, constantes y operaciones de una gramática local.
 import {binarias73 as binarios,unarias73 as unarios,simetricas73 as simetricos} from './gramaticaSintesis73.mjs'
 import {modoSintesis73,buscarSintesis73} from './modeloSintesis73.mjs'
+import {descubrir73} from './motorDescubrimiento73.mjs'
 const entero=(x,tope=1e12)=>Number.isSafeInteger(x)&&Math.abs(x)<=tope
 function aplicar(op,a,b){
  if(a===null||b===null)return null
@@ -19,16 +20,26 @@ function aplicar(op,a,b){
   case 'modulo':r=Math.abs(a);break
   case 'cuadrado':r=a*a;break
   case 'doble':r=2*a;break
+  case 'inferior':r=Number(a<b);break
+  case 'xor':case 'y':case 'o':
+   // No truncar operandos que excedan el dominio de bits de JS.
+   if((a|0)!==a||(b|0)!==b)return null
+   r=op==='xor'?a^b:op==='y'?a&b:a|b;break
   default:return null
  }
  return entero(r)?r:null
 }
 export function ejecutar73(p,x){
  if(Number.isInteger(p))return x[p]??null
+ if(p[0]==='constante')return entero(p[1])?p[1]:null
+ if(p[0]==='si'){
+  const c=ejecutar73(p[1],x)
+  return c===null?null:ejecutar73(p[c?2:3],x)
+ }
  return aplicar(p[0],ejecutar73(p[1],x),p.length===3?ejecutar73(p[2],x):undefined)
 }
-const insertar=(p,hojas)=>Number.isInteger(p)?hojas[p]:[p[0],...p.slice(1).map(h=>insertar(h,hojas))]
-const tam=p=>Number.isInteger(p)?1:1+tam(p[1])+(p.length===3?tam(p[2]):0)
+const insertar=(p,hojas)=>Number.isInteger(p)?hojas[p]:p[0]==='constante'?p:[p[0],...p.slice(1).map(h=>insertar(h,hojas))]
+const tam=p=>Number.isInteger(p)||p[0]==='constante'?1:1+p.slice(1).reduce((s,h)=>s+tam(h),0)
 const dim=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(x=>entero(x,1000000))
 export function tabla73(a,n=a?.[0]?.length-1){
  if(!Array.isArray(a)||a.length<1||a.length>96||n<1||n>4||!a.every(f=>Array.isArray(f)&&dim(f.slice(0,-1),n)&&entero(f[n])))
@@ -112,7 +123,13 @@ export function inducir73(datos,biblioteca=[]){
  // la precedencia y una fuente revocada deja de producir derivaciones.
  if(!base.reglas.length&&filas.length>=3&&modoSintesis73!=='inicial'){
   const {reglas,estado,extra}=buscarSintesis73(n,pasa,24000-revisadas)
-  return {...base,reglas,estado,sintesis:modoSintesis73,revisadas:revisadas+extra,origenes:[]}
+  revisadas+=extra
+  if(estado==='sin ajuste'&&process.env.FRANKY_SIN_DESCUBRIMIENTO!=='1'&&modoSintesis73==='entrenado'){
+   const r=descubrir73(n,filas,pasa,aplicar,24000-revisadas)
+   return {...base,reglas:r.reglas,estado:r.estado,sintesis:modoSintesis73,revisadas:revisadas+r.extra,
+    descubrimiento:r.familia,techo:r.techo,origenes:[]}
+  }
+  return {...base,reglas,estado,sintesis:modoSintesis73,revisadas,origenes:[]}
  }
  return {...base,estado:base.reglas.length?'hipotesis':'sin ajuste',revisadas,origenes:[...usados]}
 }
@@ -123,7 +140,7 @@ export function inferir73(m,x){
  if(m.fijo!==undefined)return {estado:'insuficiente',valor:null,confianza:0}
  const candidatos=[...new Set(m.reglas.map(p=>ejecutar73(p,x)))]
  if(candidatos.length!==1||candidatos[0]===null)return {estado:m.reglas.length?'ambiguo':m.estado,valor:null,confianza:0,candidatos:candidatos.slice(0,12)}
- return {estado:'hipotesis',valor:candidatos[0],confianza:Math.min(m.sintesis ? .25 : .7,m.filas.length/16)}
+ return {estado:'hipotesis',valor:candidatos[0],confianza:Math.min(m.techo??(m.sintesis ? .25 : .7),m.filas.length/16)}
 }
 // Los candidatos sólo aportan entradas. Nunca se leen sus etiquetas aquí.
 export function sondear73(m,entradas){

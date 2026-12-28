@@ -7,6 +7,7 @@ import {reservado24} from './aprender24.mjs'
 import {resolveId} from './genesis13.mjs'
 import {tabla73,sondear73} from './programas73.mjs'
 import {reconstruir73,resolver73} from './biblioteca73.mjs'
+import {comprobarSecuencia73,inducirSecuencia73,aplicarSecuencia73} from './secuencias73.mjs'
 import {aprenderFrase73,interpretar73} from './esquemas73.mjs'
 import {estudiar73,registrar73,estrategia73,escoger73} from './estrategias73.mjs'
 import {investigar73} from './investigar73.mjs'
@@ -32,6 +33,9 @@ const ayuda=[
  '/practica73 nombre [[a,b,salida],…] · compara métodos con 9 a 32 filas distintas',
  '/investiga73 nombre [[a,b,salida],…] · elige experimentos de una tabla local sin usar las respuestas para elegir',
  '/captura73 nombre ID · registra sólo las siguientes /usa ID [enteros] en este hilo · /fin73',
+ '/patron73 nombre [["entrada","salida"],…] · aprende con tres o más pares y añade observaciones',
+ '/aplica73 nombre "entrada" · /sondea73 nombre ["ensayo",…] · &nombre en /plan72',
+ '/corrigepatron73 nombre [["entrada","salida"],…] · rectifica sólo esas entradas',
  '/esquema73 nombre [["pregunta","respuesta"],…] · luego escribe tu pregunta',
  '/simula73 {"n":3,"reglas":[[3,1,-2]],"hechos":[1,-2],"intervenciones":[2]}',
  '/borrar73 nombre confirmar · /ayuda72 conserva las órdenes anteriores'
@@ -41,9 +45,10 @@ const serial=JSON.stringify
 const valida=k=>typeof k==='string'&&/^[a-zñ][a-zñ0-9_-]{0,25}$/u.test(k)&&!reservado24(k)&&!Object.hasOwn(Object.prototype,k)
 const clave=f=>f.slice(0,-1).join(',')
 const vacia=()=>({version:1,tareas:[],esquemas:[],sesiones:[],diario:[]})
-function esquema(pares){
+function esquema(pares,tipo){
  exigir(Array.isArray(pares)&&pares.every(p=>Array.isArray(p)&&p.length===2&&p.every(s=>typeof s==='string'&&!sinRegistro45(s)&&!reservado24(s)&&!s.startsWith('/'))),'Revisa las frases y evita datos privados.')
- exigir(aprenderFrase73(pares),'No he encontrado una correspondencia estable con variables. Necesito ejemplos de la misma estructura.')
+ if(tipo==='secuencia')return comprobarSecuencia73(pares)
+ exigir(tipo===undefined&&aprenderFrase73(pares),'No he encontrado una correspondencia estable con variables. Necesito ejemplos de la misma estructura.')
 }
 export function validar73(d){
  if(d===undefined)return
@@ -61,7 +66,7 @@ export function validar73(d){
   const ajuste=new Set(t.ajuste.map(clave))
   exigir(new Set(t.control.map(clave)).size===t.control.length&&t.control.every(f=>!ajuste.has(clave(f))),'Los controles deben ser distintos y ajenos al ajuste.')
  }
- for(const e of d.esquemas)esquema(e.pares)
+ for(const e of d.esquemas)esquema(e.pares,e.tipo)
  for(const s of d.sesiones)exigir(valida(s.nombre)&&/^[a-f0-9]{64}$/.test(s.id)&&/^[1-4]-[012]-[01]-[01]$/.test(s.grupo)&&
   Array.isArray(s.puntos)&&s.puntos.length===4&&s.puntos.every(x=>Number.isInteger(x)&&x>=-6&&x<=3))
  for(const e of d.diario)exigir(valida(e.nombre)&&typeof e.tipo==='string')
@@ -176,6 +181,33 @@ export function crearAprendiz73(p,guardar){
    return serial(ultima=r)
   }
   if(op==='deduce')return serial(ultima=resolver73(p,nombre,leer(s)))
+  if(op==='aplica'||op==='sondea'){
+   const x=leer(s)
+   exigir(op==='aplica'?typeof x==='string':Array.isArray(x),'Indica una cadena para aplicar o una lista para sondear.')
+   return serial(ultima=aplicarSecuencia73(p,nombre,x))
+  }
+  if(op==='patron'||op==='corrigepatron'){
+   let t=d.esquemas.find(e=>e.nombre===nombre)
+   const pares=leer(s)
+   exigir(Array.isArray(pares)&&pares.length>0&&pares.length<=20,'Envía de 1 a 20 observaciones.')
+   if(!t){
+    exigir(op==='patron','Falta el patrón.')
+    t={nombre,tipo:'secuencia',pares:[]}
+    d.esquemas.push(t)
+   }
+   exigir(t.tipo==='secuencia','Este nombre pertenece a otro esquema.')
+   const normal=x=>typeof x==='string'?x.trim().normalize('NFC').replace(/\s+/gu,' '):null
+   let ajuste=t.pares
+   if(op==='corrigepatron'){
+    const cambiar=new Set(pares.map(f=>normal(f?.[0])))
+    exigir(cambiar.size===pares.length&&[...cambiar].every(k=>t.pares.some(f=>normal(f[0])===k)),'Corrige sólo entradas existentes y distintas.')
+    ajuste=ajuste.filter(f=>!cambiar.has(normal(f[0])))
+   }
+   t.pares=esquema([...ajuste,...pares.filter(f=>!ajuste.some(v=>serial(v)===serial(f)))],t.tipo)
+   const {estado,ejemplos,coste,programas,unidad}=inducirSecuencia73(t.pares)
+   escribir(d,{tipo:op,nombre,estado,ejemplos})
+   return serial(ultima={estado,ejemplos,coste,programas,unidad})
+  }
   if(op==='esquema'){
    const pares=leer(s)
    esquema(pares);d.esquemas.push({nombre,pares})

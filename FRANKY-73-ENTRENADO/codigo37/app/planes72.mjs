@@ -1,3 +1,4 @@
+import {aplicarSecuencia73} from './secuencias73.mjs'
 import {calcular73} from './cursoEntrenado73.mjs'
 import {resolver73} from './biblioteca73.mjs'
 import {contrastar72,balance72} from './critica72.mjs'
@@ -24,6 +25,12 @@ function simple(v,n=0){
  }else exigir(v===null||Number.isFinite(v)||['boolean','string'].includes(typeof v),'Valor no finito o inválido.')
 }
 function operar(p,g,id,a){
+ if(id.startsWith('&')){
+  exigir(a.length===1&&typeof a[0]==='string','El patrón necesita un texto.')
+  const r=aplicarSecuencia73(p,id.slice(1),a[0])
+  exigir(r.valor!==null,r.estado)
+  return r
+ }
  if(id.startsWith('%')){
   const r=calcular73(id.slice(1),a)
   exigir(r.valor!==null,r.estado)

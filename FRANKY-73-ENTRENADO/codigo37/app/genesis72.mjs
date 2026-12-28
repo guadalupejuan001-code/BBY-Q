@@ -138,7 +138,7 @@ function especializado(q,grafo){
  return false
 }
 export function crearGenesis72(p,guardar,{detener=()=>false,leer,previo=()=>null}={}){
- const grafo=crearSemantica72(),relato=crearRelato72(),conversacion=crearConversacion73()
+ const grafo=crearSemantica72(),relato=crearRelato72(),conversacion=crearConversacion73({integrar:true})
  let foco=null,ultimo=null
  function borrar(){grafo.borrar();relato.borrar();conversacion.borrar();foco=ultimo=null}
  function escribir(d){
@@ -224,7 +224,7 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer,previo=()=>null
     const r=derivar?null:grafo.turno(q)
     ultimo=r===null?null:grafo.detalle()
     const local=relato.turno(q)
-    const lectura=conversacion.turno(q,local,ultimo)
+    const lectura=conversacion.turno(q,local,ultimo,derivar)
     if(lectura){ultimo=lectura;return lectura.texto}
     // No sobrescribir contradicciones ni desacuerdos explícitos del grafo.
     // Una extracción o un traslado más reciente puede cancelar un destino
