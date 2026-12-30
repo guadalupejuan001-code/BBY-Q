@@ -1,12 +1,12 @@
 {
- "procesos": 14,
+ "procesos": 23,
  "camposHeredados": 87,
  "mismoArchivo": true,
  "instalacion": {
   "zipIdentico": true,
-  "archivos": 619,
-  "zip": "857b2e90b99b7cf929c5079ec694d4e2df7dd4d6174e4333939ac42fc02ef57d",
-  "instalador": "72200aee6786bbb6e19ab9ab7a3b44a984b3d83488157ff6b3907767ae50f53e"
+  "archivos": 637,
+  "zip": "c8592345d3e8ad785b03487542cfaa818472371b41d4ff09f882e93d723f7556",
+  "instalador": "83d0e6b8d404a184789396fdd63b6d8b8f64324f2e57cecafd2efba740931578"
  },
  "registro": [
   {
@@ -140,14 +140,91 @@
   },
   {
    "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/red73 enlace [{\"entrada\":\"Kea\",\"hechos\":[[\"Kea\",\"une\",\"Mar\"],[\"Uro\",\"fija\",\"Mar\"],[\"Kea\",\"atajo\",\"Uro\"]],\"salida\":\"Uro\"},{\"entrada\":\"Tilo\",\"hechos\":[[\"Tilo\",\"une\",\"Lena\"],[\"Lago\",\"fija\",\"Lena\"],[\"Tilo\",\"atajo\",\"Lago\"]],\"salida\":\"Lago\"}]"
+   ],
+   "respuestas": "{\"nombre\":\"enlace\",\"estado\":\"ambiguo\",\"coste\":1,\"examinadas\":14,\"ejemplos\":2,\"alternativas\":2,\"programas\":[[{\"origen\":0,\"pasos\":[{\"rol\":\"atajo\",\"inverso\":false}]}],[{\"origen\":0,\"pasos\":[{\"rol\":\"une\",\"inverso\":false},{\"rol\":\"fija\",\"inverso\":true}]}]]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/inferirred73 enlace {\"entrada\":\"Sol\",\"hechos\":[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"],[\"Sol\",\"atajo\",\"Cobre\"]]}",
+    "/sondeared73 enlace [{\"entrada\":\"Perla\",\"hechos\":[[\"Perla\",\"une\",\"Loto\"],[\"Alba\",\"fija\",\"Loto\"],[\"Perla\",\"atajo\",\"Alba\"]]},{\"entrada\":\"Nube\",\"hechos\":[[\"Nube\",\"une\",\"Polo\"],[\"Seda\",\"fija\",\"Polo\"],[\"Nube\",\"atajo\",\"Tara\"]]}]"
+   ],
+   "respuestas": "{\"estado\":\"ambiguo\",\"valor\":null,\"candidatos\":[\"Oxígeno\",\"Cobre\"],\"incompletos\":0,\"pregunta\":\"¿Cuál de los candidatos corresponde a este caso?\"}\n{\"indice\":1,\"pares\":1,\"consulta\":{\"entrada\":\"Nube\",\"hechos\":[[\"Nube\",\"une\",\"Polo\"],[\"Seda\",\"fija\",\"Polo\"],[\"Nube\",\"atajo\",\"Tara\"]]},\"alternativas\":[\"Tara\",\"Seda\"]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/investigared73 enlace [{\"entrada\":\"Perla\",\"hechos\":[[\"Perla\",\"une\",\"Loto\"],[\"Alba\",\"fija\",\"Loto\"],[\"Perla\",\"atajo\",\"Alba\"]],\"salida\":\"Alba\"},{\"entrada\":\"Nube\",\"hechos\":[[\"Nube\",\"une\",\"Polo\"],[\"Seda\",\"fija\",\"Polo\"],[\"Nube\",\"atajo\",\"Tara\"]],\"salida\":\"Seda\"}]"
+   ],
+   "respuestas": "{\"ensayos\":[{\"indice\":1,\"pares\":1,\"alternativas\":[\"Tara\",\"Seda\"],\"observacion\":\"Seda\"}],\"estado\":\"hipotesis\",\"alternativas\":1}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/inferirred73 enlace {\"entrada\":\"Sol\",\"hechos\":[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"],[\"Sol\",\"atajo\",\"Cobre\"]]}",
+    "/plan72 {\"datos\":{\"entrada\":\"Sol\",\"hechos\":[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"],[\"Sol\",\"atajo\",\"Cobre\"]]},\"pasos\":[{\"id\":\"#enlace\",\"usa\":[\"hechos\",\"entrada\"],\"da\":\"sustancia\"},{\"id\":\"elemento\",\"usa\":[\"sustancia\"],\"da\":\"elemento\"}],\"meta\":\"elemento\"}",
+    "/transferir73 enlace {\"origen\":[[\"o\",\"une\",\"p\"],[\"p\",\"fija\",\"q\"]],\"destino\":[[\"r\",\"guia\",\"s\"],[\"s\",\"vigila\",\"t\"]],\"consulta\":{\"hechos\":[[\"Tao\",\"guia\",\"Nardo\"],[\"Lina\",\"vigila\",\"Nardo\"],[\"Ola\",\"guia\",\"Ari\"]],\"entrada\":\"Tao\"}}"
+   ],
+   "respuestas": "{\"estado\":\"hipotesis\",\"valor\":\"Oxígeno\",\"ejemplos\":3,\"coinciden\":1,\"programa\":[{\"origen\":0,\"pasos\":[{\"rol\":\"une\",\"inverso\":false},{\"rol\":\"fija\",\"inverso\":true}]}],\"evidencia\":[[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"]]],\"referenciaSintetica\":{\"tasaSuavizada\":0.9999999304705737,\"muestras\":87195,\"estrato\":\"1-2-3-1\",\"alcance\":\"Frecuencia en tareas sintéticas de ajuste. Puede cambiar en otro dominio.\"}}\n{\"estado\":\"resuelto\",\"valor\":{\"sim\":\"O\",\"nombre\":\"oxígeno\",\"z\":8,\"peso\":\"15.999\",\"periodo\":2,\"grupo\":16},\"confianza\":0.9999999304705737,\"prueba\":[{\"id\":\"#enlace\",\"usa\":[\"hechos\",\"entrada\"],\"da\":\"sustancia\",\"valor\":\"Oxígeno\",\"evidencia\":{\"caminos\":[[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"]]],\"programa\":[{\"origen\":0,\"pasos\":[{\"rol\":\"une\",\"inverso\":false},{\"rol\":\"fija\",\"inverso\":true}]}],\"coinciden\":1,\"referenciaSintetica\":{\"tasaSuavizada\":0.9999999304705737,\"muestras\":87195,\"estrato\":\"1-2-3-1\",\"alcance\":\"Frecuencia en tareas sintéticas de ajuste. Puede cambiar en otro dominio.\"}}},{\"id\":\"elemento\",\"usa\":[\"sustancia\"],\"da\":\"elemento\",\"valor\":{\"sim\":\"O\",\"nombre\":\"oxígeno\",\"z\":8,\"peso\":\"15.999\",\"periodo\":2,\"grupo\":16},\"evidencia\":\"Tabla periódica de FRANKY 60\"}],\"fallos\":[]}\n{\"estado\":\"hipotesis\",\"valor\":\"Lina\",\"ejemplos\":3,\"coinciden\":1,\"programa\":[{\"origen\":0,\"pasos\":[{\"rol\":\"guia\",\"inverso\":false},{\"rol\":\"vigila\",\"inverso\":true}]}],\"evidencia\":[[[\"Tao\",\"guia\",\"Nardo\"],[\"Lina\",\"vigila\",\"Nardo\"]]],\"correspondencia\":[[\"une\",\"guia\"],[\"fija\",\"vigila\"]],\"transferida\":true,\"traducciones\":1}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/red73 enlace [{\"entrada\":\"Nube\",\"hechos\":[[\"Nube\",\"une\",\"Polo\"],[\"Seda\",\"fija\",\"Polo\"],[\"Nube\",\"atajo\",\"Tara\"]],\"salida\":\"Tara\"}]"
+   ],
+   "respuestas": "{\"nombre\":\"enlace\",\"estado\":\"contradiccion\",\"motivo\":\"Una misma consulta tiene dos salidas. Rectifica su observación.\",\"examinadas\":0,\"ejemplos\":4,\"alternativas\":0,\"programas\":[]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/inferirred73 enlace {\"entrada\":\"Sol\",\"hechos\":[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"],[\"Sol\",\"atajo\",\"Cobre\"]]}",
+    "/rectificared73 enlace [{\"entrada\":\"Nube\",\"hechos\":[[\"Nube\",\"une\",\"Polo\"],[\"Seda\",\"fija\",\"Polo\"],[\"Nube\",\"atajo\",\"Tara\"]],\"salida\":\"Seda\"}]"
+   ],
+   "respuestas": "{\"estado\":\"contradiccion\",\"valor\":null,\"motivo\":\"Una misma consulta tiene dos salidas. Rectifica su observación.\",\"pregunta\":\"Una misma consulta tiene dos salidas. Rectifica su observación.\"}\n{\"nombre\":\"enlace\",\"estado\":\"hipotesis\",\"coste\":2,\"examinadas\":18,\"ejemplos\":3,\"alternativas\":1,\"programas\":[[{\"origen\":0,\"pasos\":[{\"rol\":\"une\",\"inverso\":false},{\"rol\":\"fija\",\"inverso\":true}]}]]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/inferirred73 enlace {\"entrada\":\"Sol\",\"hechos\":[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"],[\"Sol\",\"atajo\",\"Cobre\"]]}"
+   ],
+   "respuestas": "{\"estado\":\"hipotesis\",\"valor\":\"Oxígeno\",\"ejemplos\":3,\"coinciden\":1,\"programa\":[{\"origen\":0,\"pasos\":[{\"rol\":\"une\",\"inverso\":false},{\"rol\":\"fija\",\"inverso\":true}]}],\"evidencia\":[[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"]]],\"referenciaSintetica\":{\"tasaSuavizada\":0.9999999304705737,\"muestras\":87195,\"estrato\":\"1-2-3-1\",\"alcance\":\"Frecuencia en tareas sintéticas de ajuste. Puede cambiar en otro dominio.\"}}"
+  },
+  {
+   "version": "B",
    "perfil": "vacío",
    "turnos": [
     "/deduce73 vientos [5,7,11,9]",
     "/calcula73 energia [66,11]",
     "/deduce73 senda [99]",
-    "/aplica73 orla \"sol lluvia bosque\""
+    "/aplica73 orla \"sol lluvia bosque\"",
+    "/inferirred73 enlace {\"entrada\":\"Sol\",\"hechos\":[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"],[\"Sol\",\"atajo\",\"Cobre\"]]}"
    ],
-   "respuestas": "FRANKY · No hay una tarea con ese nombre.\n{\"valor\":726,\"estado\":\"hipotesis\",\"confianza\":0.6,\"evidencia\":{\"area\":\"fisica\",\"tipo\":\"entero\",\"entradas\":[\"potencia\",\"tiempo\"],\"reglas\":[[\"producto\",0,1]],\"ajuste\":18,\"control\":192,\"unidad\":\"J\"}}\nFRANKY · No hay una tarea con ese nombre.\nFRANKY · Falta el patrón solicitado."
+   "respuestas": "FRANKY · No hay una tarea con ese nombre.\n{\"valor\":726,\"estado\":\"hipotesis\",\"confianza\":0.6,\"evidencia\":{\"area\":\"fisica\",\"tipo\":\"entero\",\"entradas\":[\"potencia\",\"tiempo\"],\"reglas\":[[\"producto\",0,1]],\"ajuste\":18,\"control\":192,\"unidad\":\"J\"}}\nFRANKY · No hay una tarea con ese nombre.\nFRANKY · Falta el patrón solicitado.\nFRANKY · Falta la red solicitada."
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/borrar73 enlace confirmar"
+   ],
+   "respuestas": "Retirado del aprendizaje 73."
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/inferirred73 enlace {\"entrada\":\"Sol\",\"hechos\":[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"],[\"Sol\",\"atajo\",\"Cobre\"]]}"
+   ],
+   "respuestas": "FRANKY · Falta la red solicitada."
   }
  ]
 }
