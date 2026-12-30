@@ -381,6 +381,7 @@ function learn(r){
 }
 const coderOps=operacionesLocales(root,privateDir);
 const dialogo16=taller16(),aula18=nativo18(app,root,privateDir),aula19=deduccion19(app,root,privateDir),aula20=auto20(app,root,privateDir),aula21=aulaCreativa(app,root,privateDir),aula22=aulaMundos(app);
+let rutaPersonal
 function local(q){
  if(q==='/encargo')return responsabilidades62
  if(q==='/ayuda62')return ayuda62
@@ -454,6 +455,7 @@ function anterior51(q,delegado57,omitir57,enPausa,contexto54){
   const entrada=normalizarInventario(q)
   const directo=typeof entrada==='string'?habitos57(entrada,profile,state,mensaje=>local51(mensaje,true)):entrada.texto
   if(directo!==null){
+   rutaPersonal="registro"
    interpretar58.borrar();enlaces.borrar();milthon.soltar();charla.revisor.cancelar();metacontrol.borrar()
    return directo
   }
@@ -474,6 +476,7 @@ function anterior51(q,delegado57,omitir57,enPausa,contexto54){
  const conexion=exploracion.respuesta??enlaces.turno(q,profile,state,cerebro,usarCerebro,omitir57,puente.cantidadActual)
  const lectura52=conexion??puente.turno(q,profile,state,loto,save)
  if(lectura52!==null){
+  rutaPersonal=conexion?"enlace":"escena"
   if(!/^\/(?:espejo|conciencia|ensayo56|ayuda56|tiempos|ensayo55|ayuda55|perspectivas|ensayo53|ensayo52|loto espejo52|plan52|plan53|escena|ayuda53|ayuda52|formulas52)$/.test(q)){
    charla.revisor.cancelar();metacontrol.borrar()
   }
@@ -509,7 +512,7 @@ function anterior51(q,delegado57,omitir57,enPausa,contexto54){
  if(!q.startsWith('/')){
   if(exploracion.plan){milthon.soltar();return exploracion.plan}
   const propuesta54=milthon.turno(q,profile,save,contexto54)
-  if(propuesta54!==null)return propuesta54
+  if(propuesta54!==null){rutaPersonal="criterio";return propuesta54}
  }
  if(loto.abierto()&&!q.startsWith('/'))return 'Te escucho. Para revisar esa idea, prueba «observé…», «siento…» o «supongo que…». Para volver a la charla general usa /loto cerrar.';
  if(q.startsWith('/')||!(state.hilo23?.escucha||state.sesion24?.escucha)){
@@ -551,7 +554,7 @@ function anterior51(q,delegado57,omitir57,enPausa,contexto54){
   const valor=desk.talk(q,{profile,audit,policies,save,learn})
   if(valor!==null)return valor
  }
- const t28=cerebro.turno(q,profile,state,save);if(t28!==null)return viaje.mapa(q,profile,state,cerebro,t28);
+ const t28=cerebro.turno(q,profile,state,save);if(t28!==null){rutaPersonal="concepto";return viaje.mapa(q,profile,state,cerebro,t28)}
  const t27=mente.turno(q,profile,state,save);if(t27!==null)return t27;
  const out26=aula26.responder(q,profile,save);if(out26!==null)return out26.mostrado;
  const out25=orden25(q,profile,inicial25,save);if(out25!==null)return out25;
@@ -585,6 +588,7 @@ function anterior51(q,delegado57,omitir57,enPausa,contexto54){
   save();return lesson
  }
  const r=model.answer({q,state,memoria:profile.dialogo23});state=r.state;profile.topics=state.adaptive11.profile;if(profile.topics.paused)cortar35(profile.flujo35);save();
+ rutaPersonal=r.result.action
  return r.result.text
 }
 import {validarOficio66} from './oficio66.mjs'
@@ -612,6 +616,7 @@ function arrancar65(interactivo){
 let mesa65
 // El chat manual se procesa en serie, incluso si la entrada llega por tubería.
 // El lector de OpenCode conserva su flujo independiente y no dispone de la mesa.
+import {crearConversacion73} from './conversar73.mjs'
 async function chat61(){
  const motor73=crearAprendiz73(profile,save)
  const motor71=hilo71(profile,save)
@@ -621,6 +626,7 @@ async function chat61(){
  const taller66=abrirTaller66()
  const encuentro=sesion64({guardar:save})
  const lenguaje67=crearLenguaje67({perfil:profile,estado:()=>state,hechos:()=>cerebro.hechos(profile),guardar:save,agente:encuentro.agente})
+ const voz=crearConversacion73(profile,save,{estado:()=>state,ejemplos:lenguaje67.ejemplos})
  const mesa=crearTrabajo61({raiz:root,cancelado:()=>closing})
  terminal=createInterface({input:process.stdin,output:process.stdout,terminal:Boolean(process.stdin.isTTY)})
  terminal.on('SIGINT',stop)
@@ -631,12 +637,22 @@ async function chat61(){
    const pausa=suspendido65()
    if(pausa||/^\/(?:pausa|salir|nuevo|reiniciar-temas|loto)\b/.test(q)||/^(?:pausa el aprendizaje|solo escucha|solo escúchame|no aprendas|no registres|no analices)\b/i.test(q))await mesa65.detener()
    const respuesta66=await taller66.chat(q)
-   if(respuesta66!==null){lenguaje67.soltar();if(!closing)print(respuesta66);continue}
+   if(respuesta66!==null){voz.reset();lenguaje67.soltar();if(!closing)print(respuesta66);continue}
    const respuesta65=await mesa65.chat(q)
-   if(respuesta65!==null){lenguaje67.soltar();if(!closing)print(respuesta65);continue}
-   const r=motor73.turno(q,pausa)??await motor72.turno(q,pausa)??motor71(q,pausa)??lenguaje67.turno(q,pausa)??encuentro.turno(q,profile,pausa)??await mesa.turno(q,{perfil:profile,guardar:save,pausa})
+   if(respuesta65!==null){voz.reset();lenguaje67.soltar();if(!closing)print(respuesta65);continue}
+   // Mantener el aprendizaje de los módulos anteriores aunque la voz final
+   // sea la conversación personal. Los comandos de estilo no entran al relato.
+   rutaPersonal='especialidad'
+   const ordenVoz=/^\/charla(?: |$)/u.test(q)
+   const esquema=ordenVoz?null:motor73.turno(q,pausa)
+   const relato=ordenVoz||esquema!=null?null:await motor72.turno(q,pausa)
+   const r=ordenVoz?'':esquema??relato??motor71(q,pausa)??lenguaje67.turno(q,pausa)??encuentro.turno(q,profile,pausa)??await mesa.turno(q,{perfil:profile,guardar:save,pausa})
    if(!closing){
-    const respuesta=r??local(q)
+    const original=r??local(q)
+    const ruta=ordenVoz?'voz':esquema!=null?'esquema':relato!=null?'relato':r!=null?'superior':rutaPersonal
+    const escucha=pausa&&!profile.topics.paused&&!loto.pausado()&&!loto.abierto()&&habilitado37(profile)&&!!(state.hilo23?.escucha||state.sesion24?.escucha)
+    const vozActual=voz.turno(q,pausa,{ruta,original,escucha})
+    const respuesta=vozActual??(ordenVoz?'La conversación está en pausa.':original)
     motor73.observar(q,respuesta,pausa)
     if(mesa65.abierto()&&suspendido65())await mesa65.detener()
     if(r==null)encuentro.observar(respuesta)
@@ -648,7 +664,7 @@ async function chat61(){
    if(e.code){closing=true;process.exitCode=1;terminal.close()}
   }
  }
- lenguaje67.borrar();mesa.borrar();encuentro.borrar()
+ voz.reset();lenguaje67.borrar();mesa.borrar();encuentro.borrar()
  }finally{await mesa65.detener()}
 }
 function input(){

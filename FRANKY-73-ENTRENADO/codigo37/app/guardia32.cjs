@@ -34,7 +34,7 @@ function comprobar32(dir,huella){
   const raw=cargar(p32.join(dir,'inventario32.json'),128000);
   if(hash32(raw)!==huella)throw Error('referencia');
   tabla=JSON.parse(raw);esperados=Object.keys(tabla).length;
-  if(!Object.hasOwn(tabla,'reverse.mjs')||!Object.hasOwn(tabla,'inicio.sh')||esperados>640)throw Error('referencia')
+  if(!Object.hasOwn(tabla,'reverse.mjs')||!Object.hasOwn(tabla,'inicio.sh')||esperados>768)throw Error('referencia')
  }catch{registrar('inventario','referencia o directorio no verificable');return fin()}
  const permitidos=new Map([['',new Set(['inventario32.json'])]]);
  for(const k of Object.keys(tabla)){

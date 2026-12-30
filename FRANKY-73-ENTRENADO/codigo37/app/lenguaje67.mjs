@@ -128,5 +128,5 @@ export function crearLenguaje67({perfil={},estado={},hechos,guardar,agente=()=>f
   previa=null
   return null
  }
- return {turno,borrar,soltar}
+ return {turno,borrar,soltar,ejemplos:experiencia.ejemplos}
 }

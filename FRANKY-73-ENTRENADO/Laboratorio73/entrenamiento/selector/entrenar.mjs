@@ -7,7 +7,7 @@ import {construir,porRegistro,inventario,preguntas,lineas,hash,archivo,destino} 
 // Regresión logística binaria. En el primer ajuste x es una diferencia de
 // rasgos entre la ficha correcta y un rival, en el segundo describe al ganador.
 // Descenso por lotes determinista con regularización L2.
-function ajustar(ejemplos,iteraciones,lambda,positivo){
+export function ajustar(ejemplos,iteraciones,lambda,positivo){
   const w=ejemplos[0][0].map(()=>0)
   const traza=[], total=ejemplos.reduce((s,t)=>s+t[2],0)
   for(let paso=0;paso<iteraciones;paso++){

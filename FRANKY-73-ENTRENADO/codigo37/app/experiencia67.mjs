@@ -141,5 +141,7 @@ export function crearExperiencia67({perfil={},guardar=()=>{}}={}){
   foco={termino,por}
   return 'Aquí entiendo «'+termino+'» como «'+elegida.e.significado+'». '+por
  }
- return {turno,borrar,soltar}
+ return {turno,borrar,soltar,ejemplos:todas}
 }
+
+export {evidencia as evidencia67}
