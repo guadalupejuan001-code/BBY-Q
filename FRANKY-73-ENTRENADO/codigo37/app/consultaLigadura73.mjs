@@ -34,6 +34,9 @@ export function consultaLigadura73(pregunta,previa){
  if(i<0||i>5||xs.slice(i+1).some(t=>t.k==='quien'||t.k==='cuando'))return null
  xs=xs.slice(Math.max(0,i-1))
  const j=xs.findIndex(t=>preguntas.has(t.k)),prep=xs[j-1]?.k,inter=xs[j].k
+ // Preguntar por la causa requiere enlazar dos proposiciones. Una
+ // relación de atributo del sujeto no aporta la explicación solicitada.
+ if(inter==='que'&&prep==='por')return null
  let p=xs.findIndex((t,i)=>i>j&&verbo(xs,i))
  if(p===j+1&&/^(?:entrega|prueba|viaje|trabajo|visita|comida|pedido)$/.test(xs[p].k)&&xs.slice(p+1).some((t,i)=>verbo(xs,i+p+1)))p=xs.findIndex((t,i)=>i>p&&verbo(xs,i))
  if(p<0)return null
@@ -63,6 +66,9 @@ export function consultaLigadura73(pregunta,previa){
   clase=nominal(arg)[0]?.k
  }
  else if(prep==='a'||prep==='en'||prep==='de')tipo='complemento'
+ // Primera persona y denominación personal consultan el vocabulario
+ // del hablante. La tabla de personajes sólo cubre nombres en la escena.
+ if(tipo==='nombre'&&primera)return null
  if(tipo==='objeto'&&!clase&&prep==='a')tipo='complemento'
  if(tipo==='objeto'&&clase&&atrib.has(v)&&!primera)tipo='atributo'
  if(tipo==='actor'&&ser.has(v)&&!con(arg,'al'))tipo='identidad'

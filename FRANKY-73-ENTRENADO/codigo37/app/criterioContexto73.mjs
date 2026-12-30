@@ -1,3 +1,4 @@
+import {resolverEsquemaRelacional73} from './resolverEsquemaRelacional73.mjs'
 import {inferenciaRelacional73} from './resolverInferenciaRelacional73.mjs'
 import {ligadura73} from './resolverLigadura73.mjs'
 import {referenciaGramatical73} from './referenciaGramatical73.mjs'
@@ -207,6 +208,9 @@ export function criterioContexto73(){
     respuesta?.valor!=null&&normal59(respuesta.valor)===normal59(grafo.valor))return null
   if(process.env.FRANKY_SIN_ESTRUCTURA!=='1'&&!alguno(xs,atribucion,mental)&&!legado?.programa){
    const anterior=respuesta??respaldo
+   // Resolver la definición local antes de escoger una coincidencia de
+   // sujeto. Si la pregunta no nombra una relación definida, se delega.
+   const definicion=resolverEsquemaRelacional73(q,filas,previa)
    const prueba=inferenciaRelacional73(q,filas,previa)
    // Los papeles de los interlocutores pertenecen al diálogo mismo.
    // El lector de sujetos de un relato no puede inferir que «te» lo
@@ -221,7 +225,8 @@ export function criterioContexto73(){
    const regla=prueba?.evidencia?.some(e=>e.metodo==='regla con argumentos ligados')
    const acuerdo=anterior?.estado==='contradiccion'&&apoyo?.estado==='contradiccion'
    if(!retiro&&!acuerdo){
-    if(regla)respuesta=prueba
+    if(definicion)respuesta=definicion
+    else if(regla)respuesta=prueba
     else if(apoyo)respuesta=apoyo
     else if(!fuerte&&(prueba||enlace))respuesta=prueba||enlace
    }

@@ -1,3 +1,4 @@
+import {descubrirOperador73,aplicarOperador73,evidenciaOperador73} from './abstraerOperador73.mjs'
 // Síntesis sobre relaciones finitas. La entrada de cada ejemplo es uno
 // o dos vértices. Las entidades nunca son constantes de un programa.
 // La búsqueda trabaja con conjuntos de destinos para no elegir un camino
@@ -83,7 +84,8 @@ export function inducirRed73(datos){
   unicos.set(k,e)
  }
  if(unicos.size<2)return falta('insuficiente','Hace falta una segunda demostración distinta.')
- return sintetizarRed73([...unicos.values()].map(indexarRed73))
+ const gs=[...unicos.values()].map(indexarRed73)
+ return descubrirOperador73(gs,sintetizarRed73(gs))
 }
 // API interna para campañas de grafos ya validados e indexados.
 export function sintetizarRed73(gs,contrastar=true){
@@ -174,6 +176,7 @@ function terminal(g,p){
  return {valor:0,n}
 }
 function seguir(g,p){
+ if(p.operador)return aplicarOperador73(g,p)
  if(p.repetir)return terminal(g,p).valor
  let x=g.origen[p.origen]
  for(const t of p.pasos){
@@ -199,6 +202,7 @@ export function resultadoRed73(modelo,g){
   candidatos:g.nombres.filter((_,i)=>todos&(1<<i)),incompletos}
 }
 function evidencia(g,p,valor){
+ if(p.operador)return evidenciaOperador73(g,p)
  if(p.repetir)p={...p,pasos:Array(terminal(g,p).n).fill(p.pasos[0])}
  const capas=[g.origen[p.origen]]
  for(const t of p.pasos)capas.push(mover(capas.at(-1),g.mapa.get(t.rol)?.[+t.inverso]))
@@ -241,6 +245,7 @@ export function preguntarRed73(modelo,opciones){
 }
 
 export function claveRed73(modelo){
+ if(modelo.ampliada)return null
  const forma=modelo.programas.some(ps=>ps.some(p=>p.repetir))?'extremo':modelo.coste
  return [modelo.aridad,forma,modelo.ejemplos,modelo.programas.length>1?2:1].join('-')
 }

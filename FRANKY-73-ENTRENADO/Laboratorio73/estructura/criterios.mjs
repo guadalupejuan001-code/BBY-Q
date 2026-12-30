@@ -2,7 +2,9 @@
 // acierto booleano para la respuesta visible y confianza numérica sólo
 // cuando el detalle corresponde al texto y contiene un valor propuesto.
 import {readFileSync} from 'node:fs'
-const leer=(panel,version)=>JSON.parse(readFileSync(new URL('../../Pruebas73/examen6/'+panel+'/'+version+'.json',import.meta.url)))
+const ronda=process.argv[2]??'7'
+if(!['6','7'].includes(ronda))throw Error('Elige el examen 6 o el examen 7.')
+const leer=(panel,version)=>JSON.parse(readFileSync(new URL('../../Pruebas73/examen'+ronda+'/'+panel+'/'+version+'.json',import.meta.url)))
 const valida=p=>Number.isFinite(p)&&p>=0&&p<=1
 const sumar=(xs,f)=>xs.reduce((a,x)=>a+f(x),0)
 const media=(xs,f)=>xs.length?sumar(xs,f)/xs.length:null

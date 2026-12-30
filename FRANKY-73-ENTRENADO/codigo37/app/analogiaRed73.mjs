@@ -9,9 +9,7 @@ function preparar(hechos){
  const nombres=[...entidades,...roles]
  const id=x=>entidades.indexOf(x),rol=x=>entidades.length+roles.indexOf(x)
  const ternas=hechos.map(([a,r,b])=>[id(a),rol(r),id(b)])
- const inciden=nombres.map(()=>[])
- for(const h of ternas)for(let i=0;i<3;i++)inciden[h[i]].push([i,h])
- return {entidades,roles,nombres,ternas,inciden,id,rol}
+ return {entidades,roles,nombres,ternas,id,rol}
 }
 // Una biyección conserva la multiplicidad de cada par de argumentos.
 // Esto descarta, por ejemplo, dos redes regulares con grados iguales pero
@@ -26,21 +24,22 @@ function multiplicidades(g){
   return [...porPar.values()].sort((a,b)=>a-b).join(',')
  }).join('|')
 }
-function colores(a,b){
- let n=2
- for(const s of [a,b])s.color=s.nombres.map((_,i)=>+(i>=s.entidades.length))
- for(let k=0;k<6;k++){
-  const unicos=new Map()
-  for(const s of [a,b]){
-   s.color=s.inciden.map((lista,i)=>{
-    const codigo=s.color[i]+'|'+lista.map(([pos,h])=>pos+'_'+h.map(t=>s.color[t]).join('.')+(h[0]===h[2]?'b':'')).sort().join(',')
-    if(!unicos.has(codigo))unicos.set(codigo,unicos.size)
-    return unicos.get(codigo)
-   })
-  }
-  if(unicos.size===n)break
-  n=unicos.size
+// Hay como máximo 30 entidades y 16 roles. Cada cifra en base 64
+// codifica un índice o un color. Las tres posiciones son distintas.
+const clave=(x,r,y)=>(x*64+r)*64+y
+function refinar(g,color,tabla){
+ const firmas=color.map(()=>[])
+ for(const [x,r,y] of g.ternas){
+  const bucle=x===y?3:0
+  firmas[x].push(clave(bucle,color[r],color[y]))
+  firmas[r].push(clave(bucle+1,color[x],color[y]))
+  firmas[y].push(clave(bucle+2,color[x],color[r]))
  }
+ return firmas.map((lista,i)=>{
+  const codigo=color[i]+'|'+lista.sort().join(',')
+  if(!tabla.has(codigo))tabla.set(codigo,tabla.size)
+  return tabla.get(codigo)
+ })
 }
 const inconcluyente=()=>({estado:'presupuesto',valor:null,motivo:'No se pudo agotar la búsqueda de correspondencias.'})
 const incompatible=()=>({estado:'incompatible',valor:null,motivo:'No hay una correspondencia biyectiva que preserve todos los hechos.'})
@@ -50,57 +49,63 @@ function buscar(antes,despues,consulta,soloRoles){
  const objetivos=consulta.map(k=>soloRoles?a.rol(k):a.id(k))
  if(objetivos.some(i=>i<0||soloRoles&&i<a.entidades.length))throw Error('La referencia no figura en el origen.')
  if(multiplicidades(a)!==multiplicidades(b))return incompatible()
- colores(a,b)
- const opciones=a.color.map(t=>b.color.flatMap((u,i)=>t===u?[i]:[]))
- if(opciones.some(xs=>!xs.length))return incompatible()
- const orden=a.nombres.map((_,i)=>i).filter(i=>!objetivos.includes(i))
-  .sort((i,j)=>opciones[i].length-opciones[j].length||a.inciden[j].length-a.inciden[i].length)
- const destinos=new Int16Array(a.nombres.length).fill(-1)
- const ocupado=new Uint8Array(b.nombres.length)
+ const hechos=new Set(b.ternas.map(h=>clave(...h)))
  const soluciones=[]
+ // Cada unidad compara una terna por lado, tanto al refinar como
+ // al comprobar el testigo. Nunca publicar una proyección incompleta.
  let saldo=90000
- function posible(i,j){
-  for(const [p,arco] of a.inciden[i]){
-   let ok=false
-   for(const [q,otro] of b.inciden[j]){
-    if(--saldo<0)return false
-    if(p!==q||(arco[0]===arco[2])!==(otro[0]===otro[2]))continue
-    let cumple=true
-    for(let t=0;t<3;t++){
-     const s=arco[t],d=otro[t]
-     if(destinos[s]>=0?destinos[s]!==d:ocupado[d]||a.color[s]!==b.color[d]){cumple=false;break}
-    }
-    if(cumple){ok=true;break}
+ function asignar(ca,cb,n){
+  let clases
+  // Al individualizar un par puede partirse toda su vecindad. Una
+  // diferencia de cardinalidad excluye de una vez la rama completa.
+  while(true){
+   if((saldo-=antes.length)<0)return false
+   const tabla=new Map()
+   ca=refinar(a,ca,tabla)
+   cb=refinar(b,cb,tabla)
+   clases=Array.from({length:tabla.size},()=>({izq:[],der:[]}))
+   ca.forEach((c,i)=>clases[c].izq.push(i))
+   cb.forEach((c,j)=>clases[c].der.push(j))
+   if(clases.some(c=>c.izq.length!==c.der.length))return false
+   if(tabla.size===n||tabla.size===ca.length)break
+   n=tabla.size
+  }
+  // Primero agotar las imágenes del foco o de los roles pedidos.
+  // Para cada proyección basta una sola biyección completa.
+  const principal=objetivos.find(i=>clases[ca[i]].izq.length>1)
+  let i=principal
+  if(i===undefined){
+   // Intentar directamente una biyección dentro de las clases ahorra
+   // enumerar grupos de gemelos. El color por sí solo no prueba nada.
+   const destinos=[]
+   for(const {izq,der} of clases){
+    izq.forEach((x,k)=>destinos[x]=der[k])
+    if(izq.length>1&&(i===undefined||izq.length<clases[ca[i]].izq.length))i=izq[0]
    }
-   if(!ok)return false
+   if((saldo-=antes.length)<0)return false
+   if(a.ternas.every(([x,r,y])=>hechos.has(clave(destinos[x],destinos[r],destinos[y])))){
+    soluciones.push({entidades:a.entidades.map((x,i)=>[x,b.nombres[destinos[i]]]),
+     relaciones:a.roles.map(x=>[x,b.nombres[destinos[a.rol(x)]]])})
+    if(soluciones.length>128)saldo=-1
+    return true
+   }
+   if(i===undefined)return false
   }
-  return true
- }
- // Una prueba completa por proyección. No enumerar simetrías que sólo
- // cambian vértices ajenos a la pregunta.
- function asignar(k){
-  if(saldo<0)return false
-  if(k===orden.length+objetivos.length){
-   soluciones.push({entidades:a.entidades.map((x,i)=>[x,b.nombres[destinos[i]]]),
-    relaciones:a.roles.map(x=>[x,b.nombres[destinos[a.rol(x)]]])})
-   if(soluciones.length>128)saldo=-1
-   return true
-  }
-  const principal=k<objetivos.length
-  const i=principal?objetivos[k]:orden[k-objetivos.length]
+  const nuevo=clases.length,izquierda=ca.slice()
+  izquierda[i]=nuevo
   let alguna=false
-  for(const j of opciones[i]){
-   if(ocupado[j])continue
-   ocupado[j]=1;destinos[i]=j
-   const hallado=posible(i,j)&&asignar(k+1)
-   ocupado[j]=0;destinos[i]=-1
+  for(const j of clases[ca[i]].der){
+   const derecha=cb.slice()
+   derecha[j]=nuevo
+   const hallado=asignar(izquierda,derecha,nuevo+1)
    if(saldo<0)return false
-   if(hallado&&!principal)return true
+   if(hallado&&principal===undefined)return true
    alguna||=hallado
   }
   return alguna
  }
- asignar(0)
+ const inicial=a.nombres.map((_,i)=>+(i>=a.entidades.length))
+ asignar(inicial,inicial,2)
  if(saldo<0)return inconcluyente()
  if(!soluciones.length)return incompatible()
  return {soluciones}

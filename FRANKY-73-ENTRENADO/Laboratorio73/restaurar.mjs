@@ -26,10 +26,13 @@ export function restaurar73(corte='final'){
   }
   const dif=join(raiz,'Pruebas73/estructura/base')
   deshacer(dif,original)
-  if(corte==='estructura'){
+  if(corte==='estructura'||corte==='estructura1'){
+   const primero=corte==='estructura1'
+   const carpeta=join(raiz,'Pruebas73/estructura',primero?'corte1':'')
+   if(primero)deshacer(carpeta,actual)
    function verificar(){
     revisar(original,join(raiz,'Pruebas73/contexto/sello.sha256'))
-    revisar(actual,join(raiz,'Pruebas73/estructura/sello.sha256'))
+    revisar(actual,join(carpeta,'sello.sha256'))
    }
    verificar()
    return {original,actual,dir,verificar,limpiar:()=>rmSync(dir,{recursive:true,force:true})}

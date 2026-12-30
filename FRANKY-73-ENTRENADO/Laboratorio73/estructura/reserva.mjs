@@ -4,11 +4,13 @@ import {mkdirSync,readFileSync,copyFileSync,existsSync} from 'node:fs'
 import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {restaurar73,raiz,correr,revisar} from '../restaurar.mjs'
-const elegidos=process.argv.slice(2)
+const ronda=process.argv[2]??'7'
+if(!['6','7'].includes(ronda))throw Error('Elige el examen 6 o el examen 7.')
+const elegidos=process.argv.slice(3)
 const paneles=['mundos','dialogo','redes']
 const huella=p=>createHash('sha256').update(readFileSync(p)).digest('hex')
-const carpeta='Pruebas73/examen6'
-const c=restaurar73('estructura')
+const carpeta='Pruebas73/examen'+ronda
+const c=restaurar73(ronda==='6'?'estructura1':'estructura')
 try{
  for(const nombre of elegidos.length?elegidos:paneles){
   if(!paneles.includes(nombre))throw Error('Panel desconocido.')
