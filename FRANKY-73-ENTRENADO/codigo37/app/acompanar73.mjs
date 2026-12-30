@@ -47,6 +47,7 @@ function emociones(q){
    if(k==='calma'&&/\b(?:quiero|necesito|deseo|falta|vendria|gustaria|busco|dame)\b/.test(previo))continue
    if(k==='logro'&&/\b(?:peso|kilos?|enemigos?|problemas?|bronca|multa|dolor)\b/.test(p.slice(i+1,i+4).join(' ')))continue
    if(w==='extraña'||w==='extraño'&&(/(?:es|algo|que|un|siento|estoy|tan|muy)$/.test(previo)||!p[i+1]&&!previo))continue
+   if(k==='duelo'&&w==='muerte'&&['a','de'].includes(p[i-1])&&p[i+1]!=='de')continue
    if(k==='duelo'&&/\b(?:miedo|si|casi|pelicula|libro|juego|personaje)\b/.test(p.join(' ')))continue
    if(k==='valor'&&!/^(?:atrevi|atrevimos|arriesgue)$/.test(w)&&!previo.endsWith('me'))continue
    if(w==='terror'&&!/\b(?:da|siento|tengo|dio|senti)\b/.test(previo))continue
@@ -215,6 +216,9 @@ export function acompanar73(c){
  if(con('temor')&&con('logro'))return responder('logro','¡Lo conseguiste! Y tiene sentido que también te dé nervios.')
  if(a.ironia&&!con('duelo'))return null
  if((con('logro')||logroInicial)&&!emocional){
+  if(hay('desde tras despues')&&hay('ruptura terminamos rompi divorcio separacion termine deje perdi')){
+   return responder('cambio','Hacías algo por primera vez desde entonces.',abre?'¿Cómo se sintió para ti?':'Eso puede remover muchas cosas.')
+  }
   if(doble&&hay('duro dura dificil dificilisimo complicado complicada exigente cuesta reto'))
    return responder('logro','¡Felicidades por dar ese paso!','Y sí, lo que viene suena exigente.')
   const estreno=!modo.sinEco&&q.match(/\bmi\s+(primer(?:a)?\s+\p{L}{3,22})\b/iu)?.[1]
@@ -231,6 +235,7 @@ export function acompanar73(c){
   if(hay('costar costo intentos tiempo esfuerzos meses años fin tardaba tarde tardo'))
    return responder('logro','Con todo lo que te costó, qué gusto que haya llegado el momento.')
  }
+ if(con('alegria')&&hay('ella el ellos ellas')&&p.some((k,i)=>k==='por'&&['ella','el','ellos','ellas'].includes(p[i+1]))&&!emocional)return responder('alegria','Se nota cuánto te alegra que le vaya bien.',abre?'¿Y tú cómo llevas el cambio?':'')
  if(con('alegria')&&relato&&!emocional)return responder('alegria',alternar('¡Me da gusto por ti!','¡Qué bonito leerte así!'),abre&&!compartir&&!hay('no nada')?'¿Qué fue lo que más ilusión te hizo?':'')
  if(con('temor')&&relato){
   if(c.meta&&c.costo||c.nuevaMeta||c.nuevoLimite)return null

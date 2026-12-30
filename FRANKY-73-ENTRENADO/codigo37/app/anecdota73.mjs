@@ -62,7 +62,7 @@ export function clasificarRelato73(q,a,ultimo){
  const cierra=hay('adios bye chao despedida saludos cuides cuidate')||hay('vemos leemos hablamos platicamos')&&hay('nos luego mañana pronto despues rato')&&!pide
  const retoma=contiene(p,retorno)&&!!ultimo
  const ficha=hay('guardar guarda plan regla asocia ejemplo concepto recordar olvida aprende significa pregunta ejercicios teorias calcular programa define empieza usa escribe ejecuta hay cuantos cuantas suma resta prueba ordena resolver simulacion')
- const social=!pide&&!ficha&&(prefiere||cierra||larga&&(personal||platican||contiene(p,nexos))||a.malo||a.bueno||retoma)
+ const social=!pide&&!ficha&&(prefiere||cierra||larga&&(personal||platican||nexos.has(p[0]))||a.malo||a.bueno||retoma)
  return {social,pregunta,consejo,prefiere,retoma,cierra,personal}
 }
 const de=t=>t?.startsWith('el ')?'del '+t.slice(3):'de '+t
@@ -118,7 +118,7 @@ export function anecdota73(c){
   if(preguntar)return '¿Cómo acabó lo '+de(exp)+'?'
   if(anterior?.a.bueno&&!ya('Ahora entiendo'))return 'Ahora entiendo por qué te hizo tanta ilusión.'
  }
- if(hay('mañana semanas pronto estreno planeo esperamos vamos quiero iremos veremos')&&e.objeto&&exp&&!e.pasado&&!ya('¡Ya')){
+ if(!(p.includes('mañana')&&p[p.indexOf('mañana')-1]==='la')&&hay('mañana semanas pronto estreno planeo esperamos vamos quiero iremos veremos')&&e.objeto&&exp&&!e.pasado&&!ya('¡Ya')){
   return salida('¡Ya hay plan'+(hay('mañana')?' para mañana':'')+'!','Cómo se te ocurrió lo '+de(exp))
  }
  if(hay('primero principio empece empiezo empezamos he empezo hace estrene')&&p.length>6&&preguntar&&exp)return '¿Cómo empezó lo '+de(exp)+'?'
@@ -126,7 +126,7 @@ export function anecdota73(c){
   if(contexto&&contexto!==exp&&a.contraste&&preguntar)return '¿Y eso cambia lo que tenías en mente?'
   if(hay('encima ademas aparte incluso')&&anterior.a.malo)return 'Y con lo que ya traías, eso también se te juntó.'
  }
- if(!anterior&&hay('opinion teoria secreto chisme historia noticia cuento anécdota anecdota')&&p.length>=4&&preguntar)return 'A ver, me dio curiosidad. ¿Qué pasó?'
+ if(!anterior&&hay('opinion teoria secreto chisme historia noticia cuento anecdota')&&p.length>=4&&preguntar)return 'A ver, me dio curiosidad. ¿Qué pasó?'
  if(!anterior&&e.persona&&preguntar&&exp)return '¿Y cómo fue eso con '+e.persona+'?'
  if(!anterior&&p.length>=6&&e.objeto&&preguntar&&exp)return e.lugar?'¿Cómo te fue?':'Cuéntame más de eso. ¿Cómo estuvo lo '+de(e.objeto)+'?'
  if(anterior&&!preguntar&&p.length>=5&&!ya('Te sigo.')){

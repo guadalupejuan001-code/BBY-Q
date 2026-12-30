@@ -44,9 +44,11 @@ export function leerAfecto73(texto){
   if(w==='nadie'&&p.length>1&&!hay('me conmigo entiende escucha oye tengo habla llama busca'))continue
   if(w==='echo'&&!hay('menos')||w==='fuera'&&!hay('quede quedarme dejaron'))continue
   if(w==='perdi'&&p[i+1]!=='a')k='golpe'
+  if(w==='muerte'&&['a','de'].includes(p[i-1])&&p[i+1]!=='de')continue
+  if(w==='termine'&&p[i+1]==='con'&&hay('relacion novio novia pareja ex'))k='ruptura'
   if(['corto','termino'].includes(w)&&!hay('relacion pareja novio novia conmigo'))continue
   if(w==='mal'&&p[i-1]==='nada')continue
-  if(['meti','pase','termine','salio','quedo','pude','salieron'].includes(w)){
+  if(k!=='ruptura'&&['meti','pase','termine','salio','quedo','pude','salieron'].includes(w)){
    if(hay('mal fatal horrible desastre pata error perdiste'))k='golpe'
    else if(hay('bien genial examen materia carrera tesis exito primer perfecto curso proyecto fin'))k='logro'
    else continue

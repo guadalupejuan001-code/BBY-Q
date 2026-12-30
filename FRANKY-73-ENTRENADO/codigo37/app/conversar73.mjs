@@ -26,10 +26,19 @@ const olvidar=/^(?:olvida|borra|descarta|elimina|quita) (?:todo|la (?:conversaci
 const control=/^(?:guarda|guardar|memoriza|aprende|asocia|anota|recuerda que|registr[ao]|cuando (?:te )?diga|si te digo|ensena|conserva|mi nombre es|llamame|dime mi|ver conexiones|que (?:aprendiste|has aprendido|sabes de mi)|deshaz|hablaba del principio|que (?:eres|es franky)|quien (?:eres|te (?:creo|programo|hizo)|es tu (?:capitan|creador))|como (?:te llamas|me llamo)|que puedes hacer|como funcionas|en (?:mi |nuestro |nuestra )?\w+ .{1,52} (?:significa|quiere decir|es ))(?: |$)/u
 const protegido=/(?:^| )(?:agente|capitan|creador|autor|milthon|opencode|aprendizaje|perfil|privacidad|memoria persistente|laboratorio|habilidades|terminal|programacion|algoritmo|vocabulario personal|flow|loto|hipotesis|traduccion|proposito|mision|protocolo|contradice|contradiccion|contraejemplo|proposicion|kilometros|metros|cantidad|numeros|ecuacion|formula|porcentaje|kilogramos|cifras|sustantivo|ortografia)(?: |$)/u
 
+function permisoPreguntas(a){
+ const {hay,p}=a
+ if(!hay('pregunta preguntas preguntame preguntar preguntarme preguntes cuestion interrogar'))return false
+ if(hay('no sin nada deja tampoco basta dejes pares parar evita cero'))return false
+ // Sólo la persona que solicita la pregunta modifica el permiso. Una
+ // referencia a las preguntas de alguien más no reabre la conversación.
+ return hay('hazme preguntame puedes vuelve adelante hazmelas quieras dispara retomemos retoma')||
+   p[0]==='pregunta'||hay('ya ahora')&&hay('si vale venga')
+}
 function preferencias(a,m){
  const {hay}=a
  const niega=hay('no nada menos sin basta tampoco dejes evita pares deja prohibido ahorrate paremos cero abruman abrumas abruma agobian agobia cansan sobran agota')
- const permiso=hay('puedes si adelante vuelve hazme preguntame vale quiero prefiero')&&!hay('gusta gustan divierten tipo clase')
+ const permiso=permisoPreguntas(a)||hay('puedes si adelante vuelve hazme preguntame vale quiero prefiero')&&!hay('gusta gustan divierten tipo clase')
  const salida=[]
  if(hay('pregunta preguntas preguntes preguntarme preguntar preguntaras preguntando interrogatorio preguntame cuestiones cuestionario interrogar interrogues')&&(niega||permiso)){
   m.preguntas=!niega
@@ -176,10 +185,11 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
   const ultimo=historia.at(-1)
   const c=acento73(q,historia)
   const {hay,p}=c
-  const postura=pideOpinion73(q,c,ultimo)
+  const renueva=permisoPreguntas(c)
+  const postura=!renueva&&pideOpinion73(q,c,ultimo)
   const juego=pideJuego73(q,c,ultimo)
   const rasgo=clasificarRelato73(q,c,ultimo)
-  const coloquial=rasgo.social&&!hay('formula condicion premisa supongamos debo ejemplos experimento afirmacion evidencia estrategia informacion inventario capacidad tarea opciones diferencias certeza problema inventa')
+  const coloquial=rasgo.social&&!hay('plural singular sujeto objeto imperativo participio infinitivo adjetivo pronombre pronombres conjuga conjugar verbo oracion sintaxis articulo traducir ordena calcula formula condicion premisa supongamos debo ejemplos experimento afirmacion evidencia estrategia informacion inventario capacidad tarea opciones diferencias certeza problema inventa')
   if(!ruta&&/^me llamo [\p{L}'-]+$/iu.test(n))modo.nombre=cap23(n.split(' ').at(-1))
   const directo=n.startsWith('me llamo ')&&p.length>4&&hay('y pero aunque')
   const nombre=directo?q.match(/\bme llamo +([\p{L}'-]+)/iu)?.[1]:''
@@ -201,7 +211,7 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
   if(ruta==='escucha23'&&!postura&&!juego&&hay('hablar platicar contar contarte escucha escuchar')&&!hay('consejo consejos'))return null
   if(ultimo&&hay('mi mis')&&hay('nombre llama llamaba apodo donde quien')&&/[?¿]/u.test(q)&&!hay('crees parece opinas gusta tal'))tipo='memoria'
   const memoria=tipo==='memoria'||tipo==='retoma'||ultimo&&p[0]==='y'&&hay('mi mis')&&p.length<6||hay('mi mis')&&/[?¿]/u.test(q)&&!hay('opinas tal gusto crees')&&hay('llama llamaba donde quien tengo nombre color gusta soy')
-  const interpelacion=postura||juego||rasgo.prefiere||rasgo.cierra||['nombre','bienestar','personal','preferencia','interaccion','reciproco','lectura','vida','peticion','abre','iniciativa','propia'].includes(tipo)
+  const interpelacion=renueva||postura||juego||rasgo.prefiere||rasgo.cierra||['nombre','bienestar','personal','preferencia','interaccion','reciproco','lectura','vida','peticion','abre','iniciativa','propia'].includes(tipo)
   const pide=/[?¿]/u.test(q)
   const especializada=p.some(k=>consultaEspecial.has(k))&&pide
   if(via==='auto'){
@@ -222,9 +232,20 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
   if(tecnico&&!juego&&!postura||!interpelacion&&!coloquial&&!memoria&&!hay('mi mis')&&tipo!=='limite'&&d.tipo==='tarea'&&d.confianza>.72&&!['preferencia','interaccion','reciproco','lectura','vida','peticion','abre'].includes(tipo)&&!c.malo&&!c.bueno)return null
   let guardar=preferencias(c,modo)
   if(rasgo.pregunta)modo.preguntas=false
+  // Una petición de estilo no inicia por sí sola el modo privado de escucha.
+  // turno() ya ha cedido si existían una pausa o una escucha previas.
+  if(rasgo.pregunta||renueva){
+   const sesion=estado()
+   const soloEstilo=ruta==='escucha23'&&rasgo.pregunta&&!rasgo.consejo&&p.length<7&&
+    !hay('escucha escuches escuchame privado hablar desahogarme aprender aprendas guardar guardes recuerdes acordar anotes anotar')
+   for(const previo of [sesion?.hilo23,sesion?.sesion24])if(previo){
+    previo.preguntas=renueva
+    if(soloEstilo)previo.escucha=false
+   }
+  }
   if(rasgo.consejo)modo.escucha=true
   if(!guardar&&rasgo.prefiere&&(rasgo.pregunta||rasgo.consejo))guardar=rasgo.pregunta?'Claro, te leo sin hacerte preguntas.':'Te escucho. Puedes contármelo como te salga.'
-  const aviso=guardar&&(!c.malo&&!c.bueno||p.length<10||rasgo.prefiere)&&(!postura||rasgo.prefiere)
+  const aviso=guardar&&(renueva||!c.malo&&!c.bueno||p.length<10||rasgo.prefiere)&&(!postura||rasgo.prefiere)
   const intencion=aviso?'preferencia':tipo
   const uso=!aviso&&!['propia','memoria'].includes(tipo)?lengua.turno(q,ultimo?.q||''):null
   const seRefiere=referente73(q,historia)
@@ -243,6 +264,7 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
    return r
   }
   if(aviso){
+   if(renueva){modo.preguntas=true;modo.escucha=false}
    if(p.length>9&&!hay('preguntas preguntes consejos asesorar breve contestame repitas respondas')){
     const contexto={q,a:c,tipo,ultimo,historia,modo,persona:true,marco:ultimo?.marco}
     const voz=acompanar73(contexto)
@@ -381,7 +403,7 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
    if(cambio)return responder('Corrijo lo que había entendido. Te referías a '+cita(cambio)+'.','rectificación',{persona:true,marco})
   }
   const op=q.split(/\s+o\s+/iu)
-  const opciones=op.length===2&&tipo==='opinion'&&op.every(x=>x.length<72)?[literal73(op[0].split(/\b(?:entre|prefieres|mejor|elijo|elij[oa]|eliges)\s+/iu).at(-1)),literal73(op[1])]:null
+  const opciones=op.length===2&&tipo==='opinion'&&!hay('crees piensas parece opinas dices sera habia hacer hice')&&op.every(x=>x.length<72)?[literal73(op[0].split(/\b(?:entre|prefieres|mejor|elijo|elij[oa]|eliges)\s+/iu).at(-1)),literal73(op[1])]:null
   const x={q,a:c,tipo,h:lectura,ancla:seRefiere,historia,ultimo,modo,marco,orden,opciones,
    otra:hay('otro otra contrario opuesto'),iniciativa:tipo==='iniciativa',solicitaConsejo:tipo==='idea'&&
     (esPregunta||hay('ideas consejo consejos ayuda ayudame dame recomiendame harias recomendarias opinas sugieres')),nuevaMeta:datos.meta,nuevoLimite:datos.evita,

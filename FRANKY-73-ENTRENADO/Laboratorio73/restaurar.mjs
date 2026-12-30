@@ -26,12 +26,12 @@ export function restaurar73(corte='final'){
   }
   const boca=join(raiz,'Pruebas73/charla/base')
   deshacer(boca,original)
-  if(corte==='charla'||corte==='charla1'){
-   const anterior=corte==='charla1'
-   if(anterior)deshacer(join(raiz,'Pruebas73/charla/primera'),actual)
+  if(['charla','charla1','charla2'].includes(corte)){
+   const anterior=({charla1:'primera',charla2:'segunda'})[corte]||''
+   if(anterior)deshacer(join(raiz,'Pruebas73/charla',anterior),actual)
    function verificar(){
     revisar(original,join(raiz,'Pruebas73/estructura/sello.sha256'))
-    revisar(actual,join(raiz,'Pruebas73/charla',anterior?'primera':'','sello.sha256'))
+    revisar(actual,join(raiz,'Pruebas73/charla',anterior,'sello.sha256'))
    }
    verificar()
    return {original,actual,dir,verificar,limpiar:()=>rmSync(dir,{recursive:true,force:true})}

@@ -73,7 +73,7 @@ export function intervencion73(c){
  const art=({el:'el ',la:'la ',mi:'tu ',mis:'tus ',un:'el ',una:'la ',su:'su ',las:'las ',los:'los ',al:'el ',del:'el '})[determinante]
  const ref=propio||art&&!(art==='la '&&hay('me')&&pos===2)&&art+foco||voz||''
  const mencion=ref?'lo '+(ref.startsWith('el ')?'del '+ref.slice(3):'de '+ref):'eso'
- const futuro=hay('mañana viene proximo proxima planes quiero planeo hare seria quisiera voy ire ojala pienso salgo salimos iremos vamos')
+ const futuro=hay('viene proximo proxima planes quiero planeo hare seria quisiera voy ire ojala pienso salgo salimos iremos vamos')||hay('mañana')&&a.p[a.p.indexOf('mañana')-1]!=='la'
  const tiempo=hay('hoy ayer antes acabo anoche hice tenia solia')
  const abrir=pedir&&(!ultimo?.r.includes('?')||ultimo.tipo==='abre'||ultimo.tipo==='preferencia')
  const enlazar=()=>previa&&!modo.sinEco?cita(previa.a.frase):mencion
@@ -94,6 +94,9 @@ export function intervencion73(c){
   return añadir(meta?'Ah, entonces hay algo que te frena para '+meta:'Eso cambia las cosas',modo.sinEco?'':('Me quedo con lo que dijiste de '+impide))
  }
  const propone=c.iniciativa||tipo==='iniciativa'
+ if(tipo==='reciproco'&&ultimo&&['bienestar','saludo'].includes(ultimo.tipo)){
+  return preguntar(coloquial?'Aquí ando, a gusto platicando contigo':'Aquí estoy, con ganas de charlar',abrir&&'qué tal te ha ido a ti')
+ }
  // Proponer y recordar una postura propia. Los dos argumentos se mantienen
  // como alternativas para que tengan referente «la otra», «la segunda» o «¿por qué?».
  if(propone||tipo==='opinion'||tipo==='reciproco'||tipo==='razon'||tipo==='elige'){
@@ -137,6 +140,7 @@ export function intervencion73(c){
     preguntar('A mí me interesa más '+primera+' que '+segunda,'tú con cuál te quedas'))
   }
  }
+ if(tipo==='saludo'&&ultimo?.tipo==='saludo')return modo.informal?'Aquí sigo, te leo.':'Aquí estoy. Te escucho.'
  if(tipo==='saludo')return preguntar((coloquial?'¡Qué onda':'¡Hola')+(modo.nombre?', '+modo.nombre:'')+'!',modo.nombre?'qué traes en mente hoy':'cómo va tu día')
  if(tipo==='despedida')return '¡'+(hay('noches dormir cama descanso')?'Que descanses':'Hasta luego')+(modo.nombre?', '+modo.nombre:'')+'!'
  if(tipo==='agradece')return (modo.escucha||previa?.a.malo?'Gracias a ti por contármelo':'Con gusto')+(modo.nombre?', '+modo.nombre:'')+'.'
@@ -223,7 +227,7 @@ export function intervencion73(c){
 
  if(costo&&meta)return preguntar('Te atrae '+meta+', pero también te pesa '+costo,'qué parte tienes más clara')
  if(meta&&c.nuevaMeta)return preguntar('Entonces te gustaría '+meta,'qué te atrae más de esa idea')
- if(propio&&h.detalle&&normal59(q).includes(normal59(propio))&&normal59(propio)!==normal59(modo.nombre)){
+ if(propio&&h.detalle&&normal59(q).includes(normal59(propio))&&normal59(propio)!==normal59(modo.nombre)&&!['igual','ah','pues','antes','entonces','nada','luego','bueno','pero','hola','pobre','ayer','ahora','jaja'].includes(normal59(propio))){
   return preguntar('Me interesa saber más de '+propio,abrir&&'cómo es')
  }
  if(a.eco&&previa)return añadir('Y vuelve a pasar'+(ref?' con '+ref:''),previa.a.malo?'Con razón estás así':'Suena a que ya lleva tiempo pasando')
