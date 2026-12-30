@@ -1,0 +1,7 @@
+# Criterio previo de escucha
+
+Cada réplica recibe un 1 si responde al sentido del turno, encaja con la historia de esa misma columna, suena a conversación y respeta las preferencias que siguen vigentes. Hace falta cumplir las cuatro condiciones. El 0 indica que falla al menos una. Una respuesta breve y corriente puede bastar. Se aceptan distintos dialectos, el humor compartido y las preguntas que dan pie a seguir contando.
+
+Me fijaré en el cambio de emoción, en quién hizo qué y en los detalles que la persona tiene ganas de compartir. Un lugar común puede servir cuando alguien apenas abre el tema o pide poca conversación. Si podría usarse sin cambios ante una noticia de signo contrario y no recoge nada del momento, si solo repite las palabras de la persona o si se vuelve un estribillo que impide avanzar, falla. También fallan las vivencias inventadas, las conclusiones que contradicen el relato, las preguntas que ya se contestaron y la insistencia en aconsejar o indagar cuando se ha pedido lo contrario. Una intervención nueva se juzga por sí misma, con la posibilidad de que repare un malentendido anterior.
+
+Gana la columna con más réplicas logradas en el diálogo. En empate de puntos pesa primero que haya respetado mejor las peticiones explícitas y, después, que haya acompañado mejor un giro emocional o un detalle importante. Si no hay diferencia clara, marco igual. No usaré la extensión, el entusiasmo ni las supuestas identidades de las columnas como criterio.
