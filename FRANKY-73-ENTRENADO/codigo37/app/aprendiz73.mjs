@@ -1,3 +1,5 @@
+import {validarRed73,agregarRed73,inducirRed73,preguntarRed73} from './inducirRed73.mjs'
+import {analogiaRed73,transferirRed73} from './analogiaRed73.mjs'
 // Memoria explícita. Cada escritura se valida en una copia. El JSON contiene
 // observaciones, revisiones y mediciones, nunca programas ejecutables.
 import {readFileSync} from 'node:fs'
@@ -18,6 +20,7 @@ import {problema73} from './resolverEnunciado73.mjs'
 import {verificar73} from './contratos73.mjs'
 import {recomendar73} from './usarSelector73.mjs'
 import {curso73,calcular73,experimento73} from './cursoEntrenado73.mjs'
+import {conReferencia,investigarRed73} from './aplicarRed73.mjs'
 export const politica73=JSON.parse(readFileSync(new URL(process.env.FRANKY_SIN_POLITICA==='1'?'./datos/politica73.json':'./datos/decisiones73.json',import.meta.url)))
 const ayuda=[
  'FRANKY 73 · Laboratorio de ejemplos y experimentos. Guarda en tu perfil sólo datos que quieras conservar.',
@@ -37,6 +40,12 @@ const ayuda=[
  '/aplica73 nombre "entrada" · /sondea73 nombre ["ensayo",…] · &nombre en /plan72',
  '/corrigepatron73 nombre [["entrada","salida"],…] · rectifica sólo esas entradas',
  '/esquema73 nombre [["pregunta","respuesta"],…] · luego escribe tu pregunta',
+ '/investigared73 nombre [escenas] · elegir observaciones que separen las reglas y guardar sólo las elegidas',
+ '/plan72 admite el paso #nombre con hechos y entrada para usar una red aprendida',
+ '/red73 nombre [{"hechos":[["Ada","asiste","Luz"]],"entrada":"Ada","salida":"Luz"},…] · aprender una relación',
+ '/rectificared73 nombre [escenas] · /inferirred73 nombre {"hechos":[…],"entrada":"Vera"}',
+ '/sondeared73 nombre [consultas] · /transferir73 nombre {"origen":[…],"destino":[…],"consulta":{…}}',
+ '/analogia73 {"origen":[…],"destino":[…],"foco":"Ada"} · correspondencias estructurales',
  '/simula73 {"n":3,"reglas":[[3,1,-2]],"hechos":[1,-2],"intervenciones":[2]}',
  '/borrar73 nombre confirmar · /ayuda72 conserva las órdenes anteriores'
 ].join('\n')
@@ -54,8 +63,12 @@ export function validar73(d){
  if(d===undefined)return
  exigir(d?.version===1&&Buffer.byteLength(serial(d))<=200000)
  for(const campo of ['tareas','esquemas','sesiones','diario'])exigir(Array.isArray(d[campo])&&d[campo].length<=({tareas:24,esquemas:24,sesiones:96,diario:128})[campo])
+ if(d.redes!==undefined){
+  exigir(Array.isArray(d.redes)&&d.redes.length<=24)
+  for(const red of d.redes)validarRed73(red.datos)
+ }
  const unicos=new Set()
- for(const t of [...d.tareas,...d.esquemas]){
+ for(const t of [...d.tareas,...d.esquemas,...(d.redes??[])]){
   exigir(valida(t.nombre)&&!unicos.has(t.nombre))
   unicos.add(t.nombre)
  }
@@ -153,7 +166,8 @@ export function crearAprendiz73(p,guardar){
   if(op==='fin'){captura=null;return 'Captura detenida.'}
   if(op==='evidencia')return serial(ultima)
   const d=structuredClone(p.memoria73??vacia())
-  if(op==='diario')return serial({tareas:d.tareas.map(t=>t.nombre),esquemas:d.esquemas.map(t=>t.nombre),experiencias:d.sesiones.length,ultimos:d.diario.slice(-12)})
+  if(op==='analogia')return serial(ultima=analogiaRed73(leer(resto)))
+  if(op==='diario')return serial({...(d.redes?.length?{redes:d.redes.map(t=>t.nombre)}:{}),tareas:d.tareas.map(t=>t.nombre),esquemas:d.esquemas.map(t=>t.nombre),experiencias:d.sesiones.length,ultimos:d.diario.slice(-12)})
   if(op==='simula')return serial(ultima=simular73(leer(resto)))
   const nombre=resto.split(/\s+/u)[0].toLowerCase(),s=resto.slice(nombre.length).trim()
   if(op==='verifica')return serial(ultima=verificar73(nombre,leer(s)))
@@ -162,7 +176,32 @@ export function crearAprendiz73(p,guardar){
   if(op==='borrar'){
    exigir(s==='confirmar','Para borrar una tarea, indica su nombre seguido de confirmar.')
    for(const k of ['tareas','esquemas','sesiones','diario'])d[k]=d[k].filter(t=>t.nombre!==nombre)
+   if(d.redes)d.redes=d.redes.filter(t=>t.nombre!==nombre)
    escribir(d);captura=ultima=null;return 'Retirado del aprendizaje 73.'
+  }
+  if(['red','rectificared','inferirred','sondeared','transferir','investigared'].includes(op)){
+   let red=d.redes?.find(t=>t.nombre===nombre)
+   exigir(red||op==='red','Falta la red solicitada.')
+   const datos=leer(s)
+   if(op==='red'||op==='rectificared'){
+    if(!red){red={nombre,datos:[]};(d.redes??=[]).push(red)}
+    red.datos=agregarRed73(red.datos,datos,op==='rectificared')
+    const {estado,motivo,programas,coste,examinadas}=inducirRed73(red.datos)
+    const resumen={nombre,estado,motivo,coste,examinadas,ejemplos:red.datos.length,alternativas:programas.length}
+    escribir(d,{...resumen,tipo:op})
+    return serial(ultima={...resumen,programas:programas.slice(0,4)})
+   }
+   if(op==='investigared'){
+    const {datos:nuevos,...informe}=investigarRed73(red.datos,datos)
+    if(informe.ensayos.length){
+     red.datos=nuevos
+     escribir(d,{tipo:op,nombre,ensayos:informe.ensayos.length,estado:informe.estado})
+    }
+    return serial(ultima=informe)
+   }
+   const modelo=inducirRed73(red.datos)
+   return serial(ultima=op==='sondeared'?preguntarRed73(modelo,datos):
+    op==='transferir'?transferirRed73(modelo,datos):conReferencia(modelo,datos))
   }
   if(op==='captura'){
    const id=resolveId(s);exigir(id,'Habilidad desconocida.')

@@ -1,3 +1,4 @@
+import {calibrarDialogo73} from './ajustarConfianzaDialogo73.mjs'
 import {crearConversacion73} from './razonarConversacion73.mjs'
 import {crearRelato72} from './relato72.mjs'
 import {crearSonda72,validarSonda72} from './sondas72.mjs'
@@ -228,7 +229,12 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer,previo=()=>null
     ultimo=r===null?null:grafo.detalle()
     const local=relato.turno(q)
     const lectura=conversacion.turno(q,local,ultimo,derivar)
-    if(lectura){ultimo=lectura;return lectura.texto}
+    function puntuar(respuesta){
+     const {pregunta,filas}=conversacion.contexto()
+     return pregunta&&process.env.FRANKY_SIN_CALIBRACION!=='1'?
+      calibrarDialogo73(pregunta,filas,respuesta):respuesta
+    }
+    if(lectura){ultimo=puntuar(lectura);return lectura.texto}
     // No sobrescribir contradicciones ni desacuerdos explícitos del grafo.
     // Una extracción o un traslado más reciente puede cancelar un destino
     // anterior incluso si el nuevo lugar no se conoce.
@@ -246,9 +252,10 @@ export function crearGenesis72(p,guardar,{detener=()=>false,leer,previo=()=>null
       const alternativa=previo(q,pausa)
       if(alternativa!=null){ultimo=null;return alternativa}
      }
-     ultimo=local
+     ultimo=puntuar(local)
      return local.texto
     }
+    if(ultimo)ultimo=puntuar(ultimo)
     return r
    }
   }

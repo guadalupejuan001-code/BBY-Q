@@ -130,7 +130,7 @@ export function crearConversacion73({integrar=false}={}){
   if(previos.some(x=>x.estado!=='desconocido')&&!r.revisado&&r.estado!=='contradiccion')return null
   return Object.freeze(r)
  }
- return {borrar,turno}
+ return {borrar,turno,contexto:()=>({pregunta:ultima,filas})}
 }
 
 const apertura=new Set('ahora entonces bueno a ver dime oye por favor pues vale mira asi que y al final o sea en fin con eso todo esto una duda pregunta recuerdame sabes puedes decirme me dirias tu'.split(' '))

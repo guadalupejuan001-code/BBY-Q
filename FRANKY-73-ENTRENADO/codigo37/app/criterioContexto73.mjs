@@ -1,3 +1,5 @@
+import {inferenciaRelacional73} from './resolverInferenciaRelacional73.mjs'
+import {ligadura73} from './resolverLigadura73.mjs'
 import {referenciaGramatical73} from './referenciaGramatical73.mjs'
 import {vinculosRelato73} from './vinculosRelato73.mjs'
 import {transicionesRelato73} from './transicionesRelato73.mjs'
@@ -90,7 +92,7 @@ function compatible(q,r){
  if(!tipo(q)&&!foco73(q)||!ks(q).some(k=>['que','cual','cuantos','cuantas','cuando','quien','donde','adonde','como'].includes(k)))return false
  const a=ks(r.pregunta)
  if(alguno(a,grupo('condicion regla alternativa alternativas comparacion premisa anterior antes quienquiera primero orden falta cumple faltan dondequiera')))return false
- return r.evidencia?.some(x=>['referente y atributo','atributo y referente del hilo','cambio sin reemplazo','sustitución del valor comunicado','versión pendiente','Ubicaciones sucesivas','selección de argumentos'].includes(x.metodo))
+ return r.evidencia?.some(x=>['ligadura de argumentos y fuentes','referente y atributo','atributo y referente del hilo','cambio sin reemplazo','sustitución del valor comunicado','versión pendiente','Ubicaciones sucesivas','selección de argumentos'].includes(x.metodo))
 }
 function defecto(q,r){
  if(r?.valor==null)return false
@@ -203,6 +205,27 @@ export function criterioContexto73(){
   // rectificación. Si hay acuerdo, dejarlos en su formato original.
   if(grafo?.estado==='conocido'&&grafo.evidencia?.some(e=>e.corregir)&&
     respuesta?.valor!=null&&normal59(respuesta.valor)===normal59(grafo.valor))return null
+  if(process.env.FRANKY_SIN_ESTRUCTURA!=='1'&&!alguno(xs,atribucion,mental)&&!legado?.programa){
+   const anterior=respuesta??respaldo
+   const prueba=inferenciaRelacional73(q,filas,previa)
+   // Los papeles de los interlocutores pertenecen al diálogo mismo.
+   // El lector de sujetos de un relato no puede inferir que «te» lo
+   // identifica con un personaje sólo por una coincidencia de nombres.
+   const interlocutor=alguno(xs,grupo('te ti contigo vosotros ustedes'))
+   const enlace=!especial&&!interlocutor&&ligadura73(q,filas,previa)
+   const fuerte=anterior?.estado==='contradiccion'||anterior?.valor!=null
+   const apoyo=[prueba,enlace].find(d=>d?.estado==='contradiccion')??[prueba,enlace].find(d=>d?.valor!=null)
+   // Una derivación no puede rehabilitar información retirada ni perder
+   // evidencia de un conflicto al que ya han llegado dos lectores.
+   const retiro=anterior?.evidencia?.some(e=>['cambio sin reemplazo','versión pendiente'].includes(e.metodo))
+   const regla=prueba?.evidencia?.some(e=>e.metodo==='regla con argumentos ligados')
+   const acuerdo=anterior?.estado==='contradiccion'&&apoyo?.estado==='contradiccion'
+   if(!retiro&&!acuerdo){
+    if(regla)respuesta=prueba
+    else if(apoyo)respuesta=apoyo
+    else if(!fuerte&&(prueba||enlace))respuesta=prueba||enlace
+   }
+  }
   const r=respuesta??respaldo
   if(!especial&&r?.valor!=null&&r.estado!=='contradiccion'&&!alguno(xs,atribucion,mental)&&
      ks(q).some(k=>['quien','cual','que','donde'].includes(k))&&r.evidencia?.length){

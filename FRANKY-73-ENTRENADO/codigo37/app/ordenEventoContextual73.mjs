@@ -1,3 +1,4 @@
+import {extremosOrden73} from './ordenParcial73.mjs'
 // Un orden es una familia de permutaciones. La consulta solo recibe un
 // valor si todas las permutaciones compatibles dan la misma respuesta.
 import {leer,hay,con,claves,nombre,unico,incierto,det,tiempo,respuesta} from './baseEventoContextual73.mjs'
@@ -171,7 +172,7 @@ export function orden(q,fs){
   for(const t of grupo.miembros)nombres.set(t.k,t.t)
  }
  const ids=[...nombres.keys()]
- if(ids.length<2||ids.length>10||meta>=ids.length||meta< -ids.length)return null
+ if(ids.length<2||ids.length>24||meta>=ids.length||meta< -ids.length)return null
  const objetivo=ids.filter(k=>con(q,k))
  if(limite!==null&&objetivo.length<2)return null
  if(atributo&&objetivo.length!==1||!atributo&&objetivo.length===1)return null
@@ -181,8 +182,11 @@ export function orden(q,fs){
  // Una pregunta por un subconjunto pide su extremo relativo. Sin
  // comparar a todos los candidatos entre sí, se comprueba qué candidatos
  // podrían adelantarse a los demás en alguna extensión válida del orden.
- let resultados=posibles(ids,aristas,fijos,meta<0?ids.length+meta:meta)
- if((c||limite!==null||meta===0||meta===-1)&&objetivo.length>1&&resultados.length){
+ const simple=(meta===0||meta===-1)&&!fijos.length&&aristas.every(a=>!a[2])
+ if(!simple&&ids.length>10)return null
+ let resultados=simple?extremosOrden73(ids,aristas,objetivo.length>1?objetivo:ids,meta===0):
+  posibles(ids,aristas,fijos,meta<0?ids.length+meta:meta)
+ if(!simple&&(c||limite!==null||meta===0||meta===-1)&&objetivo.length>1&&resultados.length){
   resultados=objetivo.filter(a=>{
    const extras=objetivo.filter(b=>a!==b).map(b=>meta===0?[a,b]:[b,a])
    return posibles(ids,[...aristas,...extras],fijos,0).length>0
