@@ -1,10 +1,10 @@
 # BBY Q — inteligencia artificial progresiva en tecnología propia
 
-## FRANKY IA 73 · Genesis entrenado
+## FRANKY IA 73 · Conversación cotidiana
 
-[Instalador para Termux y Linux](FRANKY-73-ENTRENADO.sh) · [Código y pruebas](FRANKY-73-ENTRENADO.zip) · [Guía](FRANKY-73-ENTRENADO/README.md) · [Informe](FRANKY-73-ENTRENADO/ESTRUCTURA.md) · [Inventario](FRANKY-73-ENTRENADO/Pruebas73/entrenamiento/habilidades.csv) · [SHA-256](FRANKY-73-ENTRENADO.sha256)
+[Instalador para Termux y Linux](FRANKY-73-ENTRENADO.sh) · [Código y pruebas](FRANKY-73-ENTRENADO.zip) · [Guía](FRANKY-73-ENTRENADO/README.md) · [Informe](FRANKY-73-ENTRENADO/CHARLA.md) · [Inventario anterior](FRANKY-73-ENTRENADO/Pruebas73/entrenamiento/habilidades.csv) · [SHA-256](FRANKY-73-ENTRENADO.sha256)
 
-Esta actualización continúa `82c3b73`. El motor local aprende relaciones a partir de ejemplos, compara hipótesis, usa experimentos para distinguirlas y transfiere reglas entre grafos. Incorpora calibración de confianza y pruebas de conservación del perfil. El [informe](FRANKY-73-ENTRENADO/ESTRUCTURA.md) separa el entrenamiento de la [primera evaluación](FRANKY-73-ENTRENADO/Pruebas73/examen6/) y la [evaluación final](FRANKY-73-ENTRENADO/Pruebas73/examen7/). Hay [instrucciones de reproducción](FRANKY-73-ENTRENADO/Laboratorio73/estructura/LEEME.md) y ejemplos para experimentar desde el chat.
+La conversación se activa al abrir el chat manual. FRANKY aprende usos personales de las palabras, enlaza los turnos y puede retomar un tema tras una pausa en la plática. El [examen a ciegas](FRANKY-73-ENTRENADO/Pruebas73/charla/final/) compara la revisión con `f9326d1`. El [laboratorio](FRANKY-73-ENTRENADO/Laboratorio73/charla/LEEME.md) permite repetir los ajustes y las conversaciones. Se conserva el [informe de la revisión anterior](FRANKY-73-ENTRENADO/ESTRUCTURA.md).
 
 ## FRANKY IA 73 · Genesis
 

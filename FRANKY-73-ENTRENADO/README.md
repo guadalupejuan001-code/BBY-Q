@@ -1,8 +1,8 @@
-# FRANKY IA 73 · Abstracción relacional y confianza
+# FRANKY IA 73 · Conversación cotidiana
 
-Esta versión continúa [`82c3b73`](https://github.com/guadalupejuan001-code/BBY-Q/tree/82c3b7351d60123c1aa4c2365175e9fd6c54963a/FRANKY-73-ENTRENADO) en la misma carpeta. FRANKY sigue funcionando localmente. Aprende relaciones a partir de ejemplos, ensaya explicaciones rivales, traduce reglas entre redes y registra la evidencia de sus respuestas. La comprensión del español libre sigue siendo experimental.
+Puedes empezar a platicar al abrir el chat. Esta revisión continúa la [entrega anterior de FRANKY 73](https://github.com/guadalupejuan001-code/BBY-Q/tree/f9326d103a73a00c9f846102077491999f3b942c/FRANKY-73-ENTRENADO). Funciona localmente y utiliza los modelos y memorias de FRANKY. La conversación libre sigue siendo experimental.
 
-[Informe](ESTRUCTURA.md) · [Versión HTML](Pruebas73/estructura/informe.html) · [Inventario](Pruebas73/entrenamiento/habilidades.csv) · [Reproducción y continuación](Laboratorio73/estructura/LEEME.md) · [Primer examen](Pruebas73/examen6/) · [Segundo examen](Pruebas73/examen7/) · [Informe anterior](CONTEXTO.md)
+[Informe de conversación](CHARLA.md) · [Comparador local HTML](Pruebas73/charla/informe.html) · [Prueba a ciegas](Pruebas73/charla/final/) · [Repetir los experimentos](Laboratorio73/charla/LEEME.md) · [Inventario anterior](Pruebas73/entrenamiento/habilidades.csv) · [Informe anterior](ESTRUCTURA.md)
 
 ## Instalar o actualizar
 
@@ -27,6 +27,40 @@ bash FRANKY-73-ENTRENADO.sh --fuentes
 ```
 
 Con el programa cerrado, conserva una copia privada de `~/REVERSE` antes de actualizar. Al migrar desde una edición menor, la primera escritura respalda su contenido en `~/REVERSE/memoria/antes-de-73.json` o una variante con sufijo. El perfil activo se llama `aprendizaje.json`. Las versiones del ejecutable están en `~/REVERSE/versiones`. Para volver a una versión anterior aparta la carpeta nueva y recupera tu copia completa. El respaldo de migración no incluye lo que aprendas después. Evita publicar los perfiles o introducir información sensible.
+
+## Platicar con FRANKY
+
+El modo automático ya viene activo en el chat manual. Estos intercambios de desarrollo muestran cómo cambiar de tema y cómo volver a lo que se dijo. Prueba también a cambiar los nombres, el orden y la forma de contarlo.
+
+```text
+Hoy adopté un gato
+Le puse Mango
+Por cierto, mañana me voy a la playa
+Volviendo al gato, ¿cómo se llamaba?
+/charla estado
+/nuevo
+Tengo ganas de platicar un rato
+¿Y a ti qué te gusta?
+Cuéntame más
+```
+
+- `/charla estado` muestra la última decisión de la capa de conversación. La confianza estima una intención y puede diferir de la decisión final. Si un mensaje lo atiende exclusivamente otro módulo, puede seguir apareciendo el último turno de conversación.
+- `/charla libre` da más prioridad a la charla. `/charla clasico` deja la voz anterior y `/charla auto` restaura la selección inicial. Cambiar de modo vacía la ventana nueva. `/nuevo` empieza un hilo nuevo.
+- Para pedir un cambio de estilo durante el hilo, puedes escribir «no me hagas preguntas» o «sé breve». `/pausa` y `/reanuda` mantienen los controles de aprendizaje de FRANKY.
+- Si ya estás en el modo de escucha de una edición anterior, usa `/nuevo` para empezar una charla distinta. Algunas rutas de escucha responden muy poco.
+
+## Enseñarle dos usos de una palabra
+
+Este ejemplo usa el aprendizaje por ejemplos de la edición 67. Escribe las tres primeras líneas solo si quieres guardar esos significados en tu perfil. Puedes probarlo en el directorio temporal descrito arriba.
+
+```text
+/aprende67 fedear | potenciar un proyecto | fedear el chat para que mejore su conversación
+/aprende67 fedear | darle ventaja al rival | fedear al enemigo durante la partida
+/guardar67
+/salir
+```
+
+Al volver a iniciar con el mismo perfil, prueba `Ponte a fedear a Franky para mejorar la conversación`. En la comprobación con procesos independientes FRANKY recuperó «potenciar» usando la pista «conversación». Con un perfil vacío pidió aclarar el verbo. Esta enseñanza cambia la memoria de ejemplos. Los modelos de intención y enlace se entrenan aparte. Para explorar correcciones y olvidos consulta `/ayuda67`.
 
 ## Probar una aclaración y una cadena
 
