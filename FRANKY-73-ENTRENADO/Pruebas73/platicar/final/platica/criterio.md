@@ -1,0 +1,3 @@
+Daré 1 a un turno solo si la respuesta es pertinente, coherente y natural para la intención de la persona y el contexto de la charla. Si hay una pregunta, consideraré si la atiende. Ante una anécdota, una broma o una emoción, puede bastar una reacción breve y oportuna. Daré 0 si hace eco, se queda en una frase vacía, se contradice, pierde el hilo o falla en alguno de esos aspectos.
+
+Para la preferencia global leeré cada diálogo completo y elegiré el que mejor acompañe a la persona, mantenga el hilo y deje que la conversación avance con naturalidad. Consideraré el tono, la atención a los detalles y la oportunidad de los aportes. Admitiré un empate cuando no haya una diferencia clara de calidad.

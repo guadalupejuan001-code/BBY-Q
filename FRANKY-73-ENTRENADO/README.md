@@ -1,8 +1,8 @@
-# FRANKY IA 73 · Conversación cotidiana
+# FRANKY IA 73 · Seguir el hilo
 
-Puedes empezar a platicar al abrir el chat. Esta revisión continúa la [entrega anterior de FRANKY 73](https://github.com/guadalupejuan001-code/BBY-Q/tree/f9326d103a73a00c9f846102077491999f3b942c/FRANKY-73-ENTRENADO). Funciona localmente y utiliza los modelos y memorias de FRANKY. La conversación libre sigue siendo experimental.
+Esta entrega de conversación continúa [FRANKY 73 en 3fcab99](https://github.com/guadalupejuan001-code/BBY-Q/tree/3fcab99de0bdaca2e90f3325644bf7426e8000d7/FRANKY-73-ENTRENADO). El chat funciona localmente con los modelos y las memorias de FRANKY. La conversación libre sigue siendo experimental.
 
-[Informe de conversación](CHARLA.md) · [Comparador local HTML](Pruebas73/charla/informe.html) · [Prueba a ciegas](Pruebas73/charla/final/) · [Repetir los experimentos](Laboratorio73/charla/LEEME.md) · [Inventario anterior](Pruebas73/entrenamiento/habilidades.csv) · [Informe anterior](ESTRUCTURA.md)
+[Informe](PLATICA.md) · [Comparador local](Pruebas73/platicar/informe.html) · [Examen a ciegas](Pruebas73/platicar/final/) · [Diálogos en vivo](Pruebas73/platicar/vivo/) · [Reproducción](Laboratorio73/platicar/LEEME.md) · [Campaña anterior](CHARLA.md) · [Inventario anterior](Pruebas73/entrenamiento/habilidades.csv)
 
 ## Instalar o actualizar
 
@@ -48,6 +48,25 @@ Cuéntame más
 - `/charla libre` da más prioridad a la charla. `/charla clasico` deja la voz anterior y `/charla auto` restaura la selección inicial. Cambiar de modo vacía la ventana nueva. `/nuevo` empieza un hilo nuevo.
 - Para pedir un cambio de estilo durante el hilo, puedes escribir «no me hagas preguntas» o «sé breve». `/pausa` y `/reanuda` mantienen los controles de aprendizaje de FRANKY.
 - Si ya estás en el modo de escucha de una edición anterior, usa `/nuevo` para empezar una charla distinta. Algunas rutas de escucha responden muy poco.
+
+### Probar el hilo personal
+
+En un hilo nuevo, inventa un apodo para algo de tu casa. Después de hablar de otra cosa pregunta por él. También puedes contar lo que sientes y pedir a FRANKY que deje de preguntar.
+
+```text
+/nuevo
+Mi hermana y yo le decimos pantera a la camioneta
+Es que siempre hace ruido de noche
+Ayer tomé un helado enorme
+¿Cómo le decimos a la camioneta?
+/charla estado
+/nuevo
+Más que enojo era decepción, ¿sabes?
+Solo quiero alguien que me oiga
+Fue un gusto platicar contigo, me voy a descansar
+```
+
+Estos son ejemplos abiertos de desarrollo. El vínculo entre apodo y objeto queda en la memoria de conversación y se limpia con `/nuevo`. El siguiente ejemplo usa el aprendizaje explícito si quieres guardar un significado en el perfil.
 
 ## Enseñarle dos usos de una palabra
 

@@ -1,0 +1,3 @@
+Daré 1 a cada respuesta solo si es pertinente, coherente con lo conversado y natural para lo que la persona busca en ese momento. Daré 0 si se limita a hacer eco, resulta vacía o falla en alguno de esos aspectos. Tendré en cuenta el tono, los cambios de ánimo y los límites expresados. Un gesto breve de compañía puede bastar si eso pidió la persona.
+
+Para la preferencia global leeré cada diálogo completo y elegiré el que mejor acompañe a la persona a lo largo de los cinco turnos. Valoraré que mantenga el hilo, deje espacio para la duda y se adapte a lo que la persona va contando sin imponerle interpretaciones ni consejos. Marcaré empate cuando no aprecie una diferencia clara de calidad.

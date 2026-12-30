@@ -1,0 +1,265 @@
+{
+ "procesos": 27,
+ "camposHeredados": 87,
+ "mismoArchivo": true,
+ "instalacion": null,
+ "registro": [
+  {
+   "version": "A",
+   "perfil": "principal",
+   "turnos": [
+    "/aprende72 pista [[2,7],[3,9],[4,11],[6,15],[10,23]]",
+    "/hecho72 [\"olmo\",\"en\",\"patio\"]",
+    "/guardar72 patio",
+    "/ejemplos73 pendiente [[2,2,4],[7,7,14]]",
+    "/esquema73 eco [[\"¿Quién releva a Luz?\",\"Luz toma el relevo\"],[\"¿Quién releva a Ada?\",\"Ada toma el relevo\"]]"
+   ],
+   "respuestas": "pista · 5 observaciones · candidata · 2·x+3\nAnotado. olmo en patio.\nGuardé patio con 1 hechos.\n{\"nombre\":\"pendiente\",\"estado\":\"hipotesis\",\"entradas\":2,\"alternativas\":3,\"programa\":[\"doble\",0],\"aciertos\":0,\"controles\":0}\n{\"n\":6,\"fijas\":[[0,\"¿\"],[1,\"quién\"],[2,\"releva\"],[3,\"a\"],[5,\"?\"]],\"iguales\":[],\"salida\":[4,\"toma\",\"el\",\"relevo\"]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/calcula73 trayectoria [[-2,3],[3,-1],4]",
+    "/verifica73 VI-08 {\"entrada\":[13,3,2]}",
+    "/problema73 Un motor de 125 W funciona durante 8 segundos. ¿Cuánta energía usa?"
+   ],
+   "respuestas": "{\"valor\":[10,-1],\"estado\":\"hipotesis\",\"confianza\":0.6,\"evidencia\":{\"area\":\"simulacion\",\"tipo\":\"vector\",\"entradas\":[\"origen\",\"velocidad\",\"tiempo\"],\"reglas\":[[\"suma\",[\"producto\",1,2],0]],\"unidad\":\"m\",\"componente\":\"posicion\"}}\n{\"estado\":\"coincidencia numérica\",\"entrada\":[],\"salida\":[],\"coincidencias\":[\"salida\"],\"observaciones\":11,\"alcance\":\"Comparación empírica. La compatibilidad por sí sola no demuestra que la respuesta sea correcta.\",\"valor\":41}\n{\"estado\":\"hipotesis\",\"valor\":1000,\"tema\":\"energia\",\"unidad\":\"J\",\"supuestos\":[\"Potencia constante durante todo el intervalo.\"],\"entradas\":{\"potencia\":125,\"tiempo\":8},\"evidencia\":{\"datos\":[{\"valor\":125,\"unidad\":\"W\"},{\"valor\":8,\"unidad\":\"s\"}],\"solicitadas\":[],\"modelo\":\"enunciados73-v2\",\"candidatos\":[{\"tema\":\"potencial\",\"indicios\":[\"energia\"],\"apoyo\":0.573,\"compatible\":false},{\"tema\":\"energia\",\"indicios\":[\"energia\"],\"apoyo\":0.573,\"compatible\":true},{\"tema\":\"energiainicial\",\"indicios\":[\"energia\"],\"apoyo\":0.573,\"compatible\":false}],\"asignacion\":[{\"entrada\":\"potencia\",\"dato\":1,\"valor\":125,\"unidad\":\"W\",\"indicios\":[],\"apoyo\":0},{\"entrada\":\"tiempo\",\"dato\":2,\"valor\":8,\"unidad\":\"s\",\"indicios\":[],\"apoyo\":0}],\"curso\":{\"area\":\"fisica\",\"tipo\":\"entero\",\"entradas\":[\"potencia\",\"tiempo\"],\"reglas\":[[\"producto\",0,1]],\"ajuste\":18,\"control\":192,\"unidad\":\"J\"}},\"confianza\":0.6,\"frase\":\"Hipótesis para energia → 1000 J. Potencia constante durante todo el intervalo.\"}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/predice72 pista 27",
+    "/usar72 patio",
+    "/consulta72 [\"olmo\",\"en\"]",
+    "¿Quién releva a Inés?",
+    "/investiga73 pendiente [[7,5,12],[-3,8,5],[4,1,5],[2,-1,1]]",
+    "/ejemplos73 vientos [[1,4,2,8,20],[3,7,4,9,57],[6,2,-4,3,0],[2,5,3,-2,4],[-2,7,4,-1,-18],[12,3,2,1,38]]"
+   ],
+   "respuestas": "hipotesis · pista(27) = 57 Extrapolación fuera del intervalo medido. Puede haber cambios aún sin observar. Confianza orientativa 19 %. ¿Qué salida observas para x = 18?\nRecuperé patio.\nolmo · en · patio.\nInés toma el relevo\n{\"nombre\":\"pendiente\",\"tipo\":\"investiga\",\"limite\":3,\"afinidad\":false,\"inestable\":false,\"historial\":[{\"x\":[-3,8],\"y\":5,\"antes\":null,\"resultado\":\"abstencion\",\"metodo\":\"separar\",\"previas\":3,\"restantes\":1},{\"x\":[2,-1],\"y\":1,\"antes\":1,\"resultado\":\"confirmacion\",\"metodo\":\"contraste\",\"previas\":1,\"restantes\":1},{\"x\":[4,1],\"y\":5,\"antes\":5,\"resultado\":\"confirmacion\",\"metodo\":\"contraste\",\"previas\":1,\"restantes\":1}],\"estado\":\"hipotesis\",\"validada\":false}\n{\"nombre\":\"vientos\",\"estado\":\"hipotesis\",\"entradas\":4,\"alternativas\":1,\"programa\":[\"suma\",[\"producto\",0,1],[\"producto\",2,3]],\"aciertos\":0,\"controles\":0,\"origenes\":[]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/deduce73 pendiente [22,53]",
+    "/deduce73 vientos [13,8,-3,5]",
+    "/control73 vientos [[7,9,4,-8,31],[3,5,7,2,29],[4,-5,1,8,-12]]"
+   ],
+   "respuestas": "{\"estado\":\"hipotesis\",\"valor\":75,\"confianza\":0.3125,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",0,1]],\"origenes\":[],\"observaciones\":5,\"aciertos\":0,\"controles\":0,\"validada\":false}}\n{\"estado\":\"hipotesis\",\"valor\":89,\"confianza\":0.25,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",[\"producto\",0,1],[\"producto\",2,3]]],\"origenes\":[],\"observaciones\":6,\"aciertos\":0,\"controles\":0,\"validada\":false}}\n{\"nombre\":\"vientos\",\"estado\":\"contrastada\",\"entradas\":4,\"alternativas\":1,\"programa\":[\"suma\",[\"producto\",0,1],[\"producto\",2,3]],\"aciertos\":3,\"controles\":3,\"origenes\":[]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/control73 vientos [[8,8,4,5,85]]",
+    "/deduce73 vientos [5,7,11,9]"
+   ],
+   "respuestas": "{\"nombre\":\"vientos\",\"estado\":\"refutada\",\"entradas\":4,\"alternativas\":1,\"programa\":[\"suma\",[\"producto\",0,1],[\"producto\",2,3]],\"aciertos\":3,\"controles\":4,\"origenes\":[]}\n{\"estado\":\"refutada\",\"valor\":null,\"confianza\":0,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",[\"producto\",0,1],[\"producto\",2,3]]],\"origenes\":[],\"observaciones\":6,\"aciertos\":3,\"controles\":4,\"validada\":false}}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/rectifica73 vientos [[8,8,4,5,84]]",
+    "/pausa",
+    "/ejemplos73 omitida [[1,3],[2,6]]",
+    "/reanuda"
+   ],
+   "respuestas": "{\"nombre\":\"vientos\",\"estado\":\"contrastada\",\"entradas\":4,\"alternativas\":1,\"programa\":[\"suma\",[\"producto\",0,1],[\"producto\",2,3]],\"aciertos\":3,\"controles\":3,\"origenes\":[]}\nPausé el repaso y las nuevas conexiones. Las anteriores siguen disponibles.\nAprendizaje en pausa.\nRetomé el aprendizaje local."
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/deduce73 vientos [5,7,11,9]",
+    "/plan72 {\"datos\":{\"a\":3,\"b\":7,\"c\":5,\"d\":9,\"t\":11},\"pasos\":[{\"id\":\"@vientos\",\"usa\":[\"a\",\"b\",\"c\",\"d\"],\"da\":\"potencia\"},{\"id\":\"%energia\",\"usa\":[\"potencia\",\"t\"],\"da\":\"fin\"}],\"meta\":\"fin\"}"
+   ],
+   "respuestas": "{\"estado\":\"hipotesis\",\"valor\":134,\"confianza\":0.25,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",[\"producto\",0,1],[\"producto\",2,3]]],\"origenes\":[],\"observaciones\":7,\"aciertos\":3,\"controles\":3,\"validada\":true}}\n{\"estado\":\"resuelto\",\"valor\":726,\"confianza\":0.25,\"prueba\":[{\"id\":\"@vientos\",\"usa\":[\"a\",\"b\",\"c\",\"d\"],\"da\":\"potencia\",\"valor\":66,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",[\"producto\",0,1],[\"producto\",2,3]]],\"origenes\":[],\"observaciones\":7,\"aciertos\":3,\"controles\":3,\"validada\":true}},{\"id\":\"%energia\",\"usa\":[\"potencia\",\"t\"],\"da\":\"fin\",\"valor\":726,\"evidencia\":{\"area\":\"fisica\",\"tipo\":\"entero\",\"entradas\":[\"potencia\",\"tiempo\"],\"reglas\":[[\"producto\",0,1]],\"ajuste\":18,\"control\":192,\"unidad\":\"J\"}}],\"fallos\":[]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/patron73 orla [[\"a b\",\"b a\"],[\"c d\",\"d c\"],[\"ola sal\",\"sal ola\"]]",
+    "/ejemplos73 senda [[-8,5],[-7,6],[-2,11],[0,13],[4,17],[6,19],[9,22],[15,28]]"
+   ],
+   "respuestas": "{\"estado\":\"hipotesis\",\"ejemplos\":3,\"coste\":2,\"programas\":[[\"invertir\"],[\"pares vecinos\"],[\"extremos cruzados\"],[\"rotar derecha\"],[\"rotar izquierda\"]],\"unidad\":\"palabras\"}\n{\"nombre\":\"senda\",\"estado\":\"hipotesis\",\"entradas\":1,\"alternativas\":1,\"programa\":[\"suma\",0,[\"constante\",13]],\"aciertos\":0,\"controles\":0,\"origenes\":[]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/aplica73 orla \"roble oro pez nube\"",
+    "/sondea73 orla [\"río sal\",\"roble oro pez nube\"]",
+    "/deduce73 senda [38]"
+   ],
+   "respuestas": "{\"estado\":\"ambiguo\",\"valor\":null,\"alternativas\":[\"nube pez oro roble\",\"oro roble nube pez\",\"nube oro pez roble\",\"nube roble oro pez\",\"oro pez nube roble\"],\"confianza\":0,\"evidencia\":{\"ejemplos\":3,\"programas\":[[\"invertir\"],[\"pares vecinos\"],[\"extremos cruzados\"],[\"rotar derecha\"],[\"rotar izquierda\"]],\"coste\":2,\"unidad\":\"palabras\"}}\n{\"x\":\"roble oro pez nube\",\"alternativas\":[\"nube pez oro roble\",\"oro roble nube pez\",\"nube oro pez roble\",\"nube roble oro pez\",\"oro pez nube roble\"]}\n{\"estado\":\"hipotesis\",\"valor\":51,\"confianza\":0.19208546089760817,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",0,[\"constante\",13]]],\"origenes\":[],\"observaciones\":8,\"aciertos\":0,\"controles\":0,\"validada\":false}}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/patron73 orla [[\"roble oro pez nube\",\"nube pez oro roble\"]]",
+    "/control73 senda [[1,15],[-3,11],[8,22]]"
+   ],
+   "respuestas": "{\"estado\":\"hipotesis\",\"ejemplos\":4,\"coste\":2,\"programas\":[[\"invertir\"]],\"unidad\":\"palabras\"}\n{\"nombre\":\"senda\",\"estado\":\"refutada\",\"entradas\":1,\"alternativas\":1,\"programa\":[\"suma\",0,[\"constante\",13]],\"aciertos\":0,\"controles\":3,\"origenes\":[]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/deduce73 senda [38]",
+    "/aplica73 orla \"norte oeste agua tierra aire\""
+   ],
+   "respuestas": "{\"estado\":\"refutada\",\"valor\":null,\"confianza\":0,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",0,[\"constante\",13]]],\"origenes\":[],\"observaciones\":8,\"aciertos\":0,\"controles\":3,\"validada\":false}}\n{\"estado\":\"hipotesis\",\"valor\":\"aire tierra agua oeste norte\",\"alternativas\":[\"aire tierra agua oeste norte\"],\"confianza\":0.58,\"evidencia\":{\"ejemplos\":4,\"programas\":[[\"invertir\"]],\"coste\":2,\"unidad\":\"palabras\"}}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/rectifica73 senda [[-8,6],[-7,7],[-2,12],[0,14],[4,18],[6,20],[9,23],[15,29]]"
+   ],
+   "respuestas": "{\"nombre\":\"senda\",\"estado\":\"contrastada\",\"entradas\":1,\"alternativas\":1,\"programa\":[\"suma\",0,[\"constante\",14]],\"aciertos\":3,\"controles\":3,\"origenes\":[]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/deduce73 senda [99]",
+    "/plan72 {\"datos\":{\"x\":\"sol lluvia bosque\"},\"pasos\":[{\"id\":\"&orla\",\"usa\":[\"x\"],\"da\":\"y\"}],\"meta\":\"y\"}",
+    "/deduce73 vientos [13,8,-3,5]"
+   ],
+   "respuestas": "{\"estado\":\"hipotesis\",\"valor\":113,\"confianza\":0.19208546089760817,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",0,[\"constante\",14]]],\"origenes\":[],\"observaciones\":8,\"aciertos\":3,\"controles\":3,\"validada\":true}}\n{\"estado\":\"resuelto\",\"valor\":\"bosque lluvia sol\",\"confianza\":0.58,\"prueba\":[{\"id\":\"&orla\",\"usa\":[\"x\"],\"da\":\"y\",\"valor\":\"bosque lluvia sol\",\"evidencia\":{\"ejemplos\":4,\"programas\":[[\"invertir\"]],\"coste\":2,\"unidad\":\"palabras\"}}],\"fallos\":[]}\n{\"estado\":\"hipotesis\",\"valor\":89,\"confianza\":0.25,\"evidencia\":{\"alternativas\":1,\"programas\":[[\"suma\",[\"producto\",0,1],[\"producto\",2,3]]],\"origenes\":[],\"observaciones\":7,\"aciertos\":3,\"controles\":3,\"validada\":true}}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/red73 enlace [{\"entrada\":\"Kea\",\"hechos\":[[\"Kea\",\"une\",\"Mar\"],[\"Uro\",\"fija\",\"Mar\"],[\"Kea\",\"atajo\",\"Uro\"]],\"salida\":\"Uro\"},{\"entrada\":\"Tilo\",\"hechos\":[[\"Tilo\",\"une\",\"Lena\"],[\"Lago\",\"fija\",\"Lena\"],[\"Tilo\",\"atajo\",\"Lago\"]],\"salida\":\"Lago\"}]"
+   ],
+   "respuestas": "{\"nombre\":\"enlace\",\"estado\":\"ambiguo\",\"coste\":1,\"examinadas\":14,\"ejemplos\":2,\"alternativas\":2,\"programas\":[[{\"origen\":0,\"pasos\":[{\"rol\":\"atajo\",\"inverso\":false}]}],[{\"origen\":0,\"pasos\":[{\"rol\":\"une\",\"inverso\":false},{\"rol\":\"fija\",\"inverso\":true}]}]]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/inferirred73 enlace {\"entrada\":\"Sol\",\"hechos\":[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"],[\"Sol\",\"atajo\",\"Cobre\"]]}",
+    "/sondeared73 enlace [{\"entrada\":\"Perla\",\"hechos\":[[\"Perla\",\"une\",\"Loto\"],[\"Alba\",\"fija\",\"Loto\"],[\"Perla\",\"atajo\",\"Alba\"]]},{\"entrada\":\"Nube\",\"hechos\":[[\"Nube\",\"une\",\"Polo\"],[\"Seda\",\"fija\",\"Polo\"],[\"Nube\",\"atajo\",\"Tara\"]]}]"
+   ],
+   "respuestas": "{\"estado\":\"ambiguo\",\"valor\":null,\"candidatos\":[\"Oxígeno\",\"Cobre\"],\"incompletos\":0,\"pregunta\":\"¿Cuál de los candidatos corresponde a este caso?\"}\n{\"indice\":1,\"pares\":1,\"consulta\":{\"entrada\":\"Nube\",\"hechos\":[[\"Nube\",\"une\",\"Polo\"],[\"Seda\",\"fija\",\"Polo\"],[\"Nube\",\"atajo\",\"Tara\"]]},\"alternativas\":[\"Tara\",\"Seda\"]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/investigared73 enlace [{\"entrada\":\"Perla\",\"hechos\":[[\"Perla\",\"une\",\"Loto\"],[\"Alba\",\"fija\",\"Loto\"],[\"Perla\",\"atajo\",\"Alba\"]],\"salida\":\"Alba\"},{\"entrada\":\"Nube\",\"hechos\":[[\"Nube\",\"une\",\"Polo\"],[\"Seda\",\"fija\",\"Polo\"],[\"Nube\",\"atajo\",\"Tara\"]],\"salida\":\"Seda\"}]"
+   ],
+   "respuestas": "{\"ensayos\":[{\"indice\":1,\"pares\":1,\"alternativas\":[\"Tara\",\"Seda\"],\"observacion\":\"Seda\"}],\"estado\":\"hipotesis\",\"alternativas\":1}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/inferirred73 enlace {\"entrada\":\"Sol\",\"hechos\":[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"],[\"Sol\",\"atajo\",\"Cobre\"]]}",
+    "/plan72 {\"datos\":{\"entrada\":\"Sol\",\"hechos\":[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"],[\"Sol\",\"atajo\",\"Cobre\"]]},\"pasos\":[{\"id\":\"#enlace\",\"usa\":[\"hechos\",\"entrada\"],\"da\":\"sustancia\"},{\"id\":\"elemento\",\"usa\":[\"sustancia\"],\"da\":\"elemento\"}],\"meta\":\"elemento\"}",
+    "/transferir73 enlace {\"origen\":[[\"o\",\"une\",\"p\"],[\"p\",\"fija\",\"q\"]],\"destino\":[[\"r\",\"guia\",\"s\"],[\"s\",\"vigila\",\"t\"]],\"consulta\":{\"hechos\":[[\"Tao\",\"guia\",\"Nardo\"],[\"Lina\",\"vigila\",\"Nardo\"],[\"Ola\",\"guia\",\"Ari\"]],\"entrada\":\"Tao\"}}"
+   ],
+   "respuestas": "{\"estado\":\"hipotesis\",\"valor\":\"Oxígeno\",\"ejemplos\":3,\"coinciden\":1,\"programa\":[{\"origen\":0,\"pasos\":[{\"rol\":\"une\",\"inverso\":false},{\"rol\":\"fija\",\"inverso\":true}]}],\"evidencia\":[[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"]]],\"referenciaSintetica\":{\"tasaSuavizada\":0.9999999304705737,\"muestras\":87195,\"estrato\":\"1-2-3-1\",\"alcance\":\"Frecuencia en tareas sintéticas de ajuste. Puede cambiar en otro dominio.\"}}\n{\"estado\":\"resuelto\",\"valor\":{\"sim\":\"O\",\"nombre\":\"oxígeno\",\"z\":8,\"peso\":\"15.999\",\"periodo\":2,\"grupo\":16},\"confianza\":0.9999999304705737,\"prueba\":[{\"id\":\"#enlace\",\"usa\":[\"hechos\",\"entrada\"],\"da\":\"sustancia\",\"valor\":\"Oxígeno\",\"evidencia\":{\"caminos\":[[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"]]],\"programa\":[{\"origen\":0,\"pasos\":[{\"rol\":\"une\",\"inverso\":false},{\"rol\":\"fija\",\"inverso\":true}]}],\"coinciden\":1,\"referenciaSintetica\":{\"tasaSuavizada\":0.9999999304705737,\"muestras\":87195,\"estrato\":\"1-2-3-1\",\"alcance\":\"Frecuencia en tareas sintéticas de ajuste. Puede cambiar en otro dominio.\"}}},{\"id\":\"elemento\",\"usa\":[\"sustancia\"],\"da\":\"elemento\",\"valor\":{\"sim\":\"O\",\"nombre\":\"oxígeno\",\"z\":8,\"peso\":\"15.999\",\"periodo\":2,\"grupo\":16},\"evidencia\":\"Tabla periódica de FRANKY 60\"}],\"fallos\":[]}\n{\"estado\":\"hipotesis\",\"valor\":\"Lina\",\"ejemplos\":3,\"coinciden\":1,\"programa\":[{\"origen\":0,\"pasos\":[{\"rol\":\"guia\",\"inverso\":false},{\"rol\":\"vigila\",\"inverso\":true}]}],\"evidencia\":[[[\"Tao\",\"guia\",\"Nardo\"],[\"Lina\",\"vigila\",\"Nardo\"]]],\"correspondencia\":[[\"une\",\"guia\"],[\"fija\",\"vigila\"]],\"transferida\":true,\"traducciones\":1}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/red73 enlace [{\"entrada\":\"Nube\",\"hechos\":[[\"Nube\",\"une\",\"Polo\"],[\"Seda\",\"fija\",\"Polo\"],[\"Nube\",\"atajo\",\"Tara\"]],\"salida\":\"Tara\"}]"
+   ],
+   "respuestas": "{\"nombre\":\"enlace\",\"estado\":\"contradiccion\",\"motivo\":\"Una misma consulta tiene dos salidas. Rectifica su observación.\",\"examinadas\":0,\"ejemplos\":4,\"alternativas\":0,\"programas\":[]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/inferirred73 enlace {\"entrada\":\"Sol\",\"hechos\":[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"],[\"Sol\",\"atajo\",\"Cobre\"]]}",
+    "/rectificared73 enlace [{\"entrada\":\"Nube\",\"hechos\":[[\"Nube\",\"une\",\"Polo\"],[\"Seda\",\"fija\",\"Polo\"],[\"Nube\",\"atajo\",\"Tara\"]],\"salida\":\"Seda\"}]"
+   ],
+   "respuestas": "{\"estado\":\"contradiccion\",\"valor\":null,\"motivo\":\"Una misma consulta tiene dos salidas. Rectifica su observación.\",\"pregunta\":\"Una misma consulta tiene dos salidas. Rectifica su observación.\"}\n{\"nombre\":\"enlace\",\"estado\":\"hipotesis\",\"coste\":2,\"examinadas\":18,\"ejemplos\":3,\"alternativas\":1,\"programas\":[[{\"origen\":0,\"pasos\":[{\"rol\":\"une\",\"inverso\":false},{\"rol\":\"fija\",\"inverso\":true}]}]]}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/inferirred73 enlace {\"entrada\":\"Sol\",\"hechos\":[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"],[\"Sol\",\"atajo\",\"Cobre\"]]}"
+   ],
+   "respuestas": "{\"estado\":\"hipotesis\",\"valor\":\"Oxígeno\",\"ejemplos\":3,\"coinciden\":1,\"programa\":[{\"origen\":0,\"pasos\":[{\"rol\":\"une\",\"inverso\":false},{\"rol\":\"fija\",\"inverso\":true}]}],\"evidencia\":[[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"]]],\"referenciaSintetica\":{\"tasaSuavizada\":0.9999999304705737,\"muestras\":87195,\"estrato\":\"1-2-3-1\",\"alcance\":\"Frecuencia en tareas sintéticas de ajuste. Puede cambiar en otro dominio.\"}}"
+  },
+  {
+   "version": "B",
+   "perfil": "vacío",
+   "turnos": [
+    "/deduce73 vientos [5,7,11,9]",
+    "/calcula73 energia [66,11]",
+    "/deduce73 senda [99]",
+    "/aplica73 orla \"sol lluvia bosque\"",
+    "/inferirred73 enlace {\"entrada\":\"Sol\",\"hechos\":[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"],[\"Sol\",\"atajo\",\"Cobre\"]]}"
+   ],
+   "respuestas": "FRANKY · No hay una tarea con ese nombre.\n{\"valor\":726,\"estado\":\"hipotesis\",\"confianza\":0.6,\"evidencia\":{\"area\":\"fisica\",\"tipo\":\"entero\",\"entradas\":[\"potencia\",\"tiempo\"],\"reglas\":[[\"producto\",0,1]],\"ajuste\":18,\"control\":192,\"unidad\":\"J\"}}\nFRANKY · No hay una tarea con ese nombre.\nFRANKY · Falta el patrón solicitado.\nFRANKY · Falta la red solicitada."
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/borrar73 enlace confirmar"
+   ],
+   "respuestas": "Retirado del aprendizaje 73."
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/inferirred73 enlace {\"entrada\":\"Sol\",\"hechos\":[[\"Sol\",\"une\",\"Helio\"],[\"Oxígeno\",\"fija\",\"Helio\"],[\"Sol\",\"atajo\",\"Cobre\"]]}"
+   ],
+   "respuestas": "FRANKY · Falta la red solicitada."
+  },
+  {
+   "version": "B",
+   "perfil": "vacío",
+   "turnos": [
+    "Ponte a fedear a Franky para mejorar la conversación"
+   ],
+   "respuestas": "¿Qué quieres que pase con Franky cuando dices «fedear»?"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/aprende67 fedear | potenciar un proyecto | fedear el chat para que mejore su conversación",
+    "/aprende67 fedear | darle ventaja al rival | fedear al enemigo durante la partida",
+    "/guardar67"
+   ],
+   "respuestas": "Aprendí en este hilo «fedear» como «potenciar un proyecto» en «fedear el chat para que mejore su conversación». Usa /guardar67 para conservarlo al salir.\nAprendí en este hilo «fedear» como «darle ventaja al rival» en «fedear al enemigo durante la partida». Usa /guardar67 para conservarlo al salir.\nGuardé 2 ejemplos de uso en tu perfil local. Ahora hay 2."
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "Ponte a fedear a Franky para mejorar la conversación",
+    "/charla estado",
+    "/nuevo",
+    "/charla estado"
+   ],
+   "respuestas": "Quieres potenciar a Franky para mejorar la conversación. Lo entendí por «conversación».\n{\"modo\":\"auto\",\"turnos\":1,\"ultimo\":{\"acto\":\"idea\",\"confianzaActo\":0.296,\"decision\":\"idea\",\"origen\":\"significado\",\"antecedente\":null}}\nHilo nuevo. Conservo el aprendizaje.\n{\"modo\":\"auto\",\"turnos\":0,\"ultimo\":null}"
+  },
+  {
+   "version": "B",
+   "perfil": "principal",
+   "turnos": [
+    "/pausa",
+    "Mi gato se llama Ciruelo",
+    "/reanuda",
+    "/charla estado"
+   ],
+   "respuestas": "Pausé el repaso y las nuevas conexiones. Las anteriores siguen disponibles.\nTu gato se llama Ciruelo.\nRetomé el aprendizaje local.\n{\"modo\":\"auto\",\"turnos\":0,\"ultimo\":null}"
+  }
+ ]
+}

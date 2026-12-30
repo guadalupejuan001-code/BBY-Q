@@ -1,10 +1,10 @@
 # BBY Q — inteligencia artificial progresiva en tecnología propia
 
-## FRANKY IA 73 · Conversación cotidiana
+## FRANKY IA 73 · Seguir el hilo
 
-[Instalador para Termux y Linux](FRANKY-73-ENTRENADO.sh) · [Código y pruebas](FRANKY-73-ENTRENADO.zip) · [Guía](FRANKY-73-ENTRENADO/README.md) · [Informe](FRANKY-73-ENTRENADO/CHARLA.md) · [Inventario anterior](FRANKY-73-ENTRENADO/Pruebas73/entrenamiento/habilidades.csv) · [SHA-256](FRANKY-73-ENTRENADO.sha256)
+[Instalador para Termux y Linux](FRANKY-73-ENTRENADO.sh) · [Código y pruebas](FRANKY-73-ENTRENADO.zip) · [Guía](FRANKY-73-ENTRENADO/README.md) · [Informe](FRANKY-73-ENTRENADO/PLATICA.md) · [Inventario anterior](FRANKY-73-ENTRENADO/Pruebas73/entrenamiento/habilidades.csv) · [SHA-256](FRANKY-73-ENTRENADO.sha256)
 
-La conversación se activa al abrir el chat manual. FRANKY aprende usos personales de las palabras, enlaza los turnos y puede retomar un tema tras una pausa en la plática. El [examen a ciegas](FRANKY-73-ENTRENADO/Pruebas73/charla/final/) compara la revisión con `f9326d1`. El [laboratorio](FRANKY-73-ENTRENADO/Laboratorio73/charla/LEEME.md) permite repetir los ajustes y las conversaciones. Se conserva el [informe de la revisión anterior](FRANKY-73-ENTRENADO/ESTRUCTURA.md).
+El chat local trabaja con anécdotas, apodos, opiniones, emociones y despedidas. El [examen a ciegas](FRANKY-73-ENTRENADO/Pruebas73/platicar/final/) y las [sesiones interactivas](FRANKY-73-ENTRENADO/Pruebas73/platicar/vivo/) comparan el código congelado en `3377533` con `3fcab99`. El [laboratorio](FRANKY-73-ENTRENADO/Laboratorio73/platicar/LEEME.md) permite reproducir los ajustes y las respuestas. También está disponible el [informe de la campaña anterior](FRANKY-73-ENTRENADO/CHARLA.md).
 
 ## FRANKY IA 73 · Genesis
 
