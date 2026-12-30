@@ -11,17 +11,46 @@ const irreal=w=>/(?:iera|iese|uese|uera|ara|ase)(?:s|n|mos)?$/u.test(w)&&w.lengt
 const habla='dirias diria dirian responderia responderian escribiria escribirian contestaria contestarian gritarias gritaria gritarian'
 const juegoVerbal=({hay})=>hay('juego juegos juega juguemos jugar chiste chistes broma bromas mezcla fusiona junta combina combinar inventa inventame')&&
  hay('palabras palabra calambur retruecano retruecanos nombres')
+
+// Una petición de inventar un nombre es prospectiva. La mera mención
+// de uno ya elegido, incluso como pregunta, no autoriza a sustituirlo.
+const objetoNombre=/\b(?:nombres?|titulos?|apodos?|motes?|alias|sobrenombres?)\b/u
+const recuperar=/\b(?:antes|recuerdas?|recordar|acuerdas|acordabas|dijiste|dije|dijimos|pusiste|puse|pusimos|puso|propusiste|elegimos|elegi|llamaba|llamaste|pusieron|habias|habia|anterior|mencione|sugeriste|registro|regla|silabas|real|verdadero|exacto|originalmente)\b|\b(?:como se llama|como te llamas|como me llamo|cual es (?:mi|tu|su|el) nombre)\b/u
+export function pideNombre73(a,ultimo){
+ const {n,p,hay}=a
+ if(!n||recuperar.test(n)||hay('no nunca olvides inventes propongas olvidaste memoria recuerda recuerdame datos identidad'))return false
+ if(/\b(?:sin (?:apodos?|nombres?|inventar|titulos?)|acabas de|acabamos de|me diste|me propusiste|como lo llamamos)\b/u.test(n))return false
+ if(ultimo?.juego?.tipo==='nombre'&&p.length<=8&&/^(?:(?:y|a ver|dame|me das|sugiere|propon|quiero|ahora|mejor|va) )*(?:otro|otra|otros|otras|(?:uno|dos|tres) mas|mas opciones|mas corto|mas breve|mas ideas|uno diferente)\b/u.test(n)&&!hay('tema cosa pregunta historia asunto dia vez'))return true
+ if(/\b(?:como (?:\w+ ){0,3}(?:llamarias|bautizarias|apodarias|titularias)|bautizal[oa]s?|ponle nombre|ponles nombre|ponme (?:un )?apodo)\b/u.test(n))return true
+ if(!objetoNombre.test(n))return false
+ if(/\b(?:pondr[ií]as|darias|elegirias|propondrias|sugieres|sugeririas|recomiendas|propones|inventarias|propon|proponme|sugiere|sugiereme|inventa|inventate|inventame|ocurre|ocurren|busco|necesito|ponle|ponles|dame|darme)\b/u.test(n))return true
+ return /\b(?:me hace falta|quiero|dime|piensa en) (?:otro |un |una |algun |unos )?(?:apodo|nombre|titulo|mote|alias)\b/u.test(n)||
+  /\b(?:un|algun|otro|que|cual seria un) (?:apodo|titulo|nombre|alias|mote) (?:para|le va|le quedaria|le pega|se te ocurre)\b/u.test(n)
+}
+
+// Al final de un enunciado, sin ningún complemento a la derecha,
+// «imagínate» funciona como llamada al oyente, no abre otra escena.
+function coletilla(q,n){
+ if(!/\b(?:imaginate|imagina|te imaginas)\b/u.test(n))return false
+ if(/\b(?:imaginate|imagina|te imaginas)(?: (?:eso|nada mas|nomas|tu|pues|verdad|ya|j[aei]+|(?:ja)+|xd))*$/u.test(n))return true
+ const clausulas=q.split(/[.!?¿¡;,]/u).map(normal59).filter(Boolean)
+ return clausulas.length>1&&clausulas.some((s,i)=>i>0&&/^(?:ya |ahora |pues |tu )?(?:te imaginas|imaginate)$/u.test(s))
+}
+
 function intencion(q,a,ultimo){
  const {p,n,hay}=a
+ const nombre=pideNombre73(a,ultimo)
+ if(!nombre&&(coletilla(q,n)||recuperar.test(n)&&objetoNombre.test(n)))return ''
  const copula=a.eje==='aislamiento'&&a.marcas?.length===1&&a.marcas[0]==='fueras'&&hay('si')
  if(!q||p.length>65||hay('triste tristeza suicida llanto suicidas')||a.malo&&!copula||a.ironia||hay('accidente enfermedad suicidio acoso abuso hospital salud medico dolor crisis emergencia fallece morir muriera muero lastimar violencia droga drogas peligro cancer daño perder luto enfermo enferma fiebre medicamentos pastillas pastilla medicina sobredosis hospitalizada sangrar daños muerte muerto muerta adiccion agredio denuncia suicidarme acosa maltrato maltrata perdiera falleciera morirme burlaron burlarse llorando confundido angustia ansiedad panico depresion deuda deudas divorcio despedido despedida despido')||
   hay('olvida recuerda recuerdas recordame recuerdame aprende memoriza registra significa explicame explica calcula resuelve demuestra traduce define analiza resume corrige enunciado problema ecuacion velocidad gravedad fuerza energia temperatura presion experimento')||
   hay('adios chau chao bye gracias')||n.includes('nos vemos')||n.includes('nos leemos')||
-  hay('consejos consejo ayuda ayudame debo deberia deberias conviene preocupa necesito escuchame desahogarme soluciones')||
+  hay('debo deberia deberias conviene preocupa escuchame desahogarme soluciones')||!nombre&&hay('consejos consejo ayuda ayudame necesito')||
   hay('cambio cambiemos otro')&&hay('tema asunto')||
   hay('nada sin no deja basta')&&hay('imagines inventes risa broma bromas chiste chistes gracia juegues')||
   n.includes('sin trabajo')||n.includes('perder el')||n.includes('no es broma')||n.includes('en serio')||n.includes('de verdad')&&hay('pregunto digo')||
-  hay('prefieres prefiero gusta gustan elegirias escogerias favorita favorito opinas recomiendas')&&!hay('si imaginemos imagina imaginate'))return ''
+  !nombre&&hay('prefieres prefiero gusta gustan elegirias escogerias favorita favorito opinas recomiendas')&&!hay('si imaginemos imagina imaginate'))return ''
+ if(nombre)return 'nombre'
  if(juegoVerbal(a)&&!hay('entiendo entender explicas sabes'))return 'palabras'
  if(hay('chiste chistes broma bromas')&&hay('cuentame dime inventa hazme haz otro cuenta inventate'))return 'chiste'
  if(hay('dice dijo diria dirian')&&hay('que')&&hay('otro otra')&&hay('un una')&&hay('le a')&&/[?¿]/u.test(q))return 'dialogo'
@@ -58,8 +87,8 @@ function intencion(q,a,ultimo){
  return ''
 }
 
-export function pideJuego73(q,a,ultimo){
- return !!imaginarCharla73({q,a,ultimo})
+export function pideJuego73(q,a,ultimo,historia){
+ return !!imaginarCharla73({q,a,ultimo,historia})
 }
 
 // Convertir determinantes y posesivos al punto de vista de quien contesta.
@@ -151,11 +180,132 @@ function dato(roles,ant){
  return nuevo.at(-1)||roles.at(-1)
 }
 
+
+// Obtener material del sintagma que se quiere nombrar y sus detalles.
+// Se da más valor a un complemento («de…», «con…») que a la categoría
+// general del objeto. No se usa el texto inventado por FRANKY como fuente.
+const marcoNombre=grupo('apodo apodos titulo titulos alias mote motes sobrenombre sobrenombres nombre nombres sugerencia ideas opcion caso ejemplo forma estilo artistico creativa creativo original ingenioso ingeniosa bonito bonita gracioso graciosa color divertido divertida cara ese este esa esta esas estos esos estas aquel aquella eso esto algo alguien aqui alla hay cada ayer hoy mañana dia rato nuevo nueva nuevos nuevas ahora otro otra otros otras ultimo ultima mejor corto corta breve largo larga mismo misma dos tres varias varios porfa favor usted vos franky')
+const enlace=grupo('de con sobre entre sin para hacia como del')
+function pistasNombre(q){
+ const xs=leer(q)
+ const candidatos=[]
+ for(const [i,x] of xs.entries()){
+  const ant=xs[i-1],sig=xs[i+1]
+  if(x.k.length<3||x.k.length>22||x.n!==null||condicional(x.k)&&(!articulo.has(ant?.k)||ant?.k==='la'||ant?.k==='las')||x.v&&x.persona&&!articulo.has(ant?.k)||
+     !/^\p{L}+$/u.test(x.t)||omitir.has(x.k)||articulo.has(x.k)||material.has(x.k)||marcoNombre.has(x.k)||enlace.has(x.k))continue
+  const nominal=articulo.has(ant?.k)||ant?.n!=null||inicio.has(ant?.k)
+  const nexo=nominal?xs[i-2]?.k:ant?.k
+  const complemento=enlace.has(nexo)
+  const previo=candidatos.at(-1)
+  const modificador=previo?.i===i-1&&!x.v&&!/^(?:que|donde|cuando|como)$/u.test(x.k)&&
+   (/(?:[ao]s?|es|il|az|or|al|iz)$/u.test(x.k)&&(!sig||sig.k===','||sig.v||enlace.has(sig.k)||sig.k==='y'))
+  if(!nominal&&!complemento&&!modificador&&ant?.k!=='y'&&ant?.k!=='color')continue
+  if(!nominal&&(condicional(x.k)||x.v||/^(?:cuanto|donde|quien|cual|porque|aunque|luego|pues|nunca|mientras|ademas|todavia|pero|hasta|entonces)$/u.test(x.k)))continue
+  const det=nominal?ant.k:''
+  const art=['una','la','esa','esta'].includes(det)?'la':['los','unos','esos','estos'].includes(det)?'los':
+    ['las','unas','esas','estas'].includes(det)?'las':['un','el','al','del','ese','este'].includes(det)?'el':''
+  const peso=(nominal?2:1)+(nominal&&xs[i-2]?.k==='y'?1:0)+(complemento&&!['para','como'].includes(nexo)?3:0)+(modificador?3:0)+(sig?.k==='de'?2:0)
+  candidatos.push({t:x.t.toLowerCase(),k:x.raiz,art,i,peso,modificador})
+ }
+ return candidatos
+}
+function materialNombre({q,ultimo,historia=[]}){
+ const actuales=pistasNombre(q)
+ // Volver a proponer con el mismo material sin mutar el turno previo.
+ if(ultimo?.juego?.tipo==='nombre'&&!actuales.length)return ultimo.juego.pistas
+ const vistos=new Set(actuales.map(x=>x.k))
+ const fuentes=historia.length?historia.slice(-3).reverse():ultimo?[ultimo]:[]
+ const elegidas=[...actuales]
+ if(actuales.length<2){
+  for(const [edad,t] of fuentes.entries()){
+   if(!t.q||t.juego?.tipo==='nombre'||t.a?.malo||/\b(?:otro tema|cambio de tema|privado|secreto|contraseña|me llamo|mi nombre|mi direccion|telefono)\b/u.test(normal59(t.q)))break
+   const xs=pistasNombre(t.q)
+   const referencia=xs.some(x=>vistos.has(x.k))
+   if(actuales.length&&!referencia)continue
+   for(const x of xs){
+    if(vistos.has(x.k))continue
+    vistos.add(x.k)
+    elegidas.push({...x,peso:x.peso-edad})
+   }
+   if(elegidas.length>=2)break
+  }
+ }
+ return elegidas.filter((x,i)=>elegidas.findIndex(y=>y.k===x.k)===i)
+  .sort((x,y)=>y.peso-x.peso).slice(0,4)
+}
+// Conservar suficiente material de las dos raíces para que la mezcla
+// se reconozca aun si no existe un solapamiento exacto.
+function combinarNombre(u,v){
+ const mezcla=fusion(u,v)
+ if(mezcla.length>=6&&mezcla.startsWith(u.slice(0,3))&&mezcla.endsWith(v.slice(-3)))return mezcla
+ const corte=[...u.matchAll(/[aeiouáéíóúü]+/gu)].at(-1)?.index
+ const inicio=v.match(/^[^aeiouáéíóúü]*[aeiouáéíóúü]+/u)?.[0]
+ const r=(!corte||corte<3||corte+1>=u.length&&u.length<=5)?u:u.slice(0,corte+1)
+ const fin=inicio&&v.length-inicio.length>=3?v.slice(inicio.length):v
+ return r.replace(/([aeiouáéíóúü])$/u,(m)=>fin.startsWith(m)?'':m)+fin
+}
+function componerNombre(c){
+ const {a,ultimo}=c
+ const ant=ultimo?.juego?.tipo==='nombre'?ultimo.juego:null
+ const pistas=materialNombre(c)
+ if(!pistas.length)return
+ const clase=a.hay('titulo titulos titularias')?'titulo':a.hay('apodo apodos alias mote motes sobrenombre artistico apodarias')?'apodo':
+   a.hay('nombre nombres')?'nombre':ant?.clase||'nombre'
+ const usadas=ant&&ant.pistas?.every((x,i)=>x.k===pistas[i]?.k)?ant.usadas:[]
+ const primero=pistas[0],segundo=pistas[1]
+ const candidatos=[]
+ const anadir=(texto,motivo='')=>{
+  if(!texto||usadas.includes(texto)||candidatos.some(x=>x.texto===texto))return
+  candidatos.push({texto,motivo})
+ }
+ const corto=a.hay('corto breve corta')
+ const detalle=primero.t
+ const nombre=cap23(detalle)
+ if(clase==='titulo'&&!corto){
+  if(segundo&&!primero.art&&segundo.art)anadir('El misterio '+deSujeto(segundo.art+' '+segundo.t))
+  if(segundo&&primero.art&&segundo.art)anadir(cap23(primero.art)+' '+detalle+' y '+segundo.art+' '+segundo.t)
+  const complemento=primero.art?deSujeto(primero.art+' '+detalle):'de '+nombre
+  if(primero.art||!segundo)anadir('El misterio '+complemento)
+  if(segundo)anadir('Entre '+segundo.t+' y '+detalle)
+ }
+ if(segundo){
+  const [x,y]=primero.i<segundo.i?[primero.t,segundo.t]:[segundo.t,primero.t]
+  for(const [u,v] of [[x,y],[y,x]]){
+   const mezcla=combinarNombre(u,v)
+   if(mezcla.length<4||mezcla.includes('-')||mezcla===u||mezcla===v)continue
+   anadir(cap23(mezcla),'Junté «'+u+'» y «'+v+'».')
+  }
+ }
+ if(clase==='apodo')anadir('Rayo '+nombre)
+ anadir('Operación '+nombre)
+ anadir(nombre+' en órbita')
+ anadir(nombre+' a medianoche')
+ if(!candidatos.length)return
+ if(corto){
+  const dosSilabas=nombre.match(/^(?:[^aeiouáéíóúü]*[aeiouáéíóúü]+){2}/iu)?.[0]
+  if(dosSilabas&&dosSilabas.length>2)anadir(dosSilabas)
+ }
+ if(corto)candidatos.sort((a,b)=>a.texto.length-b.texto.length)
+ const cuantos=/\b(?:tres|3) (?:mas|nombres|titulos|opciones|apodos|ideas)\b/u.test(a.n)?3:a.hay('varios algunas nombres titulos apodos opciones')||/\b(?:dos|2) mas\b/u.test(a.n)?2:1
+ const propuestas=candidatos.slice(0,cuantos)
+ const lista=propuestas.map(x=>'«'+x.texto+'»')
+ const texto=lista.length>1?'Se me ocurren '+lista.slice(0,-1).join(', ')+' y '+lista.at(-1)+'.':
+   (usadas.length?'Otra opción sería ':clase==='titulo'?'Yo lo titularía ':'Yo le pondría ')+lista[0]+'.'+(propuestas[0].motivo&&!c.modo?.corto?' '+propuestas[0].motivo:'')
+ return {texto,pistas,clase,usadas:[...usadas,...propuestas.map(x=>x.texto)]}
+}
+
 export function imaginarCharla73(c){
  const {q,a,ultimo,modo={},historia=[]}=c
  if(modo.escucha||modo.sinEco)return null
  const tipo=intencion(q,a,ultimo)
  if(!tipo)return null
+ if(tipo==='nombre'){
+  const propuesta=componerNombre(c)
+  if(!propuesta)return null
+  const {texto,...datos}=propuesta
+  c.juego={tipo,...datos}
+  return texto
+ }
  const {hay,p}=a
  const ant=ultimo?.juego
  const si=p.indexOf('si')

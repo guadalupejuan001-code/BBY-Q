@@ -8,10 +8,11 @@ import {correr} from '../../Laboratorio60/lotes.mjs'
 import {restaurar73,raiz} from '../restaurar.mjs'
 import {pathToFileURL} from 'node:url'
 
-export const carpeta=join(raiz,'Pruebas73/platicar/examen')
+const primera=process.argv.includes('--primera')
+export const carpeta=join(raiz,'Pruebas73/platicar',primera?'examen':'final')
 export const leer=r=>readFileSync(r,'utf8')
 export const sha=s=>createHash('sha256').update(s).digest('hex')
-const sello=sha(leer(join(raiz,'Pruebas73/platicar/sello.sha256')))
+const sello=sha(leer(join(raiz,'Pruebas73/platicar',primera?'primera':'','sello.sha256')))
 const clave=leer(process.env.CLAVE_PLATICA||join(carpeta,'clave.txt'))
 assert.equal(sha(clave),leer(join(carpeta,'compromiso.txt')).trim())
 export const candidata=(tema,id)=>parseInt(sha([clave,tema,id].join('/'))[0],16)%2?'X':'Y'
@@ -34,7 +35,7 @@ export function entrada(tema){
 }
 async function ejecutar(tema){
  const {dir,g}=entrada(tema)
- const cortes=restaurar73('platicar')
+ const cortes=restaurar73(primera?'platicar1':'platicar')
  try{
   const aplicar=root=>correr(join(root,'codigo37/app/reverse.mjs'),g,{lote:32,paralelo:1})
   const a=await aplicar(cortes.original),b=await aplicar(cortes.actual)

@@ -6,7 +6,8 @@ import {compartir73,narrable73,despedidaPersonal73,consultaApodo73} from './comp
 import {continuidadVoz73} from './continuidadVoz73.mjs'
 import {acompanar73,matiz73} from './acompanar73.mjs'
 import {opinar73,pideOpinion73} from './opinar73.mjs'
-import {imaginarCharla73,pideJuego73} from './imaginarCharla73.mjs'
+import {aparte73,sucesos73} from './vivencia73.mjs'
+import {imaginarCharla73,pideJuego73,pideNombre73} from './imaginarCharla73.mjs'
 import {acto73} from './actosCharla73.mjs'
 import {crearSentido73} from './sentidoCharla73.mjs'
 import {crearHiloCharla73} from './hiloCharla73.mjs'
@@ -192,13 +193,16 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
   const {hay,p}=c
   const renueva=permisoPreguntas(c)
   const postura=!renueva&&pideOpinion73(q,c,ultimo)
-  const juego=pideJuego73(q,c,ultimo)
+  const juego=pideJuego73(q,c,ultimo,historia)
   const rasgo=clasificarRelato73(q,c,ultimo)
   const pideEscucha=hay('escuches escuchara oyera oiga escuche leas escuchen oigan')&&hay('necesito quiero gustaria queria pido basta')&&hay('solo solamente nomas alguien me')&&!hay('nunca no tampoco nadie')
   if(pideEscucha){rasgo.prefiere=true;rasgo.consejo=true}
   const fin=cierre73(q,historia)
   rasgo.cierra=fin.cerrar
-  const vivido=!/[¿?]/u.test(q)&&narrable73(c,ultimo)
+  const eventoPropio=!ultimo&&p.length>=5&&!/[¿?]/u.test(q)&&!tareas.has(p[0])&&
+   !hay('dime explica imagina ejemplo resuelve traduce trabajo ejercicios oracion conjuga comprueba prueba condicion supongamos escenario')&&
+   sucesos73(q).length>0
+  const vivido=!/[¿?]/u.test(q)&&(narrable73(c,ultimo)||eventoPropio)
   const emocional=matiz73(q)
   const coloquial=(rasgo.social||vivido||emocional)&&!hay('plural singular sujeto objeto imperativo participio infinitivo adjetivo pronombre pronombres conjuga conjugar verbo oracion sintaxis articulo traducir ordena calcula formula condicion premisa supongamos debo ejemplos experimento afirmacion evidencia estrategia informacion inventario capacidad tarea opciones diferencias certeza problema inventa')
   if(!ruta&&/^me llamo [\p{L}'-]+$/iu.test(n))modo.nombre=cap23(n.split(' ').at(-1))
@@ -207,7 +211,9 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
   if(nombre)modo.nombre=nombre
   modo.nombre||=estado()?.nick||perfil.dialogo23?.find(t=>t.tipo==='nombre')?.v||''
   if(hay('wey we bro neta compa chale guey jaja onda xD xd'))modo.informal=true
-  if(protegido.test(n)||control.test(n)&&!hay('significa significaba')||!directo&&!postura&&!juego&&/^(?:hola )?(?:soy |me llamo |me dicen |dime |mi nombre |me puedes llamar )/u.test(n)&&p.length<6||
+  // Separar el marcador discursivo del concepto protegido «propósito».
+  const contenido=/^a prop[oó]sito\s*[,;:]/iu.test(q)?n.replace(/^a proposito /u,''):n
+  if(protegido.test(contenido)||control.test(n)&&!hay('significa significaba')||!directo&&!postura&&!juego&&/^(?:hola )?(?:soy |me llamo |me dicen |dime |mi nombre |me puedes llamar )/u.test(n)&&p.length<6||
      /(?:^| )(?:es un|es una|significa|se refiere a|quiere decir|definicion de|define|ejemplos de|cuando digo|llamo a)(?: |$)/u.test(n)&&!hay('cuando metafora metaforico metaforicamente')&&!(coloquial&&p.length>=9&&hay('nombre llamo llama mi me'))||
      /^(?:borra|deshaz|olvida) /u.test(n))return null
   if(/(?:\d\s*[-+×=÷*/]|\d\s*%|->|=>|→|[{}[\]]|^\/)/u.test(q)||/^(?:si |supongamos |segun |cuantos |cuantas |hay |ejemplos |asocia |estudia |en el cuento |en la historia |en el relato |en la escena )/u.test(n)&&!hay('yo mi me siento')&&!postura&&!juego&&!(vivido&&(p[0]==='hay'||/^sí\b|^sí[, ]/iu.test(q))))return null
@@ -229,7 +235,8 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
   const memoria=tipo==='memoria'||tipo==='retoma'||ultimo&&p[0]==='y'&&hay('mi mis')&&p.length<6||hay('mi mis')&&/[?¿]/u.test(q)&&!hay('opinas tal gusto crees')&&hay('llama llamaba donde quien tengo nombre color gusta soy')
   const pide=/[?¿]/u.test(q)
   const apodo=pide&&!modo.sinEco&&!juego&&(!postura||hay('decimos nombre llamamos apodo como'))?consultaApodo73(q,historia):null
-  const interpelacion=!!apodo||emocional||renueva||postura||juego||rasgo.prefiere||rasgo.cierra||['nombre','bienestar','personal','preferencia','interaccion','reciproco','lectura','vida','peticion','abre','iniciativa','propia'].includes(tipo)
+  const aparte=pide&&!memoria&&!juego&&!postura&&!p.some(k=>consultaEspecial.has(k))?aparte73(q,c,historia,modo):null
+  const interpelacion=!!aparte||!!apodo||emocional||renueva||postura||juego||rasgo.prefiere||rasgo.cierra||['nombre','bienestar','personal','preferencia','interaccion','reciproco','lectura','vida','peticion','abre','iniciativa','propia'].includes(tipo)
   const especializada=p.some(k=>consultaEspecial.has(k))&&pide
   if(via==='auto'){
    // Preservar una respuesta concreta de la escena, el plan o un vínculo.
@@ -304,7 +311,7 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
   }
   // Las intervenciones comparten la misma memoria y respetan los límites
   // ya expresados. Una invitación a jugar o a elegir precede a la ruta de tarea.
-  const interactua={q,a:c,tipo,ultimo,historia,modo,ancla:seRefiere,marco:marco73(q,ultimo?.marco)||ultimo?.marco,h:{},
+  const interactua={q,a:c,tipo,eventoPropio,ultimo,historia,modo,ancla:seRefiere,marco:marco73(q,ultimo?.marco)||ultimo?.marco,h:{},
    persona:!pide&&p.length>3,solicitaConsejo:tipo==='idea'&&pide}
   const actuar=r=>{
    if(!r)return null
@@ -313,6 +320,11 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
   }
   if(rasgo.cierra)return responder(despedidaPersonal73(interactua,intervencion73({...interactua,tipo:'despedida'})),'despedida')
   if(apodo)return responder(apodo,'apodo')
+  if(aparte)return responder(aparte,'reflexión',interactua)
+  if(juego&&!modo.escucha&&!modo.sinEco&&pideNombre73(c,ultimo)){
+   const juegoDeNombre=imaginarCharla73(interactua)
+   if(juegoDeNombre)return actuar(juegoDeNombre)
+  }
   if(ultimo&&p.length<=5&&hay('como que decir explicas')&&hay('asi quieres refieres eso')&&pide&&modo.escucha){
    return responder('Quería decir que puedes hablar de lo que te pasa sin que yo intente darte una solución.','aclaración')
   }
@@ -419,11 +431,12 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
   if(memoria&&esPregunta||esPregunta&&d.tipo==='tarea'&&hay('quien donde cuando cual')&&!interpelacion)return null
   if(!especial&&esPregunta&&!['saludo','animo','opinion','idea','escucha','razon','alegria','broma'].includes(tipo)&&!continuacion)return null
   const inciso=vivido&&!pide&&(/^(?:por cierto|a proposito|cambiando de tema)\b/.test(n))
+  const temaNuevo=inciso?extraerMeta73(q):null
   if(inciso)tipo='cambio'
   if(tipo==='cambio'){
    modo.escucha=false;proposito={meta:'',costo:'',evita:''};acciones=null
    if(!marco73(q)&&p.length<6&&!inciso)tipo='iniciativa'
-   if(inciso&&!lectura.tema&&p.length>=4)return responder(modo.preguntas?'Ah, cuéntame. ¿Cómo te va con eso?':'Ah, te sigo. Cuéntame más si quieres.','cambio',{persona:true})
+   if(inciso&&!lectura.tema&&p.length>=4&&!temaNuevo.meta&&!temaNuevo.costo&&!temaNuevo.evita)return responder(modo.preguntas?'Ah, cuéntame. ¿Cómo te va con eso?':'Ah, te sigo. Cuéntame más si quieres.','cambio',{persona:true})
   }
   if(tipo==='rechazo'&&(hay('mal entendiste entiendes decir queria eso nada hablo')||d.confianza>.71)&&ultimo){
    if(hay('tema otro cosa'))tipo='iniciativa'
@@ -434,7 +447,7 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
   const hereda=tipo!=='cambio'&&tipo!=='iniciativa'&&!hay('cambiando cambiemos pasemos')
   const marco=ultimo?.marco&&['razon','reciproco','opcion'].includes(tipo)&&!hay('de sobre acerca')?ultimo.marco:aparece||(hereda&&(seRefiere?.pista?seRefiere.h.marco:null))||(hereda&&ultimo?.marco)||null
   if(!hereda||!continuacion&&lectura.cambio&&!c.contraste&&!esPregunta&&!['opinion','idea','razon','duda','limite'].includes(tipo)&&!hay('todavia deberia podria'))proposito={meta:'',costo:'',evita:''}
-  const datos=esPregunta||['opinion','iniciativa','personal','idea','propia','cambio'].includes(tipo)?{}:extraerMeta73(q)
+  const datos=temaNuevo??(esPregunta||['opinion','iniciativa','personal','idea','propia','cambio'].includes(tipo)?{}:extraerMeta73(q))
   if(datos.meta===proposito.evita)proposito.evita=''
   if(datos.evita===proposito.meta)proposito.meta=''
   for(const k of ['meta','costo','evita'])if(datos[k])proposito[k]=datos[k]

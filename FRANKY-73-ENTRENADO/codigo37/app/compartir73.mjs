@@ -1,6 +1,7 @@
 // Lectura de una anécdota como una sucesión de intervenciones.
 // Cada escena pertenece al historial efímero del chat. El texto citado es
 // material de la persona, no una afirmación nueva ni una orden para aprender.
+import {enlazarVivencia73} from './vivencia73.mjs'
 import {recursosRelato72 as relato} from './relato72.mjs'
 import {grupo} from './semlexico72.mjs'
 import {normal59} from './indice59.mjs'
@@ -70,7 +71,7 @@ export function narrable73(c,ultimo){
  if(p.length<3||orden.has(p[0])||hay('hipotesis formula ejemplo variables plural singular verbo instruccion ecuacion comandos calcula suma reglas sintaxis simulacion definicion concepto crear programa resultado define traducir inventario explica registra guarda memoriza afirmacion deduce comprueba'))return false
  if(hay('como cual cuales donde cuando cuanto quien')&&p.length<5||hay('recuerdas recordame recuerdame acuerdas preguntaste preferencias aprendi entendiste sabes'))return false
  return (p.length>=5&&hay('le les')&&hay('llamamos decimos apodamos bautizamos')&&!hay('no nunca si'))||
-  p.length>=6&&esta(p,testigo)||!!ultimo&&(ultimo.persona||ultimo.relato||ultimo.postura)&&
+  p.length>=5&&esta(p,testigo)||!!ultimo&&(ultimo.persona||ultimo.relato||ultimo.postura)&&
   (p.length>=6||inicios.has(p[0])||c.risa)
 }
 function leer(q,c,h){
@@ -141,7 +142,7 @@ export function consultaApodo73(q,historia){
 
 export function compartir73(x){
  const {q,a,modo,historia:h}=x
- if(modo.sinEco||modo.escucha||/[?¿]/u.test(q)||!narrable73(a,h.at(-1)))return null
+ if(modo.sinEco||modo.escucha||/[?¿]/u.test(q)||!narrable73(a,h.at(-1))&&!x.eventoPropio)return null
  const {p,hay}=a
  if(hay('recomiendas consejos aconsejes solucion soluciones breve preguntes repetir aprendas guardes cambiar tema significado metafora metaforicamente significa guardarlo entendiste dices entiende'))return null
  const {objeto:o,persona:g,lugarActual:l,cita,apodo,retorno:v,hito:e,hablaDeOtra,partes,ultimo,giro,prev}=leer(q,a,h)
@@ -157,6 +158,7 @@ export function compartir73(x){
   const valor=fuerza+.9*continuidadVoz73(q,texto,h)-.72*repeticion
   opciones.push({texto,valor,accion})
  }
+ enlazarVivencia73(x,e,antes,sumar)
  const td=o?.texto||l?.texto
  const foco=o||g||l
  const quien=g?.texto
@@ -200,7 +202,7 @@ export function compartir73(x){
    sumar('¡Otra vez '+recuerdo+'! '+(risas?'Jajaja, ya es parte del chiste.':'Eso sí que conecta con lo que me contabas antes.'),1.96,'reaparición')
   }else sumar('Ah, sí, '+recuerdo+'. ¿Qué cambió desde entonces?',1.15,'retomar')
  }
- if(o&&hay('parece parecen pareciera parecia parecian como')&&!hay('siento me dicen si')&&o.i>0){
+ if(o&&(hay('parece parecen pareciera parecia parecian')||hay('como')&&hay('soy es ver veo vemos esta parecen igual'))&&!hay('siento me dicen si')&&o.i>0){
   sumar('Ahora que dices lo '+del(o.texto)+', ya me lo estoy imaginando.',1.6,'parecido')
   if(!e.humor)sumar('¿Qué fue lo que te hizo pensar en '+o.texto+'?',1.4,'parecido')
  }
@@ -209,7 +211,7 @@ export function compartir73(x){
   const cierre=paso.replace(/^y /iu,'')
   sumar((e.humor?'Jajaja, de':'De')+' «'+partes[0]+'» a «'+cierre+'». ¡Qué giro!',1.85,'giro')
  }
- if(citable&&e.humor&&h.length&&!cita){
+ if(citable&&e.humor&&h.length&&!cita&&paso.split(' ').length>=4){
   sumar('Jajaja, ese «'+paso+'» fue el remate.',1.55,'remate')
  }
  if(e.humor&&p.length>4){
@@ -229,7 +231,7 @@ export function compartir73(x){
  }
  if(e.habitual&&!hay('no nunca antes tiempo')){
   if(g)sumar('¿Desde cuándo tienen esa costumbre tú y '+g.texto+'?',1.22,'frecuencia')
-  if(antes&&p.includes('cada'))sumar('Qué bonito tener ese rato reservado para ustedes.',1.22,'costumbre')
+  if(antes&&p.includes('cada')&&!hay('quien solo sola'))sumar('Qué bonito tener ese rato reservado para ustedes.',1.22,'costumbre')
   if(antes&&!hay('ya siempre diario nunca desde'))sumar('¿Y desde cuándo lo hacen así?',1.02,'frecuencia')
  }
  if(eco&&hoy&&hay('pero aunque ya ahora seguimos sigo todavia aun')&&hay('cambio diferente distinto antes extraño prisa lejos')){
@@ -238,10 +240,10 @@ export function compartir73(x){
  if(hay('nunca nadie ni nada siquiera')&&hay('ya esperaba siquiera daba todavia')&&citable&&!e.humor&&prev.length){
   sumar('Y eso de «'+paso+'» lo dice todo.',1.15,'detalle')
  }
- if(hay('justo casualidad coincidencia precisamente')&&antes&&hPrev){
+ if(hay('casualidad coincidencia')&&antes&&hPrev){
   sumar('¡Qué tino! Justo cuando me estabas contando lo '+del(hPrev.texto)+'.',1.3,'coincidencia')
  }
- if(antes&&giro&&citable&&hay('encima final hasta remate total resulta pero aunque')){
+ if(antes&&giro&&citable&&hay('encima final remate total resulta')){
   sumar('No me esperaba ese «'+paso+'».',.87,'giro')
  }
  if(e.primera&&pregunta){
@@ -263,7 +265,7 @@ export function compartir73(x){
   }
   if(g&&!hay('parezco pareces parece era como mañana iremos proximo pronto voy'))sumar('¿Cómo fue eso con '+g.texto+'?',.66,'persona')
  }
- if(antes&&giro&&p.length>=5&&hay('final encima total hasta resulto resulta')&&e.contraste){
+ if(antes&&giro&&p.length>=5&&hay('final encima total resulto resulta')&&e.contraste){
   sumar('Eso sí que no lo veía venir.',.91,'sorpresa')
  }
  // Progresión de la anécdota. Recuperar el objeto de una acción solo

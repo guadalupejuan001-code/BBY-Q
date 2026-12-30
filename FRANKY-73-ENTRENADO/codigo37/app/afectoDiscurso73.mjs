@@ -29,7 +29,7 @@ function expresiones(n){
  return n.replace(/\bnudo en (?:la panza|el estomago|la garganta)\b/g,'angustia')
   .replace(/\b(?:(?:baj[oa]|bajit[oa]) de animos?|dia (?:tan |muy )?gris|sin animos?)\b/g,'tristeza')
   .replace(/\b(?:de malas|de mal humor)\b/g,'enojado')
-  .replace(/\b(da|dio|daba|hace|hizo|que) (?:un |mucho |tanto |que )?gusto\b/g,'$1 alegria')
+  .replace(/\b(da|dio|daba|hace|hizo|que|siento|senti|sentia|fue) (?:un |mucho |tanto |que )?((?:mas |menos )?)gusto\b/g,'$1 $2alegria')
   .replace(/\b(?:me (?:sac[ao]|arranc[ao]|dibujo) una sonris(?:a|ita)|(?:traigo|tengo) una sonrisa|no (?:paro|puedo dejar) de sonreir)\b/g,'me alegra')
   .replace(/\b(?:me quite un peso de encima|(?:vuelvo a|puedo|pude) respirar (?:tranquil[oa]|en paz)|me desahogue|ya lo solte|que respiro)\b/g,'me alivia')
   .replace(/\b(?:me (?:siento|encuentro)|estoy) (?:un poco |mucho |algo )?mejor\b/g,'me alivia')

@@ -26,10 +26,12 @@ export function restaurar73(corte='final'){
   }
   const platicar=join(raiz,'Pruebas73/platicar')
   deshacer(join(platicar,'base'),original)
-  if(corte==='platicar'){
+  if(corte==='platicar'||corte==='platicar1'){
+   const rama=corte==='platicar1'?join(platicar,'primera'):platicar
+   if(corte==='platicar1')deshacer(rama,actual)
    function verificar(){
     revisar(original,join(raiz,'Pruebas73/charla/sello.sha256'))
-    revisar(actual,join(platicar,'sello.sha256'))
+    revisar(actual,join(rama,'sello.sha256'))
    }
    verificar()
    return {original,actual,dir,verificar,limpiar:()=>rmSync(dir,{recursive:true,force:true})}

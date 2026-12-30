@@ -8,7 +8,7 @@ if(!Number.isInteger(n)||n<1||n>1000)throw Error('Entre 1 y 1000 parejas por tip
 const inicio=performance.now()
 const huella=()=>{
  const h=createHash('sha256')
- for(const f of ['compartir73.mjs','despedir73.mjs','datos/despedir73.json','continuidadVoz73.mjs','datos/continuidadVoz73.json','afectoDiscurso73.mjs','acompanar73.mjs','opinar73.mjs','conversar73.mjs','actosCharla73.mjs','pesosCharla73.json','hiloCharla73.mjs','hiloCharlaTipos73.mjs','hiloCharlaLengua73.mjs','sentidoCharla73.mjs','expresionCharla73.mjs','vozLibre73.mjs','maticesCharla73.mjs','enlazarTurnos73.mjs']){
+ for(const f of ['vivencia73.mjs','imaginarCharla73.mjs','compartir73.mjs','despedir73.mjs','datos/despedir73.json','continuidadVoz73.mjs','datos/continuidadVoz73.json','afectoDiscurso73.mjs','acompanar73.mjs','opinar73.mjs','conversar73.mjs','actosCharla73.mjs','pesosCharla73.json','hiloCharla73.mjs','hiloCharlaTipos73.mjs','hiloCharlaLengua73.mjs','sentidoCharla73.mjs','expresionCharla73.mjs','vozLibre73.mjs','maticesCharla73.mjs','enlazarTurnos73.mjs']){
   h.update(readFileSync(new URL('../../../codigo37/app/'+f,import.meta.url)))
  }
  return h.digest('hex')

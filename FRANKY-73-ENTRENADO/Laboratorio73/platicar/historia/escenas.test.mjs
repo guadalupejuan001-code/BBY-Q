@@ -56,3 +56,26 @@ test('La salida en primera persona puede tener destino y no ser una despedida',(
  assert.doesNotMatch(r,/cómo fue|hasta luego/i)
  assert.notEqual(JSON.parse(t('/charla estado')).ultimo.origen,'despedida')
 })
+
+test('La aclaración y la meta posterior a un cambio de asunto se conservan juntas',()=>{
+ for(const entrada of ['Por cierto,','A propósito,','Cambiando de tema,']){
+  const t=iniciar()
+  t('Quiero aprender a correr pero me preocupa cansarme')
+  t(entrada+' planeo estudiar dibujo pero me preocupa gastar dinero')
+  const r=t('¿Qué entendiste?')
+  assert.match(r,/estudiar dibujo.*gastar dinero/)
+  assert.doesNotMatch(r,/correr|cansar/)
+ }
+})
+test('La persona gramatical de una anécdota no se decide solo por la terminación',async()=>{
+ const {sucesos73}=await import('../../../codigo37/app/vivencia73.mjs')
+ assert.equal(sucesos73('Hoy llevé mi trompeta al parque')[0].exp,'llevaste tu trompeta al parque')
+ assert.equal(sucesos73('Me encontré una bici en el patio')[0].exp,'te encontraste una bici en el patio')
+ for(const q of ['Ella llevó mi mochila al taller','Miraba las estrellas','No compré la chaqueta','Compraría ese vestido'])
+  assert.deepEqual(sucesos73(q),[])
+})
+test('La voz conserva la dirección de la comparación sin igualar los dos sentidos',()=>{
+ const t=iniciar()
+ assert.match(t('Fíjate que me dio más gusto que tristeza.'),/alegría/)
+ assert.match(t('En cambio me dio más tristeza que gusto.'),/tristeza/)
+})
