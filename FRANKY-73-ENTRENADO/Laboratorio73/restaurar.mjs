@@ -24,6 +24,17 @@ export function restaurar73(corte='final'){
     else writeFileSync(p,Buffer.from(b,'base64'))
    }
   }
+  const platicar=join(raiz,'Pruebas73/platicar')
+  deshacer(join(platicar,'base'),original)
+  if(corte==='platicar'){
+   function verificar(){
+    revisar(original,join(raiz,'Pruebas73/charla/sello.sha256'))
+    revisar(actual,join(platicar,'sello.sha256'))
+   }
+   verificar()
+   return {original,actual,dir,verificar,limpiar:()=>rmSync(dir,{recursive:true,force:true})}
+  }
+  deshacer(join(platicar,'base'),actual)
   const boca=join(raiz,'Pruebas73/charla/base')
   deshacer(boca,original)
   if(['charla','charla1','charla2'].includes(corte)){

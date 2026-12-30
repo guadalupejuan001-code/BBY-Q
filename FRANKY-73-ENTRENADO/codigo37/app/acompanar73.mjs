@@ -1,64 +1,8 @@
 // Comprensión afectiva local. Se conserva la trayectoria de la conversación
 // (qué estaba pasando y qué cambió), sin guardar citas ni rasgos personales.
-import {normal59} from './indice59.mjs'
 import {leerAfecto73} from './maticesCharla73.mjs'
-
-// Para combinar dos emociones se necesita algo más que una polaridad.
-// «No estoy triste, estoy furioso» tiene un solo sentimiento afirmado.
-const vocabulario={
- alegria:'alegria feliz felicidad felices contento entusiasmado emocionado ilusion ilusionado alegra alegro emociono euforia emocion entusiasma orgulloso orgullo encantado',
- calma:'alivio aliviado tranquila tranquilo tranquilidad relaje relajado paz calma descanso descanse respiro desahogue',
- pena:'triste tristeza tristezas bajon deprimido desanimado bajoneado apagado vacio desolado melancolia duele dolio dolor decaido aguite',
- temor:'miedo asusta asusto aterra terror ansiedad nervios nervioso ansioso preocupa preocupado panico inquietud inquieta susto inseguridad angustia angustiado',
- ira:'enojado enfadado enoja enojo furioso rabia impotencia coraje molesto enfada indignado indignacion bronca cabreado encabronado frustra frustrado frustracion fastidia',
- culpa:'culpa culpable remordimiento arrepiento avergonzado verguenza averguenza',
- fatiga:'agotamiento agotado cansancio cansado abrumado agobiado agota abruma agobia agobian abruman agotan agobiando abrumando harto hartazgo desgastado exhausto saturado fundido desbordado estres estresado',
- ausencia:'nostalgia extraño extrañar extrañare extrañaba extrañando extrañamos añoro añoranza nostalgico',
- duelo:'duelo muerte murio murieron fallecio fallecieron fallecimiento',
- soledad:'soledad aislado invisible excluido ignorado',
- llanto:'llorar llore lloraba lloro llorando lagrimas',
- logro:'logre logramos aprobe aprobamos gane ganamos triunfe consegui conseguimos victoria gradue graduamos ascenso admitieron ascendieron',
- valor:'atrevi atrevimos anime animamos arriesgue',
- golpe:'despidieron reprobe fracase rechazaron fracaso suspendi decepcion decepcionado arruine'
-}
-const diccionario=new Map()
-for(const [eje,ws] of Object.entries(vocabulario))for(const w of ws.split(' '))diccionario.set(w,eje)
-const etiquetas={alegria:'alegría',pena:'tristeza',ira:'rabia',temor:'miedo',culpa:'culpa',calma:'alivio',
- fatiga:'cansancio',ausencia:'nostalgia',soledad:'soledad'}
-const frase=/[.,;:!¡?¿…]+|\b(?:pero|aunque|sino|también|porque|además|luego)\b/iu
-function emociones(q){
- const e=new Set()
- for(const parte of q.split(frase)){
-  const p=normal59(parte).split(' ')
-  for(const [i,w] of p.entries()){
-   const previo=p.slice(Math.max(0,i-4),i).join(' ')
-   const base=w.replace(/([aeiou])\1+$/u,'$1').replace(/isim([ao])s?$/u,'$1')
-   const k=diccionario.get(base)||diccionario.get(base.replace(/a$/u,'o'))
-   if(!k)continue
-   if(/(?:^| )(?:no|ni|nunca|sin|tampoco)(?: (?:es|siquiera|estoy|estaba|ando|tengo|me|siento|sentia|da|dio|daba|tan|muy|mas|mucho|nada|de|un|poco|por))*$/.test(previo)){
-    if(k==='logro')e.add('golpe')
-    continue
-   }
-   // Desambiguar verbos, calificativos y sucesos hipotéticos.
-   if(/\b(?:si|ojala|seria|podria|estaria|quisiera|quiero|deseo|gustaria|puedo) (?:ser |estar |sentir |tener |sentirme )?$/.test(previo+' '))continue
-   if(/\b(?:dice|dijo|cuenta|conto|cree) que (?:esta|siente|tiene)$/.test(previo))continue
-   if(['apagado','apagada','vacio','vacia','invisible','tranquilo','tranquila','solo','sola'].includes(w)&&
-      !/\b(?:ando|estoy|estaba|siento|senti|sentia|quede|pongo|mas|menos|sigo|muy|medio|algo)\b/.test(previo))continue
-   if(k==='calma'&&/\b(?:quiero|necesito|deseo|falta|vendria|gustaria|busco|dame)\b/.test(previo))continue
-   if(k==='logro'&&/\b(?:peso|kilos?|enemigos?|problemas?|bronca|multa|dolor)\b/.test(p.slice(i+1,i+4).join(' ')))continue
-   if(w==='extraña'||w==='extraño'&&(/(?:es|algo|que|un|siento|estoy|tan|muy)$/.test(previo)||!p[i+1]&&!previo))continue
-   if(k==='duelo'&&w==='muerte'&&['a','de'].includes(p[i-1])&&p[i+1]!=='de')continue
-   if(k==='duelo'&&/\b(?:miedo|si|casi|pelicula|libro|juego|personaje)\b/.test(p.join(' ')))continue
-   if(k==='valor'&&!/^(?:atrevi|atrevimos|arriesgue)$/.test(w)&&!previo.endsWith('me'))continue
-   if(w==='terror'&&!/\b(?:da|siento|tengo|dio|senti)\b/.test(previo))continue
-   if(w==='consegui'&&p[i+1]==='que'||w==='ascenso'&&p[i-1]!=='un')continue
-   if(w==='descanso'&&i&& !/\b(?:que|vaya|fin|gran|merecido|necesitaba)$/.test(previo))continue
-   if(w==='paz'&&/\b(?:deja|dejame|dejen|dejenme|dejar)\b/.test(previo))continue
-   e.add(k)
-  }
- }
- return e
-}
+import {emociones73,etiquetas,matiz73,coletilla73} from './afectoDiscurso73.mjs'
+export {matiz73}
 
 const nombresDia='lunes martes miercoles jueves viernes sabado domingo sabados domingos'.split(' ')
 const dias={miercoles:'miércoles',sabado:'sábado',sabados:'sábados'}
@@ -75,18 +19,19 @@ export function acompanar73(c){
  const ultimo=c.ultimo??historia.at(-1)
  const pregunta=/[¿?]/u.test(q)
  const valida=/\b(?:se entiende|me entiendes|tiene sentido|es normal|esta mal|es raro|estoy exagerando|es posible sentir|se puede sentir)\b/.test(n)
- const retorica=/(?:tu crees|te imaginas|puedes creerlo|que tal|te parece justo|como ves|verdad|a poco)$/.test(n)&&p.length>4
+ const retorica=coletilla73(q)||/(?:tu crees|te imaginas|puedes creerlo|que tal|te parece justo|como ves|verdad|a poco)$/.test(n)&&p.length>4
  const cambio=/\b(?:cambia\w* de tema|otra cosa|por cierto|habl\w* de algo|dejemos eso|pasemos a|a proposito de)\b/.test(n)
- if(cambio||pregunta&&!valida&&!retorica||c.solicitaConsejo||
+ if(/^si\s/i.test(q.trim())||cambio||pregunta&&!valida&&!retorica||c.solicitaConsejo||
   ['vida','reciproco','memoria','propia','peticion','interaccion','iniciativa','cambio','lectura','razon','nombre','despedida'].includes(tipo)&&!valida&&!retorica||
-  /^(?:dime|haz|escribe|define|explicame|traduce|dame|calcula|resuelve|que significa|cuanto|como puedo|si |en (?:la|el) (?:historia|libro|cuento|pelicula) )\b/.test(n))return null
+  /^(?:dime|haz|escribe|define|explicame|traduce|dame|calcula|resuelve|que significa|cuanto|como puedo|en (?:la|el) (?:historia|libro|cuento|pelicula) )\b/.test(n))return null
  // Una breve indicación sobre cómo responder no interrumpe el relato.
  const previo=ultimo?.afecto??(ultimo?.origen==='preferencias'?historia.at(-2)?.afecto:null)
  const fondo=previo?.fondo
- const tiene=emociones(q)
+ const lectura=emociones73(q)
+ const {tiene,relacion,principal,otra,negado,tercero}=lectura
  const con=k=>tiene.has(k)
  const personal=hay('yo me mi mis siento tuve tengo ando estoy nos estamos pongo senti traigo hoy acabo soy estaba ayer quisiera quiero necesito')
- const relato=personal||fondo||valida||/[!¡]/u.test(q)||p.length<4||con('logro')||con('valor')||hay('vengo llevo llevaba llore lloro llorar he fui sali volvi')
+ const relato=personal||relacion||negado||/\b(?:que|vaya) (?:paz|alegria|emocion|ilusion|alivio|rabia|coraje|tristeza|disgusto|gusto)\b/.test(n)||fondo||valida||/[!¡]/u.test(q)||p.length<4||con('logro')||con('valor')||hay('vengo llevo llevaba llore lloro llorar he fui sali volvi')
  const ultimas=historia.slice(-5).map(x=>x.r)
  const abre=modo.preguntas!==false&&!modo.escucha&&!modo.corto&&!ultimo?.r?.includes('?')&&!valida&&
   !hay('desahogarme desahogar escucharme leeme escuchame escuches preguntes preguntas')
@@ -97,6 +42,17 @@ export function acompanar73(c){
   return texto+(detalle&&!modo.corto?' '+detalle:'')
  }
  const alternar=(...xs)=>xs.find(t=>!ultimas.some(x=>x?.includes(t)))||xs[0]
+ // Los nombres en la réplica también respetan el alcance. Nombrar
+ // «miedo» por unos nervios o «alivio» por paz cambia la intensidad.
+ function nombre({k,w}){
+  if(/^decepcion/.test(w))return 'decepción'
+  if(/^nervios/.test(w))return 'nervios'
+  if(/^orgull/.test(w))return 'orgullo'
+  if(/^celos/.test(w))return 'celos'
+  return ({ansiedad:'ansiedad',angustia:'angustia',enojo:'enojo',coraje:'coraje',ilusion:'ilusión',
+   verguenza:'vergüenza',frustracion:'frustración',paz:'paz',calma:'calma',disgusto:'disgusto'})[w]||etiquetas[k]
+ }
+ const matiz=e=>nombre(lectura.lista.findLast(t=>t.k===e)||{k:e})
  const conector=hay('y tambien pero igual aun ademas encima hasta luego todavia siempre antes entonces ahora apenas ya desde justo cuando nada menos mas tampoco aquel aquella alli ahi eso asi nomas')
  const rutina=referenciaTiempo(p)
  const costumbre=rutina||hay('siempre diario costumbre rutina años noches mañanas tardes juntos juntas solia todos todas cada')
@@ -115,22 +71,20 @@ export function acompanar73(c){
  const crece=hay('hijo hija hijos hijas niño niña nieto nieta adolescente mayor creciendo crecen crecio')
  const sorpresa=hay('sorpresa giro inesperado inesperada resulta resulto sorpreson twist')||/\b(?:no era|era otro|era otra|me equivoque|me confundi)\b/.test(n)
  const logroInicial=hay('primera primer primero debut estrene debute')&&!hay('no nunca mal fatal ultimo ultima')&&
-  (/[¡!]/.test(q)||hay('fin consegui logre gane termine publique vendi estrene debute alcance celebro celebre'))
+  (con('logro')||hay('consegui logre gane termine publique vendi estrene debute alcance celebro celebre')||
+   /[¡!]/.test(q)&&/\bmi primer(?:a)?\b/.test(n)&&con('alegria'))
  const hizo=hay('hice cree cosi pinte dibuje escribi teji arme cocine prepare construi fabrique diseñe invente inventando improvise')&&hay('yo mismo misma manos propia propio')
- const mejora=/\b(?:bajo|aflojo|cedio|solte|disminuyo|paso|quito|relaje|mejor|tranquilice)\b/.test(n)&&hay('me ya poco menos mas mejor algo')&&!hay('no nunca sin ni')
+ const mejora=/\b(?:aflojo|cedio|solte|disminuyo|relaje|tranquilice)\b/.test(n)&&hay('me ya poco menos mas algo')&&!hay('no nunca sin ni pero aunque')
  const humor=a.risa&&!a.ironia
  if(hay('duele dolor dolio')&&hay('cabeza brazo pierna costado garganta espalda estomago rodilla cuello pecho muela'))return null
  if(con('llanto')&&hay('risa carcajadas risas'))return null
- if(/\b(?:no (?:doy|puedo|aguanto) mas|sin fuerzas|al limite|no tengo energia)\b/.test(n))tiene.add('fatiga')
- if(/\b(?:hace|haces|hacen) (?:tanta |mucha |muchisima )?falta (?:mi|mis)\b/.test(n)&&!hay('no'))tiene.add('ausencia')
  if(/\b(?:salio|salieron|fue) (?:muy |tan |bien )?(?:mal|fatal|pesimo|horrible)\b/.test(n)&&!hay('no nada'))tiene.add('golpe')
- if(descanso)tiene.add('calma')
+ if(descanso&&!tiene.size&&hay('fin logre pude consegui seguidas corrido'))tiene.add('calma')
  if(hay('humo hervir explotar exploto reviento reventar hierve')&&hay('echo echa sangre estoy punto siento ganas')&&!hay('no nunca'))tiene.add('ira')
  if(hay('temblaba temblaban tiembla tiemblan temblando sudaban paralice paralizado paralizada')&&hay('me manos piernas cuerpo voz pulso rodillas')&&!hay('frio fiebre enfermedad'))tiene.add('temor')
- if(/\b(?:me siento|estoy|ando|sigo) (?:tan |muy |bien |algo |bastante )?sol[oa]\b/.test(n)&&!hay('no nunca'))tiene.add('soledad')
- const emocional=con('pena')||con('llanto')||con('fatiga')||con('ira')||con('temor')||con('golpe')||con('duelo')||con('soledad')
+ const emocional=con('envidia')||con('pena')||con('llanto')||con('fatiga')||con('ira')||con('temor')||con('golpe')||con('duelo')||con('soledad')
  if(!relato&&!humor&&!logroInicial)return null
- if(!valida&&!con('duelo')&&!hay('estoy siento tengo ando')&&/\b(?:ella|el|ellos|ellas|alguien|personaje|mi \p{L}+) (?:tiene|esta|siente|llora|se siente)\b/u.test(n))return null
+ if(!tiene.size&&!valida&&!hay('estoy siento tengo ando')&&/\b(?:ella|el|ellos|ellas|alguien|personaje|mi \p{L}+) (?:tiene|esta|siente|llora|se siente)\b/u.test(n))return null
  // Pausas y límites se aplican antes de interpretar un malestar.
  if(hay('guardar guardarme reservo reservarme mio mia privado privada detalles entrar hablar contar contarte compartir')&&
    (limite||hay('reservarme guardarme reservo')||/\bme (?:la |lo )?(?:quiero|prefiero|voy a) guardar\b/.test(n))&&!hay('futuro decidir pensar')){
@@ -142,19 +96,36 @@ export function acompanar73(c){
   return responder('pausa','Te escucho. Dejamos las soluciones para otro momento.','',fondo||'pausa')
  }
  if(fondo&&limite&&espera&&hay('pensar decidir decidirlo planear futuro mas adelante despues'))return responder('pausa','Claro, ahora no hace falta decidir nada.',fondo==='duelo'?'Podemos quedarnos un rato con los recuerdos.':'Te escucho.',fondo)
- if(fondo&&compartir&&hay('sentir sentirlo sentirme permitirme soltarlo desahogarme ordenar explicarme medir cuidar palabras')){
+ if(fondo&&!tiene.size&&compartir&&hay('sentir sentirlo sentirme permitirme soltarlo desahogarme ordenar explicarme medir cuidar palabras')){
   return responder('pausa','Aquí puedes decirlo como te salga.','Tómate tu tiempo.',fondo)
  }
  if(con('duelo')&&relato)return responder('duelo','Lo siento mucho.',modo.escucha?'Aquí estoy contigo.':'Si te nace contarme cómo era, te leo.')
+ if(relacion){
+  const actual=nombre(principal),antes=nombre(otra)
+  if(relacion==='grado')return responder(principal.k,alternar(
+   'Suena a que sentiste sobre todo '+actual+'.',
+   'Entiendo, lo que más sentiste fue '+actual+'.'))
+  if(principal.k==='calma')return responder('calma','Qué bueno que ahora sientas '+actual+'.')
+  return responder(principal.k,'Al principio sentías '+antes+' y ahora sientes '+actual+'.',
+   principal.k==='alegria'?'Me alegra leerte así.':'Vaya cambio.')
+ }
  if(fondo==='duelo'&&!con('logro')&&!con('ira')){
+  if(humor&&!emocional)return responder('recuerdo','Jajaja, qué bonito poder recordarlo con una sonrisa.','',fondo)
   if(hay('todavia aun sigue sigo costumbre pasa vuelvo acuerdo olvido veces')&&!compartir&&!emocional)
    return responder('recuerdo','Qué difícil cuando la costumbre sigue ahí.', 'Por un instante es como si nada hubiera cambiado.',fondo)
   if(!emocional&&(compartir||costumbre||hay('era hacia tenia decia encantaba gustaba daba siempre')||p.some(w=>/aba$/.test(w))))
    return responder('recuerdo',alternar('Qué bonito que me cuentes esos detalles.','Se nota el cariño con que lo recuerdas.'),humor?'Hasta dan ganas de reírse contigo.':'',fondo)
  }
+ // «Mejor» puede calificar una amistad o un resultado. Buscamos la
+ // señal de alivio cerca del verbo y descartamos el malestar que persiste.
+ const cambia=/\b(?:me (?:siento|encuentro|quede) (?:un poco |mucho )?mejor|estoy (?:algo |un poco |mucho )?mejor|se me (?:quito|paso|bajo)|ya (?:puedo respirar|me calme|me tranquilice)|(?:ya|ahora) (?:siento|tengo|me da) menos)\b/.test(n)
+ if(cambia&&(fondo||emocional)&&!hay('no tampoco nunca pero aunque')&&!con('duelo'))
+  return responder('calma',alternar('Me alegra que haya aflojado un poco.','Qué bueno que ya sientes algo de alivio.'))
  if((con('ira')||con('temor')||con('pena')||fondo)&&mejora&&(intensidad||hay('tranquilice relaje')||compartir))
   return responder('calma',compartir?'Qué bueno que soltarlo te haya dado un poco de aire.':'Me alegra que haya aflojado un poco.')
- if(con('calma')&&intensidad&&fondo&&!con('pena')&&!compartirPena&&!con('culpa')&&!con('temor'))return responder('calma','Qué bueno que estés un poco más en calma.',modo.escucha?'Aquí sigo.':'')
+ if(con('calma')&&hay('solte desahogue contarlo decirlo hablarlo')&&!emocional)
+  return responder('calma',alternar('Qué alivio poder soltarlo.','Se siente el cambio al leerte.'),modo.escucha?'Gracias por confiarme eso.':'')
+ if(con('calma')&&intensidad&&fondo&&!emocional&&!compartirPena&&!con('culpa')&&!con('temor'))return responder('calma','Qué bueno que estés un poco más en calma.',modo.escucha?'Aquí sigo.':'')
  if(con('calma')&&(con('culpa')||compartirPena)||fondo==='calma'&&compartirPena)
   return responder('calma','Entiendo que cueste decirlo.',cuidado?'Qué alivio poder dejar el cuidado en otras manos un rato.':'También se vale disfrutar de ese respiro.')
  if(cuidado&&(con('alegria')||con('calma'))&&con('pena')&&hay('no sin lejos fuera')&&hay('estar ahi alli cerca presente'))
@@ -165,16 +136,20 @@ export function acompanar73(c){
   return responder('ausencia','A veces empiezas a extrañar a alguien en cuanto imaginas cómo será su ausencia.')
  if(distancia&&(con('alegria')||fondo==='alegria'||fondo==='llanto'||con('llanto'))&&(con('llanto')||previo?.eje==='llanto'||con('pena')||doble))
   return responder('ausencia','Ah, también viene una despedida.', 'Ahora entiendo mejor por qué te conmovió tanto.')
+ if(con('llanto')&&fondo==='duelo'&&con('alegria'))
+  return responder('llanto','Qué bonito que en medio de las lágrimas también haya alegría.','','duelo')
  if(con('llanto')&&(con('alegria')||hay('hermosa hermoso preciosa precioso bello bella increible emotivo emotiva bonito bonita')))
   return responder('llanto','Qué momento tan intenso.',abre?'¿Qué sentiste cuando te salieron las lágrimas?':'A veces se junta tanto que salen las lágrimas.','alegria')
  const par=[...tiene].filter(e=>etiquetas[e])
- if(par.length===1&&etiquetas[fondo]&&fondo!==par[0]&&hay('pero tambien aunque ademas')&&!hay('ahora antes ya cambio sino realidad'))par.unshift(fondo)
+ if(par.length===1&&!negado&&!tercero&&etiquetas[fondo]&&fondo!==par[0]&&hay('pero tambien aunque ademas')&&!hay('ahora antes ya cambio sino realidad'))par.unshift(fondo)
  if(par.length>=2&&(doble||valida||con('alegria')||con('calma'))&&!a.ironia){
-  const matiz=e=>e==='temor'&&hay('nervios nerviosa nervioso')?'nervios':
-    e==='alegria'&&hay('orgullo orgulloso orgullosa')?'orgullo':etiquetas[e]
   const [uno,dos]=par.slice(-2)
+  if(par.includes('envidia')&&par.includes('alegria'))return responder('mezcla','Puedes alegrarte por alguien y desear algo así para ti también.','','envidia')
   return responder('mezcla',(valida?'Sí, se entiende. ':'')+'Puedes sentir '+matiz(uno)+' y '+matiz(dos)+' a la vez.','',dos)
  }
+ if(fondo==='envidia'&&con('alegria')&&!emocional)
+  return responder('mezcla','Se puede sentir envidia y alegrarse de corazón por alguien.','Una cosa no borra la otra.','envidia')
+ if(con('envidia'))return responder('envidia','Cuesta admitir que sientes '+matiz('envidia')+'.','Gracias por decirlo con tanta franqueza.')
  if(con('ausencia')&&relato){
   if(hay('enojo enojado enojada enfado enfadado enfadada rabia coraje')&&!con('ira'))
    return responder('ausencia','Ah, es la nostalgia.', 'A veces uno extraña cómo eran las cosas antes.')
@@ -198,10 +173,15 @@ export function acompanar73(c){
   return responder('ira','Y encima tener que defender cómo te sientes. Eso desgasta.')
  if(fondo==='ira'&&(retorica||hay('encima todavia colmo ademas faltaba remate'))&&!con('alegria')&&!con('calma'))
   return responder('ira',alternar('Uf, por si fuera poco.','Vaya manera de rematar el día.'),retorica?'Entiendo tu coraje.':'')
- if(con('ira')&&relato)return responder('ira',alternar('Uf, se nota el coraje.','Sí que da rabia.','Qué frustrante.'),abre?'¿Qué pasó?':'')
- if(fondo==='calma'&&costumbre&&(cuidado||hay('desde durante quedaba diario siempre llevaba turnos')))
+ if(con('ira')&&/\b(?:ni (?:siquiera )?(?:un |una )?(?:perdon|disculpa)|no (?:me pidio perdon|se disculpo)|sin (?:pedir )?disculpas)\b/.test(n))
+  return responder('ira','Qué frustrante que ni siquiera haya habido una disculpa.')
+ if(con('ira')&&/\b(?:lo que|es que|porque|cuando)\b/.test(n))
+  return responder('ira',alternar('Ah, ahí está lo que de verdad te molestó.','Entiendo por qué eso te da tanta rabia.'))
+ if(con('ira')&&relato)return responder('ira',alternar('Uf, se nota el coraje.','Sí que da rabia.','Qué frustrante.'),abre&&p.length<7?'¿Qué pasó?':'')
+ if(fondo==='calma'&&!emocional&&costumbre&&(cuidado||hay('turnos relevo pendiente')))
   return responder('fatiga','Con razón te vino tan bien ese respiro.', 'Estar pendiente tanto tiempo cansa.','calma')
- if(con('calma')&&relato)return responder('calma',descanso?'Qué alivio poder dormir así por fin.':'Qué bueno que hayas tenido ese respiro.')
+ if(con('calma')&&relato)return responder('calma',descanso?'Qué alivio poder dormir así por fin.':
+  alternar(hay('paz tranquilidad')?'Qué gusto disfrutar de esa tranquilidad.':'Qué bueno que hayas tenido ese respiro.','Se siente esa calma al leerte.','Me alegra que tengas ese ratito de paz.'))
  const valor=fondo==='valor'||con('valor')
  const nervios=con('temor')
  const pese=hay('aunque pese igual hasta incluso aun tampoco pero')||hay('no sin')&&hay('fui sali deje pare abandone rendi renuncie huir correr corriendo rendirme')
@@ -214,15 +194,19 @@ export function acompanar73(c){
   return responder('logro','¡Claro que cuenta!',valor?'Te atreviste a hacerlo a pesar de los nervios.':'Qué gusto que estés reconociendo lo que hiciste.')
  if(con('valor'))return responder('valor','¡Qué gusto que te animaras!',abre?'¿Cómo fue dar ese paso?':'')
  if(con('temor')&&con('logro'))return responder('logro','¡Lo conseguiste! Y tiene sentido que también te dé nervios.')
+ if(con('temor')&&hay('mas peor')&&hay('dicen dijeron insiste asegura aseguran repiten tranquilizar')&&!negado)
+  return responder('temor','Uf, escuchar eso parece aumentar tus nervios.')
  if(a.ironia&&!con('duelo'))return null
- if((con('logro')||logroInicial)&&!emocional){
+ if((con('logro')||logroInicial)&&!emocional&&!con('culpa')&&!con('ausencia')&&!con('calma')){
   if(hay('desde tras despues')&&hay('ruptura terminamos rompi divorcio separacion termine deje perdi')){
    return responder('cambio','Hacías algo por primera vez desde entonces.',abre?'¿Cómo se sintió para ti?':'Eso puede remover muchas cosas.')
   }
   if(doble&&hay('duro dura dificil dificilisimo complicado complicada exigente cuesta reto'))
    return responder('logro','¡Felicidades por dar ese paso!','Y sí, lo que viene suena exigente.')
-  const estreno=!modo.sinEco&&q.match(/\bmi\s+(primer(?:a)?\s+\p{L}{3,22})\b/iu)?.[1]
-  const inicio=estreno?'¡Tu '+estreno+'!':logroInicial?'¡Qué emoción esa primera vez!':'¡Felicidades!'
+  const estreno=!modo.sinEco&&logroInicial&&q.match(/\bmi\s+(primer(?:a)?\s+\p{L}{3,22})\b/iu)?.[1]
+  const inicio=alternar(estreno?'¡Tu '+estreno+'!':logroInicial?'¡Qué emoción esa primera vez!':'¡Felicidades!',
+   esfuerzo?'¡Valió la pena tanto esfuerzo!':'¡Eso merece celebrarse!','¡Qué gusto que lo hayas conseguido!')
+  if(esfuerzo||hay('intentos costo costado'))return responder('logro',inicio,'Con todo lo que te costó, qué gusto verlo hecho realidad.')
   return responder('logro',inicio,abre?'¿Cómo fue ese momento?':'')
  }
  if((con('alegria')||fondo==='logro'||fondo==='alegria')&&compartir&&!emocional)
@@ -235,11 +219,19 @@ export function acompanar73(c){
   if(hay('costar costo intentos tiempo esfuerzos meses años fin tardaba tarde tardo'))
    return responder('logro','Con todo lo que te costó, qué gusto que haya llegado el momento.')
  }
- if(con('alegria')&&hay('ella el ellos ellas')&&p.some((k,i)=>k==='por'&&['ella','el','ellos','ellas'].includes(p[i+1]))&&!emocional)return responder('alegria','Se nota cuánto te alegra que le vaya bien.',abre?'¿Y tú cómo llevas el cambio?':'')
- if(con('alegria')&&relato&&!emocional)return responder('alegria',alternar('¡Me da gusto por ti!','¡Qué bonito leerte así!'),abre&&!compartir&&!hay('no nada')?'¿Qué fue lo que más ilusión te hizo?':'')
+ if((fondo==='alegria'||fondo==='logro')&&!emocional&&hay('quedamos acordamos celebramos festejamos juntos juntas')&&hay('mañana hoy luego vamos tarde noche celebrar festejar'))
+  return responder('alegria','¡Y ya hay plan para disfrutarlo en compañía!')
+ if(con('alegria')&&hay('sonrisa sonrisita sonreir')&&!emocional)
+  return responder('alegria',alternar(humor?'Jajaja, qué gusto que te sacara una sonrisa.':'Qué gusto leerte con esa sonrisa.','¡Hasta se contagia la alegría!'))
+ if(con('alegria')&&hay('orgullo orgullosa orgulloso')&&!emocional)
+  return responder('alegria',alternar('Se nota ese orgullo al leerte.','Qué bonito que puedas disfrutarlo así.'))
+ if(con('alegria')&&/\bpor (?:ella|ellas|ellos|el)$/.test(n)&&!emocional)
+  return responder('alegria','Se nota cuánto te alegra que le vaya bien.')
+ if(con('alegria')&&relato&&!emocional)return responder('alegria',alternar('¡Me da gusto por ti!','¡Qué bonito leerte así!','Se te nota la ilusión.'),abre&&!compartir&&!hay('no nada porque cuando por al tanto hasta')&&p.length<8?'¿Qué fue lo que más ilusión te hizo?':'')
  if(con('temor')&&relato){
   if(c.meta&&c.costo||c.nuevaMeta||c.nuevoLimite)return null
-  return responder('temor',hay('nervios nervioso nerviosa temblaban temble')?'Uf, esos nervios se sienten en todo el cuerpo.':'Entiendo que te inquiete.',abre?'¿Qué es lo que más vueltas te da en la cabeza?':'')
+  return responder('temor',alternar(hay('nervios nervioso nerviosa temblaban temble nudo')?'Uf, esos nervios se sienten en todo el cuerpo.':'Entiendo que te inquiete.',
+   'Cuesta estar con esa preocupación.','Aquí estoy contigo.'),abre&&!hay('que porque cuando')?'¿Qué es lo que más vueltas te da en la cabeza?':'')
  }
  if(fondo==='anecdota'&&!emocional){
   if(humor)return responder('anecdota',alternar('Jajaja, ¡qué buena respuesta!','Jajaja, eso sí que no me lo esperaba.'))
@@ -255,13 +247,15 @@ export function acompanar73(c){
  }
  if(fondo==='fatiga'&&a.eco&&!hay('no ni'))return responder('fatiga','Y otra vez lo mismo. Con razón estás sin energía.')
  if(con('pena')&&relato){
-  const incierto=hay('no ni sin')&&hay('porque por razon motivo causa entender se idea explicacion')
-  return responder('pena',incierto?'Hay días en que se apaga el ánimo sin que sepas bien por qué.':'Siento que estés pasando por eso.',
-   incierto||!abre?'Te leo, sin prisa.':'¿Te dan ganas de hablar de lo que pasó?')
+  if(hay('bien orden perfecto genial')&&(hay('aunque pese')||/\b(?:aun asi|de todos modos|sin embargo)\b/.test(n)))
+   return responder('pena','A veces el ánimo sigue bajo aunque en apariencia todo vaya bien.')
+  const incierto=/\b(?:no (?:se|entiendo) (?:bien )?por que|sin (?:una? )?(?:razon|motivo|causa)|nada en particular)\b/.test(n)
+  return responder('pena',incierto?'Hay días en que se apaga el ánimo sin que sepas bien por qué.':alternar('Siento que estés pasando por eso.','Sí que pesa ese bajón.','Hay días en que el ánimo cuesta mucho levantarlo.'),
+   incierto||!abre?alternar('Te leo, sin prisa.','Aquí estoy contigo.',''):'¿Te dan ganas de hablar de lo que pasó?')
  }
  if(con('soledad')&&relato)return responder('soledad','Qué duro sentirse así de lejos de los demás.','Aquí te leo.')
- if(con('llanto')&&relato)return responder('llanto','Se ve que te removió mucho.',abre?'¿Qué te pasó por dentro?':'')
- if(con('golpe')&&relato)return responder('golpe','Uf, qué mal trago.',esfuerzo?'Y más con el tiempo que le dedicaste.':'')
+ if(con('llanto')&&relato)return responder('llanto',humor?'Se te salió la emoción entre risas y lágrimas.':'Se ve que te removió mucho.',abre&&!humor?'¿Qué te pasó por dentro?':'')
+ if(con('golpe')&&relato)return responder('golpe',hay('plantado plantada')?'Uf, qué coraje que te dejaran esperando.':alternar('Uf, qué mal trago.','Qué decepción.','Vaya golpe.'),esfuerzo?'Y más con el tiempo que le dedicaste.':'')
  if(con('culpa')&&relato)return responder('culpa','Cuesta hablar de algo que te pesa así.','Gracias por contármelo.')
  if(fondo&&(fondo==='pena'||fondo==='fatiga'||fondo==='pausa')){
   if(hay('cuesta imposible dificil ganas fuerzas esfuerzo energia agotador')&&hay('me sin ni hasta apenas poco nada'))

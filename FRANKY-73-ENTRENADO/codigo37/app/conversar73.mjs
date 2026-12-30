@@ -1,7 +1,10 @@
 // Conversación personal de la sesión manual. El aprendizaje explícito del
 // perfil permanece en voz24, memoria28 y experiencia67.
 import {clasificarRelato73,anecdota73} from './anecdota73.mjs'
-import {acompanar73} from './acompanar73.mjs'
+import {cierre73} from './despedir73.mjs'
+import {compartir73,narrable73,despedidaPersonal73,consultaApodo73} from './compartir73.mjs'
+import {continuidadVoz73} from './continuidadVoz73.mjs'
+import {acompanar73,matiz73} from './acompanar73.mjs'
 import {opinar73,pideOpinion73} from './opinar73.mjs'
 import {imaginarCharla73,pideJuego73} from './imaginarCharla73.mjs'
 import {acto73} from './actosCharla73.mjs'
@@ -75,6 +78,8 @@ function determinar(q,n,a,d,s){
  // Turnos dirigidos al interlocutor. La reciprocidad puede coexistir con
  // una noticia o una emoción que también requiere respuesta.
  if(corta&&hay('te')&&hay('llamas')&&pregunta)return 'nombre'
+ if(p.length<=6&&hay('cuentas novedades nuevo')&&hay('que tu')&&(!hay('nuevo')||hay('de hay'))&&
+  !hay('cuantas cuanto como quien por donde sabes significa cuenta'))return 'bienestar'
  if((hay('como tal')&&hay('estas vas andas encuentras fue va')||hay('que')&&hay('haces hiciste')&&p.length<=4)&&
    !hay('mi me nosotros lo eso antes dijiste')&&(corta||hay('hola saludos'))||
     corta&&hay('bien')&&hay('todo todos')&&p.length<4&&pregunta)return 'bienestar'
@@ -163,8 +168,8 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
       !/[?¿\p{Cc}\p{Cf}]/u.test(q)&&!reservado24(q)&&!sinRegistro45(q)&&!confidencial.test(n)&&
       !olvidar.test(n)&&!control.test(n)&&!protegido.test(n)&&['escucha23','escucha24','animo23','relato23','superior','especialidad'].includes(ruta)){
     const a=leerAfecto73(q)
-    if(a.hay('gracias agradezco'))return 'Gracias a ti por contármelo.'
-    if((a.malo||a.bueno)&&!a.ironia){
+    if(a.hay('gracias agradezco')&&!a.ironia&&!a.hay('dijo dio das dicen dieron pone puso como genio sarcasmo'))return 'Gracias a ti por contármelo.'
+    if((a.malo||a.bueno||matiz73(q))&&!a.ironia){
      const modo={preguntas:false,escucha:true,corto:true,sinEco:true}
      const turno={q,a,modo,persona:false,historia:[],h:{},tipo:a.malo?'animo':'alegria'}
      return acompanar73(turno)??intervencion73(turno)
@@ -189,7 +194,13 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
   const postura=!renueva&&pideOpinion73(q,c,ultimo)
   const juego=pideJuego73(q,c,ultimo)
   const rasgo=clasificarRelato73(q,c,ultimo)
-  const coloquial=rasgo.social&&!hay('plural singular sujeto objeto imperativo participio infinitivo adjetivo pronombre pronombres conjuga conjugar verbo oracion sintaxis articulo traducir ordena calcula formula condicion premisa supongamos debo ejemplos experimento afirmacion evidencia estrategia informacion inventario capacidad tarea opciones diferencias certeza problema inventa')
+  const pideEscucha=hay('escuches escuchara oyera oiga escuche leas escuchen oigan')&&hay('necesito quiero gustaria queria pido basta')&&hay('solo solamente nomas alguien me')&&!hay('nunca no tampoco nadie')
+  if(pideEscucha){rasgo.prefiere=true;rasgo.consejo=true}
+  const fin=cierre73(q,historia)
+  rasgo.cierra=fin.cerrar
+  const vivido=!/[¿?]/u.test(q)&&narrable73(c,ultimo)
+  const emocional=matiz73(q)
+  const coloquial=(rasgo.social||vivido||emocional)&&!hay('plural singular sujeto objeto imperativo participio infinitivo adjetivo pronombre pronombres conjuga conjugar verbo oracion sintaxis articulo traducir ordena calcula formula condicion premisa supongamos debo ejemplos experimento afirmacion evidencia estrategia informacion inventario capacidad tarea opciones diferencias certeza problema inventa')
   if(!ruta&&/^me llamo [\p{L}'-]+$/iu.test(n))modo.nombre=cap23(n.split(' ').at(-1))
   const directo=n.startsWith('me llamo ')&&p.length>4&&hay('y pero aunque')
   const nombre=directo?q.match(/\bme llamo +([\p{L}'-]+)/iu)?.[1]:''
@@ -199,20 +210,26 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
   if(protegido.test(n)||control.test(n)&&!hay('significa significaba')||!directo&&!postura&&!juego&&/^(?:hola )?(?:soy |me llamo |me dicen |dime |mi nombre |me puedes llamar )/u.test(n)&&p.length<6||
      /(?:^| )(?:es un|es una|significa|se refiere a|quiere decir|definicion de|define|ejemplos de|cuando digo|llamo a)(?: |$)/u.test(n)&&!hay('cuando metafora metaforico metaforicamente')&&!(coloquial&&p.length>=9&&hay('nombre llamo llama mi me'))||
      /^(?:borra|deshaz|olvida) /u.test(n))return null
-  if(/(?:\d\s*[-+×=÷*/]|\d\s*%|->|=>|→|[{}[\]]|^\/)/u.test(q)||/^(?:si |supongamos |segun |cuantos |cuantas |hay |ejemplos |asocia |estudia |en el cuento |en la historia |en el relato |en la escena )/u.test(n)&&!hay('yo mi me siento')&&!postura&&!juego)return null
+  if(/(?:\d\s*[-+×=÷*/]|\d\s*%|->|=>|→|[{}[\]]|^\/)/u.test(q)||/^(?:si |supongamos |segun |cuantos |cuantas |hay |ejemplos |asocia |estudia |en el cuento |en la historia |en el relato |en la escena )/u.test(n)&&!hay('yo mi me siento')&&!postura&&!juego&&!(vivido&&(p[0]==='hay'||/^sí\b|^sí[, ]/iu.test(q))))return null
   const d=acto73(q,ultimo?.acto)
   let tipo=determinar(q,n,c,d,historia)
+  if(emocional&&tipo==='vida'&&!hay('tu ti usted'))tipo='animo'
   if(ultimo&&p[0]==='y'&&p.length<=3&&hay('yo tu'))tipo='reciproco'
   if(ruta==='bienestar23')tipo='bienestar'
   if(coloquial&&!/[¿?]/u.test(q)&&p.length>=6&&!hay('corrijo mal perdon no sino decir referia equivocaste equivocado malentendido error opinas opina harias recomiendas sugieres haria aconsejas piensas cuentame eliges crees')&&['tarea','otro','rectifica','opinion','acuerdo','rechazo','identidad','idea','memoria'].includes(tipo))tipo='relato'
-  if(rasgo.cierra&&p.length>3)tipo='despedida'
-  if(ultimo&&tipo==='retoma'&&coloquial&&!rasgo.retoma&&!hay('hablamos acuerdas recuerdas sigamos antes anterior volver volvamos'))tipo='relato'
+  if(rasgo.cierra)tipo='despedida'
+  else if(tipo==='despedida'||tipo==='agradece'&&p.length>3&&!hay('gracias agradezco agradecido agradecida agradezco'))tipo='relato'
+  if(vivido&&rasgo.retoma&&p.length>=7&&!hay('recuerdas recuerdame resumen acuerdas dime'))tipo='relato'
+  if(tipo==='retoma'&&coloquial&&!rasgo.retoma&&!hay('hablamos acuerdas recuerdas sigamos antes anterior volver volvamos'))tipo='relato'
   if(ruta==='opinar23'&&hay('digo escribo respondo contesto')&&hay('le les'))return null
   if(ruta==='escucha23'&&!postura&&!juego&&hay('hablar platicar contar contarte escucha escuchar')&&!hay('consejo consejos'))return null
   if(ultimo&&hay('mi mis')&&hay('nombre llama llamaba apodo donde quien')&&/[?¿]/u.test(q)&&!hay('crees parece opinas gusta tal'))tipo='memoria'
+  const presentaNombre=vivido&&hay('le les')&&hay('decimos apodamos dice bautizamos llamamos dicen llaman')&&!hay('que como por decir no si nunca')
+  if(presentaNombre)tipo='relato'
   const memoria=tipo==='memoria'||tipo==='retoma'||ultimo&&p[0]==='y'&&hay('mi mis')&&p.length<6||hay('mi mis')&&/[?¿]/u.test(q)&&!hay('opinas tal gusto crees')&&hay('llama llamaba donde quien tengo nombre color gusta soy')
-  const interpelacion=renueva||postura||juego||rasgo.prefiere||rasgo.cierra||['nombre','bienestar','personal','preferencia','interaccion','reciproco','lectura','vida','peticion','abre','iniciativa','propia'].includes(tipo)
   const pide=/[?¿]/u.test(q)
+  const apodo=pide&&!modo.sinEco&&!juego&&(!postura||hay('decimos nombre llamamos apodo como'))?consultaApodo73(q,historia):null
+  const interpelacion=!!apodo||emocional||renueva||postura||juego||rasgo.prefiere||rasgo.cierra||['nombre','bienestar','personal','preferencia','interaccion','reciproco','lectura','vida','peticion','abre','iniciativa','propia'].includes(tipo)
   const especializada=p.some(k=>consultaEspecial.has(k))&&pide
   if(via==='auto'){
    // Preservar una respuesta concreta de la escena, el plan o un vínculo.
@@ -226,7 +243,7 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
    if(pide&&especializada&&!interpelacion&&!['opinion','idea','memoria'].includes(tipo))return null
    if(hay('cuando siempre')&&hay('suelo ayuda sirve acostumbro funciona')||hay('hipotesis habitual asociaciones motivos habito costumbre regla contiene equivalencia')||
      hay('porque ayuda sirve solia')&&hay('ayudo sirvio')&&!ultimo&&!c.risa)return null
-   if(!postura&&!juego&&/^(?:cada |tengo (?:un[ao]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|[0-9]+) |por cada )/u.test(n)&&!c.malo&&!ultimo&&d.tipo!=='alegria')return null
+   if(!postura&&!juego&&/^(?:cada |tengo (?:un[ao]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|[0-9]+) |por cada )/u.test(n)&&!c.malo&&!ultimo&&d.tipo!=='alegria'&&!(vivido&&p.length>7&&!hay('llama llamo nombre tengoque')))return null
   }
   const tecnico=tareas.has(n.split(' ')[0])&&!['propia','memoria','razon'].includes(tipo)
   if(tecnico&&!juego&&!postura||!interpelacion&&!coloquial&&!memoria&&!hay('mi mis')&&tipo!=='limite'&&d.tipo==='tarea'&&d.confianza>.72&&!['preferencia','interaccion','reciproco','lectura','vida','peticion','abre'].includes(tipo)&&!c.malo&&!c.bueno)return null
@@ -245,10 +262,11 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
   }
   if(rasgo.consejo)modo.escucha=true
   if(!guardar&&rasgo.prefiere&&(rasgo.pregunta||rasgo.consejo))guardar=rasgo.pregunta?'Claro, te leo sin hacerte preguntas.':'Te escucho. Puedes contármelo como te salga.'
-  const aviso=guardar&&(renueva||!c.malo&&!c.bueno||p.length<10||rasgo.prefiere)&&(!postura||rasgo.prefiere)
+  const aviso=guardar&&!rasgo.cierra&&(renueva||!c.malo&&!c.bueno||p.length<10||rasgo.prefiere)&&(!postura||rasgo.prefiere)
   const intencion=aviso?'preferencia':tipo
-  const uso=!aviso&&!['propia','memoria'].includes(tipo)?lengua.turno(q,ultimo?.q||''):null
+  const uso=!aviso&&!apodo&&!rasgo.cierra&&!['propia','memoria'].includes(tipo)?lengua.turno(q,ultimo?.q||''):null
   const seRefiere=referente73(q,historia)
+  let trama=null
   function responder(t,origen,x={}){
    if(!t||typeof t!=='string')return null
    let r=t.trim()
@@ -256,7 +274,7 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
    if(!r)return null
    if(modo.corto&&r.length>148)r=fin23(literal73(r.split(/(?<=[.!?])\s+/u)[0],140))
    const item={q,r,acto:d.tipo,tipo:intencion,origen,u:huellaTurno73(q),v:huellaTurno73(r),a:c,marco:x.marco,h:{tema:x.h?.tema},eleccion:x.eleccion,
-    persona:!!x.persona,escena:x.escena,postura:x.postura,juego:x.juego,afecto:x.afecto}
+    persona:!!x.persona,relato:trama?.escena,escena:x.escena,postura:x.postura,juego:x.juego,afecto:x.afecto}
    historia.push(item)
    if(historia.length>16)historia.shift()
    diagnostico={acto:d.tipo,confianzaActo:+d.confianza.toFixed(3),decision:intencion,origen,
@@ -293,10 +311,30 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
    if(!pide)interactua.h=hilo.turno(q,tipo==='rectifica'?'relato':tipo)
    return responder(r,interactua.juego?'imaginación':interactua.postura?'postura':'afecto',interactua)
   }
-  if(rasgo.cierra)return responder(intervencion73({...interactua,tipo:'despedida'}),'despedida')
+  if(rasgo.cierra)return responder(despedidaPersonal73(interactua,intervencion73({...interactua,tipo:'despedida'})),'despedida')
+  if(apodo)return responder(apodo,'apodo')
+  if(ultimo&&p.length<=5&&hay('como que decir explicas')&&hay('asi quieres refieres eso')&&pide&&modo.escucha){
+   return responder('Quería decir que puedes hablar de lo que te pasa sin que yo intente darte una solución.','aclaración')
+  }
+  if(pide&&postura&&!modo.escucha&&!['nombre','memoria','propia','peticion'].includes(tipo)){
+   const posicion=opinar73(interactua)
+   if(posicion)return actuar(posicion)
+  }
   const reserva=memoria&&!postura&&!juego||['propia','peticion','lectura','interaccion','desacuerdo','nombre','vida','bienestar','abre'].includes(tipo)
+  // La memoria del relato también se actualiza cuando gana otra voz.
+  const narracion=vivido&&!memoria&&!reserva&&!postura&&!juego&&!rasgo.prefiere&&
+   !hay('llamo llama llamaba nombre adopte bautice puse deseo quiero necesito preocupa preferiria planeo cuesta temo limite entiendes entiendas corrijo prefiero intento equivocaste deseo intento')&&
+   !['cambio','lectura','saludo','intencion','iniciativa','desacuerdo','opcion'].includes(tipo)
+  if(narracion||presentaNombre&&!rasgo.prefiere)trama=compartir73(interactua)
+  const nueva=trama?.elegida
+  const contestarRelato=()=>{
+   interactua.h=hilo.turno(q,'relato')
+   return responder(nueva.texto,'relato personal',interactua)
+  }
   if(!reserva){
-   const acompana=(c.risa&&!pide&&!ultimo?.juego&&p.length>=5||modo.escucha||ultimo?.afecto&&pide)&&acompanar73(interactua)
+   if(nueva&&!emocional&&nueva.valor>=1.38&&!modo.escucha)return contestarRelato()
+   const finalidad=!pide?extraerMeta73(q):{}
+   const acompana=(modo.escucha||!finalidad.costo&&!finalidad.evita)&&(emocional||c.risa&&!pide&&!ultimo?.juego&&p.length>=5||modo.escucha||ultimo?.afecto&&pide)&&acompanar73(interactua)
    if(acompana)return actuar(acompana)
    const juegoLibre=juego&&imaginarCharla73(interactua)
    if(juegoLibre)return actuar(juegoLibre)
@@ -304,9 +342,9 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
     const posicion=opinar73(interactua)
     if(posicion)return actuar(posicion)
    }
-   const finalidad=!pide?extraerMeta73(q):{}
    const afecto=!finalidad.costo&&!finalidad.evita&&!hay('bautice llamo llama llamaba')&&acompanar73(interactua)
    if(afecto)return actuar(afecto)
+   if(nueva&&nueva.valor>=1.1&&!emocional)return contestarRelato()
   }
   const social=sociales.has(d.tipo)&&d.confianza>=.38
   const personal=(coloquial||tipo==='relato'||p.some(x=>pronombres.has(x)))&&!hay('cuanto cuantos cuanta cuantas calcula tengoque')
@@ -325,6 +363,11 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
   if(nombreActual&&esPregunta&&hay('yo mi me')&&(hay('llamo llamaba')&&hay('me')||p.at(-1)==='nombre'&&p.at(-2)==='mi'))return responder('Te llamas '+nombreActual+'.','nombre')
   if(tipo==='nombre')return responder('Soy FRANKY.','nombre')
   if(tipo==='bienestar'){
+   if(hay('cuentas novedades nuevo')&&p.length<7){
+    const t=anterior?.relato?.temas?.find(t=>t.persona)??anterior?.relato?.temas?.[0]
+    const detalle=t&&!modo.sinEco?' Me quedé con curiosidad por lo '+(t.texto.startsWith('el ')?'del '+t.texto.slice(3):'de '+t.texto)+'.':''
+    return responder((modo.informal?'Aquí ando, con ganas de echar plática.':'Aquí estoy, disfrutando de la charla.')+(detalle||(!modo.preguntas?'':' ¿Qué tal va tu día?')),'bienestar')
+   }
    const vivencia=hay('hiciste haces fue')
    const detalle=anterior&&!modo.sinEco?' Me quedé pensando en '+cita(anterior.a.frase)+'.':ultimo?.r.includes('?')?'':' ¿Y tú cómo vas?'
    return responder((vivencia?'Mi día aquí empieza cuando me escribes.':modo.informal?'Aquí ando, con ganas de platicar.':'Aquí estoy, a gusto charlando contigo.')+detalle,'bienestar')
@@ -375,9 +418,12 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
   }
   if(memoria&&esPregunta||esPregunta&&d.tipo==='tarea'&&hay('quien donde cuando cual')&&!interpelacion)return null
   if(!especial&&esPregunta&&!['saludo','animo','opinion','idea','escucha','razon','alegria','broma'].includes(tipo)&&!continuacion)return null
+  const inciso=vivido&&!pide&&(/^(?:por cierto|a proposito|cambiando de tema)\b/.test(n))
+  if(inciso)tipo='cambio'
   if(tipo==='cambio'){
    modo.escucha=false;proposito={meta:'',costo:'',evita:''};acciones=null
-   if(!marco73(q)&&p.length<6)tipo='iniciativa'
+   if(!marco73(q)&&p.length<6&&!inciso)tipo='iniciativa'
+   if(inciso&&!lectura.tema&&p.length>=4)return responder(modo.preguntas?'Ah, cuéntame. ¿Cómo te va con eso?':'Ah, te sigo. Cuéntame más si quieres.','cambio',{persona:true})
   }
   if(tipo==='rechazo'&&(hay('mal entendiste entiendes decir queria eso nada hablo')||d.confianza>.71)&&ultimo){
    if(hay('tema otro cosa'))tipo='iniciativa'
@@ -410,6 +456,9 @@ export function crearConversacion73(perfil,guardar,{estado,ejemplos}={}){
    ...proposito,persona:!esPregunta&&(p.length>3||['animo','relato','alegria','escucha','broma'].includes(tipo))}
   const relato=anecdota73(x)
   const r=relato??intervencion73(x)
+  if(nueva&&!emocional&&(!c.malo&&!c.bueno||c.risa)&&
+    (!r||nueva.valor>.52+continuidadVoz73(q,r,historia)||historia.some(t=>t.r===r)&&nueva.valor>.3))
+   return responder(nueva.texto,'relato personal',x)
   return responder(r,relato?'anécdota':'conversación',x)
  }
  return {turno,reset}
