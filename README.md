@@ -2,9 +2,9 @@
 
 ## FRANKY IA 73 · Genesis entrenado
 
-[Instalador para Termux y Linux](FRANKY-73-ENTRENADO.sh) · [Código y pruebas](FRANKY-73-ENTRENADO.zip) · [Guía](FRANKY-73-ENTRENADO/README.md) · [Informe](FRANKY-73-ENTRENADO/CONTEXTO.md) · [Inventario](FRANKY-73-ENTRENADO/Pruebas73/entrenamiento/habilidades.csv) · [SHA-256](FRANKY-73-ENTRENADO.sha256)
+[Instalador para Termux y Linux](FRANKY-73-ENTRENADO.sh) · [Código y pruebas](FRANKY-73-ENTRENADO.zip) · [Guía](FRANKY-73-ENTRENADO/README.md) · [Informe](FRANKY-73-ENTRENADO/ESTRUCTURA.md) · [Inventario](FRANKY-73-ENTRENADO/Pruebas73/entrenamiento/habilidades.csv) · [SHA-256](FRANKY-73-ENTRENADO.sha256)
 
-Esta actualización continúa `b05da5c` en la misma carpeta. Incorpora un selector de atributos entrenado en local, seguimiento de aclaraciones, composición de relaciones y transiciones en relatos. El [informe](FRANKY-73-ENTRENADO/CONTEXTO.md) distingue las pruebas abiertas de la [primera ronda independiente](FRANKY-73-ENTRENADO/Pruebas73/examen4/) y la [evaluación final](FRANKY-73-ENTRENADO/Pruebas73/examen5/). Incluye [instrucciones para reproducir los resultados](FRANKY-73-ENTRENADO/Laboratorio73/contexto/LEEME.md). La conversación libre aún produce conclusiones sin evidencia.
+Esta actualización continúa `82c3b73`. El motor local aprende relaciones a partir de ejemplos, compara hipótesis, usa experimentos para distinguirlas y transfiere reglas entre grafos. Incorpora calibración de confianza y pruebas de conservación del perfil. El [informe](FRANKY-73-ENTRENADO/ESTRUCTURA.md) separa el entrenamiento de la [primera evaluación](FRANKY-73-ENTRENADO/Pruebas73/examen6/) y la [evaluación final](FRANKY-73-ENTRENADO/Pruebas73/examen7/). Hay [instrucciones de reproducción](FRANKY-73-ENTRENADO/Laboratorio73/estructura/LEEME.md) y ejemplos para experimentar desde el chat.
 
 ## FRANKY IA 73 · Genesis
 

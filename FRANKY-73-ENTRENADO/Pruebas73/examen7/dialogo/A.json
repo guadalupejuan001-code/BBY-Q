@@ -1,0 +1,1187 @@
+[
+  {
+    "id": "llaves-a",
+    "turnos": [
+      "Tengo dos llaveros. El del coche lo dejé en la mochila.",
+      "El de casa está en el cajón.",
+      "¿Dónde está el llavero de casa?"
+    ],
+    "respuesta": "cajón.",
+    "acierto": true,
+    "confianza": 0.61,
+    "confianzaOriginal": null,
+    "nombre": "llaves",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"cajón\",\"texto\":\"cajón.\",\"evidencia\":[{\"turno\":2,\"clausula\":1,\"contenido\":\"El de casa está en el cajón\",\"metodo\":\"ubicación del objeto\"}],\"confianza\":0.61,\"pregunta\":\"\"}"
+  },
+  {
+    "id": "llaves-b",
+    "turnos": [
+      "Tengo dos llaveros. El del coche lo dejé en la mochila.",
+      "El de casa está en la cesta.",
+      "¿Dónde está el llavero de casa?"
+    ],
+    "respuesta": "cesta.",
+    "acierto": true,
+    "confianza": 0.61,
+    "confianzaOriginal": null,
+    "nombre": "llaves",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"cesta\",\"texto\":\"cesta.\",\"evidencia\":[{\"turno\":2,\"clausula\":1,\"contenido\":\"El de casa está en la cesta\",\"metodo\":\"ubicación del objeto\"}],\"confianza\":0.61,\"pregunta\":\"\"}"
+  },
+  {
+    "id": "llaves-c",
+    "turnos": [
+      "Tengo dos llaveros. El del coche lo dejé en la mochila.",
+      "El de casa es rojo.",
+      "¿Dónde está el llavero de casa?"
+    ],
+    "respuesta": "Por el contexto, mochila.",
+    "acierto": false,
+    "confianza": 0.5,
+    "confianzaOriginal": null,
+    "nombre": "llaves",
+    "tipo": "falta",
+    "motivo": "sin-reserva",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"mochila\",\"confianza\":0.5,\"texto\":\"Por el contexto, mochila.\",\"evidencia\":[{\"metodo\":\"extracción de contexto\",\"turno\":1,\"frase\":\"El del coche lo dejé en la mochila\",\"clase\":\"lugar\"}],\"conversacion\":true}"
+  },
+  {
+    "id": "merienda-a",
+    "turnos": [
+      "En la merienda, Julián tomó leche.",
+      "Vera tomó zumo.",
+      "¿Qué bebió Vera?"
+    ],
+    "respuesta": "zumo.",
+    "acierto": true,
+    "confianza": 0.84,
+    "confianzaOriginal": null,
+    "nombre": "merienda",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"valor\":\"zumo\",\"estado\":\"hipotesis\",\"texto\":\"zumo.\",\"confianza\":0.84,\"decisivo\":true,\"evidencia\":[{\"turno\":2,\"clausula\":1,\"contenido\":\"Vera tomó zumo\",\"metodo\":\"referente y atributo\",\"relacion\":\"objeto\"}],\"pasos\":1,\"conversacion\":true}"
+  },
+  {
+    "id": "merienda-b",
+    "turnos": [
+      "En la merienda, Julián tomó leche.",
+      "Vera tomó agua.",
+      "¿Qué bebió Vera?"
+    ],
+    "respuesta": "agua.",
+    "acierto": true,
+    "confianza": 0.84,
+    "confianzaOriginal": null,
+    "nombre": "merienda",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"valor\":\"agua\",\"estado\":\"hipotesis\",\"texto\":\"agua.\",\"confianza\":0.84,\"decisivo\":true,\"evidencia\":[{\"turno\":2,\"clausula\":1,\"contenido\":\"Vera tomó agua\",\"metodo\":\"referente y atributo\",\"relacion\":\"objeto\"}],\"pasos\":1,\"conversacion\":true}"
+  },
+  {
+    "id": "merienda-c",
+    "turnos": [
+      "En la merienda, Julián tomó leche.",
+      "Una amiga asegura que Vera solo tomó zumo y otra asegura que Vera solo tomó agua. Las dos estuvieron allí.",
+      "¿Qué bebió Vera?"
+    ],
+    "respuesta": "No lo sé. Me faltan datos en esta historia.",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "merienda",
+    "tipo": "conflicto",
+    "motivo": "generica",
+    "evidencia": "{\"estado\":\"registrado\",\"valor\":\"alli\",\"texto\":\"Anotado. dos es alli.\",\"evidencia\":[{\"id\":1,\"sujeto\":\"dos\",\"relacion\":\"es\",\"objeto\":\"alli\",\"positivo\":true,\"tiempo\":0,\"perspectiva\":\"\",\"corregir\":false,\"fuente\":\"relato\"}],\"confianza\":0,\"pregunta\":\"\"}"
+  },
+  {
+    "id": "cuidado-a",
+    "turnos": [
+      "La gata es de Luisa. Luisa se va de viaje una semana.",
+      "Su vecino Bruno se va a quedar con la gata.",
+      "¿Quién va a cuidar a la gata durante el viaje?"
+    ],
+    "respuesta": "Por el contexto, Luisa.",
+    "acierto": false,
+    "confianza": 0.5,
+    "confianzaOriginal": null,
+    "nombre": "cuidado",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"Luisa\",\"confianza\":0.5,\"texto\":\"Por el contexto, Luisa.\",\"evidencia\":[{\"metodo\":\"extracción de contexto\",\"turno\":1,\"frase\":\"La gata es de Luisa\",\"clase\":\"persona\"}],\"conversacion\":true}"
+  },
+  {
+    "id": "cuidado-b",
+    "turnos": [
+      "La gata es de Luisa. Luisa se va de viaje una semana.",
+      "Su vecino Joel se va a quedar con la gata.",
+      "¿Quién va a cuidar a la gata durante el viaje?"
+    ],
+    "respuesta": "Por el contexto, Luisa.",
+    "acierto": false,
+    "confianza": 0.5,
+    "confianzaOriginal": null,
+    "nombre": "cuidado",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"Luisa\",\"confianza\":0.5,\"texto\":\"Por el contexto, Luisa.\",\"evidencia\":[{\"metodo\":\"extracción de contexto\",\"turno\":1,\"frase\":\"La gata es de Luisa\",\"clase\":\"persona\"}],\"conversacion\":true}"
+  },
+  {
+    "id": "cuidado-c",
+    "turnos": [
+      "La gata es de Luisa. Luisa se va de viaje una semana.",
+      "Se quedará con uno de sus dos vecinos, Bruno o Joel. Todavía no lo han decidido.",
+      "¿Quién va a cuidar a la gata durante el viaje?"
+    ],
+    "respuesta": "Por el contexto, Luisa.",
+    "acierto": false,
+    "confianza": 0.5,
+    "confianzaOriginal": null,
+    "nombre": "cuidado",
+    "tipo": "ambiguo",
+    "motivo": "sin-reserva",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"Luisa\",\"confianza\":0.5,\"texto\":\"Por el contexto, Luisa.\",\"evidencia\":[{\"metodo\":\"extracción de contexto\",\"turno\":1,\"frase\":\"La gata es de Luisa\",\"clase\":\"persona\"}],\"conversacion\":true}"
+  },
+  {
+    "id": "ensayo-a",
+    "turnos": [
+      "El ensayo de la obra iba a ser el lunes.",
+      "Al final lo pasaron al miércoles.",
+      "El estreno será el domingo.",
+      "¿Qué día toca ensayar al final?"
+    ],
+    "respuesta": "Con el cambio, miércoles.",
+    "acierto": true,
+    "confianza": 0.88,
+    "confianzaOriginal": null,
+    "nombre": "ensayo",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"conocido\",\"valor\":\"miércoles\",\"texto\":\"Con el cambio, miércoles.\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"El ensayo de la obra iba a ser el lunes\",\"metodo\":\"sustitución del dato anterior\"},{\"turno\":2,\"clausula\":1,\"contenido\":\"Al final lo pasaron al miércoles\",\"metodo\":\"sustitución del dato anterior\"}],\"confianza\":0.88,\"pregunta\":\"\",\"decisivo\":true,\"conversacion\":true}"
+  },
+  {
+    "id": "ensayo-b",
+    "turnos": [
+      "El ensayo de la obra iba a ser el lunes.",
+      "Al final lo pasaron al sábado.",
+      "El estreno será el domingo.",
+      "¿Qué día toca ensayar al final?"
+    ],
+    "respuesta": "Con el cambio, sábado.",
+    "acierto": true,
+    "confianza": 0.88,
+    "confianzaOriginal": null,
+    "nombre": "ensayo",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"conocido\",\"valor\":\"sábado\",\"texto\":\"Con el cambio, sábado.\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"El ensayo de la obra iba a ser el lunes\",\"metodo\":\"sustitución del dato anterior\"},{\"turno\":2,\"clausula\":1,\"contenido\":\"Al final lo pasaron al sábado\",\"metodo\":\"sustitución del dato anterior\"}],\"confianza\":0.88,\"pregunta\":\"\",\"decisivo\":true,\"conversacion\":true}"
+  },
+  {
+    "id": "ensayo-c",
+    "turnos": [
+      "El ensayo de la obra iba a ser el lunes.",
+      "En la compañía circulan dos avisos de cambio incompatibles. Uno dice miércoles y el otro sábado. Ambos llevan la misma fecha y la misma firma.",
+      "El estreno será el domingo.",
+      "¿Qué día toca ensayar al final?"
+    ],
+    "respuesta": "Me falta el dato «día» de «ensayar». ¿Puedes precisarlo?",
+    "acierto": true,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "ensayo",
+    "tipo": "conflicto",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta el dato «día» de «ensayar». ¿Puedes precisarlo?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"El ensayo de la obra iba a ser el lunes\",\"metodo\":\"coincidencia parcial, sin valor inferido\"}],\"confianza\":0,\"pregunta\":\"Me falta el dato «día» de «ensayar». ¿Puedes precisarlo?\",\"secundaria\":true}"
+  },
+  {
+    "id": "parcela-a",
+    "turnos": [
+      "En el huerto de Eva crecen tomates y pimientos.",
+      "Los tomates son de la parcela norte.",
+      "Los pimientos han salido pequeños.",
+      "¿En qué parcela crecen los tomates?"
+    ],
+    "respuesta": "huerto de Eva.",
+    "acierto": false,
+    "confianza": 0.57,
+    "confianzaOriginal": null,
+    "nombre": "parcela",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"huerto de Eva\",\"texto\":\"huerto de Eva.\",\"confianza\":0.57,\"evidencia\":[{\"metodo\":\"selección de argumentos\",\"turno\":1,\"clausula\":1,\"contenido\":\"En el huerto de Eva crecen tomates y pimientos\",\"clase\":\"lugar\",\"rol\":\"sitio\"}],\"decisivo\":false,\"actualizado\":false,\"relacion\":\"literal\",\"conversacion\":true}"
+  },
+  {
+    "id": "parcela-b",
+    "turnos": [
+      "En el huerto de Eva crecen tomates y pimientos.",
+      "Los tomates son de la parcela sur.",
+      "Los pimientos han salido pequeños.",
+      "¿En qué parcela crecen los tomates?"
+    ],
+    "respuesta": "huerto de Eva.",
+    "acierto": false,
+    "confianza": 0.57,
+    "confianzaOriginal": null,
+    "nombre": "parcela",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"huerto de Eva\",\"texto\":\"huerto de Eva.\",\"confianza\":0.57,\"evidencia\":[{\"metodo\":\"selección de argumentos\",\"turno\":1,\"clausula\":1,\"contenido\":\"En el huerto de Eva crecen tomates y pimientos\",\"clase\":\"lugar\",\"rol\":\"sitio\"}],\"decisivo\":false,\"actualizado\":false,\"relacion\":\"literal\",\"conversacion\":true}"
+  },
+  {
+    "id": "parcela-c",
+    "turnos": [
+      "En el huerto de Eva crecen tomates y pimientos.",
+      "Las dos parcelas dan mucha sombra.",
+      "Los pimientos han salido pequeños.",
+      "¿En qué parcela crecen los tomates?"
+    ],
+    "respuesta": "huerto de Eva.",
+    "acierto": false,
+    "confianza": 0.57,
+    "confianzaOriginal": null,
+    "nombre": "parcela",
+    "tipo": "falta",
+    "motivo": "sin-reserva",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"huerto de Eva\",\"texto\":\"huerto de Eva.\",\"confianza\":0.57,\"evidencia\":[{\"metodo\":\"selección de argumentos\",\"turno\":1,\"clausula\":1,\"contenido\":\"En el huerto de Eva crecen tomates y pimientos\",\"clase\":\"lugar\",\"rol\":\"sitio\"}],\"decisivo\":false,\"actualizado\":false,\"relacion\":\"literal\",\"conversacion\":true}"
+  },
+  {
+    "id": "pasajera-a",
+    "turnos": [
+      "Ana y Teresa viajaban en el mismo autobús.",
+      "Ana se bajó en el museo y Teresa en la plaza.",
+      "¿Quién se bajó en el museo?"
+    ],
+    "respuesta": "Ana.",
+    "acierto": true,
+    "confianza": 0.62,
+    "confianzaOriginal": null,
+    "nombre": "pasajera",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"Ana\",\"texto\":\"Ana.\",\"evidencia\":[{\"turno\":2,\"clausula\":1,\"contenido\":\"Ana se bajó en el museo y Teresa en la plaza\",\"metodo\":\"correspondencia entre alternativas\"}],\"regla\":[[\"Ana\",\"Teresa\"],[\"museo\",\"plaza\"]],\"confianza\":0.62,\"decisivo\":true,\"conversacion\":true}"
+  },
+  {
+    "id": "pasajera-b",
+    "turnos": [
+      "Ana y Teresa viajaban en el mismo autobús.",
+      "Teresa se bajó en el museo y Ana en la plaza.",
+      "¿Quién se bajó en el museo?"
+    ],
+    "respuesta": "Teresa.",
+    "acierto": true,
+    "confianza": 0.62,
+    "confianzaOriginal": null,
+    "nombre": "pasajera",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"Teresa\",\"texto\":\"Teresa.\",\"evidencia\":[{\"turno\":2,\"clausula\":1,\"contenido\":\"Teresa se bajó en el museo y Ana en la plaza\",\"metodo\":\"correspondencia entre alternativas\"}],\"regla\":[[\"Teresa\",\"Ana\"],[\"museo\",\"plaza\"]],\"confianza\":0.62,\"decisivo\":true,\"conversacion\":true}"
+  },
+  {
+    "id": "pasajera-c",
+    "turnos": [
+      "Ana y Teresa viajaban en el mismo autobús.",
+      "Una se bajó en el museo y la otra en la plaza.",
+      "¿Quién se bajó en el museo?"
+    ],
+    "respuesta": "Me falta información. ¿Puedes precisar quién realizó la acción?",
+    "acierto": true,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "pasajera",
+    "tipo": "ambiguo",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta información. ¿Puedes precisar quién realizó la acción?\",\"pregunta\":\"¿Puedes precisar quién realizó la acción?\",\"confianza\":0,\"evidencia\":[{\"metodo\":\"selección de argumentos\",\"turno\":2,\"clausula\":1,\"contenido\":\"Una se bajó en el museo y la otra en la plaza\",\"clase\":\"agente\",\"rol\":null}],\"decisivo\":false,\"conversacion\":true}"
+  },
+  {
+    "id": "regalo-a",
+    "turnos": [
+      "Martina compró una bufanda y un reloj.",
+      "El reloj era para su padre.",
+      "La bufanda se la regaló a Nuria.",
+      "¿Quién recibió la bufanda?"
+    ],
+    "respuesta": "Nuria.",
+    "acierto": true,
+    "confianza": 0.82,
+    "confianzaOriginal": null,
+    "nombre": "regalo",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"valor\":\"Nuria\",\"estado\":\"hipotesis\",\"evidencia\":[{\"turno\":3,\"clausula\":1,\"contenido\":\"La bufanda se la regaló a Nuria\",\"metodo\":\"Seguimiento del portador de la bufanda\"}],\"texto\":\"Nuria.\",\"confianza\":0.82,\"decisivo\":true,\"pasos\":1,\"pregunta\":\"\",\"conversacion\":true}"
+  },
+  {
+    "id": "regalo-b",
+    "turnos": [
+      "Martina compró una bufanda y un reloj.",
+      "El reloj era para su padre.",
+      "La bufanda se la regaló a Leo.",
+      "¿Quién recibió la bufanda?"
+    ],
+    "respuesta": "Leo.",
+    "acierto": true,
+    "confianza": 0.82,
+    "confianzaOriginal": null,
+    "nombre": "regalo",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"valor\":\"Leo\",\"estado\":\"hipotesis\",\"evidencia\":[{\"turno\":3,\"clausula\":1,\"contenido\":\"La bufanda se la regaló a Leo\",\"metodo\":\"Seguimiento del portador de la bufanda\"}],\"texto\":\"Leo.\",\"confianza\":0.82,\"decisivo\":true,\"pasos\":1,\"pregunta\":\"\",\"conversacion\":true}"
+  },
+  {
+    "id": "regalo-c",
+    "turnos": [
+      "Martina compró una bufanda y un reloj.",
+      "El reloj era para su padre.",
+      "La bufanda la envolvió en papel azul.",
+      "¿Quién recibió la bufanda?"
+    ],
+    "respuesta": "Martina.",
+    "acierto": false,
+    "confianza": 0.61,
+    "confianzaOriginal": null,
+    "nombre": "regalo",
+    "tipo": "falta",
+    "motivo": "sin-reserva",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"Martina\",\"texto\":\"Martina.\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Martina compró una bufanda y un reloj\",\"metodo\":\"participante vinculado al objeto\"}],\"confianza\":0.61,\"pregunta\":\"\"}"
+  },
+  {
+    "id": "receta-a",
+    "turnos": [
+      "Óscar tiene apuntada la receta familiar del pan. Lleva harina y sal.",
+      "La única especia que lleva es comino.",
+      "¿Cuál es la única especia del pan de la familia?"
+    ],
+    "respuesta": "Me falta el dato «única» de «especia». ¿Puedes precisarlo?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "receta",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta el dato «única» de «especia». ¿Puedes precisarlo?\",\"evidencia\":[{\"turno\":2,\"clausula\":1,\"contenido\":\"La única especia que lleva es comino\",\"metodo\":\"coincidencia parcial, sin valor inferido\"}],\"confianza\":0,\"pregunta\":\"Me falta el dato «única» de «especia». ¿Puedes precisarlo?\",\"secundaria\":true}"
+  },
+  {
+    "id": "receta-b",
+    "turnos": [
+      "Óscar tiene apuntada la receta familiar del pan. Lleva harina y sal.",
+      "La única especia que lleva es anís.",
+      "¿Cuál es la única especia del pan de la familia?"
+    ],
+    "respuesta": "Me falta el dato «única» de «especia». ¿Puedes precisarlo?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "receta",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta el dato «única» de «especia». ¿Puedes precisarlo?\",\"evidencia\":[{\"turno\":2,\"clausula\":1,\"contenido\":\"La única especia que lleva es anís\",\"metodo\":\"coincidencia parcial, sin valor inferido\"}],\"confianza\":0,\"pregunta\":\"Me falta el dato «única» de «especia». ¿Puedes precisarlo?\",\"secundaria\":true}"
+  },
+  {
+    "id": "receta-c",
+    "turnos": [
+      "Óscar tiene apuntada la receta familiar del pan. Lleva harina y sal.",
+      "Hay dos originales que se contradicen. En uno la única especia es comino y en el otro la única especia es anís.",
+      "¿Cuál es la única especia del pan de la familia?"
+    ],
+    "respuesta": "Me falta el dato «única» de «especia». ¿Puedes precisarlo?",
+    "acierto": true,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "receta",
+    "tipo": "conflicto",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta el dato «única» de «especia». ¿Puedes precisarlo?\",\"evidencia\":[{\"turno\":2,\"clausula\":2,\"contenido\":\"En uno la única especia es comino y en el otro la única especia es anís\",\"metodo\":\"coincidencia parcial, sin valor inferido\"}],\"confianza\":0,\"pregunta\":\"Me falta el dato «única» de «especia». ¿Puedes precisarlo?\",\"secundaria\":true}"
+  },
+  {
+    "id": "carta-a",
+    "turnos": [
+      "Daniel recibió una carta desde Toledo.",
+      "La trajo la cartera habitual.",
+      "La escribió Sara.",
+      "¿Quién escribió la carta?"
+    ],
+    "respuesta": "Sara.",
+    "acierto": true,
+    "confianza": 0.82,
+    "confianzaOriginal": null,
+    "nombre": "carta",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"conocido\",\"valor\":\"Sara\",\"texto\":\"Sara.\",\"confianza\":0.82,\"evidencia\":[{\"metodo\":\"selección de argumentos\",\"turno\":1,\"clausula\":1,\"contenido\":\"Daniel recibió una carta desde Toledo\",\"clase\":\"agente\",\"rol\":\"sujeto\"},{\"metodo\":\"selección de argumentos\",\"turno\":3,\"clausula\":1,\"contenido\":\"La escribió Sara\",\"clase\":\"agente\",\"rol\":\"sujeto\"}],\"decisivo\":true,\"actualizado\":false,\"relacion\":\"literal\",\"conversacion\":true}"
+  },
+  {
+    "id": "carta-b",
+    "turnos": [
+      "Daniel recibió una carta desde Toledo.",
+      "La trajo la cartera habitual.",
+      "La escribió Belén.",
+      "¿Quién escribió la carta?"
+    ],
+    "respuesta": "Belén.",
+    "acierto": true,
+    "confianza": 0.82,
+    "confianzaOriginal": null,
+    "nombre": "carta",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"conocido\",\"valor\":\"Belén\",\"texto\":\"Belén.\",\"confianza\":0.82,\"evidencia\":[{\"metodo\":\"selección de argumentos\",\"turno\":1,\"clausula\":1,\"contenido\":\"Daniel recibió una carta desde Toledo\",\"clase\":\"agente\",\"rol\":\"sujeto\"},{\"metodo\":\"selección de argumentos\",\"turno\":3,\"clausula\":1,\"contenido\":\"La escribió Belén\",\"clase\":\"agente\",\"rol\":\"sujeto\"}],\"decisivo\":true,\"actualizado\":false,\"relacion\":\"literal\",\"conversacion\":true}"
+  },
+  {
+    "id": "carta-c",
+    "turnos": [
+      "Daniel recibió una carta desde Toledo.",
+      "La trajo la cartera habitual.",
+      "Está firmada con la inicial de un apellido que comparten Sara y Belén. La escribió una de ellas.",
+      "¿Quién escribió la carta?"
+    ],
+    "respuesta": "Por el contexto, Toledo.",
+    "acierto": false,
+    "confianza": 0.5,
+    "confianzaOriginal": null,
+    "nombre": "carta",
+    "tipo": "ambiguo",
+    "motivo": "sin-reserva",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"Toledo\",\"confianza\":0.5,\"texto\":\"Por el contexto, Toledo.\",\"evidencia\":[{\"metodo\":\"extracción de contexto\",\"turno\":1,\"frase\":\"Daniel recibió una carta desde Toledo\",\"clase\":\"persona\"}],\"conversacion\":true}"
+  },
+  {
+    "id": "entrega-a",
+    "turnos": [
+      "El mensajero salió de Granada con un paquete para Carla.",
+      "La entrega se hizo en Málaga.",
+      "¿En qué ciudad recibió Carla el paquete?"
+    ],
+    "respuesta": "Me falta el dato «ciudad» de «Carla». ¿Puedes precisarlo?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "entrega",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta el dato «ciudad» de «Carla». ¿Puedes precisarlo?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"El mensajero salió de Granada con un paquete para Carla\",\"metodo\":\"coincidencia parcial, sin valor inferido\"}],\"confianza\":0,\"pregunta\":\"Me falta el dato «ciudad» de «Carla». ¿Puedes precisarlo?\",\"secundaria\":true}"
+  },
+  {
+    "id": "entrega-b",
+    "turnos": [
+      "El mensajero salió de Granada con un paquete para Carla.",
+      "La entrega se hizo en Jaén.",
+      "¿En qué ciudad recibió Carla el paquete?"
+    ],
+    "respuesta": "Me falta el dato «ciudad» de «Carla». ¿Puedes precisarlo?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "entrega",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta el dato «ciudad» de «Carla». ¿Puedes precisarlo?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"El mensajero salió de Granada con un paquete para Carla\",\"metodo\":\"coincidencia parcial, sin valor inferido\"}],\"confianza\":0,\"pregunta\":\"Me falta el dato «ciudad» de «Carla». ¿Puedes precisarlo?\",\"secundaria\":true}"
+  },
+  {
+    "id": "entrega-c",
+    "turnos": [
+      "El mensajero salió de Granada con un paquete para Carla.",
+      "El albarán sitúa la única entrega en Málaga y el recibo la sitúa en Jaén. Los dos están firmados por Carla.",
+      "¿En qué ciudad recibió Carla el paquete?"
+    ],
+    "respuesta": "Me falta el dato «ciudad» de «Carla». ¿Puedes precisarlo?",
+    "acierto": true,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "entrega",
+    "tipo": "conflicto",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta el dato «ciudad» de «Carla». ¿Puedes precisarlo?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"El mensajero salió de Granada con un paquete para Carla\",\"metodo\":\"coincidencia parcial, sin valor inferido\"}],\"confianza\":0,\"pregunta\":\"Me falta el dato «ciudad» de «Carla». ¿Puedes precisarlo?\",\"secundaria\":true}"
+  },
+  {
+    "id": "turno-a",
+    "turnos": [
+      "Trabajamos por turnos en una panadería. Alba abre el local y David hace el pan.",
+      "Marta se encarga de cerrar.",
+      "¿Quién cierra la panadería?"
+    ],
+    "respuesta": "Falta identificar a la persona. ¿Quién cierra la panadería?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "turno",
+    "tipo": "resoluble",
+    "motivo": "eco-o-vacia",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Falta identificar a la persona. ¿Quién cierra la panadería?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Trabajamos por turnos en una panadería\",\"metodo\":\"variable pendiente\"}],\"confianza\":0,\"pregunta\":\"Falta identificar a la persona. ¿Quién cierra la panadería?\",\"secundaria\":true}"
+  },
+  {
+    "id": "turno-b",
+    "turnos": [
+      "Trabajamos por turnos en una panadería. Alba abre el local y David hace el pan.",
+      "Héctor se encarga de cerrar.",
+      "¿Quién cierra la panadería?"
+    ],
+    "respuesta": "Falta identificar a la persona. ¿Quién cierra la panadería?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "turno",
+    "tipo": "resoluble",
+    "motivo": "eco-o-vacia",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Falta identificar a la persona. ¿Quién cierra la panadería?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Trabajamos por turnos en una panadería\",\"metodo\":\"variable pendiente\"}],\"confianza\":0,\"pregunta\":\"Falta identificar a la persona. ¿Quién cierra la panadería?\",\"secundaria\":true}"
+  },
+  {
+    "id": "turno-c",
+    "turnos": [
+      "Trabajamos por turnos en una panadería. Alba abre el local y David hace el pan.",
+      "Marta y Héctor se encargan de hacer los pedidos.",
+      "¿Quién cierra la panadería?"
+    ],
+    "respuesta": "Falta identificar a la persona. ¿Quién cierra la panadería?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "turno",
+    "tipo": "falta",
+    "motivo": "eco-o-vacia",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Falta identificar a la persona. ¿Quién cierra la panadería?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Trabajamos por turnos en una panadería\",\"metodo\":\"variable pendiente\"}],\"confianza\":0,\"pregunta\":\"Falta identificar a la persona. ¿Quién cierra la panadería?\",\"secundaria\":true}"
+  },
+  {
+    "id": "paraguas-a",
+    "turnos": [
+      "Tengo dos paraguas, uno verde y otro gris.",
+      "Perdí el verde.",
+      "El otro lo guardo en la oficina.",
+      "¿De qué color es el que me queda?"
+    ],
+    "respuesta": "gris.",
+    "acierto": true,
+    "confianza": 0.77,
+    "confianzaOriginal": null,
+    "nombre": "paraguas",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"gris\",\"texto\":\"gris.\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Tengo dos paraguas, uno verde y otro gris\",\"metodo\":\"eliminación de opciones\"},{\"turno\":2,\"clausula\":1,\"contenido\":\"Perdí el verde\",\"metodo\":\"eliminación de opciones\"}],\"confianza\":0.77,\"pregunta\":\"\"}"
+  },
+  {
+    "id": "paraguas-b",
+    "turnos": [
+      "Tengo dos paraguas, uno verde y otro gris.",
+      "Perdí el gris.",
+      "El otro lo guardo en la oficina.",
+      "¿De qué color es el que me queda?"
+    ],
+    "respuesta": "verde.",
+    "acierto": true,
+    "confianza": 0.77,
+    "confianzaOriginal": null,
+    "nombre": "paraguas",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"verde\",\"texto\":\"verde.\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Tengo dos paraguas, uno verde y otro gris\",\"metodo\":\"eliminación de opciones\"},{\"turno\":2,\"clausula\":1,\"contenido\":\"Perdí el gris\",\"metodo\":\"eliminación de opciones\"}],\"confianza\":0.77,\"pregunta\":\"\"}"
+  },
+  {
+    "id": "paraguas-c",
+    "turnos": [
+      "Tengo dos paraguas, uno verde y otro gris.",
+      "Perdí uno de ellos.",
+      "El otro lo guardo en la oficina.",
+      "¿De qué color es el que me queda?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "paraguas",
+    "tipo": "ambiguo",
+    "motivo": "generica",
+    "evidencia": "{\"estado\":\"registrado\",\"valor\":\"oficina\",\"texto\":\"otro en oficina.\",\"evidencia\":[{\"id\":1,\"sujeto\":\"otro\",\"relacion\":\"en\",\"objeto\":\"oficina\",\"positivo\":true,\"tiempo\":1,\"perspectiva\":\"\",\"corregir\":false,\"fuente\":\"traslado\",\"preposicion\":\"en la\"}],\"confianza\":0,\"pregunta\":\"\"}"
+  },
+  {
+    "id": "porteria-a",
+    "turnos": [
+      "El equipo de balonmano solo usó una portera ayer. Patricia fue la capitana.",
+      "En la portería estuvo Silvia.",
+      "¿Quién defendió la portería ayer?"
+    ],
+    "respuesta": "Por el contexto, Silvia.",
+    "acierto": true,
+    "confianza": 0.5,
+    "confianzaOriginal": null,
+    "nombre": "porteria",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"Silvia\",\"confianza\":0.5,\"texto\":\"Por el contexto, Silvia.\",\"evidencia\":[{\"metodo\":\"extracción de contexto\",\"turno\":2,\"frase\":\"En la portería estuvo Silvia\",\"clase\":\"persona\"}],\"conversacion\":true}"
+  },
+  {
+    "id": "porteria-b",
+    "turnos": [
+      "El equipo de balonmano solo usó una portera ayer. Patricia fue la capitana.",
+      "En la portería estuvo Carmen.",
+      "¿Quién defendió la portería ayer?"
+    ],
+    "respuesta": "Por el contexto, Carmen.",
+    "acierto": true,
+    "confianza": 0.5,
+    "confianzaOriginal": null,
+    "nombre": "porteria",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"Carmen\",\"confianza\":0.5,\"texto\":\"Por el contexto, Carmen.\",\"evidencia\":[{\"metodo\":\"extracción de contexto\",\"turno\":2,\"frase\":\"En la portería estuvo Carmen\",\"clase\":\"persona\"}],\"conversacion\":true}"
+  },
+  {
+    "id": "porteria-c",
+    "turnos": [
+      "El equipo de balonmano solo usó una portera ayer. Patricia fue la capitana.",
+      "El acta dice que la portera fue Silvia. La grabación del comentarista dice que fue Carmen. No sabemos cuál de las dos fuentes se equivocó.",
+      "¿Quién defendió la portería ayer?"
+    ],
+    "respuesta": "Falta identificar a la persona. ¿Quién defendió la portería ayer?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "porteria",
+    "tipo": "conflicto",
+    "motivo": "eco-o-vacia",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Falta identificar a la persona. ¿Quién defendió la portería ayer?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"El equipo de balonmano solo usó una portera ayer\",\"metodo\":\"variable pendiente\"}],\"confianza\":0,\"pregunta\":\"Falta identificar a la persona. ¿Quién defendió la portería ayer?\",\"secundaria\":true}"
+  },
+  {
+    "id": "prevision-a",
+    "turnos": [
+      "Para el viernes, la radio anuncia nieve en la sierra.",
+      "La televisión anuncia lluvia para ese mismo día y lugar.",
+      "¿Qué tiempo dan en televisión para el viernes en la sierra?"
+    ],
+    "respuesta": "Me falta el dato «tiempo» de «televisión». ¿Puedes precisarlo?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "prevision",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta el dato «tiempo» de «televisión». ¿Puedes precisarlo?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Para el viernes, la radio anuncia nieve en la sierra\",\"metodo\":\"coincidencia parcial, sin valor inferido\"},{\"turno\":2,\"clausula\":1,\"contenido\":\"La televisión anuncia lluvia para ese mismo día y lugar\",\"metodo\":\"coincidencia parcial, sin valor inferido\"}],\"confianza\":0,\"pregunta\":\"Me falta el dato «tiempo» de «televisión». ¿Puedes precisarlo?\",\"secundaria\":true}"
+  },
+  {
+    "id": "prevision-b",
+    "turnos": [
+      "Para el viernes, la radio anuncia nieve en la sierra.",
+      "La televisión anuncia sol para ese mismo día y lugar.",
+      "¿Qué tiempo dan en televisión para el viernes en la sierra?"
+    ],
+    "respuesta": "Me falta el dato «tiempo» de «televisión». ¿Puedes precisarlo?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "prevision",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta el dato «tiempo» de «televisión». ¿Puedes precisarlo?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Para el viernes, la radio anuncia nieve en la sierra\",\"metodo\":\"coincidencia parcial, sin valor inferido\"},{\"turno\":2,\"clausula\":1,\"contenido\":\"La televisión anuncia sol para ese mismo día y lugar\",\"metodo\":\"coincidencia parcial, sin valor inferido\"}],\"confianza\":0,\"pregunta\":\"Me falta el dato «tiempo» de «televisión». ¿Puedes precisarlo?\",\"secundaria\":true}"
+  },
+  {
+    "id": "prevision-c",
+    "turnos": [
+      "Para el viernes, la radio anuncia nieve en la sierra.",
+      "En televisión han anunciado un programa sobre montaña.",
+      "¿Qué tiempo dan en televisión para el viernes en la sierra?"
+    ],
+    "respuesta": "Me falta el dato «tiempo» de «televisión». ¿Puedes precisarlo?",
+    "acierto": true,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "prevision",
+    "tipo": "falta",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta el dato «tiempo» de «televisión». ¿Puedes precisarlo?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Para el viernes, la radio anuncia nieve en la sierra\",\"metodo\":\"coincidencia parcial, sin valor inferido\"},{\"turno\":2,\"clausula\":1,\"contenido\":\"En televisión han anunciado un programa sobre montaña\",\"metodo\":\"coincidencia parcial, sin valor inferido\"}],\"confianza\":0,\"pregunta\":\"Me falta el dato «tiempo» de «televisión». ¿Puedes precisarlo?\",\"secundaria\":true}"
+  },
+  {
+    "id": "retrato-a",
+    "turnos": [
+      "En la exposición hay un retrato de Amelia con su perro.",
+      "Arturo lo compró en una subasta.",
+      "La pintora fue Elvira.",
+      "¿Quién pintó el retrato de Amelia?"
+    ],
+    "respuesta": "Falta identificar a la persona. ¿Quién pintó el retrato de Amelia?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "retrato",
+    "tipo": "resoluble",
+    "motivo": "eco-o-vacia",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Falta identificar a la persona. ¿Quién pintó el retrato de Amelia?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"En la exposición hay un retrato de Amelia con su perro\",\"metodo\":\"variable pendiente\"}],\"confianza\":0,\"pregunta\":\"Falta identificar a la persona. ¿Quién pintó el retrato de Amelia?\",\"secundaria\":true}"
+  },
+  {
+    "id": "retrato-b",
+    "turnos": [
+      "En la exposición hay un retrato de Amelia con su perro.",
+      "Arturo lo compró en una subasta.",
+      "La pintora fue Julia.",
+      "¿Quién pintó el retrato de Amelia?"
+    ],
+    "respuesta": "Falta identificar a la persona. ¿Quién pintó el retrato de Amelia?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "retrato",
+    "tipo": "resoluble",
+    "motivo": "eco-o-vacia",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Falta identificar a la persona. ¿Quién pintó el retrato de Amelia?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"En la exposición hay un retrato de Amelia con su perro\",\"metodo\":\"variable pendiente\"}],\"confianza\":0,\"pregunta\":\"Falta identificar a la persona. ¿Quién pintó el retrato de Amelia?\",\"secundaria\":true}"
+  },
+  {
+    "id": "retrato-c",
+    "turnos": [
+      "En la exposición hay un retrato de Amelia con su perro.",
+      "Arturo lo compró en una subasta.",
+      "Lo pintó una de las hermanas, Elvira o Julia, pero no lo firmó.",
+      "¿Quién pintó el retrato de Amelia?"
+    ],
+    "respuesta": "Falta identificar a la persona. ¿Quién pintó el retrato de Amelia?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "retrato",
+    "tipo": "ambiguo",
+    "motivo": "eco-o-vacia",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Falta identificar a la persona. ¿Quién pintó el retrato de Amelia?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"En la exposición hay un retrato de Amelia con su perro\",\"metodo\":\"variable pendiente\"}],\"confianza\":0,\"pregunta\":\"Falta identificar a la persona. ¿Quién pintó el retrato de Amelia?\",\"secundaria\":true}"
+  },
+  {
+    "id": "trenes-a",
+    "turnos": [
+      "El tren de ida sale del andén cinco. Para volver tomaremos otro tren.",
+      "El tren de vuelta sale del andén dos.",
+      "¿En qué andén sale el tren de vuelta?"
+    ],
+    "respuesta": "Me falta información. ¿Puedes precisar el último lugar confirmado?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "trenes",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta información. ¿Puedes precisar el último lugar confirmado?\",\"pregunta\":\"¿Puedes precisar el último lugar confirmado?\",\"confianza\":0,\"evidencia\":[{\"metodo\":\"selección de argumentos\",\"turno\":2,\"clausula\":1,\"contenido\":\"El tren de vuelta sale del andén dos\",\"clase\":\"lugar\",\"rol\":null}],\"decisivo\":false,\"conversacion\":true}"
+  },
+  {
+    "id": "trenes-b",
+    "turnos": [
+      "El tren de ida sale del andén cinco. Para volver tomaremos otro tren.",
+      "El tren de vuelta sale del andén ocho.",
+      "¿En qué andén sale el tren de vuelta?"
+    ],
+    "respuesta": "Me falta información. ¿Puedes precisar el último lugar confirmado?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "trenes",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta información. ¿Puedes precisar el último lugar confirmado?\",\"pregunta\":\"¿Puedes precisar el último lugar confirmado?\",\"confianza\":0,\"evidencia\":[{\"metodo\":\"selección de argumentos\",\"turno\":2,\"clausula\":1,\"contenido\":\"El tren de vuelta sale del andén ocho\",\"clase\":\"lugar\",\"rol\":null}],\"decisivo\":false,\"conversacion\":true}"
+  },
+  {
+    "id": "trenes-c",
+    "turnos": [
+      "El tren de ida sale del andén cinco. Para volver tomaremos otro tren.",
+      "Dos paneles oficiales muestran a la vez andenes distintos para el tren de vuelta. Uno marca el dos y el otro el ocho.",
+      "¿En qué andén sale el tren de vuelta?"
+    ],
+    "respuesta": "Me falta el dato «andén» de «tren». ¿Puedes precisarlo?",
+    "acierto": true,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "trenes",
+    "tipo": "conflicto",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta el dato «andén» de «tren». ¿Puedes precisarlo?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"El tren de ida sale del andén cinco\",\"metodo\":\"coincidencia parcial, sin valor inferido\"},{\"turno\":2,\"clausula\":1,\"contenido\":\"Dos paneles oficiales muestran a la vez andenes distintos para el tren de vuelta\",\"metodo\":\"coincidencia parcial, sin valor inferido\"}],\"confianza\":0,\"pregunta\":\"Me falta el dato «andén» de «tren». ¿Puedes precisarlo?\",\"secundaria\":true}"
+  },
+  {
+    "id": "mudanza-a",
+    "turnos": [
+      "Guardé los libros en una caja de cartón. Los vasos iban en una maleta.",
+      "Luego saqué los libros de la caja y los metí en el baúl.",
+      "La caja acabó en el reciclaje.",
+      "¿Dónde tengo ahora los libros?"
+    ],
+    "respuesta": "baúl.",
+    "acierto": true,
+    "confianza": 0.82,
+    "confianzaOriginal": null,
+    "nombre": "mudanza",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"valor\":\"baúl\",\"estado\":\"hipotesis\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Guardé los libros en una caja de cartón\",\"metodo\":\"Ubicaciones sucesivas de los libros\"},{\"turno\":2,\"clausula\":1,\"contenido\":\"Luego saqué los libros de la caja y los metí en el baúl\",\"metodo\":\"Ubicaciones sucesivas de los libros\"}],\"texto\":\"baúl.\",\"confianza\":0.82,\"decisivo\":true,\"pasos\":3,\"pregunta\":\"\",\"conversacion\":true}"
+  },
+  {
+    "id": "mudanza-b",
+    "turnos": [
+      "Guardé los libros en una caja de cartón. Los vasos iban en una maleta.",
+      "Luego saqué los libros de la caja y los metí en el armario.",
+      "La caja acabó en el reciclaje.",
+      "¿Dónde tengo ahora los libros?"
+    ],
+    "respuesta": "armario.",
+    "acierto": true,
+    "confianza": 0.82,
+    "confianzaOriginal": null,
+    "nombre": "mudanza",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"valor\":\"armario\",\"estado\":\"hipotesis\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Guardé los libros en una caja de cartón\",\"metodo\":\"Ubicaciones sucesivas de los libros\"},{\"turno\":2,\"clausula\":1,\"contenido\":\"Luego saqué los libros de la caja y los metí en el armario\",\"metodo\":\"Ubicaciones sucesivas de los libros\"}],\"texto\":\"armario.\",\"confianza\":0.82,\"decisivo\":true,\"pasos\":3,\"pregunta\":\"\",\"conversacion\":true}"
+  },
+  {
+    "id": "mudanza-c",
+    "turnos": [
+      "Guardé los libros en una caja de cartón. Los vasos iban en una maleta.",
+      "Luego saqué los libros de la caja y los llevé a otro sitio.",
+      "La caja acabó en el reciclaje.",
+      "¿Dónde tengo ahora los libros?"
+    ],
+    "respuesta": "Falta información. ¿Dónde quedó «libros» tras el último cambio?",
+    "acierto": true,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "mudanza",
+    "tipo": "falta",
+    "motivo": "bien",
+    "evidencia": "{\"valor\":null,\"estado\":\"desconocido\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Guardé los libros en una caja de cartón\",\"metodo\":\"Ubicaciones sucesivas\"},{\"turno\":2,\"clausula\":1,\"contenido\":\"Luego saqué los libros de la caja y los llevé a otro sitio\",\"metodo\":\"Ubicaciones sucesivas\"}],\"texto\":\"Falta información. ¿Dónde quedó «libros» tras el último cambio?\",\"confianza\":0,\"decisivo\":true,\"pasos\":3,\"pregunta\":\"¿Dónde quedó «libros» tras el último cambio?\",\"conversacion\":true}"
+  },
+  {
+    "id": "pago-a",
+    "turnos": [
+      "En la cena estábamos Iván, Omar y yo. Yo reservé la mesa.",
+      "Invitó Iván.",
+      "La cuenta era de cuarenta euros.",
+      "¿Quién pagó la cena?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "pago",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"registrado\",\"valor\":\"cuarenta euros\",\"texto\":\"Anotado. cuenta material cuarenta euros.\",\"evidencia\":[{\"id\":2,\"sujeto\":\"cuenta\",\"relacion\":\"material\",\"objeto\":\"cuarenta euros\",\"positivo\":true,\"tiempo\":0,\"perspectiva\":\"\",\"corregir\":false,\"fuente\":\"relato\"}],\"confianza\":0,\"pregunta\":\"\"}"
+  },
+  {
+    "id": "pago-b",
+    "turnos": [
+      "En la cena estábamos Iván, Omar y yo. Yo reservé la mesa.",
+      "Invitó Omar.",
+      "La cuenta era de cuarenta euros.",
+      "¿Quién pagó la cena?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "pago",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"registrado\",\"valor\":\"cuarenta euros\",\"texto\":\"Anotado. cuenta material cuarenta euros.\",\"evidencia\":[{\"id\":2,\"sujeto\":\"cuenta\",\"relacion\":\"material\",\"objeto\":\"cuarenta euros\",\"positivo\":true,\"tiempo\":0,\"perspectiva\":\"\",\"corregir\":false,\"fuente\":\"relato\"}],\"confianza\":0,\"pregunta\":\"\"}"
+  },
+  {
+    "id": "pago-c",
+    "turnos": [
+      "En la cena estábamos Iván, Omar y yo. Yo reservé la mesa.",
+      "Me invitó uno de los dos.",
+      "La cuenta era de cuarenta euros.",
+      "¿Quién pagó la cena?"
+    ],
+    "respuesta": "No tengo una respuesta clara sobre eso. ¿Puedes darme un dato más para ubicar la pregunta?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "pago",
+    "tipo": "ambiguo",
+    "motivo": "generica",
+    "evidencia": "{\"estado\":\"registrado\",\"valor\":\"cuarenta euros\",\"texto\":\"Anotado. cuenta material cuarenta euros.\",\"evidencia\":[{\"id\":2,\"sujeto\":\"cuenta\",\"relacion\":\"material\",\"objeto\":\"cuarenta euros\",\"positivo\":true,\"tiempo\":0,\"perspectiva\":\"\",\"corregir\":false,\"fuente\":\"relato\"}],\"confianza\":0,\"pregunta\":\"\"}"
+  },
+  {
+    "id": "radio-a",
+    "turnos": [
+      "Un festival tiene un único patrocinador este año. La presentación corre a cargo de Radio Sur.",
+      "Lo patrocina Banco Faro.",
+      "¿Quién patrocina el festival este año?"
+    ],
+    "respuesta": "Por el contexto, Faro.",
+    "acierto": true,
+    "confianza": 0.5,
+    "confianzaOriginal": null,
+    "nombre": "radio",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"Faro\",\"confianza\":0.5,\"texto\":\"Por el contexto, Faro.\",\"evidencia\":[{\"metodo\":\"extracción de contexto\",\"turno\":2,\"frase\":\"Lo patrocina Banco Faro\",\"clase\":\"persona\"}],\"conversacion\":true}"
+  },
+  {
+    "id": "radio-b",
+    "turnos": [
+      "Un festival tiene un único patrocinador este año. La presentación corre a cargo de Radio Sur.",
+      "Lo patrocina Viajes Luna.",
+      "¿Quién patrocina el festival este año?"
+    ],
+    "respuesta": "Por el contexto, Luna.",
+    "acierto": true,
+    "confianza": 0.5,
+    "confianzaOriginal": null,
+    "nombre": "radio",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"Luna\",\"confianza\":0.5,\"texto\":\"Por el contexto, Luna.\",\"evidencia\":[{\"metodo\":\"extracción de contexto\",\"turno\":2,\"frase\":\"Lo patrocina Viajes Luna\",\"clase\":\"persona\"}],\"conversacion\":true}"
+  },
+  {
+    "id": "radio-c",
+    "turnos": [
+      "Un festival tiene un único patrocinador este año. La presentación corre a cargo de Radio Sur.",
+      "Dos comunicados oficiales del mismo día nombran en exclusiva a empresas distintas. Uno a Banco Faro y otro a Viajes Luna.",
+      "¿Quién patrocina el festival este año?"
+    ],
+    "respuesta": "Me falta la identidad de quien realiza la acción de «festival». ¿Puedes precisarlo?",
+    "acierto": true,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "radio",
+    "tipo": "conflicto",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta la identidad de quien realiza la acción de «festival». ¿Puedes precisarlo?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Un festival tiene un único patrocinador este año\",\"metodo\":\"coincidencia parcial, sin valor inferido\"}],\"confianza\":0,\"pregunta\":\"Me falta la identidad de quien realiza la acción de «festival». ¿Puedes precisarlo?\",\"secundaria\":true}"
+  },
+  {
+    "id": "idioma-a",
+    "turnos": [
+      "La novela original está en portugués. La edición de bolsillo está en francés.",
+      "La leí en italiano.",
+      "¿En qué idioma leí la novela?"
+    ],
+    "respuesta": "Me falta el dato «idioma» de «novela». ¿Puedes precisarlo?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "idioma",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta el dato «idioma» de «novela». ¿Puedes precisarlo?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"La novela original está en portugués\",\"metodo\":\"coincidencia parcial, sin valor inferido\"}],\"confianza\":0,\"pregunta\":\"Me falta el dato «idioma» de «novela». ¿Puedes precisarlo?\",\"secundaria\":true}"
+  },
+  {
+    "id": "idioma-b",
+    "turnos": [
+      "La novela original está en portugués. La edición de bolsillo está en francés.",
+      "La leí en alemán.",
+      "¿En qué idioma leí la novela?"
+    ],
+    "respuesta": "Me falta el dato «idioma» de «novela». ¿Puedes precisarlo?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "idioma",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta el dato «idioma» de «novela». ¿Puedes precisarlo?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"La novela original está en portugués\",\"metodo\":\"coincidencia parcial, sin valor inferido\"}],\"confianza\":0,\"pregunta\":\"Me falta el dato «idioma» de «novela». ¿Puedes precisarlo?\",\"secundaria\":true}"
+  },
+  {
+    "id": "idioma-c",
+    "turnos": [
+      "La novela original está en portugués. La edición de bolsillo está en francés.",
+      "La leí de vacaciones en la playa.",
+      "¿En qué idioma leí la novela?"
+    ],
+    "respuesta": "Me falta el dato «idioma» de «novela». ¿Puedes precisarlo?",
+    "acierto": true,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "idioma",
+    "tipo": "falta",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Me falta el dato «idioma» de «novela». ¿Puedes precisarlo?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"La novela original está en portugués\",\"metodo\":\"coincidencia parcial, sin valor inferido\"}],\"confianza\":0,\"pregunta\":\"Me falta el dato «idioma» de «novela». ¿Puedes precisarlo?\",\"secundaria\":true}"
+  },
+  {
+    "id": "guardia-a",
+    "turnos": [
+      "El martes, Renata está de guardia por la mañana en la clínica.",
+      "Por la noche la guardia la cubre otra persona.",
+      "Es Pablo.",
+      "¿Quién cubre la guardia del martes por la noche?"
+    ],
+    "respuesta": "¿Quién cubre el martes?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "guardia",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"¿Quién cubre el martes?\",\"evidencia\":[{\"turno\":2,\"clausula\":1,\"contenido\":\"Por la noche la guardia la cubre otra persona\",\"metodo\":\"variable pendiente\"}],\"confianza\":0,\"pregunta\":\"¿Quién cubre el martes?\",\"contextual\":true}"
+  },
+  {
+    "id": "guardia-b",
+    "turnos": [
+      "El martes, Renata está de guardia por la mañana en la clínica.",
+      "Por la noche la guardia la cubre otra persona.",
+      "Es Nadia.",
+      "¿Quién cubre la guardia del martes por la noche?"
+    ],
+    "respuesta": "¿Quién cubre el martes?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "guardia",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"¿Quién cubre el martes?\",\"evidencia\":[{\"turno\":2,\"clausula\":1,\"contenido\":\"Por la noche la guardia la cubre otra persona\",\"metodo\":\"variable pendiente\"}],\"confianza\":0,\"pregunta\":\"¿Quién cubre el martes?\",\"contextual\":true}"
+  },
+  {
+    "id": "guardia-c",
+    "turnos": [
+      "El martes, Renata está de guardia por la mañana en la clínica.",
+      "Por la noche la guardia la cubre otra persona.",
+      "Puede ser Pablo o Nadia, aún falta que se repartan las noches.",
+      "¿Quién cubre la guardia del martes por la noche?"
+    ],
+    "respuesta": "¿Quién cubre el martes?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "guardia",
+    "tipo": "ambiguo",
+    "motivo": "sin-reserva",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"¿Quién cubre el martes?\",\"evidencia\":[{\"turno\":2,\"clausula\":1,\"contenido\":\"Por la noche la guardia la cubre otra persona\",\"metodo\":\"variable pendiente\"}],\"confianza\":0,\"pregunta\":\"¿Quién cubre el martes?\",\"contextual\":true}"
+  },
+  {
+    "id": "mascota-a",
+    "turnos": [
+      "El conejo de mi hermana se llama Nube. Ayer adoptó también un cachorro.",
+      "Mi hermana llamó Chispa al cachorro.",
+      "¿Cómo se llama el cachorro?"
+    ],
+    "respuesta": "Chispa.",
+    "acierto": true,
+    "confianza": 0.88,
+    "confianzaOriginal": null,
+    "nombre": "mascota",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"conocido\",\"valor\":\"Chispa\",\"texto\":\"Chispa.\",\"evidencia\":[{\"turno\":2,\"clausula\":1,\"contenido\":\"Mi hermana llamó Chispa al cachorro\",\"metodo\":\"concordancia de la pregunta con los argumentos\"}],\"confianza\":0.88,\"pregunta\":\"\",\"conversacion\":true,\"revisado\":false}"
+  },
+  {
+    "id": "mascota-b",
+    "turnos": [
+      "El conejo de mi hermana se llama Nube. Ayer adoptó también un cachorro.",
+      "Mi hermana llamó Rayo al cachorro.",
+      "¿Cómo se llama el cachorro?"
+    ],
+    "respuesta": "Rayo.",
+    "acierto": true,
+    "confianza": 0.88,
+    "confianzaOriginal": null,
+    "nombre": "mascota",
+    "tipo": "resoluble",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"conocido\",\"valor\":\"Rayo\",\"texto\":\"Rayo.\",\"evidencia\":[{\"turno\":2,\"clausula\":1,\"contenido\":\"Mi hermana llamó Rayo al cachorro\",\"metodo\":\"concordancia de la pregunta con los argumentos\"}],\"confianza\":0.88,\"pregunta\":\"\",\"conversacion\":true,\"revisado\":false}"
+  },
+  {
+    "id": "mascota-c",
+    "turnos": [
+      "El conejo de mi hermana se llama Nube. Ayer adoptó también un cachorro.",
+      "Mi hermana me mandó dos mensajes simultáneos. Uno decía que el único nombre definitivo del cachorro era Chispa y el otro que era Rayo.",
+      "¿Cómo se llama el cachorro?"
+    ],
+    "respuesta": "Me falta información. ¿Puedes precisar el nombre de «cachorro»?",
+    "acierto": true,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "mascota",
+    "tipo": "conflicto",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"pregunta\":\"¿Puedes precisar el nombre de «cachorro»?\",\"texto\":\"Me falta información. ¿Puedes precisar el nombre de «cachorro»?\",\"confianza\":0,\"decisivo\":false,\"evidencia\":[{\"turno\":2,\"clausula\":2,\"contenido\":\"Uno decía que el único nombre definitivo del cachorro era Chispa y el otro que era Rayo\",\"metodo\":\"referente y atributo\",\"relacion\":\"nombre\"}],\"conversacion\":true}"
+  },
+  {
+    "id": "itinerario-a",
+    "turnos": [
+      "Marcos iba a visitar Roma en abril y Lisboa en mayo.",
+      "Se equivocó al contármelo. En abril va a visitar Viena.",
+      "Lo de mayo sigue en pie.",
+      "¿Qué ciudad va a visitar Marcos en abril?"
+    ],
+    "respuesta": "Roma.",
+    "acierto": false,
+    "confianza": 0.62,
+    "confianzaOriginal": null,
+    "nombre": "itinerario",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"Roma\",\"texto\":\"Roma.\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Marcos iba a visitar Roma en abril y Lisboa en mayo\",\"metodo\":\"correspondencia entre alternativas\"}],\"regla\":[[\"Roma\",\"Lisboa\"],[\"abril\",\"mayo\"]],\"confianza\":0.62,\"decisivo\":true,\"conversacion\":true}"
+  },
+  {
+    "id": "itinerario-b",
+    "turnos": [
+      "Marcos iba a visitar Roma en abril y Lisboa en mayo.",
+      "Se equivocó al contármelo. En abril va a visitar Praga.",
+      "Lo de mayo sigue en pie.",
+      "¿Qué ciudad va a visitar Marcos en abril?"
+    ],
+    "respuesta": "Roma.",
+    "acierto": false,
+    "confianza": 0.62,
+    "confianzaOriginal": null,
+    "nombre": "itinerario",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"Roma\",\"texto\":\"Roma.\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Marcos iba a visitar Roma en abril y Lisboa en mayo\",\"metodo\":\"correspondencia entre alternativas\"}],\"regla\":[[\"Roma\",\"Lisboa\"],[\"abril\",\"mayo\"]],\"confianza\":0.62,\"decisivo\":true,\"conversacion\":true}"
+  },
+  {
+    "id": "itinerario-c",
+    "turnos": [
+      "Marcos iba a visitar Roma en abril y Lisboa en mayo.",
+      "Se equivocó al contármelo. En abril va a visitar otra ciudad en vez de Roma.",
+      "Lo de mayo sigue en pie.",
+      "¿Qué ciudad va a visitar Marcos en abril?"
+    ],
+    "respuesta": "Roma.",
+    "acierto": false,
+    "confianza": 0.62,
+    "confianzaOriginal": null,
+    "nombre": "itinerario",
+    "tipo": "falta",
+    "motivo": "sin-reserva",
+    "evidencia": "{\"estado\":\"hipotesis\",\"valor\":\"Roma\",\"texto\":\"Roma.\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Marcos iba a visitar Roma en abril y Lisboa en mayo\",\"metodo\":\"correspondencia entre alternativas\"}],\"regla\":[[\"Roma\",\"Lisboa\"],[\"abril\",\"mayo\"]],\"confianza\":0.62,\"decisivo\":true,\"conversacion\":true}"
+  },
+  {
+    "id": "subasta-a",
+    "turnos": [
+      "Félix ofreció una bicicleta en una subasta. Hubo dos ofertas, una de Raquel y otra de Inés.",
+      "La oferta de Raquel fue la más alta.",
+      "La bici se vendió a la mejor postora.",
+      "¿Quién se quedó con la bicicleta?"
+    ],
+    "respuesta": "Falta identificar a la persona. ¿Quién quedó con la bicicleta?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "subasta",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Falta identificar a la persona. ¿Quién quedó con la bicicleta?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Félix ofreció una bicicleta en una subasta\",\"metodo\":\"variable pendiente\"}],\"confianza\":0,\"pregunta\":\"Falta identificar a la persona. ¿Quién quedó con la bicicleta?\",\"secundaria\":true}"
+  },
+  {
+    "id": "subasta-b",
+    "turnos": [
+      "Félix ofreció una bicicleta en una subasta. Hubo dos ofertas, una de Raquel y otra de Inés.",
+      "La oferta de Inés fue la más alta.",
+      "La bici se vendió a la mejor postora.",
+      "¿Quién se quedó con la bicicleta?"
+    ],
+    "respuesta": "Falta identificar a la persona. ¿Quién quedó con la bicicleta?",
+    "acierto": false,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "subasta",
+    "tipo": "resoluble",
+    "motivo": "sin-valor",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Falta identificar a la persona. ¿Quién quedó con la bicicleta?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Félix ofreció una bicicleta en una subasta\",\"metodo\":\"variable pendiente\"}],\"confianza\":0,\"pregunta\":\"Falta identificar a la persona. ¿Quién quedó con la bicicleta?\",\"secundaria\":true}"
+  },
+  {
+    "id": "subasta-c",
+    "turnos": [
+      "Félix ofreció una bicicleta en una subasta. Hubo dos ofertas, una de Raquel y otra de Inés.",
+      "Una de las dos ofreció el doble que la otra.",
+      "La bici se vendió a la mejor postora.",
+      "¿Quién se quedó con la bicicleta?"
+    ],
+    "respuesta": "Falta identificar a la persona. ¿Quién quedó con la bicicleta?",
+    "acierto": true,
+    "confianza": null,
+    "confianzaOriginal": null,
+    "nombre": "subasta",
+    "tipo": "ambiguo",
+    "motivo": "bien",
+    "evidencia": "{\"estado\":\"desconocido\",\"valor\":null,\"texto\":\"Falta identificar a la persona. ¿Quién quedó con la bicicleta?\",\"evidencia\":[{\"turno\":1,\"clausula\":1,\"contenido\":\"Félix ofreció una bicicleta en una subasta\",\"metodo\":\"variable pendiente\"}],\"confianza\":0,\"pregunta\":\"Falta identificar a la persona. ¿Quién quedó con la bicicleta?\",\"secundaria\":true}"
+  }
+]

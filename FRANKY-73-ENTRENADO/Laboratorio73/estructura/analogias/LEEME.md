@@ -2,6 +2,18 @@
 
 Campaña de desarrollo de `analogiaRed73({origen,destino,foco})`, ejecutada en Linux con Node 24.22.3 y un núcleo lógico. Se comparan mundos hechos de ternas dirigidas de la forma [entidad, relación, entidad]. El foco es una entidad del origen. La pregunta pide todas sus posibles imágenes en el destino. Este ensayo usa directamente el módulo local. No mide conversación, transferencia a otras tareas ni rendimiento en un examen inédito.
 
+## Resultado de desarrollo
+
+La revisión coincidió con el oráculo en las 131.072 consultas. Se comprobaron 141.957 candidatos y los testigos de las 31.182 consultas con respuesta única. El oráculo ensayó 2.772.336.474 pares de permutaciones y encontró 4.743.289 biyecciones que conservaban todos los hechos.
+
+| Resultado de referencia | Consultas | Discrepancias en la revisión |
+|---|---:|---:|
+| Incompatible | 70.447 | 0 |
+| Una imagen del foco | 31.182 | 0 |
+| Varias imágenes del foco | 29.443 | 0 |
+
+En 6.068 casos las simetrías permitían varias biyecciones con una sola imagen del foco. Hubo 35.807 orígenes con bucles y 47.052 consultas con algún nombre compartido entre entidades y roles. El generador descartó 332 repeticiones antes de asignar vocabulario. La auditoría confirmó 2.048 entradas etiquetadas distintas por bloque. Las 64 huellas de entrada coincidieron con la primera ejecución y sólo cambiaron las huellas de salida de los bloques 41 y 58. La repetición con refinamiento individualizado en la segunda congelación volvió a contrastar el mismo conjunto completo. No se suman las repeticiones.
+
 ## Reproducir la campaña
 
 Desde la raíz de FRANKY 73 se pueden verificar las huellas de la campaña archivada, probar el oráculo, auditar los bloques y reproducir cualquier caso. La comprobación de bloques regenera las entradas y detecta repeticiones incluso si cambia el orden de las ternas. El ejemplo usa el índice 38, donde ocho biyecciones dan cuatro respuestas distintas.
@@ -48,4 +60,4 @@ node "$lab/campana.mjs" "$datos" 7310121 64 85969
 node "$lab/campana.mjs" "$datos" 7310121 64 120378
 ```
 
-Los bloques publicados corresponden a la ejecución con esta revisión. La incidencia se conserva en esta lectura de desarrollo. La huella interna del primer resumen fue `73182df55dd0a3d4661b97762a039db636f2e30ef59ce4baae634aeb5ba234a7`. Para comprobar la identidad de las entradas se unen en orden las 64 huellas de entrada de los bloques, cada una seguida de un salto de línea. El SHA-256 de la secuencia en la primera campaña fue `2d7d281e85940b98309e1f09757831feb72228e17dce309d41c862325e9a99e9`.
+Los bloques publicados corresponden a la última ejecución, que incorpora además el [refinamiento individualizado](../simetria/LEEME.md). La incidencia se conserva en esta lectura de desarrollo. La huella interna del primer resumen fue `73182df55dd0a3d4661b97762a039db636f2e30ef59ce4baae634aeb5ba234a7`. Para comprobar la identidad de las entradas se unen en orden las 64 huellas de entrada de los bloques, cada una seguida de un salto de línea. El SHA-256 de la secuencia en la primera campaña fue `2d7d281e85940b98309e1f09757831feb72228e17dce309d41c862325e9a99e9`.

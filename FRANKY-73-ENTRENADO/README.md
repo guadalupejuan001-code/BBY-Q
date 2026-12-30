@@ -1,8 +1,8 @@
-# FRANKY IA 73 · Contexto, razonamiento e incertidumbre
+# FRANKY IA 73 · Abstracción relacional y confianza
 
-Esta edición parte de [`b05da5c`](https://github.com/guadalupejuan001-code/BBY-Q/tree/b05da5cd0301c6a63c12c0de39bb282899d95587/FRANKY-73-ENTRENADO). Usa el motor local de FRANKY. Integra lectura de eventos y referencias, relaciones encadenadas, límites de evidencia y aclaraciones breves. La conversación sigue siendo experimental.
+Esta versión continúa [`82c3b73`](https://github.com/guadalupejuan001-code/BBY-Q/tree/82c3b7351d60123c1aa4c2365175e9fd6c54963a/FRANKY-73-ENTRENADO) en la misma carpeta. FRANKY sigue funcionando localmente. Aprende relaciones a partir de ejemplos, ensaya explicaciones rivales, traduce reglas entre redes y registra la evidencia de sus respuestas. La comprensión del español libre sigue siendo experimental.
 
-[Informe actual](CONTEXTO.md) · [Versión HTML](Pruebas73/contexto/informe.html) · [Inventario](Pruebas73/entrenamiento/habilidades.csv) · [Reproducción y continuación](Laboratorio73/contexto/LEEME.md) · [Ronda inicial](Pruebas73/examen4/) · [Ronda final](Pruebas73/examen5/) · [Informe anterior](PROFUNDIZACION.md)
+[Informe](ESTRUCTURA.md) · [Versión HTML](Pruebas73/estructura/informe.html) · [Inventario](Pruebas73/entrenamiento/habilidades.csv) · [Reproducción y continuación](Laboratorio73/estructura/LEEME.md) · [Primer examen](Pruebas73/examen6/) · [Segundo examen](Pruebas73/examen7/) · [Informe anterior](CONTEXTO.md)
 
 ## Instalar o actualizar
 
@@ -49,6 +49,45 @@ La tutora de Mir es Carmen.
 ```
 
 El viernes y Ana son las respuestas que deben aparecer. El seguimiento de aclaraciones es temporal, admite un único hueco sencillo y conserva una ventana de hasta 12 turnos declarativos y 24 cláusulas. `/nuevo` la vacía. Las explicaciones de saldos están disponibles con `/criterio58`. Puedes enseñar patrones persistentes mediante los comandos de los siguientes apartados.
+
+## Aprender una relación y transferirla
+
+Cada línea es un turno de chat. En los dos ejemplos, tanto la flecha directa `atajo` como la composición de `une` y el inverso de `fija` explican la salida. La nueva escena hace que discrepen. FRANKY mantiene la duda hasta recibir información que pueda separarlas.
+
+```text
+/red73 enlace [{"entrada":"Kea","hechos":[["Kea","une","Mar"],["Uro","fija","Mar"],["Kea","atajo","Uro"]],"salida":"Uro"},{"entrada":"Tilo","hechos":[["Tilo","une","Lena"],["Lago","fija","Lena"],["Tilo","atajo","Lago"]],"salida":"Lago"}]
+/inferirred73 enlace {"entrada":"Sol","hechos":[["Sol","une","Helio"],["Oxígeno","fija","Helio"],["Sol","atajo","Cobre"]]}
+/investigared73 enlace [{"entrada":"Perla","hechos":[["Perla","une","Loto"],["Alba","fija","Loto"],["Perla","atajo","Alba"]],"salida":"Alba"},{"entrada":"Nube","hechos":[["Nube","une","Polo"],["Seda","fija","Polo"],["Nube","atajo","Tara"]],"salida":"Seda"}]
+```
+
+El experimento útil está en el segundo lugar, índice 1. El selector ve hechos y entradas y sólo consulta la salida elegida. Sal del programa con `/salir`, vuelve a abrir el mismo perfil y prueba las siguientes líneas.
+
+```text
+/inferirred73 enlace {"entrada":"Sol","hechos":[["Sol","une","Helio"],["Oxígeno","fija","Helio"],["Sol","atajo","Cobre"]]}
+/plan72 {"datos":{"entrada":"Sol","hechos":[["Sol","une","Helio"],["Oxígeno","fija","Helio"],["Sol","atajo","Cobre"]]},"pasos":[{"id":"#enlace","usa":["hechos","entrada"],"da":"sustancia"},{"id":"elemento","usa":["sustancia"],"da":"elemento"}],"meta":"elemento"}
+/transferir73 enlace {"origen":[["o","une","p"],["p","fija","q"]],"destino":[["r","guia","s"],["s","vigila","t"]],"consulta":{"entrada":"Tao","hechos":[["Tao","guia","Nardo"],["Lina","vigila","Nardo"],["Ola","guia","Ari"]]}}
+/evidencia73
+```
+
+Se esperan Oxígeno, la ficha química del oxígeno y Lina. El puente traduce los predicados por su posición. Si varias traducciones válidas producen respuestas diferentes, el programa pide aclarar la correspondencia. `/analogia73` toma `origen`, `destino` y una entidad `foco` para consultar directamente su correspondencia. `/sondeared73 enlace` acepta consultas sin salida y devuelve un experimento sugerido. `/rectificared73 enlace` recibe escenas ya registradas con sus salidas corregidas. `/diario73` muestra los nombres guardados y `/borrar73 enlace confirmar` retira esta red.
+
+**Límites.** Se conservan los ejemplos explícitos en el perfil y se reconstruyen las reglas al consultar. Usa ternas dirigidas sin repeticiones, con etiquetas breves. Cada caso admite 1 o 2 entradas, hasta 80 hechos, 30 entidades y 16 predicados. Se guardan hasta 24 redes de 32 demostraciones y se respeta el límite compartido de 200.000 bytes. No incluyas información privada.
+
+## Consultar una regla en lenguaje natural
+
+```text
+/nuevo
+Si X sigue a Y y Y visita a Z, entonces X avisa a Z.
+Lina sigue a Raúl.
+Tami visita a Elu.
+¿A quién avisa Lina?
+Raúl visita a Tami.
+¿A quién avisa Lina?
+¿Quién avisa a Tami?
+/evidencia72
+```
+
+Falta la visita de Raúl al principio. Al añadirla se pueden deducir Tami y Lina. El relato queda en la ventana de contexto. `/evidencia72` permite revisar las premisas, `confianzaOriginal` y `confianza` cuando se aplica la calibración. La estimación del valor propuesto puede fallar en otro dominio. La referencia sintética de `/inferirred73` se entrenó por separado.
 
 ## Aprender en la conversación
 

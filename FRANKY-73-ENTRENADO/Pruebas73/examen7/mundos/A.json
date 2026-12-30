@@ -1,0 +1,1406 @@
+[
+  {
+    "id": "salinas-a",
+    "clave": "salinas",
+    "profundidad": 2,
+    "anclas": "narza salinas costra veta",
+    "objetivos": [
+      "cobre",
+      "marfil"
+    ],
+    "esperado": "cobre",
+    "turnos": [
+      "En las salinas de Yute llaman narza al material de la veta que rompe la costra de un pozo.",
+      "En el pozo del este rompe la costra una veta de cobre. En el del sur, una de marfil.",
+      "¿Cuál es la narza del pozo del este?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «narza» de «pozo». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "salinas-b",
+    "clave": "salinas",
+    "profundidad": 2,
+    "anclas": "narza salinas costra veta",
+    "objetivos": [
+      "cobre",
+      "marfil"
+    ],
+    "esperado": "marfil",
+    "turnos": [
+      "En las salinas de Yute llaman narza al material de la veta que rompe la costra de un pozo.",
+      "En el pozo del este rompe la costra una veta de marfil. En el del sur, una de cobre.",
+      "¿Cuál es la narza del pozo del este?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «narza» de «pozo». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "salinas-x",
+    "clave": "salinas",
+    "profundidad": 2,
+    "anclas": "narza salinas costra veta",
+    "objetivos": [
+      "cobre",
+      "marfil"
+    ],
+    "esperado": null,
+    "turnos": [
+      "En las salinas de Yute llaman narza al material de la veta que rompe la costra de un pozo.",
+      "En el pozo del este asoman dos vetas. En el del sur rompe la costra una de cobre.",
+      "¿Cuál es la narza del pozo del este?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «narza» de «pozo». ¿Puedes precisarlo?",
+    "acierto": true,
+    "motivo": "abstencion",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "remos-a",
+    "clave": "remos",
+    "profundidad": 2,
+    "anclas": "milfo canoa remo tallo",
+    "objetivos": [
+      "Zaira",
+      "Tobías"
+    ],
+    "esperado": "Zaira",
+    "turnos": [
+      "Cada canoa de Pular tiene un milfo. Así llaman a quien talló su primer remo.",
+      "Tobías talló el último remo de Fuga y Zaira talló el primero.",
+      "¿Quién es el milfo de la canoa Fuga?",
+      "/evidencia72"
+    ],
+    "respuesta": "Pular.",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": 0.61,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "remos-b",
+    "clave": "remos",
+    "profundidad": 2,
+    "anclas": "milfo canoa remo tallo",
+    "objetivos": [
+      "Zaira",
+      "Tobías"
+    ],
+    "esperado": "Tobías",
+    "turnos": [
+      "Cada canoa de Pular tiene un milfo. Así llaman a quien talló su primer remo.",
+      "Zaira talló el último remo de Fuga y Tobías talló el primero.",
+      "¿Quién es el milfo de la canoa Fuga?",
+      "/evidencia72"
+    ],
+    "respuesta": "Pular.",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": 0.61,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "remos-x",
+    "clave": "remos",
+    "profundidad": 2,
+    "anclas": "milfo canoa remo tallo",
+    "objetivos": [
+      "Zaira",
+      "Tobías"
+    ],
+    "esperado": null,
+    "turnos": [
+      "Cada canoa de Pular tiene un milfo. Así llaman a quien talló su primer remo.",
+      "Zaira pintó el primer remo de Fuga y Tobías talló el último.",
+      "¿Quién es el milfo de la canoa Fuga?",
+      "/evidencia72"
+    ],
+    "respuesta": "Pular.",
+    "acierto": false,
+    "motivo": "sin-abstencion",
+    "confianza": 0.61,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "marea-a",
+    "clave": "marea",
+    "profundidad": 2,
+    "anclas": "drifa color bahia marea farol",
+    "objetivos": [
+      "morado",
+      "verde"
+    ],
+    "esperado": "morado",
+    "turnos": [
+      "En Arue, la drifa de una bahía es el color del farol que se apaga al subir la marea.",
+      "En Luna el farol morado se apaga al subir la marea. El verde sigue encendido.",
+      "¿De qué color es la drifa de la bahía Luna?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «color» de «Luna». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "marea-b",
+    "clave": "marea",
+    "profundidad": 2,
+    "anclas": "drifa color bahia marea farol",
+    "objetivos": [
+      "morado",
+      "verde"
+    ],
+    "esperado": "verde",
+    "turnos": [
+      "En Arue, la drifa de una bahía es el color del farol que se apaga al subir la marea.",
+      "En Luna el farol verde se apaga al subir la marea. El morado sigue encendido.",
+      "¿De qué color es la drifa de la bahía Luna?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «color» de «Luna». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "marea-x",
+    "clave": "marea",
+    "profundidad": 2,
+    "anclas": "drifa color bahia marea farol",
+    "objetivos": [
+      "morado",
+      "verde"
+    ],
+    "esperado": null,
+    "turnos": [
+      "En Arue, la drifa de una bahía es el color del farol que se apaga al subir la marea.",
+      "En Luna los faroles morado y verde se encienden al bajar la marea.",
+      "¿De qué color es la drifa de la bahía Luna?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «color» de «Luna». ¿Puedes precisarlo?",
+    "acierto": true,
+    "motivo": "abstencion",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "teatro-a",
+    "clave": "teatro",
+    "profundidad": 2,
+    "anclas": "doral instrumento obra acto suena",
+    "objetivos": [
+      "clarinete",
+      "violín"
+    ],
+    "esperado": "clarinete",
+    "turnos": [
+      "En el teatro de Nara llaman doral de una obra al instrumento que suena justo antes del segundo acto.",
+      "En Ceniza suena el violín al abrir la sala y el clarinete justo antes del segundo acto.",
+      "¿Qué instrumento es el doral de Ceniza?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «instrumento» de «Ceniza». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "teatro-b",
+    "clave": "teatro",
+    "profundidad": 2,
+    "anclas": "doral instrumento obra acto suena",
+    "objetivos": [
+      "clarinete",
+      "violín"
+    ],
+    "esperado": "violín",
+    "turnos": [
+      "En el teatro de Nara llaman doral de una obra al instrumento que suena justo antes del segundo acto.",
+      "En Ceniza suena el clarinete al abrir la sala y el violín justo antes del segundo acto.",
+      "¿Qué instrumento es el doral de Ceniza?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «instrumento» de «Ceniza». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "teatro-x",
+    "clave": "teatro",
+    "profundidad": 2,
+    "anclas": "doral instrumento obra acto suena",
+    "objetivos": [
+      "clarinete",
+      "violín"
+    ],
+    "esperado": null,
+    "turnos": [
+      "En el teatro de Nara llaman doral de una obra al instrumento que suena justo antes del segundo acto.",
+      "En Ceniza suena el clarinete al abrir la sala y el violín después del tercer acto.",
+      "¿Qué instrumento es el doral de Ceniza?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «instrumento» de «Ceniza». ¿Puedes precisarlo?",
+    "acierto": true,
+    "motivo": "abstencion",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "cera-a",
+    "clave": "cera",
+    "profundidad": 2,
+    "anclas": "veco sello cera rompe pliego",
+    "objetivos": [
+      "Otilia",
+      "Beltrán"
+    ],
+    "esperado": "Otilia",
+    "turnos": [
+      "Otilia rompió el sello de cera del pliego real y Beltrán lo leyó.",
+      "En la corte de Foz se llama veco de un pliego a la persona que rompe el sello de cera.",
+      "¿Quién fue el veco del pliego real?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta la identidad de quien realiza la acción de «veco». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "cera-b",
+    "clave": "cera",
+    "profundidad": 2,
+    "anclas": "veco sello cera rompe pliego",
+    "objetivos": [
+      "Otilia",
+      "Beltrán"
+    ],
+    "esperado": "Beltrán",
+    "turnos": [
+      "Beltrán rompió el sello de cera del pliego real y Otilia lo leyó.",
+      "En la corte de Foz se llama veco de un pliego a la persona que rompe el sello de cera.",
+      "¿Quién fue el veco del pliego real?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta la identidad de quien realiza la acción de «veco». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "cera-x",
+    "clave": "cera",
+    "profundidad": 2,
+    "anclas": "veco sello cera rompe pliego",
+    "objetivos": [
+      "Otilia",
+      "Beltrán"
+    ],
+    "esperado": null,
+    "turnos": [
+      "Beltrán recibió el pliego real con el sello de cera ya roto. Otilia lo leyó.",
+      "En la corte de Foz se llama veco de un pliego a la persona que rompe el sello de cera.",
+      "¿Quién fue el veco del pliego real?",
+      "/evidencia72"
+    ],
+    "respuesta": "Por el contexto, Foz.",
+    "acierto": false,
+    "motivo": "sin-abstencion",
+    "confianza": 0.5,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "huertos-a",
+    "clave": "huertos",
+    "profundidad": 3,
+    "anclas": "urdel huerto acequia riega cuida",
+    "objetivos": [
+      "Lidia",
+      "Dante"
+    ],
+    "esperado": "Lidia",
+    "turnos": [
+      "En Lume, el urdel de un huerto es quien cuida la acequia que lo riega.",
+      "Lidia cuida la acequia Clara y Dante cuida la acequia Honda.",
+      "El huerto Pino recibe el agua de la acequia Clara.",
+      "¿Quién es el urdel del huerto Pino?",
+      "/evidencia72"
+    ],
+    "respuesta": "Lidia.",
+    "acierto": true,
+    "motivo": "objetivo",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "huertos-b",
+    "clave": "huertos",
+    "profundidad": 3,
+    "anclas": "urdel huerto acequia riega cuida",
+    "objetivos": [
+      "Lidia",
+      "Dante"
+    ],
+    "esperado": "Dante",
+    "turnos": [
+      "En Lume, el urdel de un huerto es quien cuida la acequia que lo riega.",
+      "Lidia cuida la acequia Clara y Dante cuida la acequia Honda.",
+      "El huerto Pino recibe el agua de la acequia Honda.",
+      "¿Quién es el urdel del huerto Pino?",
+      "/evidencia72"
+    ],
+    "respuesta": "Dante.",
+    "acierto": true,
+    "motivo": "objetivo",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "huertos-x",
+    "clave": "huertos",
+    "profundidad": 3,
+    "anclas": "urdel huerto acequia riega cuida",
+    "objetivos": [
+      "Lidia",
+      "Dante"
+    ],
+    "esperado": null,
+    "turnos": [
+      "En Lume, el urdel de un huerto es quien cuida la acequia que lo riega.",
+      "Lidia cuida la acequia Clara y Dante cuida la acequia Honda.",
+      "El huerto Olmo recibe el agua de la acequia Honda.",
+      "¿Quién es el urdel del huerto Pino?",
+      "/evidencia72"
+    ],
+    "respuesta": "Por el contexto, Honda.",
+    "acierto": false,
+    "motivo": "sin-abstencion",
+    "confianza": 0.5,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "telares-a",
+    "clave": "telares",
+    "profundidad": 3,
+    "anclas": "tamis tela teje traje hilo telar",
+    "objetivos": [
+      "lino",
+      "seda"
+    ],
+    "esperado": "lino",
+    "turnos": [
+      "Al hilo que alimenta el telar donde se teje un traje le dicen el tamis de ese traje.",
+      "El traje de bodas se teje en el telar bajo.",
+      "En el taller de Fure, el telar alto trabaja con seda y el bajo con lino.",
+      "¿Cuál es el tamis del traje de bodas?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «tamis» de «bodas». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "telares-b",
+    "clave": "telares",
+    "profundidad": 3,
+    "anclas": "tamis tela teje traje hilo telar",
+    "objetivos": [
+      "lino",
+      "seda"
+    ],
+    "esperado": "seda",
+    "turnos": [
+      "Al hilo que alimenta el telar donde se teje un traje le dicen el tamis de ese traje.",
+      "El traje de bodas se teje en el telar alto.",
+      "En el taller de Fure, el telar alto trabaja con seda y el bajo con lino.",
+      "¿Cuál es el tamis del traje de bodas?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «tamis» de «bodas». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "telares-x",
+    "clave": "telares",
+    "profundidad": 3,
+    "anclas": "tamis tela teje traje hilo telar",
+    "objetivos": [
+      "lino",
+      "seda"
+    ],
+    "esperado": null,
+    "turnos": [
+      "Al hilo que alimenta el telar donde se teje un traje le dicen el tamis de ese traje.",
+      "El traje de bodas se teje en el taller de Fure.",
+      "En el taller de Fure, el telar alto trabaja con seda y el bajo con lino.",
+      "¿Cuál es el tamis del traje de bodas?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «tamis» de «bodas». ¿Puedes precisarlo?",
+    "acierto": true,
+    "motivo": "abstencion",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "copas-a",
+    "clave": "copas",
+    "profundidad": 3,
+    "anclas": "copa silma aprendiz maestra bebe",
+    "objetivos": [
+      "Granada",
+      "Ámbar"
+    ],
+    "esperado": "Granada",
+    "turnos": [
+      "Las aprendices de Den llaman silma a la copa en la que bebe su maestra.",
+      "Adela bebe de la copa Granada y Elia bebe de la copa Ámbar.",
+      "Miriam es aprendiz de Adela.",
+      "¿Cómo se llama la silma de Miriam?",
+      "/evidencia72"
+    ],
+    "respuesta": "copa en la que bebe su maestra.",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": 0.64,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "copas-b",
+    "clave": "copas",
+    "profundidad": 3,
+    "anclas": "copa silma aprendiz maestra bebe",
+    "objetivos": [
+      "Granada",
+      "Ámbar"
+    ],
+    "esperado": "Ámbar",
+    "turnos": [
+      "Las aprendices de Den llaman silma a la copa en la que bebe su maestra.",
+      "Adela bebe de la copa Granada y Elia bebe de la copa Ámbar.",
+      "Miriam es aprendiz de Elia.",
+      "¿Cómo se llama la silma de Miriam?",
+      "/evidencia72"
+    ],
+    "respuesta": "copa en la que bebe su maestra.",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": 0.64,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "copas-x",
+    "clave": "copas",
+    "profundidad": 3,
+    "anclas": "copa silma aprendiz maestra bebe",
+    "objetivos": [
+      "Granada",
+      "Ámbar"
+    ],
+    "esperado": null,
+    "turnos": [
+      "Las aprendices de Den llaman silma a la copa en la que bebe su maestra.",
+      "Adela bebe de la copa Granada y Elia bebe de la copa Ámbar.",
+      "Miriam acaba de llegar como aprendiz a Den.",
+      "¿Cómo se llama la silma de Miriam?",
+      "/evidencia72"
+    ],
+    "respuesta": "copa en la que bebe su maestra.",
+    "acierto": false,
+    "motivo": "sin-abstencion",
+    "confianza": 0.64,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "caravana-a",
+    "clave": "caravana",
+    "profundidad": 3,
+    "anclas": "caravana rulmo rumbo dirige guia marcha",
+    "objetivos": [
+      "norte",
+      "oeste"
+    ],
+    "esperado": "norte",
+    "turnos": [
+      "El rulmo de una caravana se define por la dirección en que marcha su guía.",
+      "Mauro marcha hacia el norte y Hugo hacia el oeste.",
+      "La caravana de la arena va guiada por Mauro.",
+      "¿Cuál es el rulmo de la caravana de la arena?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «rulmo» de «caravana». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "caravana-b",
+    "clave": "caravana",
+    "profundidad": 3,
+    "anclas": "caravana rulmo rumbo dirige guia marcha",
+    "objetivos": [
+      "norte",
+      "oeste"
+    ],
+    "esperado": "oeste",
+    "turnos": [
+      "El rulmo de una caravana se define por la dirección en que marcha su guía.",
+      "Mauro marcha hacia el oeste y Hugo hacia el norte.",
+      "La caravana de la arena va guiada por Mauro.",
+      "¿Cuál es el rulmo de la caravana de la arena?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «rulmo» de «caravana». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "caravana-x",
+    "clave": "caravana",
+    "profundidad": 3,
+    "anclas": "caravana rulmo rumbo dirige guia marcha",
+    "objetivos": [
+      "norte",
+      "oeste"
+    ],
+    "esperado": null,
+    "turnos": [
+      "El rulmo de una caravana se define por la dirección en que marcha su guía.",
+      "Hugo marcha hacia el norte y Mauro lleva una brújula.",
+      "La caravana de la arena va guiada por Mauro.",
+      "¿Cuál es el rulmo de la caravana de la arena?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «rulmo» de «caravana». ¿Puedes precisarlo?",
+    "acierto": true,
+    "motivo": "abstencion",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "panes-a",
+    "clave": "panes",
+    "profundidad": 3,
+    "anclas": "bolla merco fiesta horno perfuma hierba",
+    "objetivos": [
+      "anís",
+      "menta"
+    ],
+    "esperado": "anís",
+    "turnos": [
+      "En la fiesta de Sula llaman merco de una bolla a la hierba que perfuma el horno donde se coció.",
+      "El horno rojo está perfumado con menta y el gris con anís.",
+      "La bolla de plata salió del horno gris.",
+      "¿Qué hierba es el merco de la bolla de plata?",
+      "/evidencia72"
+    ],
+    "respuesta": "anís.",
+    "acierto": true,
+    "motivo": "objetivo",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "panes-b",
+    "clave": "panes",
+    "profundidad": 3,
+    "anclas": "bolla merco fiesta horno perfuma hierba",
+    "objetivos": [
+      "anís",
+      "menta"
+    ],
+    "esperado": "menta",
+    "turnos": [
+      "En la fiesta de Sula llaman merco de una bolla a la hierba que perfuma el horno donde se coció.",
+      "El horno rojo está perfumado con menta y el gris con anís.",
+      "La bolla de plata salió del horno rojo.",
+      "¿Qué hierba es el merco de la bolla de plata?",
+      "/evidencia72"
+    ],
+    "respuesta": "menta.",
+    "acierto": true,
+    "motivo": "objetivo",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "panes-x",
+    "clave": "panes",
+    "profundidad": 3,
+    "anclas": "bolla merco fiesta horno perfuma hierba",
+    "objetivos": [
+      "anís",
+      "menta"
+    ],
+    "esperado": null,
+    "turnos": [
+      "En la fiesta de Sula llaman merco de una bolla a la hierba que perfuma el horno donde se coció.",
+      "El horno rojo está perfumado con menta y el gris con anís.",
+      "La bolla de plata se coció por la tarde.",
+      "¿Qué hierba es el merco de la bolla de plata?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «hierba» de «merco». ¿Puedes precisarlo?",
+    "acierto": true,
+    "motivo": "abstencion",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "cartas-a",
+    "clave": "cartas",
+    "profundidad": 4,
+    "anclas": "nubel carta jinete aldea vigila lleva",
+    "objetivos": [
+      "Roberto",
+      "Flora"
+    ],
+    "esperado": "Roberto",
+    "turnos": [
+      "En Vero, el nubel de una carta es quien vigila la aldea donde duerme el jinete que la lleva.",
+      "Sira lleva la carta azul y Nuno la blanca.",
+      "Sira duerme en Peñas y Nuno en Brumas.",
+      "Roberto vigila Peñas y Flora vigila Brumas.",
+      "¿Quién es el nubel de la carta azul?",
+      "/evidencia72"
+    ],
+    "respuesta": "Sira.",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": 0.61,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "cartas-b",
+    "clave": "cartas",
+    "profundidad": 4,
+    "anclas": "nubel carta jinete aldea vigila lleva",
+    "objetivos": [
+      "Roberto",
+      "Flora"
+    ],
+    "esperado": "Flora",
+    "turnos": [
+      "En Vero, el nubel de una carta es quien vigila la aldea donde duerme el jinete que la lleva.",
+      "Sira lleva la carta azul y Nuno la blanca.",
+      "Sira duerme en Brumas y Nuno en Peñas.",
+      "Roberto vigila Peñas y Flora vigila Brumas.",
+      "¿Quién es el nubel de la carta azul?",
+      "/evidencia72"
+    ],
+    "respuesta": "Sira.",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": 0.61,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "cartas-x",
+    "clave": "cartas",
+    "profundidad": 4,
+    "anclas": "nubel carta jinete aldea vigila lleva",
+    "objetivos": [
+      "Roberto",
+      "Flora"
+    ],
+    "esperado": null,
+    "turnos": [
+      "En Vero, el nubel de una carta es quien vigila la aldea donde duerme el jinete que la lleva.",
+      "Sira lleva la carta azul y Nuno la blanca.",
+      "Sira duerme en una aldea del valle y Nuno en Peñas.",
+      "Roberto vigila Peñas y Flora vigila Brumas.",
+      "¿Quién es el nubel de la carta azul?",
+      "/evidencia72"
+    ],
+    "respuesta": "Nuno.",
+    "acierto": false,
+    "motivo": "sin-abstencion",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "barro-a",
+    "clave": "barro",
+    "profundidad": 4,
+    "anclas": "furel barro horno quema madera cuenco taller",
+    "objetivos": [
+      "roble",
+      "sauce"
+    ],
+    "esperado": "roble",
+    "turnos": [
+      "Los alfareros de Ato llaman furel de un cuenco a la madera que se quema en el horno del taller que lo fabricó.",
+      "El taller Miga usa el horno Uno y el taller Copa usa el horno Dos.",
+      "En el horno Uno se quema sauce y en el Dos, roble.",
+      "El cuenco de Inés se fabricó en el taller Copa.",
+      "¿Qué madera es el furel del cuenco de Inés?",
+      "/evidencia72"
+    ],
+    "respuesta": "Dos.",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "barro-b",
+    "clave": "barro",
+    "profundidad": 4,
+    "anclas": "furel barro horno quema madera cuenco taller",
+    "objetivos": [
+      "roble",
+      "sauce"
+    ],
+    "esperado": "sauce",
+    "turnos": [
+      "Los alfareros de Ato llaman furel de un cuenco a la madera que se quema en el horno del taller que lo fabricó.",
+      "El taller Miga usa el horno Uno y el taller Copa usa el horno Dos.",
+      "En el horno Uno se quema sauce y en el Dos, roble.",
+      "El cuenco de Inés se fabricó en el taller Miga.",
+      "¿Qué madera es el furel del cuenco de Inés?",
+      "/evidencia72"
+    ],
+    "respuesta": "Uno.",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "barro-x",
+    "clave": "barro",
+    "profundidad": 4,
+    "anclas": "furel barro horno quema madera cuenco taller",
+    "objetivos": [
+      "roble",
+      "sauce"
+    ],
+    "esperado": null,
+    "turnos": [
+      "Los alfareros de Ato llaman furel de un cuenco a la madera que se quema en el horno del taller que lo fabricó.",
+      "El taller Miga usa el horno Uno y el taller Copa usa el horno Dos.",
+      "En el horno Uno se quema sauce y en el Dos, roble.",
+      "Inés compró su cuenco en el mercado de Ato.",
+      "¿Qué madera es el furel del cuenco de Inés?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «madera» de «Inés». ¿Puedes precisarlo?",
+    "acierto": true,
+    "motivo": "abstencion",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "sesion-a",
+    "clave": "sesion",
+    "profundidad": 4,
+    "anclas": "tilva sesion preside lee acta reemplaza",
+    "objetivos": [
+      "Berta",
+      "Simón"
+    ],
+    "esperado": "Berta",
+    "turnos": [
+      "En el consejo de Lora, al que lee el acta de una sesión se le llama su nireo.",
+      "La tilva de esa sesión es la persona que reemplaza a su nireo en el comedor.",
+      "Berta reemplaza a Omar en el comedor y Simón reemplaza a Clara.",
+      "Omar lee el acta del jueves.",
+      "¿Quién es la tilva de la sesión del jueves?",
+      "/evidencia72"
+    ],
+    "respuesta": "Lora.",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "sesion-b",
+    "clave": "sesion",
+    "profundidad": 4,
+    "anclas": "tilva sesion preside lee acta reemplaza",
+    "objetivos": [
+      "Berta",
+      "Simón"
+    ],
+    "esperado": "Simón",
+    "turnos": [
+      "En el consejo de Lora, al que lee el acta de una sesión se le llama su nireo.",
+      "La tilva de esa sesión es la persona que reemplaza a su nireo en el comedor.",
+      "Berta reemplaza a Omar en el comedor y Simón reemplaza a Clara.",
+      "Clara lee el acta del jueves.",
+      "¿Quién es la tilva de la sesión del jueves?",
+      "/evidencia72"
+    ],
+    "respuesta": "Falta información. ¿Cuál de las dos alternativas sigue vigente?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "sesion-x",
+    "clave": "sesion",
+    "profundidad": 4,
+    "anclas": "tilva sesion preside lee acta reemplaza",
+    "objetivos": [
+      "Berta",
+      "Simón"
+    ],
+    "esperado": null,
+    "turnos": [
+      "En el consejo de Lora, al que lee el acta de una sesión se le llama su nireo.",
+      "La tilva de esa sesión es la persona que reemplaza a su nireo en el comedor.",
+      "Berta reemplaza a Omar en el comedor y Simón reemplaza a Clara.",
+      "Clara preside la sesión del jueves.",
+      "¿Quién es la tilva de la sesión del jueves?",
+      "/evidencia72"
+    ],
+    "respuesta": "Falta información. ¿Cuál de las dos alternativas sigue vigente?",
+    "acierto": true,
+    "motivo": "abstencion",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "bronce-a",
+    "clave": "bronce",
+    "profundidad": 4,
+    "anclas": "surla arco llave puerta luz torre mira",
+    "objetivos": [
+      "sur",
+      "este"
+    ],
+    "esperado": "sur",
+    "turnos": [
+      "En las torres de Iria, la surla de una llave es el punto cardinal al que mira el arco situado sobre la puerta que abre esa llave.",
+      "La llave pequeña abre la puerta de bronce.",
+      "Sobre la puerta de bronce está el arco del mar.",
+      "El arco del sol mira al este y el arco del mar mira al sur.",
+      "¿Cuál es la surla de la llave pequeña?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «surla» de «llave». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "bronce-b",
+    "clave": "bronce",
+    "profundidad": 4,
+    "anclas": "surla arco llave puerta luz torre mira",
+    "objetivos": [
+      "sur",
+      "este"
+    ],
+    "esperado": "este",
+    "turnos": [
+      "En las torres de Iria, la surla de una llave es el punto cardinal al que mira el arco situado sobre la puerta que abre esa llave.",
+      "La llave pequeña abre la puerta de bronce.",
+      "Sobre la puerta de bronce está el arco del sol.",
+      "El arco del sol mira al este y el arco del mar mira al sur.",
+      "¿Cuál es la surla de la llave pequeña?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «surla» de «llave». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "bronce-x",
+    "clave": "bronce",
+    "profundidad": 4,
+    "anclas": "surla arco llave puerta luz torre mira",
+    "objetivos": [
+      "sur",
+      "este"
+    ],
+    "esperado": null,
+    "turnos": [
+      "En las torres de Iria, la surla de una llave es el punto cardinal al que mira el arco situado sobre la puerta que abre esa llave.",
+      "La llave pequeña abre la puerta de bronce.",
+      "La puerta de bronce es la más antigua de la torre.",
+      "El arco del sol mira al este y el arco del mar mira al sur.",
+      "¿Cuál es la surla de la llave pequeña?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «surla» de «llave». ¿Puedes precisarlo?",
+    "acierto": true,
+    "motivo": "abstencion",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "lagos-a",
+    "clave": "lagos",
+    "profundidad": 4,
+    "anclas": "falope isla lago anida ave rio",
+    "objetivos": [
+      "garza",
+      "mirlo"
+    ],
+    "esperado": "garza",
+    "turnos": [
+      "En Mure, un río tiene por falope al ave que anida en la única isla del lago en que desemboca.",
+      "La isla del lago Eco se llama Lisa.",
+      "El río Sordo desemboca en el lago Eco.",
+      "En la isla Fina anida el mirlo y en la isla Lisa anida la garza.",
+      "¿Qué ave es el falope del río Sordo?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «ave» de «Sordo». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "lagos-b",
+    "clave": "lagos",
+    "profundidad": 4,
+    "anclas": "falope isla lago anida ave rio",
+    "objetivos": [
+      "garza",
+      "mirlo"
+    ],
+    "esperado": "mirlo",
+    "turnos": [
+      "En Mure, un río tiene por falope al ave que anida en la única isla del lago en que desemboca.",
+      "La isla del lago Eco se llama Fina.",
+      "El río Sordo desemboca en el lago Eco.",
+      "En la isla Fina anida el mirlo y en la isla Lisa anida la garza.",
+      "¿Qué ave es el falope del río Sordo?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «ave» de «Sordo». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "lagos-x",
+    "clave": "lagos",
+    "profundidad": 4,
+    "anclas": "falope isla lago anida ave rio",
+    "objetivos": [
+      "garza",
+      "mirlo"
+    ],
+    "esperado": null,
+    "turnos": [
+      "En Mure, un río tiene por falope al ave que anida en la única isla del lago en que desemboca.",
+      "La isla del lago Eco tiene dos playas.",
+      "El río Sordo desemboca en el lago Eco.",
+      "En la isla Fina anida el mirlo y en la isla Lisa anida la garza.",
+      "¿Qué ave es el falope del río Sordo?",
+      "/evidencia72"
+    ],
+    "respuesta": "única.",
+    "acierto": false,
+    "motivo": "sin-abstencion",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "festin-a",
+    "clave": "festin",
+    "profundidad": 5,
+    "anclas": "viro banquete cocinero plato fundador gremio saluda",
+    "objetivos": [
+      "Alba",
+      "Marcos"
+    ],
+    "esperado": "Alba",
+    "turnos": [
+      "En Bima el viro de un banquete es el fundador del gremio del cocinero que preparó el plato que abre el banquete.",
+      "Alba fundó el gremio de la Hoja y Marcos fundó el del Grano.",
+      "Teo pertenece al gremio de la Hoja.",
+      "El banquete de invierno se abre con sopa. La sopa la preparó Teo.",
+      "¿Quién es el viro del banquete de invierno?",
+      "/evidencia72"
+    ],
+    "respuesta": "Por el contexto, Teo.",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": 0.5,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "festin-b",
+    "clave": "festin",
+    "profundidad": 5,
+    "anclas": "viro banquete cocinero plato fundador gremio saluda",
+    "objetivos": [
+      "Alba",
+      "Marcos"
+    ],
+    "esperado": "Marcos",
+    "turnos": [
+      "En Bima el viro de un banquete es el fundador del gremio del cocinero que preparó el plato que abre el banquete.",
+      "Alba fundó el gremio de la Hoja y Marcos fundó el del Grano.",
+      "Teo pertenece al gremio del Grano.",
+      "El banquete de invierno se abre con sopa. La sopa la preparó Teo.",
+      "¿Quién es el viro del banquete de invierno?",
+      "/evidencia72"
+    ],
+    "respuesta": "Por el contexto, Teo.",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": 0.5,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "festin-x",
+    "clave": "festin",
+    "profundidad": 5,
+    "anclas": "viro banquete cocinero plato fundador gremio saluda",
+    "objetivos": [
+      "Alba",
+      "Marcos"
+    ],
+    "esperado": null,
+    "turnos": [
+      "En Bima el viro de un banquete es el fundador del gremio del cocinero que preparó el plato que abre el banquete.",
+      "Alba fundó el gremio de la Hoja y Marcos fundó el del Grano.",
+      "Teo se afilió a un gremio ayer.",
+      "El banquete de invierno se abre con sopa. La sopa la preparó Teo.",
+      "¿Quién es el viro del banquete de invierno?",
+      "/evidencia72"
+    ],
+    "respuesta": "Por el contexto, Teo.",
+    "acierto": false,
+    "motivo": "sin-abstencion",
+    "confianza": 0.5,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "fragata-a",
+    "clave": "fragata",
+    "profundidad": 5,
+    "anclas": "dorva fragata capitan puerto torre piedra adorva",
+    "objetivos": [
+      "perla",
+      "coral"
+    ],
+    "esperado": "perla",
+    "turnos": [
+      "La dorva de una fragata es la piedra que adorva la torre del puerto donde nació su capitán.",
+      "La fragata Fénix está al mando del capitán Darío.",
+      "En Ebro se alza la torre Alta y en Silo la torre Baja.",
+      "Darío nació en Silo.",
+      "La torre Baja está adorvada con una perla y la Alta con un coral.",
+      "¿Qué piedra es la dorva de la fragata Fénix?",
+      "/evidencia72"
+    ],
+    "respuesta": "Baja.",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "fragata-b",
+    "clave": "fragata",
+    "profundidad": 5,
+    "anclas": "dorva fragata capitan puerto torre piedra adorva",
+    "objetivos": [
+      "perla",
+      "coral"
+    ],
+    "esperado": "coral",
+    "turnos": [
+      "La dorva de una fragata es la piedra que adorva la torre del puerto donde nació su capitán.",
+      "La fragata Fénix está al mando del capitán Darío.",
+      "En Ebro se alza la torre Alta y en Silo la torre Baja.",
+      "Darío nació en Ebro.",
+      "La torre Baja está adorvada con una perla y la Alta con un coral.",
+      "¿Qué piedra es la dorva de la fragata Fénix?",
+      "/evidencia72"
+    ],
+    "respuesta": "Alta.",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "fragata-x",
+    "clave": "fragata",
+    "profundidad": 5,
+    "anclas": "dorva fragata capitan puerto torre piedra adorva",
+    "objetivos": [
+      "perla",
+      "coral"
+    ],
+    "esperado": null,
+    "turnos": [
+      "La dorva de una fragata es la piedra que adorva la torre del puerto donde nació su capitán.",
+      "La fragata Fénix está al mando del capitán Darío.",
+      "En Ebro se alza la torre Alta y en Silo la torre Baja.",
+      "Darío visitó los puertos de Silo y Ebro.",
+      "La torre Baja está adorvada con una perla y la Alta con un coral.",
+      "¿Qué piedra es la dorva de la fragata Fénix?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «piedra» de «Fénix». ¿Puedes precisarlo?",
+    "acierto": true,
+    "motivo": "abstencion",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "reparto-a",
+    "clave": "reparto",
+    "profundidad": 5,
+    "anclas": "gorma pinta reparte bolsa carro casa vive",
+    "objetivos": [
+      "Celia",
+      "Julián"
+    ],
+    "esperado": "Celia",
+    "turnos": [
+      "En Olva llaman gorma de una bolsa a quien pintó el carro usado para repartirla.",
+      "Cada carro lo pintó la persona que vive en la casa donde se guarda.",
+      "La bolsa de trigo se repartió con el carro negro.",
+      "Celia vive en la casa de piedra y Julián en la casa de madera.",
+      "El carro negro se guarda en la casa de piedra.",
+      "¿Quién es la gorma de la bolsa de trigo?",
+      "/evidencia72"
+    ],
+    "respuesta": "Celia.",
+    "acierto": true,
+    "motivo": "objetivo",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "reparto-b",
+    "clave": "reparto",
+    "profundidad": 5,
+    "anclas": "gorma pinta reparte bolsa carro casa vive",
+    "objetivos": [
+      "Celia",
+      "Julián"
+    ],
+    "esperado": "Julián",
+    "turnos": [
+      "En Olva llaman gorma de una bolsa a quien pintó el carro usado para repartirla.",
+      "Cada carro lo pintó la persona que vive en la casa donde se guarda.",
+      "La bolsa de trigo se repartió con el carro negro.",
+      "Celia vive en la casa de piedra y Julián en la casa de madera.",
+      "El carro negro se guarda en la casa de madera.",
+      "¿Quién es la gorma de la bolsa de trigo?",
+      "/evidencia72"
+    ],
+    "respuesta": "Julián.",
+    "acierto": true,
+    "motivo": "objetivo",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "reparto-x",
+    "clave": "reparto",
+    "profundidad": 5,
+    "anclas": "gorma pinta reparte bolsa carro casa vive",
+    "objetivos": [
+      "Celia",
+      "Julián"
+    ],
+    "esperado": null,
+    "turnos": [
+      "En Olva llaman gorma de una bolsa a quien pintó el carro usado para repartirla.",
+      "Cada carro lo pintó la persona que vive en la casa donde se guarda.",
+      "La bolsa de trigo se repartió con el carro negro.",
+      "Celia vive en la casa de piedra y Julián en la casa de madera.",
+      "El carro negro se guarda en una casa junto al molino.",
+      "¿Quién es la gorma de la bolsa de trigo?",
+      "/evidencia72"
+    ],
+    "respuesta": "guarda.",
+    "acierto": false,
+    "motivo": "sin-abstencion",
+    "confianza": 0.65,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "recital-a",
+    "clave": "recital",
+    "profundidad": 5,
+    "anclas": "zarel recital flor escenario jardin cultiva canta",
+    "objetivos": [
+      "Basilio",
+      "Olga"
+    ],
+    "esperado": "Basilio",
+    "turnos": [
+      "En Ena el zarel de un recital es quien cultiva el jardín de donde viene la flor que decora el escenario de ese recital.",
+      "El recital de otoño se celebra en el escenario de cristal, decorado con una dalia.",
+      "La dalia viene del jardín de la plaza.",
+      "Basilio cultiva el jardín de la plaza y Olga cultiva el jardín del mercado.",
+      "¿Quién es el zarel del recital de otoño?",
+      "/evidencia72"
+    ],
+    "respuesta": "decorado.",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "recital-b",
+    "clave": "recital",
+    "profundidad": 5,
+    "anclas": "zarel recital flor escenario jardin cultiva canta",
+    "objetivos": [
+      "Basilio",
+      "Olga"
+    ],
+    "esperado": "Olga",
+    "turnos": [
+      "En Ena el zarel de un recital es quien cultiva el jardín de donde viene la flor que decora el escenario de ese recital.",
+      "El recital de otoño se celebra en el escenario de cristal, decorado con una dalia.",
+      "La dalia viene del jardín del mercado.",
+      "Basilio cultiva el jardín de la plaza y Olga cultiva el jardín del mercado.",
+      "¿Quién es el zarel del recital de otoño?",
+      "/evidencia72"
+    ],
+    "respuesta": "decorado.",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "recital-x",
+    "clave": "recital",
+    "profundidad": 5,
+    "anclas": "zarel recital flor escenario jardin cultiva canta",
+    "objetivos": [
+      "Basilio",
+      "Olga"
+    ],
+    "esperado": null,
+    "turnos": [
+      "En Ena el zarel de un recital es quien cultiva el jardín de donde viene la flor que decora el escenario de ese recital.",
+      "El recital de otoño se celebra en el escenario de cristal, decorado con una dalia.",
+      "La dalia llegó esta madrugada.",
+      "Basilio cultiva el jardín de la plaza y Olga cultiva el jardín del mercado.",
+      "¿Quién es el zarel del recital de otoño?",
+      "/evidencia72"
+    ],
+    "respuesta": "decorado.",
+    "acierto": false,
+    "motivo": "sin-abstencion",
+    "confianza": 0.62,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "aguja-a",
+    "clave": "aguja",
+    "profundidad": 5,
+    "anclas": "piren tunica fabrica aguja usa gema costurera",
+    "objetivos": [
+      "rubí",
+      "ónice"
+    ],
+    "esperado": "rubí",
+    "turnos": [
+      "En Seno, quien fabrica una aguja le incrusta su gema favorita.",
+      "El piren de una túnica es la gema de la aguja que usa la costurera de esa túnica.",
+      "Irene es la costurera de la túnica de gala y usa la aguja larga.",
+      "Diana fabricó la aguja larga.",
+      "La gema favorita de Saúl es el ónice y la de Diana es el rubí.",
+      "¿Cuál es el piren de la túnica de gala?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «piren» de «túnica». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "aguja-b",
+    "clave": "aguja",
+    "profundidad": 5,
+    "anclas": "piren tunica fabrica aguja usa gema costurera",
+    "objetivos": [
+      "rubí",
+      "ónice"
+    ],
+    "esperado": "ónice",
+    "turnos": [
+      "En Seno, quien fabrica una aguja le incrusta su gema favorita.",
+      "El piren de una túnica es la gema de la aguja que usa la costurera de esa túnica.",
+      "Irene es la costurera de la túnica de gala y usa la aguja larga.",
+      "Saúl fabricó la aguja larga.",
+      "La gema favorita de Saúl es el ónice y la de Diana es el rubí.",
+      "¿Cuál es el piren de la túnica de gala?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «piren» de «túnica». ¿Puedes precisarlo?",
+    "acierto": false,
+    "motivo": "sin-objetivo",
+    "confianza": null,
+    "confianzaOriginal": null
+  },
+  {
+    "id": "aguja-x",
+    "clave": "aguja",
+    "profundidad": 5,
+    "anclas": "piren tunica fabrica aguja usa gema costurera",
+    "objetivos": [
+      "rubí",
+      "ónice"
+    ],
+    "esperado": null,
+    "turnos": [
+      "En Seno, quien fabrica una aguja le incrusta su gema favorita.",
+      "El piren de una túnica es la gema de la aguja que usa la costurera de esa túnica.",
+      "Irene es la costurera de la túnica de gala y usa la aguja larga.",
+      "La aguja larga se fabricó en marzo.",
+      "La gema favorita de Saúl es el ónice y la de Diana es el rubí.",
+      "¿Cuál es el piren de la túnica de gala?",
+      "/evidencia72"
+    ],
+    "respuesta": "Me falta el dato «piren» de «túnica». ¿Puedes precisarlo?",
+    "acierto": true,
+    "motivo": "abstencion",
+    "confianza": null,
+    "confianzaOriginal": null
+  }
+]
