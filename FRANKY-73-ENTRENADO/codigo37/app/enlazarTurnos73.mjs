@@ -3,7 +3,7 @@
 import {readFileSync} from 'node:fs'
 import {terminos59,normal59} from './indice59.mjs'
 import {producto} from './modeloSelector73.mjs'
-const vacias=new Set('bien puede puedes gracias favor otra otro todos siempre creo puedo nada alguna tengo saber algo puedes mas quiero tengo ser cada mejor pero tambien ahora hacer ser hizo habia tener duda solo cosas dime siempre entonces hablar gustaria entender decir pasar interesa sobre'.split(' '))
+const vacias=new Set('bien puede puedes gracias favor otra otro todos siempre creo puedo nada alguna tengo saber algo mas quiero ser cada mejor pero tambien ahora hacer hizo habia tener duda solo cosas dime entonces hablar gustaria entender decir pasar interesa sobre'.split(' '))
 export function huellaTurno73(s){
  const x=normal59(s).split(' '),w=terminos59(s).filter(t=>t.length>=3&&!vacias.has(t)).slice(0,52),tri=new Set()
  for(const p of w)for(let i=0;i+3<=p.length;i++)tri.add(p.slice(i,i+3))

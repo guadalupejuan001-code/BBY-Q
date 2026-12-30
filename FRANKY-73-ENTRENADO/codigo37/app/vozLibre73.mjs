@@ -124,7 +124,7 @@ export function intervencion73(c){
   const primera=d.a,segunda=d.b
   if(tipo==='razon'){
    if(ultimo?.tipo==='razon')return preguntar('Y hay otra cara. También tiene su encanto '+segunda,abrir&&'cuándo te ha importado más esa parte')
-   if(ultimo?.r.includes(d.escena))return añadir('Porque a veces, por buscar '+segunda+', acabas por '+d.costo,'A mí me convence más '+primera)
+   if(ultimo?.r.includes(d.escena))return añadir('Me preocupa '+d.costo,'Por eso me convence más '+primera)
    return añadir('Pienso en '+d.escena,'Por eso me convence más '+primera)
   }
   if(c.otra)return preguntar('También hay algo a favor de '+segunda,'cuándo te ha importado más eso que '+primera)
