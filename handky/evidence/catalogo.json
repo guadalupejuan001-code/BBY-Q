@@ -1,0 +1,131 @@
+{
+    "event": "catalog",
+    "product": "Handky",
+    "host": "FRANKY",
+    "module": "franky.handky",
+    "version": "0.3.0",
+    "hands": 4,
+    "max_tasks": 64,
+    "tools": [
+        {
+            "tool": "clipboard",
+            "label": "Portapapeles",
+            "gesture": "clipboard",
+            "requires_exec": false,
+            "requires_hand": true,
+            "actions": "copy paste peek clear",
+            "fields": "text source destination preview"
+        },
+        {
+            "tool": "compare",
+            "label": "Comparador",
+            "gesture": "compare",
+            "requires_exec": false,
+            "requires_hand": false,
+            "actions": "",
+            "fields": "source other"
+        },
+        {
+            "tool": "copy",
+            "label": "Copia",
+            "gesture": "glove",
+            "requires_exec": false,
+            "requires_hand": false,
+            "actions": "",
+            "fields": "source destination"
+        },
+        {
+            "tool": "debug",
+            "label": "Depurador",
+            "gesture": "debug",
+            "requires_exec": true,
+            "requires_hand": false,
+            "actions": "test",
+            "fields": "source expected_stdout timeout_ms"
+        },
+        {
+            "tool": "hash",
+            "label": "Verificador",
+            "gesture": "verify",
+            "requires_exec": false,
+            "requires_hand": false,
+            "actions": "",
+            "fields": "source"
+        },
+        {
+            "tool": "media",
+            "label": "Multimedia",
+            "gesture": "media",
+            "requires_exec": false,
+            "requires_hand": false,
+            "actions": "inspect convert rotate crop resize trim volume edit",
+            "fields": "source destination turn width height crop_x crop_y crop_w crop_h start_ms duration_ms gain_db"
+        },
+        {
+            "tool": "meter",
+            "label": "Medidor",
+            "gesture": "meter",
+            "requires_exec": false,
+            "requires_hand": false,
+            "actions": "system benchmark",
+            "fields": "source samples operation"
+        },
+        {
+            "tool": "note",
+            "label": "Teclado de notas",
+            "gesture": "keyboard",
+            "requires_exec": false,
+            "requires_hand": false,
+            "actions": "",
+            "fields": "text destination"
+        },
+        {
+            "tool": "notebook",
+            "label": "Cuaderno",
+            "gesture": "notebook",
+            "requires_exec": false,
+            "requires_hand": true,
+            "actions": "append list get",
+            "fields": "kind text title id query limit before"
+        },
+        {
+            "tool": "replace",
+            "label": "Editor",
+            "gesture": "pencil",
+            "requires_exec": false,
+            "requires_hand": false,
+            "actions": "",
+            "fields": "source pattern replacement destination"
+        },
+        {
+            "tool": "restore",
+            "label": "Restaurador",
+            "gesture": "restore",
+            "requires_exec": false,
+            "requires_hand": false,
+            "actions": "save list recover undo redo",
+            "fields": "source destination version limit before confirm expected_sha256"
+        },
+        {
+            "tool": "scan",
+            "label": "Lupa",
+            "gesture": "magnifier",
+            "requires_exec": false,
+            "requires_hand": false,
+            "actions": "",
+            "fields": "source pattern"
+        },
+        {
+            "tool": "terminal",
+            "label": "Terminal",
+            "gesture": "terminal",
+            "requires_exec": true,
+            "requires_hand": false,
+            "actions": "build test check",
+            "fields": "source destination expected_stdout entry args expected_value timeout_ms"
+        }
+    ],
+    "seq": 1,
+    "at_ns": 3143391313297,
+    "protocol": "franky.body/2"
+}

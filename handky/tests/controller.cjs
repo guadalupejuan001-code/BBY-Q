@@ -1,0 +1,33 @@
+'use strict';
+const {install}=require('../bridge/franky.cjs');
+const {createController}=require('../bridge/controller.cjs');
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
+const base=fs.mkdtempSync(path.join(os.tmpdir(),'franky-view-'));
+const home=path.join(base,'home'),project=path.join(base,'project');
+fs.mkdirSync(project);
+(async()=>{
+  install(home);
+  const published=[],notices=[];
+  let live;
+  const ui=createController({home,project,onChange:s=>notices.push(s),onEvent:e=>{
+    published.push(e);
+    if(e.phase==='run_tests'&&!live)live=ui.read({tool:'notebook',action:'list',hand:1,kind:'progress'});
+  }});
+  const a=await ui.submit([{tool:'notebook',hand:1,action:'append',kind:'progress',text:'F1 en progreso'}]);
+  assert.equal(a.code,0);
+  assert.equal(ui.state().hands[0].status,'verified');
+  await assert.rejects(ui.read({tool:'notebook',hand:1,action:'append',text:'NO'}));
+  await assert.rejects(ui.submit([{tool:'restore',action:'undo',source:'dato',confirm:true}]));
+  fs.writeFileSync(path.join(project,'test.c'),'#include <unistd.h>\nint main(void){sleep(1);return 0;}');
+  const job=ui.submit([{tool:'terminal',action:'test',hand:2,source:'test.c'}],{allowExec:true});
+  await assert.rejects(ui.submit([{tool:'meter'}]));
+  const outcome=await job;
+  assert.equal(outcome.code,0);
+  assert.equal((await live).entries[0].text,'F1 en progreso');
+  const state=ui.state();assert.equal(state.hands[1].completed,1);
+  assert.equal(state.busy,false);assert.equal(state.mission,'mission_verified');
+  assert(notices.some(s=>s.busy&&s.hands[1].phase==='run_tests'));
+  assert(published.some(e=>e.event==='brain_review'));
+  assert.equal(ui.cancel(),false);
+  console.log('Controlador · eventos de burbuja, permiso de restauración, lectura de F1 mientras F2 ejecuta C, exclusión y finalización correctos');
+})().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>fs.rmSync(base,{recursive:true,force:true}));

@@ -1,0 +1,215 @@
+backend system;
+
+// Registro de 40 bytes: estado, dependencia, lectura, escritura, mano.
+// Estado 0 pendiente, 1 acto, 2 verificado, 3 fallo, 4 bloqueado.
+fn valid(n: u64) -> u64 {
+    if n == 0 { return 0; }
+    if n > 64 { return 0; }
+    if size() < n * 40 { return 0; }
+    var allowed = 0xffffffffffffffff;
+    if n < 64 { allowed = (1 << n) - 1; }
+    var done = 0;
+    var i = 0;
+    while i < n {
+        let dep = load64(i * 40 + 8);
+        if (dep & ~allowed) != 0 { return 0; }
+        if load64(i * 40) != 0 { return 0; }
+        i = i + 1;
+    }
+    var round = 0;
+    while round < n {
+        i = 0;
+        while i < n {
+            let dep = load64(i * 40 + 8);
+            if (dep & ~done) == 0 { done = done | (1 << i); }
+            i = i + 1;
+        }
+        round = round + 1;
+    }
+    if done == allowed { return 1; }
+    return 0;
+}
+
+fn propagate(n: u64) -> u64 {
+    var changes = 0;
+    var bad = 0;
+    var i = 0;
+    while i < n {
+        let s = load64(i * 40);
+        if s == 3 { bad = bad | (1 << i); }
+        if s == 4 { bad = bad | (1 << i); }
+        i = i + 1;
+    }
+    var round = 0;
+    while round < n {
+        i = 0;
+        while i < n {
+            if load64(i * 40) == 0 {
+                if (load64(i * 40 + 8) & bad) != 0 {
+                    store64(i * 40, 4);
+                    bad = bad | (1 << i);
+                    changes = changes + 1;
+                }
+            }
+            i = i + 1;
+        }
+        round = round + 1;
+    }
+    return changes;
+}
+
+// 0 = sin tarea, índice + 1 si adjudicada. Solo un propietario del grafo.
+fn claim(n: u64, hand: u64) -> u64 {
+    if hand == 0 { return 0; }
+    if hand > 4 { return 0; }
+    var done = 0;
+    var reads = 0;
+    var writes = 0;
+    var i = 0;
+    while i < n {
+        let state = load64(i * 40);
+        if state == 2 { done = done | (1 << i); }
+        if state == 1 {
+            if load64(i * 40 + 32) == hand { return 0; }
+            reads = reads | load64(i * 40 + 16);
+            writes = writes | load64(i * 40 + 24);
+        }
+        i = i + 1;
+    }
+    i = 0;
+    while i < n {
+        let p = i * 40;
+        if load64(p) == 0 {
+            let assigned = load64(p + 32);
+            if ((assigned == 0) | (assigned == hand)) & ((load64(p + 8) & ~done) == 0) {
+                let r = load64(p + 16);
+                let w = load64(p + 24);
+                if (r & writes) == 0 {
+                    if (w & (reads | writes)) == 0 {
+                        store64(p, 1);
+                        store64(p + 32, hand);
+                        return i + 1;
+                    }
+                }
+            }
+        }
+        i = i + 1;
+    }
+    return 0;
+}
+
+fn finish(n: u64, task: u64, hand: u64, verified: u64) -> u64 {
+    if task >= n { return 0; }
+    let p = task * 40;
+    if load64(p) != 1 { return 0; }
+    if load64(p + 32) != hand { return 0; }
+    if verified == 1 { store64(p, 2); }
+    else { store64(p, 3); }
+    return 1;
+}
+
+fn elapsed_ns(start: u64, end: u64) -> u64 {
+    if end < start { return 0; }
+    return end - start;
+}
+
+fn equal_at(a: u64, b: u64, n: u64) -> u64 {
+    var i = 0;
+    while i < n {
+        if load8(a + i) != load8(b + i) { return 0; }
+        i = i + 1;
+    }
+    return 1;
+}
+
+// Coincidencias solapadas, incluidos bytes cero.
+fn count_pattern(data: u64, n: u64, pattern: u64, m: u64) -> u64 {
+    if m == 0 { return 0; }
+    if m > n { return 0; }
+    if data > size() { return 0; }
+    if n > size() - data { return 0; }
+    if pattern > size() { return 0; }
+    if m > size() - pattern { return 0; }
+    var i = 0;
+    var total = 0;
+    while i <= n - m {
+        total = total + equal_at(data + i, pattern, m);
+        i = i + 1;
+    }
+    return total;
+}
+
+fn difference(a: u64, n: u64, b: u64, m: u64) -> u64 {
+    var length = n;
+    var total = 0;
+    if n > m { length = m; total = n - m; }
+    else { total = m - n; }
+    var i = 0;
+    while i < length {
+        if load8(a + i) != load8(b + i) { total = total + 1; }
+        i = i + 1;
+    }
+    return total;
+}
+
+// Reemplazo no solapado de bytes por otros del mismo tamaño; trabaja en una copia.
+fn replace_equal(data: u64, n: u64, old: u64, neo: u64, m: u64) -> u64 {
+    if m == 0 { return 0; }
+    if m > n { return 0; }
+    var i = 0;
+    var total = 0;
+    while i <= n - m {
+        if equal_at(data + i, old, m) == 1 {
+            copy(data + i, neo, m);
+            i = i + m;
+            total = total + 1;
+        } else { i = i + 1; }
+    }
+    return total;
+}
+
+// Latencias en nanosegundos, una muestra por entero u64.
+// Ordena la copia de trabajo; percentiles por rango más cercano.
+fn sort_times(n: u64) -> u64 {
+    if n == 0 { return 0; }
+    if n > 256 { return 0; }
+    if n > size() / 8 { return 0; }
+    var i = 1;
+    while i < n {
+        let v = load64(i * 8);
+        var j = i;
+        var moving = 1;
+        while (j > 0) & moving {
+            let prev = load64((j - 1) * 8);
+            if prev > v {
+                store64(j * 8, prev);
+                j = j - 1;
+            } else { moving = 0; }
+        }
+        store64(j * 8, v);
+        i = i + 1;
+    }
+    return 1;
+}
+
+fn percentile(n: u64, q: u64) -> u64 {
+    if n == 0 { return 0; }
+    if n > 256 { return 0; }
+    if q == 0 { return 0; }
+    if q > 100 { return 0; }
+    if n > size() / 8 { return 0; }
+    let rank = (n * q + 99) / 100;
+    return load64((rank - 1) * 8);
+}
+
+fn aggregate(n: u64) -> u64 {
+    var sum = 0;
+    if n > 256 { return 0; }
+    var i = 0;
+    while i < n {
+        let v = load64(i * 8);
+        sum = sum + v;
+        i = i + 1;
+    }
+    return sum;
+}
